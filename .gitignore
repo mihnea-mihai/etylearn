@@ -1,1 +1,4 @@
 input/wiktextract.jsonl
+input/wiktextract.trimmed.jsonl
+input/wiktextract.trimmed.kept.jsonl
+logs/*.log
