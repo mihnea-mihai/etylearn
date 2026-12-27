@@ -9,7 +9,7 @@ Etylearn: builds etymology graphs from the Wiktionary dump.
 - `pipeline/trim_dump.py` — streams the dump, writes `input/wiktextract.trimmed.jsonl`
   keeping only spec nodes: top-level `word`, `lang_code`, `lang`, `pos`, `etymology_templates`;
   templates filtered to `name` in {root, etymon}, args trimmed to
-  root={2,3}, etymon={2,3,id}. Logs to `logs/etygraph.log` (append, `--log` to override, '' disables).
+  root={2,3}, etymon={2,3,id}. Logs to `logs/etylearn.log` (append, `--log` to override, '' disables).
   Output written with `newline="\n"` (LF) — first version had CRLF, regenerated.
 - `pipeline/filter_dump.py` — parses the TRIMMED dump (per user, not the main dump), 3 streaming passes:
   1) word index (dict word->canonical str), 2) per-word reference line counts via raw-text patterns
@@ -17,7 +17,7 @@ Etylearn: builds etymology graphs from the Wiktionary dump.
   3) write kept lines verbatim, excluded lines as bare `\n` (line numbers preserved).
   Keep rule: word referenced in >=2 lines, or its single referencing line is not itself
   (own line always self-refs via its "word" token). Default output `input/wiktextract.trimmed.kept.jsonl`.
-  Also logs to `logs/etygraph.log`. Needs a few GB RAM at full scale (~9.2M unique words).
+  Also logs to `logs/etylearn.log`. Needs a few GB RAM at full scale (~9.2M unique words).
 
 ## Data shape notes (confirmed against dump)
 - Template entries look like `{"name": "etymon", "args": {...}, "expansion": "..."}`;
@@ -41,7 +41,7 @@ Etylearn: builds etymology graphs from the Wiktionary dump.
 
 ## Status
 - Trim regen done (2026-12-27T17:06Z): 11,121,531 lines, 0 malformed, 234.7s, LF endings, logged in
-  logs/etygraph.log. User keeps logs/.gitkeep in git -> .gitignore uses `logs/*.log`, not `logs/`.
+  logs/etylearn.log. User keeps logs/.gitkeep in git -> .gitignore uses `logs/*.log`, not `logs/`.
 - Full filter run done (2026-12-27T17:10Z, 174.9s): input/wiktextract.trimmed.kept.jsonl (287 MB),
   2,905,520 kept / 8,216,011 blanked (incl. 50,133 null-word lines), 0 malformed.
   Verified: line count 1:1 (11,121,531), 0 verbatim mismatches over all lines, grep spot-checks

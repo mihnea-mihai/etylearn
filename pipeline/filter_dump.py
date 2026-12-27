@@ -153,8 +153,8 @@ def main() -> None:
                         help="only process the first N lines (for testing)")
     parser.add_argument("--progress", type=int, default=500_000,
                         help="log progress every N lines (0 = off)")
-    parser.add_argument("--log", default="logs/etygraph.log",
-                        help="log file, appended to (default: logs/etygraph.log; '' disables)")
+    parser.add_argument("--log", default="logs/etylearn.log",
+                        help="log file, appended to (default: logs/etylearn.log; '' disables)")
     args = parser.parse_args()
 
     log_file = None

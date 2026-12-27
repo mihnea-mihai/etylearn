@@ -13,7 +13,7 @@ Every input line is replicated (entries with no matching templates get an
 empty etymology_templates list; missing top-level fields become null).
 Output lines are LF-terminated, like the original dump.
 
-All progress and stats are appended to logs/etygraph.log as well as printed
+All progress and stats are appended to logs/etylearn.log as well as printed
 to the console.
 
 Usage:
@@ -64,8 +64,8 @@ def main() -> None:
                         help="stop after this many input lines (for testing)")
     parser.add_argument("--progress", type=int, default=500_000,
                         help="log progress every N lines (0 = off)")
-    parser.add_argument("--log", default="logs/etygraph.log",
-                        help="log file, appended to (default: logs/etygraph.log; '' disables)")
+    parser.add_argument("--log", default="logs/etylearn.log",
+                        help="log file, appended to (default: logs/etylearn.log; '' disables)")
     args = parser.parse_args()
 
     log_file = None
