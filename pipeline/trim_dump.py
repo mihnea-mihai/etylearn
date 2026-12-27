@@ -1,6 +1,6 @@
 """Trim the wiktextract dump down to the nodes kept by the JSON spec.
 
-Reads the dump (input/wiktextract.jsonl) line by line and writes one trimmed
+Reads the dump (input/data.jsonl) line by line and writes one trimmed
 line per input line, keeping only the nodes described in wiktextract.jsonc:
 
   top level: word, lang_code, lang, pos, etymology_templates
@@ -58,8 +58,8 @@ def trim_entry(entry: dict) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("-i", "--input", default="input/wiktextract.jsonl")
-    parser.add_argument("-o", "--output", default="input/wiktextract.trimmed.jsonl")
+    parser.add_argument("-i", "--input", default="input/data.jsonl")
+    parser.add_argument("-o", "--output", default="input/data.lite.jsonl")
     parser.add_argument("--limit", type=int, default=None,
                         help="stop after this many input lines (for testing)")
     parser.add_argument("--progress", type=int, default=500_000,

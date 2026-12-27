@@ -1,6 +1,6 @@
 """Keep only lines whose word is referenced by at least one other line.
 
-Parses the trimmed dump (input/wiktextract.trimmed.jsonl) and decides for
+Parses the trimmed dump (input/data.lite.jsonl) and decides for
 each line whether it is worth keeping. A line is worth keeping iff the value
 of its `word` node appears in any OTHER line of the file, in one of these
 raw-text forms:
@@ -146,9 +146,9 @@ def pass_write(fin, fout, stats, limit, log, progress):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("-i", "--input", default="input/wiktextract.trimmed.jsonl")
+    parser.add_argument("-i", "--input", default="input/data.lite.jsonl")
     parser.add_argument("-o", "--output",
-                        default="input/wiktextract.trimmed.kept.jsonl")
+                        default="input/data.reduced.jsonl")
     parser.add_argument("--limit", type=int, default=None,
                         help="only process the first N lines (for testing)")
     parser.add_argument("--progress", type=int, default=500_000,

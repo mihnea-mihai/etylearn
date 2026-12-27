@@ -1,4 +1,6 @@
-input/wiktextract.jsonl
-input/wiktextract.trimmed.jsonl
-input/wiktextract.trimmed.kept.jsonl
+input/data.jsonl
+input/data.lite.jsonl
+input/data.reduced.jsonl
 logs/*.log
+input/
+!input/.gitkeep

@@ -4,9 +4,9 @@
 Etylearn: builds etymology graphs from the Wiktionary dump.
 
 ## Key files
-- `input/wiktextract.jsonl` — the dump (26.6 GB, 11.1M lines, LF endings, raw UTF-8). Never load into context; stream only.
+- `input/data.jsonl` — the dump (26.6 GB, 11.1M lines, LF endings, raw UTF-8). Never load into context; stream only.
 - `wiktextract.jsonc` — the JSON spec: which nodes to keep when trimming.
-- `pipeline/trim_dump.py` — streams the dump, writes `input/wiktextract.trimmed.jsonl`
+- `pipeline/trim_dump.py` — streams the dump, writes `input/data.lite.jsonl`
   keeping only spec nodes: top-level `word`, `lang_code`, `lang`, `pos`, `etymology_templates`;
   templates filtered to `name` in {root, etymon}, args trimmed to
   root={2,3}, etymon={2,3,id}. Logs to `logs/etylearn.log` (append, `--log` to override, '' disables).
@@ -16,7 +16,7 @@ Etylearn: builds etymology graphs from the Wiktionary dump.
   `"WORD"` (JSON token decode + index membership), `:WORD"` and `:WORD<` (regex `:([^"\\<>{}\[\],]+)"` / `<`),
   3) write kept lines verbatim, excluded lines as bare `\n` (line numbers preserved).
   Keep rule: word referenced in >=2 lines, or its single referencing line is not itself
-  (own line always self-refs via its "word" token). Default output `input/wiktextract.trimmed.kept.jsonl`.
+  (own line always self-refs via its "word" token). Default output `input/data.reduced.jsonl`.
   Also logs to `logs/etylearn.log`. Needs a few GB RAM at full scale (~9.2M unique words).
 
 ## Data shape notes (confirmed against dump)
@@ -42,7 +42,7 @@ Etylearn: builds etymology graphs from the Wiktionary dump.
 ## Status
 - Trim regen done (2026-12-27T17:06Z): 11,121,531 lines, 0 malformed, 234.7s, LF endings, logged in
   logs/etylearn.log. User keeps logs/.gitkeep in git -> .gitignore uses `logs/*.log`, not `logs/`.
-- Full filter run done (2026-12-27T17:10Z, 174.9s): input/wiktextract.trimmed.kept.jsonl (287 MB),
+- Full filter run done (2026-12-27T17:10Z, 174.9s): input/data.reduced.jsonl (287 MB),
   2,905,520 kept / 8,216,011 blanked (incl. 50,133 null-word lines), 0 malformed.
   Verified: line count 1:1 (11,121,531), 0 verbatim mismatches over all lines, grep spot-checks
   (blanked words appear in exactly 1 line = own; kept word "dictionary" in 10 lines).
