@@ -1,0 +1,16 @@
+flowchart BT
+    n0["Wasser<br/>German"]
+    n1["*watōr<br/>Proto-Germanic"]
+    n2["waȥȥer<br/>Middle High German"]
+    n3["*watar<br/>Proto-West Germanic"]
+    n4["waȥȥar<br/>Old High German"]
+    n5["*wédōr<br/>Proto-Indo-European"]
+    n6["*wed-<br/>Proto-Indo-European"]
+    n0 -->|inherited| n2
+    n0 -->|inherited| n3
+    n0 -->|inherited| n4
+    n1 -->|root| n6
+    n1 -->|inherited| n5
+    n3 -->|inherited| n1
+    classDef recon stroke-dasharray:4 3;
+    class n1,n3,n5,n6 recon;

@@ -1,0 +1,33 @@
+flowchart BT
+    n0["free<br/>English"]
+    n1["frēo<br/>Old English"]
+    n2["frēon<br/>Old English"]
+    n3["fre<br/>Middle English"]
+    n4["freen<br/>Middle English"]
+    n5["*frijaz<br/>Proto-Germanic"]
+    n6["*frijōną<br/>Proto-Germanic"]
+    n7["*frijōn<br/>Proto-West Germanic"]
+    n8["*frī<br/>Proto-West Germanic"]
+    n9["*preyH-<br/>Proto-Indo-European"]
+    n10["*priHós<br/>Proto-Indo-European"]
+    n11["frēoġan<br/>Old English"]
+    n12["*-ōną<br/>Proto-Germanic"]
+    n13["*-eh₂yéti<br/>Proto-Indo-European"]
+    n14["*-h₂yéti<br/>Proto-Indo-European"]
+    n0 -->|inherited| n2
+    n0 -->|inherited| n3
+    n0 -->|inherited| n4
+    n0 -->|inherited| n7
+    n0 -->|derived| n9
+    n3 -->|inherited| n1
+    n3 -->|inherited| n8
+    n4 -->|inherited| n11
+    n5 -->|inherited| n10
+    n6 -->|surface analysis| n12
+    n6 -->|surface analysis| n5
+    n7 -->|inherited| n6
+    n8 -->|inherited| n5
+    n12 -->|inherited| n13
+    n12 -->|inherited| n14
+    classDef recon stroke-dasharray:4 3;
+    class n5,n6,n7,n8,n9,n10,n12,n13,n14 recon;

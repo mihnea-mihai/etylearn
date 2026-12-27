@@ -1,0 +1,20 @@
+flowchart BT
+    n0["mother<br/>English"]
+    n1["mōdor<br/>Old English"]
+    n2["moder<br/>Middle English"]
+    n3["modren<br/>Middle English"]
+    n4["*muþraz<br/>Proto-Germanic"]
+    n5["*mōdēr<br/>Proto-Germanic"]
+    n6["*mōder<br/>Proto-West Germanic"]
+    n7["*méh₂tēr<br/>Proto-Indo-European"]
+    n8["*múHtrom<br/>Proto-Indo-European"]
+    n0 -->|inherited| n2
+    n0 -->|inherited| n3
+    n0 -->|derived| n4
+    n2 -->|inherited| n1
+    n2 -->|inherited| n6
+    n4 -->|inherited| n8
+    n5 -->|inherited| n7
+    n6 -->|inherited| n5
+    classDef recon stroke-dasharray:4 3;
+    class n4,n5,n6,n7,n8 recon;

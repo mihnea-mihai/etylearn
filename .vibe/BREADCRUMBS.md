@@ -1,0 +1,82 @@
+# etylearn — project breadcrumbs (agent-only notes)
+
+## Goal
+Derive etymological relationships + full word ancestry from the Wiktionary dump
+(`input/data.jsonl`, kaikki.org JSONL format, ~26.6 GB) and render ancestry as
+Mermaid text.
+
+## Deliverable
+`etylearn.py` (project root). Subcommands:
+- `python etylearn.py build [--dump input/data.jsonl] [--db input/etym.db] [--limit N]`
+  Streams the dump once into SQLite: tables `langs(code,name)`,
+  `entries(lang,word,pos)`, `edges(child_lang,child_word,parent_lang,parent_word,rel,gloss)`.
+  Full build ~5–15 min (17k lines/s measured). Logs to `logs/etylearn.log`.
+- `python etylearn.py ancestry WORD --lang LANG [--depth 40] [--max-nodes 400]
+  [--no-reduce] [--out file.mmd]`
+  BFS up parent edges → transitive reduction (prunes short-circuit edges) →
+  Mermaid `flowchart BT`. Reconstructed terms (lang code ends `-pro`) shown
+  with `*` prefix and dashed borders.
+- `python etylearn.py info WORD --lang LANG` — POS list, direct parents, children.
+
+## Key data findings (kaikki dump)
+- One line per (word, lang, pos) entry. Etymology info in `etymology_templates`
+  (list of {name, args, expansion}), plus `etymology_text`, `etymology_links`.
+- Relation templates come in 3 arg shapes (mapped in etylearn.py):
+  - A-single: `{1: child_lang, 2: parent_lang, 3: parent_word}` — inh, der, bor,
+    lbor, slbor, ubor, uder, cal, pcal, ...
+  - A-multi: same but words in args 3..n — `root`.
+  - B: `{1: component_lang, 2..n: component words}` — af, surf, com, compound,
+    blend, clipping. Component lang can differ from entry lang (e.g. `com`).
+- Chains are written "star-style": every template in a chain repeats the ENTRY
+  lang as arg 1 (measured: 17206 star vs 91 proper-chain in a 200MB sample).
+  => direct star edges are stored; the true chain is reconstructed at query time
+  by recursing through parent entries' own templates + transitive reduction.
+- Cognate templates (`cog`, `ncog`, `noncog`, `doublet`, `dbt`) are NOT ancestry —
+  excluded.
+- Reconstruction entries (e.g. Proto-Germanic) exist as lines; their `word` field
+  has NO leading `*`, but templates reference `*word`. Node words are normalized
+  (one leading `*` stripped); display re-adds `*` for `-pro` lang codes.
+- Template words may carry `<t:...>` / `<id:...>` annotations — stripped.
+- The `ety`/`etymon` "etymology tree" templates embed a JSON tree in their
+  `expansion`, but it is frequently malformed (unparseable outer object) or
+  truncated (head missing) — measured ~40% failure on a 200MB sample, and even
+  "dictionary" had no cleanly parseable root node. DECISION: tree JSON parsing
+  was dropped; template edges + query-time recursion is the robust path.
+- Throughput: ~100 MB/s reading + json.loads (stdlib). No orjson needed.
+
+## State (final)
+- Full build DONE: `input/etym.db` — 11,121,531 lines scanned in 753s,
+  5,162 langs, 10,798,036 entries, 2,537,046 unique edges. Exit 0.
+- Verified on full DB: free, dictionary, cat, January, mother, window (en),
+  Wasser (de). Chains reconstruct correctly; reduction prunes short-circuits
+  (e.g. free: 22 raw edges -> 15 kept; cat: 13 -> 8).
+- 7 sample outputs in `output_*.mmd`, all pass `check_mmd.py` structural
+  validation (header, node/edge syntax, no orphan nodes, no unknown refs).
+- No node/npm on this machine → Mermaid validated structurally, not rendered.
+- Probe scripts (logs/probe*.py) were one-off scratch; deleted after use.
+
+## Usage examples
+```
+python etylearn.py ancestry mother --lang en --out mother.mmd
+python etylearn.py ancestry window --lang en --exclude-rels "affix,surface analysis,compound,blend,clipping"
+python etylearn.py ancestry Wasser --lang de        # lang name or code
+python etylearn.py info cat --lang en
+python check_mmd.py output_*.mmd                    # structural validation
+```
+
+## Known limitations / future work
+- Same-lang affix/compound edges included (shape B); chain attachment inside an
+  entry is star-style, so without reduction a word shows direct edges to all
+  mentioned ancestors (default reduction on; `--no-reduce` to see raw).
+- `--exclude-rels` filters noisy relation types (affix/compound/clipping...
+  pull in huge suffix ancestries, e.g. unfiltered "window" = 65 nodes).
+- Transitive reduction can over-prune when two genuinely different etymology
+  paths connect the same nodes (rare; doublets). Cycle edges are kept.
+- ~4.3k edges have comma-packed args ("wynd,wind", glosses with commas) — kept
+  as single leaf nodes; naive splitting creates garbage, needs smarter parsing.
+- Some lang codes referenced by templates have no entries in this dump
+  (la-lat, la-med, xno) → displayed as bare codes, are leaf nodes.
+- Word-level graph merges all POS/etymology sections (e.g. slang "mother" →
+  clipping of "motherfucker" creates a real cycle with motherfucker→mother).
+- Possible v2: parse `etymology_links` as fallback for prose-only etymologies;
+  POS-specific ancestry; smarter multi-form arg splitting.
