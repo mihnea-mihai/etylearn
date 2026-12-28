@@ -505,7 +505,79 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   The 3 -éh₂ → -h₂ derived edges still resolve 2n/1e per section, and sister
   retains both gmw-pro/swester and gem-pro/swestēr. No .lite-sync temp dirs remain.
 - Origin/main advanced during the work to 42c566c (adds the rebuild sentinel +
-  sister breadcrumbs). Fetch/integrate that target before pushing/PR; sentinel
-  changes do not alter extraction, so the verified DB content remains valid.
-  Other sessions are analyzing mother/template suppression read-only; do not
-  start another full rebuild for this task.
+  sister breadcrumbs) and is integrated before PR. The outer sentinel remains
+  present throughout _build_database + lite sync and is removed in finally;
+  a dedicated integration test proves this. Combined suite: 75/75 tests pass.
+  Sentinel/webapp changes do not alter extraction, so the verified DB content
+  remains valid and no second full rebuild is needed. Other sessions are
+  analyzing mother/template suppression read-only; do not rebuild for this task.
+
+## Sister graph "missing proto nodes" report (2026-12-28 ~17:36, local session)
+- User report: sister/en graph missing Proto-West Germanic *swester + Proto-Germanic *swestēr.
+- ROOT CAUSE (not a parser bug): the other session ("PIE -éh₂ entries", worktree
+  list-all-entries-for-reconstruction, commit 58efd81 bare arg-2 ety/etymon parsing)
+  started a FULL rebuild of the MAIN db at 17:34:55 (`process.start`, worktree code,
+  absolute -db D:/etylearn/input/etym.db; cmd_build DELETES the db first, ~1000s).
+  The user's webapp query `GET /api/ancestry?word=sister&lang=en` at 17:36:46
+  (see logs/etylearn.log) hit the half-built db (~2M/11.1M lines) -> tiny partial
+  graph (log: "6 edges in, 1 pruned, 5 kept"). My own 17:41 CLI query hit the same
+  partial db (gem-pro/swestēr already scanned, gmw-pro/swester not yet) — any
+  "missing entry" observations before build completion are artifacts.
+- Pre-rebuild db (finished 16:20:50, 4,430,112 edges) was verified byte-identical
+  to lite for sister in earlier sessions; examples/sister_en.md shows the full
+  chain sweostor -> *swester -> *swestēr -> *swésōr. Expect the same after rebuild.
+- This session: sent coordination note (queued) to the other session; started
+  read-only watcher logs/watch_sister.py (background process) that waits for
+  no-build-process + meta.lines=11121531, then verifies entries/edges + full
+  ancestry mmd for sister with main-checkout code. Delete watcher after use.
+- LESSON: never query webapp/CLI against input/etym.db while a build is running;
+  builds delete+recreate the db. Check `powershell Get-CimInstance Win32_Process`
+  for `etylearn.py build` first, and meta table (written only at build end).
+
+## Rebuild-in-progress warning (2026-12-28, local session)
+- User request: make the webapp warn when a DB rebuild is in progress (the
+  sister-graph confusion came from querying a half-built db).
+- etylearn.py: cmd_build is now a wrapper that creates a sentinel file
+  `<db>.building` (content: `YYYY-MM-DD HH:MM:SS pid=N`) BEFORE touching the
+  db, runs the old body as `_build_database(args)`, and removes the sentinel
+  in a `finally` (also on failure). Helpers: rebuild_sentinel_path,
+  mark_rebuild_started, mark_rebuild_finished (idempotent remove).
+- webapp.py: rebuild_status() reads the sentinel for the current module-level
+  DB_PATH (call-time read, so tests can monkeypatch DB_PATH). New endpoint
+  GET /api/status -> {'rebuilding': None | {'since': ...}}. All /api/ancestry
+  responses (success, candidates, 400, 500) now also carry 'rebuilding'.
+  Page: yellow #rebuild banner div under the h1; JS polls /api/status on load
+  + every 5s and updates immediately from ancestry responses.
+- Tests: +8 (62 total, all pass): RebuildSentinelTests (helpers roundtrip,
+  sentinel present during build via mocked _build_database, removed on
+  failure, real lite build leaves none) + WebAppRebuildWarningTests (status
+  helper, page banner, live HTTP thread checking /api/status and ancestry
+  flag across sentinel create/remove).
+- E2E verified with a TEMP db (logs/e2e_rebuild_warning.py, deleted after):
+  real `etylearn.py build` on the lite dump showed the sentinel mid-build and
+  none after; HTTP server showed rebuilding null -> {since} -> null.
+- NOTE: the full rebuild running since 17:34:55 (other session, worktree
+  code) predates this change, so it creates NO sentinel; the user's running
+  webapp (PID 22800, started 15:27) also predates it and must be restarted to
+  pick up the warning. logs/watch_sister.py (this session's background
+  watcher) still verifies the sister graph when that build finishes; delete
+  it afterwards.
+- Editing caveat learned: read_file/edit tools fail on etylearn.py/webapp.py
+  in this environment ("File not found"); edits were done via python inline
+  scripts (universal-newline read, write with newline='\r\n'). Also heredoc
+  transport collapses double backslashes - avoid backslash escapes in
+  generated code (use print() instead of f.write(... + '\n')).
+
+## Outcome (2026-12-28 17:59): sister graph verified complete post-rebuild
+- Other session's full rebuild finished 17:58:52 (11,121,531 lines). Watcher
+  (logs/watch_sister.py, deleted after) confirmed on the finished DB:
+  gmw-pro/swester + gem-pro/swestēr entries present; sister/en = 10 nodes /
+  9 reduced edges with the full chain sister -> suster -> sweostor ->
+  *swester (gmw-pro) -> *swestēr (gem-pro) -> *swésōr (ine-pro); all 5
+  watcher checks PASS, exit 0. Other session independently verified the same
+  + check_mmd.py passes + its three new -éh₂ -> -h₂ edges resolve.
+- Confirms the user's missing-node report was purely the half-built-DB
+  artifact; no parser bug, no further rebuild needed. Running webapp (old
+  code) reads the db per request, so a browser refresh already shows the full
+  graph; restarting the webapp process additionally enables the new
+  rebuild-warning banner (commit 534a492, unpushed).

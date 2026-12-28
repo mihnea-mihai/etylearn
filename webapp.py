@@ -25,6 +25,23 @@ import etylearn
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'input', 'etym.db')
 
+
+def rebuild_status():
+    """None if no rebuild is in progress, else {'since': sentinel contents}.
+
+    Reads the module-level DB_PATH at call time so tests can point it at a
+    temporary database.
+    """
+    sentinel = etylearn.rebuild_sentinel_path(DB_PATH)
+    if not os.path.exists(sentinel):
+        return None
+    try:
+        with open(sentinel, encoding='utf-8') as f:
+            since = f.read().strip()
+    except OSError:
+        since = ''
+    return {'since': since}
+
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,6 +55,7 @@ input { padding: .4rem .6rem; font-size: 1rem; }
 button { padding: .4rem 1rem; font-size: 1rem; cursor: pointer; }
 #err { color: #b00; white-space: pre-wrap; margin: .5rem 0; }
 #warn { color: #a60; margin: .5rem 0; }
+#rebuild { display: none; background: #fff3cd; border: 1px solid #e0c060; border-radius: .25rem; padding: .6rem .8rem; margin: .5rem 0; color: #614c00; }
 #graph { overflow: auto; border: 1px solid #ddd; padding: 1rem; min-height: 150px; }
 #choices { margin: 1rem 0; }
 .choice { display: block; border: 1px solid #ddd; border-radius: .25rem; padding: .7rem; margin: .5rem 0; cursor: pointer; }
@@ -50,6 +68,7 @@ pre { background: #f6f6f6; padding: .5rem; overflow: auto; }
 </head>
 <body>
 <h1>etylearn</h1>
+<div id="rebuild"></div>
 <form id="f">
   <input id="word" placeholder="word (e.g. mother)" required>
   <input id="lang" placeholder="lang code or name" value="en" required>
@@ -74,6 +93,29 @@ mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });
 let counter = 0;
 const err = document.getElementById('err');
 const warn = document.getElementById('warn');
+const rebuildBanner = document.getElementById('rebuild');
+
+function showRebuildStatus(status) {
+  if (status) {
+    rebuildBanner.textContent = 'Warning: database rebuild in progress' +
+      (status.since ? ' (started ' + status.since + ')' : '') +
+      ' - graphs may be incomplete or incorrect until it finishes.';
+    rebuildBanner.style.display = 'block';
+  } else {
+    rebuildBanner.textContent = '';
+    rebuildBanner.style.display = 'none';
+  }
+}
+
+async function refreshRebuildStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const data = await res.json();
+    showRebuildStatus(data.rebuilding);
+  } catch (ex) { /* keep the current banner state */ }
+}
+refreshRebuildStatus();
+setInterval(refreshRebuildStatus, 5000);
 const graph = document.getElementById('graph');
 const choices = document.getElementById('choices');
 const choiceList = document.getElementById('choice-list');
@@ -121,6 +163,9 @@ async function loadAncestry(word, lang, selection) {
     }
     const res = await fetch(url);
     const data = await res.json();
+    if ('rebuilding' in data) {
+      showRebuildStatus(data.rebuilding);
+    }
     if (!res.ok || data.error) {
       graph.textContent = '';
       err.textContent = data.error || ('HTTP ' + res.status);
@@ -271,6 +316,9 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == '/':
             self._send(200, PAGE, 'text/html; charset=utf-8')
+        elif parsed.path == '/api/status':
+            self._send(200, json.dumps({'rebuilding': rebuild_status()}),
+                       'application/json; charset=utf-8')
         elif parsed.path == '/api/ancestry':
             qs = parse_qs(parsed.query, keep_blank_values=True)
             word = qs.get('word', [''])[0]
@@ -279,18 +327,25 @@ class Handler(BaseHTTPRequestHandler):
             etym_id = qs.get('etym_id', [None])[0]
             try:
                 mmd, warning = ancestry_mmd(word, lang, source_id, etym_id)
-                self._send(200, json.dumps({'mmd': mmd, 'warning': warning}),
-                           'application/json; charset=utf-8')
+                self._send(200, json.dumps(
+                    {'mmd': mmd, 'warning': warning,
+                     'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
             except AmbiguousEntryError as e:
-                self._send(200, json.dumps({'candidates': e.candidates}),
-                           'application/json; charset=utf-8')
+                self._send(200, json.dumps(
+                    {'candidates': e.candidates,
+                     'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
             except ValueError as e:
-                self._send(400, json.dumps({'error': str(e)}),
-                           'application/json; charset=utf-8')
+                self._send(400, json.dumps(
+                    {'error': str(e), 'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
             except Exception as e:
                 logging.getLogger('webapp').exception('ancestry failed')
-                self._send(500, json.dumps({'error': f'internal error: {e}'}),
-                           'application/json; charset=utf-8')
+                self._send(500, json.dumps(
+                    {'error': f'internal error: {e}',
+                     'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
         else:
             self._send(404, 'not found', 'text/plain; charset=utf-8')
 

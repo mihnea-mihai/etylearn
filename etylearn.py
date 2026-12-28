@@ -403,7 +403,49 @@ def should_sync_lite(args):
             and db_name not in (':memory:', 'etym.lite.db'))
 
 
+def rebuild_sentinel_path(db_path):
+    """Return the sentinel file path marking an in-progress build of db_path.
+
+    The webapp checks for this file to warn that graphs may be incomplete
+    while a rebuild is running.
+    """
+    return str(db_path) + '.building'
+
+
+def mark_rebuild_started(sentinel):
+    """Create the rebuild sentinel (content: start time + pid)."""
+    with open(sentinel, 'w', encoding='utf-8') as f:
+        print(time.strftime('%Y-%m-%d %H:%M:%S'),
+              'pid=' + str(os.getpid()), file=f)
+
+
+def mark_rebuild_finished(sentinel):
+    """Remove the rebuild sentinel; an already-missing file is not an error."""
+    try:
+        os.remove(sentinel)
+    except FileNotFoundError:
+        pass
+
+
 def cmd_build(args):
+    """Build the db, with a sentinel file marking the rebuild while running.
+
+    The sentinel (<db>.building) is created before the old db is touched and
+    removed when the build finishes or fails, so the webapp can warn that
+    graphs may be incomplete in the meantime.
+    """
+    log = logging.getLogger('build')
+    sentinel = rebuild_sentinel_path(args.db)
+    mark_rebuild_started(sentinel)
+    log.info('rebuild started: sentinel %s', sentinel)
+    try:
+        _build_database(args)
+    finally:
+        mark_rebuild_finished(sentinel)
+        log.info('rebuild finished: removed sentinel %s', sentinel)
+
+
+def _build_database(args):
     log = logging.getLogger('build')
     t0 = time.time()
     if os.path.exists(args.db):
