@@ -19,15 +19,17 @@ def check(path):
     if not lines or lines[0].strip() not in ('flowchart BT', 'flowchart TD', 'flowchart LR', 'flowchart RL'):
         problems.append(f'{path}: bad/missing flowchart header: {lines[0] if lines else "EMPTY"}')
     ids = set()
-    edge_re = re.compile(r'^\s*(n\d+) -->\|([^|]*)\| (n\d+)\s*$')
-    node_re = re.compile(r'^\s*(n\d+)\["(.*)"\]\s*$')
+    node_id_pattern = r'[A-Za-z0-9_]+'
+    edge_re = re.compile(r'^\s*(' + node_id_pattern + r') -->\|([^|]*)\| (' + node_id_pattern + r')\s*$')
+    node_re = re.compile(r'^\s*(' + node_id_pattern + r')\["(.*)"\]\s*$')
+    click_re = re.compile(r'^\s*click ' + node_id_pattern + r' ".*"\s*$')
     for i, l in enumerate(lines[1:], 2):
         s = l.strip()
         if not s:
             continue
         if s.startswith('classDef ') or s.startswith('class '):
             continue
-        if re.match(r'^\s*click n\d+ ".*"\s*$', l):
+        if click_re.match(l):
             continue
         m = node_re.match(l)
         if m:

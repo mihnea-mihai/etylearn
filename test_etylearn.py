@@ -73,10 +73,10 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertNotIn('mōdor', mmd)
         self.assertNotIn('missing', mmd)
         self.assertNotIn('absent', mmd)
-        self.assertIn('click n0 "https://en.wiktionary.org/wiki/moder"', mmd)
-        self.assertIn('click n1 "https://en.wiktionary.org/wiki/modor"', mmd)
+        self.assertIn('click moder_enm "https://en.wiktionary.org/wiki/moder"', mmd)
+        self.assertIn('click modor_ang "https://en.wiktionary.org/wiki/modor"', mmd)
         self.assertIn(
-            'click n2 "https://en.wiktionary.org/wiki/'
+            'click m_der_gmw_pro "https://en.wiktionary.org/wiki/'
             'Reconstruction:Proto-West_Germanic/m%C5%8Dder"', mmd)
 
     def test_bfs_rejects_root_without_an_entry(self):
