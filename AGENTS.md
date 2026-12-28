@@ -22,3 +22,9 @@ An evening local session will perform the testing.
 # Large data
 
 Never take a backup of the db before regenerating.
+
+Always try to investigate or solve based on what is in the lite dump/data.
+
+Only if that is not enough then move up to the real data.
+
+Never try to parse the full real data in your context, always write a script/command to extract the relevant sections.
