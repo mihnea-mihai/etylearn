@@ -766,3 +766,44 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - User asked to conclude. Commits investigated: 3c233bd (35 TRIGGERS), cb55893 (lite dump + 35 examples + logs/verify_lite.py), 0296c58 (check_mmd root-exemption + no-short-circuit fix) - none reverts another; interleaved with other sessions' commits and 3c233bd/cb55893 already on origin/main via merge cade5b0's push, so no squash (also no longer required: AGENTS.md conclude rule simplified in 5245daa to just "push").
 - Post-merge state re-verified green before push: verify_lite 35/35 byte-identical full-vs-lite, check_mmd 35/35 examples OK exit 0, 77/77 unit tests OK.
 - Pushed main (fast-forward from cade5b0): 10ff6e3 (bench breadcrumbs), 0296c58 (check_mmd fix), 5245daa (AGENTS.md instruction simplification), plus this note.
+
+## /ancestry page + entry_json (2026-12-28 ~21:41, this session)
+
+- User request: ancestry page on its own URL, rendering the mermaid graph PLUS
+  the entry's trimmed dump JSON. Data-source question asked (user chose:
+  store in DB at build, not sidecar offset index / lite-dump-only). User then
+  corrected "full dump line" -> trimmed JSON entry, and for the rebuild:
+  "exclude expansions, keep templates and args".
+- etylearn.py: KEEP_FIELDS constant (make_lite.py now does
+  KEEP_FIELDS = etylearn.KEEP_FIELDS); trim_entry() = KEEP_FIELDS strip with
+  template 'expansion' keys dropped; build stores one entry_json row per valid
+  dump line (source_id PK) via entry_json_batch in flush(); get_entry_json()
+  returns None on old-schema DBs (OperationalError caught) / unknown ids.
+- webapp.py: GET / is now a plain GET form (action=/ancestry); GET /ancestry
+  renders server-side HTML: graph (mermaid.js CDN; mmd embedded as a JSON JS
+  literal with '</' -> '<\/'), warning, mermaid-source details, and the trimmed
+  entry pretty-printed in <pre id="entry-json"> (html.escape'd). Ambiguous ->
+  choice list linking to /ancestry?...&source_id=..&etym_id=.. ; errors -> 400
+  page. /api/status + /api/ancestry unchanged; ancestry_mmd() now wraps the new
+  ancestry_data() (extra keys: lang_name, pos, source_id, etym_id, entry).
+- Tests: 88/88 (was 77; +11). entry_json content verified against an
+  independent reference_trim() of the lite dump lines (duplicate keys handled
+  via sets of canonical JSON); live HTTP tests of /, /ancestry success,
+  choices, selected-entry, 400 cases.
+- Size measured (300K-line sample at 4 dump offsets): full KEEP_FIELDS trim
+  ~326 B/entry -> ~3.6 GB; expansions dropped ~148 B/entry -> ~1.6 GB.
+  User chose expansions dropped (D: 97% full, ~15 GB free at the time).
+- Commits: 62e6a52 (feature), 3133eed (expansion drop). NOT pushed.
+  User's own AGENTS.md modification left uncommitted (not mine).
+- FULL REBUILD RUNNING since 21:41:24 as background process
+  process-37f65c0558c2-c29223ee66aaf83ab7ded28c (`python -X utf8 etylearn.py
+  build` from D:/etylearn, includes automatic lite sync). Old etym.db deleted
+  at start; expect new db ~2.5 GB (0.86 + ~1.6 entry_json). A webapp (old
+  code) was polling /api/status until 21:41 - it shows the rebuild banner;
+  restart it after the build to pick up the new /ancestry page.
+- TODO next turn: verify build exit 0 + sentinel removed; entry_json count ==
+  entries count; spot-check entry_json vs lite dump lines for shared entries
+  (expansions stripped on both sides); HTTP smoke test
+  /ancestry?word=mother&lang=en on the real DB; check git status for
+  regenerated tracked files (input/data.lite.jsonl, examples/) and commit if
+  changed; final breadcrumbs + summary to user.
