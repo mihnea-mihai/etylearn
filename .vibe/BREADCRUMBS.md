@@ -90,8 +90,6 @@ python check_mmd.py output_*.mmd                    # structural validation
   paths connect the same nodes (rare; doublets). Cycle edges are kept.
 - ~4.3k edges have comma-packed args ("wynd,wind", glosses with commas) — kept
   as single leaf nodes; naive splitting creates garbage, needs smarter parsing.
-- Some lang codes referenced by templates have no entries in this dump
-  (la-lat, la-med, xno) → displayed as bare codes, are leaf nodes.
 - Word-level graph merges all POS/etymology sections (e.g. slang "mother" →
   clipping of "motherfucker" creates a real cycle with motherfucker→mother).
 - Possible v2: parse `etymology_links` as fallback for prose-only etymologies;
@@ -101,7 +99,7 @@ python check_mmd.py output_*.mmd                    # structural validation
 - `make_lite.py` (project root): builds `input/data.lite.jsonl`, a committable
   subset of the dump. TRIGGERS list at top of file = (word, lang) pairs,
   currently `[('mother', 'en')]`; add pairs there to widen coverage.
-- How it works: per trigger, compute full ascendant closure from
+- How it works: per trigger, compute its valid-entry ascendant closure from
   input/etym.db (same BFS as ancestry; depth 100 / max-nodes 100000), then
   stream input/data.jsonl once and keep lines whose (lang_code, normalized
   word) is in the closure, stripped to KEEP_FIELDS = word, lang, lang_code,
@@ -112,13 +110,14 @@ python check_mmd.py output_*.mmd                    # structural validation
   lang_code/word keys; the prefilter is boolean-only for that reason
   (false positives OK, false negatives impossible: lang codes are ASCII and
   always present top-level).
-- Self-check: every closure node present in the db entries table must be
+- Self-check: every closure node (all valid entries by construction) must be
   found during the scan, else exit 1 (catches db/dump skew + dropped lines).
-- Result for mother/en: closure 46 nodes / 8 langs (en, ang, enm, gem-pro,
-  gmq-pro, gmw-pro, ine-pro, non); 33 nodes with dump lines, 13 leaf refs
-  (suffixes, runic forms - no entry lines, normal). 63 lines kept -> 66.1 KB.
-- Verified 2026-12-28: `build --dump input/data.lite.jsonl --db
-  input/etym.lite.db` -> 8 langs / 35 entries / 67 edges (= closure raw edge
+- Historical result before valid-entry filtering (superseded): mother/en had
+  closure 46 nodes / 8 langs (en, ang, enm, gem-pro, gmq-pro, gmw-pro, ine-pro,
+  non); 33 nodes with dump lines, 13 leaf refs. 63 lines kept -> 66.1 KB.
+- Historical verification before valid-entry filtering:
+  `build --dump input/data.lite.jsonl --db input/etym.lite.db` ->
+  8 langs / 35 entries / 67 edges (= closure raw edge
   count); `ancestry mother --lang en` and `ancestry moder --lang enm` outputs
   BYTE-IDENTICAL between full db and lite db; check_mmd.py OK; webapp.py API
   tested against the lite db (200 + correct mmd for mother/moder, 400 for
@@ -135,18 +134,35 @@ python check_mmd.py output_*.mmd                    # structural validation
 - Encoding (per AGENTS.md note): make_lite.py reconfigures stdout/stderr to
   UTF-8 itself; lite dump written as UTF-8 with ensure_ascii=False.
 
+## Valid-entry graph invariant (added 2026-12-28)
+- `bfs_ancestry` resolves the root and every template parent against the
+  `entries` table before adding it. Unresolved template references and their
+  edges are omitted; template-only leaf refs are never rendered.
+- Graph labels use the exact canonical `entries.word` value. Resolution tries
+  the exact spelling first, then the language-specific normalized fallback.
+- An invalid root returns no BFS nodes; the CLI exits with a not-found error
+  and the web app returns its existing not-found response.
+- `make_lite.py` closures contain valid canonical entries only. Leaf-ref
+  accounting was removed. The committed `output_mother.mmd` is historical and
+  must be regenerated from the full local DB before being updated.
+
 ## Diacritic-insensitive lookups (added 2026-12-28)
 - `STRIP_DIACRITICS_LANGS` currently contains only `ang` (Old English).
-  `get_parents` strips Unicode combining marks for the database lookup while
-  preserving the template spelling in graph labels; CLI/web entry existence
-  checks use the same normalization. Other languages are unchanged.
-- `make_lite.py` canonicalizes closure keys so a template reference such as
-  `ang/mōdor` selects the actual dump entry `ang/modor` during regeneration.
-- Cloud verification: `python -m unittest -v test_etylearn.py` passes (4 tests),
-  including BFS traversal and lite-closure coverage. The real lite-backed
-  mother command passes `check_mmd.py`, but its graph is unchanged because the
-  existing committed lite dump has no `ang/modor` entry. Full dump/db are not
-  available in the cloud session, so the full mother retest remains blocked.
+  Exact entries matches take precedence; Unicode combining marks are stripped
+  only as a fallback. Thus template `ang/mōdor` can resolve to real entry
+  `ang/modor`, whose canonical label is `modor`. Other languages are unchanged.
+- Cloud verification: `python -m unittest -v test_etylearn.py` passes (7 tests),
+  covering valid-only nodes/edges, canonical labels, invalid roots, exact-match
+  precedence, diacritic fallback, and lite-closure coverage.
+- The filtered lite-backed mother graph has 8 valid nodes / 7 reduced edges;
+  an explicit DB check found zero invalid nodes and `check_mmd.py` passes.
+  The unfiltered graph likewise has 33 valid nodes / 51 raw edges and zero
+  invalid nodes. Web valid/invalid-root smoke checks pass.
+- A temporary `make_lite.py` regeneration from the current lite DB kept all 33
+  valid closure nodes; its rebuilt DB produced a byte-identical filtered mother
+  graph. The current lite dump has no `ang/modor`, so that node is correctly
+  omitted. Full dump/db are unavailable in the cloud session; the full mother
+  retest remains blocked.
 - Local follow-up: regenerate the lite dump with `python make_lite.py`, rebuild
   `input/etym.lite.db`, then compare full-vs-lite mother ancestry using
   `--exclude-rels "affix,surface analysis,compound,blend,clipping"`. Update

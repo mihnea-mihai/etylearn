@@ -6,9 +6,9 @@ built from it (input/etym.db) are too big to commit, so they cannot be
 recreated in a fresh checkout (e.g. a Vibe cloud session).  This script
 produces a small subset dump that CAN be committed:
 
-  1. For every trigger word in TRIGGERS, compute its full ascendant closure
-     (all ancestors, recursively) from the SQLite index - the same BFS that
-     `etylearn.py ancestry` uses.
+  1. For every trigger word in TRIGGERS, compute its ascendant closure of
+     valid entries (all ancestors with entries rows, recursively) from the
+     SQLite index - the same BFS that `etylearn.py ancestry` uses.
   2. Stream the original dump once; keep only the lines whose
      (lang_code, word) belongs to the closure (all POS sections of those
      words), and strip every field except KEEP_FIELDS.
@@ -24,9 +24,9 @@ To cover more words, add (word, lang) pairs to TRIGGERS below and re-run;
 the lite dump then covers the union of all their ascendant closures.
 
 NOTE: --db must be an index built from the same dump passed via --dump
-(the default input/etym.db is).  The script cross-checks this: every
-closure node that exists in the db's entries table must be found while
-scanning the dump; any miss is reported as an error.
+(the default input/etym.db is). Every closure node is a valid entries row;
+the script cross-checks that every one is found while scanning the dump and
+reports any miss as an error.
 
 Logs to logs/etylearn.log per project convention.
 """
@@ -61,7 +61,7 @@ DEFAULT_OUT = os.path.join('input', 'data.lite.jsonl')
 
 
 def compute_closure(conn, triggers, max_depth, max_nodes, log):
-    """Union of the ascendant closures of all triggers, as {(lang, word)}."""
+    """Union valid entry nodes from all trigger ascendant closures."""
     langs = etylearn.load_langs(conn)
     nodes = set()
     for word, lang_arg in triggers:
@@ -73,8 +73,7 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log):
         if len(order) >= max_nodes:
             log.warning('trigger %r reached max-nodes %d; closure may be truncated',
                         word, max_nodes)
-        nodes.update((lang, etylearn.normalize_query_word(lang, node_word))
-                     for lang, node_word in order)
+        nodes.update(order)
     return nodes
 
 
@@ -157,22 +156,14 @@ def main():
     conn = etylearn.open_db(args.db)
     try:
         nodes = compute_closure(conn, TRIGGERS, args.depth, args.max_nodes, log)
-        # closure nodes that actually have entry lines in the dump
-        expected = set()
-        for node in nodes:
-            if conn.execute('SELECT 1 FROM entries WHERE lang = ? AND word = ? '
-                            'LIMIT 1', node).fetchone():
-                expected.add(node)
     finally:
         conn.close()
-    leaves = nodes - expected
-    log.info('closure: %d nodes (%d with dump lines, %d leaf refs without); '
-             'langs: %s', len(nodes), len(expected), len(leaves),
+    log.info('closure: %d valid entry nodes; langs: %s', len(nodes),
              sorted({lang for lang, _ in nodes}))
 
     n_lines, n_kept, seen = scan_dump(args.dump, args.out, nodes, args.limit, log)
 
-    missing = expected - seen
+    missing = nodes - seen
     dt = time.time() - t0
     size_kb = os.path.getsize(args.out) / 1024 if os.path.exists(args.out) else 0
     log.info('scanned %d lines in %.1fs; kept %d lines -> %s (%.1f KB)',
@@ -189,14 +180,10 @@ def main():
             sys.exit(1)
     else:
         log.info('coverage OK: all %d closure nodes with dump lines found',
-                 len(expected))
-    if leaves:
-        log.info('%d closure nodes are leaf refs with no dump line (normal): %s',
-                 len(leaves), sorted(leaves)[:20])
+                 len(nodes))
     log.info('done in %.1fs', dt)
 
-    print(f'closure : {len(nodes)} nodes, {len(expected)} with dump lines, '
-          f'{len(leaves)} leaf refs')
+    print(f'closure : {len(nodes)} valid entry nodes')
     print(f'scanned : {n_lines} lines in {dt:.1f}s')
     print(f'kept    : {n_kept} lines -> {args.out} ({size_kb:.1f} KB)')
     if missing and not args.limit:

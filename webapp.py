@@ -112,13 +112,10 @@ def ancestry_mmd(word, lang):
         except SystemExit as e:
             raise ValueError(str(e))
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word)
-        query_word = etylearn.normalize_query_word(code, w)
-        root = (code, w)
-        found = conn.execute(
-            'SELECT 1 FROM entries WHERE lang = ? AND word = ? LIMIT 1',
-            (code, query_word)).fetchone()
-        if not found:
+        entry_word = etylearn.resolve_entry_word(conn, code, w)
+        if entry_word is None:
             raise ValueError(f'word {w!r} not found in {code!r} entries')
+        root = (code, entry_word)
         order, edges = etylearn.bfs_ancestry(conn, root, 40, 400)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
