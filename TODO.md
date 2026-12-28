@@ -8,8 +8,14 @@
   (`collective nouns` / `o-grade` / `zero-grade`). Only 230 dump lines had
   >1 template ID; every other line is unchanged. Full DB rebuilt.
   (Conflation investigation parked — see `etymology-entry-conflation.md`.)
+- **Bare arg-2 ety/etymon components / `-éh₂ → *-h₂`.** Bare arg 2 is now
+  parsed as the first component with default relation `derived`; consecutive
+  non-colon components are included, while header-only and bracket-artifact
+  serializations remain skipped. All 3 `-éh₂` sections have one resolved edge
+  to `ine-pro/-h₂` (`parent_id='collective nouns'`). Full DB rebuilt:
+  11,071,367 entries / 4,433,594 edges; 57 tests and webapp checks pass.
 
-## 1. Add the missing `-éh₂ → *-h₂` etymology link (ety/etymon arg-2 component shape)
+## 1. (Done 2026-12-28) Add the missing `-éh₂ → *-h₂` etymology link (ety/etymon arg-2 component shape)
 
 **Observed:** 2026-12-28 while listing the entries of
 `Reconstruction:Proto-Indo-European/-éh₂` (see `logs/eh2_page_entries.txt`).
@@ -46,24 +52,31 @@ every one of the page's entries says "From *-h₂".
   in args 3+ — skipping them is correct, no action needed. (Kaikki numbers
   positional args contiguously, so arg2-missing implies no args 3+.)
 
-**Fix direction.** When arg 2 does not start with `:`, treat it as the first
-component (start component extraction at arg 2 instead of arg 3) and assign a
-default relation. Open design questions:
+**Resolution (2026-12-28).** Implemented in `etylearn.py`: when arg 2 does not
+start with `:`, it is the first component (extraction starts at arg 2), with
+default relation `derived` per Wiktionary's no-keyword convention. Consecutive
+non-colon components are included; explicit `:rel` behavior is unchanged.
+Arg2-missing/header-only templates remain skipped. `<id:...>` / `<pos:...>` /
+`<t:...>` annotations still use `clean_term` / `referenced_id`. Nested/list
+serializations that leave bracket artifacts are skipped rather than turned
+into bogus word nodes (2,525 templates in `logs/arg2_candidates.txt`).
 
-- default `rel`: `derived`? `inherited`? does it depend on the template name
-  (`ety` vs `etymon`)? Look at the affected words in `logs/ety_arg2_scan.txt`
-  before deciding.
-- templates with arg 2 missing entirely carry no parent information — keep
-  skipping them (verified header-only, see above).
-- `<id:...>` / `<pos:...>` / `<t:...>` annotations in the component are already
-  handled by `clean_term` / `referenced_id`.
+**Verification.** All 3 saved `-éh₂` lines generate the *identical* signature
+`{(ine-pro, -h₂, collective nouns, derived)}` even though their raw template
+lists differ (3 vs 4 vs 3 raw edges, different `child_id`s, duplicates). The
+rebuilt full DB contains exactly one deduplicated edge per section, and each
+section's BFS/webapp ancestry resolves to 2 nodes / 1 edge. The lite regression
+build added exactly those 3 edges and removed none; 57 unit tests pass.
+Directly relevant to the parked etymology-entry conflation proposal — see
+`etymology-entry-conflation.md` (compare edge *sets*, ignoring `child_id` and
+duplicates).
 
-**Verification.** Simulated on the lite dump: with the fix, all 3 `-éh₂` lines
-generate the *identical* signature `{(ine-pro, -h₂, <default rel>)}` even though
-their raw template lists differ (3 vs 4 vs 3 edges, different `child_id`s,
-duplicates). Directly relevant to the etymology-entry conflation proposal —
-see `etymology-entry-conflation.md` (the conflation rule should ignore
-`child_id`/duplicates and compare edge *sets*).
+**Lite/example caveat (left to user).** The tracked lite dump and committed
+examples were not regenerated. Their old closure predates this fix, so full-vs-
+lite ancestry now differs for mother (new `-trom` path) and brother (new
+`-éh₂ → -h₂` paths); father and sister remain byte-identical. Regenerating
+those artifacts is a separate decision, especially since examples were already
+stale before this change.
 
 ## 2. (Parked) Dangling parent references
 

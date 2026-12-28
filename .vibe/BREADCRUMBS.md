@@ -420,3 +420,42 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Full DB rebuilt with the new code from the worktree cwd with explicit D:
   paths (DB lands in the main checkout; build log goes to the WORKTREE
   logs/etylearn.log because LOG_PATH is relative).
+
+## Bare arg-2 ety/etymon components / -éh₂ → -h₂ (2026-12-28, this session)
+
+- User asked to implement TODO #1. Wiktionary's no-derivation-keyword convention
+  resolves the relation question: a bare etymon defaults to DERIVED, for both
+  ety and etymon. Explicit :rel parsing is unchanged.
+- `scan_arg2_candidates.py` + `logs/arg2_candidates.txt` (committed in 58efd81)
+  classified 8,317 bare arg-2 candidates: 5,767 clean simple/multi-component
+  forms, 2,525 nested/list artifact forms, 25 empty-after-cleaning. The parser
+  accepts clean components from arg 2 onward and stops at the next colon marker;
+  bracket artifacts are skipped rather than becoming bogus nodes. Arg2-missing
+  header markers remain skipped.
+- Implementation: `ETY_DEFAULT_REL`, `ETY_COMPONENT_ARTIFACT_RE`, and the
+  `bare_component` / `component_start` branch in `extract_entry()`. Tests cover
+  the exact -éh₂ annotations and IDs, December/decem, multi-component network,
+  colon-group stopping, malformed nested trees, and missing arg 2.
+- Verified before the full build: 57/57 unit tests pass; all 3 saved -éh₂ lines
+  produce the same set signature `(ine-pro, -h₂, collective nouns, derived)`;
+  a temporary lite build differs from the old lite DB by exactly +3 edges and
+  0 removed edges (one per -éh₂ source line).
+- FULL DB REBUILT (no backup): 11,121,531 lines in 1437.9s → 5,162 langs,
+  11,071,367 entries (unchanged), 4,433,594 edges (was 4,430,083; +3,511).
+  Exactly 3 rows now exist for child -éh₂: source_ids 8219363/8219364/8219365,
+  child IDs collective nouns/o-grade/zero-grade, all → ine-pro/-h₂ with
+  parent_id collective nouns and rel derived. Each BFS and webapp ancestry
+  resolves to 2 nodes / 1 edge; webapp candidate labels show the parent instead
+  of “no parsed etymology edges”; CLI info shows the same direct parent.
+- Read-only sister/en regression after the build: 10 nodes / 9 reduced edges,
+  including gmw-pro/swester and gem-pro/swestēr; check_mmd.py OK. Coordination
+  messages sent to the sister-graph and template-impact sessions; no further
+  rebuild started.
+- Local gitignored `input/etym.lite.db` was refreshed after verification:
+  78 entries / 173 edges, including the 3 new -éh₂ edges. Tracked lite input
+  and examples remain untouched.
+- TRACKED LITE/EXAMPLES NOT REGENERATED (left to user, as with the pre-existing
+  stale examples). The old lite closure predates this parser fix: full vs lite
+  is now mother 23/25 vs 22/23 nodes/edges (new -trom path), brother 14/15 vs
+  13/12 (new -éh₂ → -h₂ paths), while father 8/7 and sister 10/9 remain
+  byte-identical. Caveat recorded in TODO.md; do not silently rewrite examples.
