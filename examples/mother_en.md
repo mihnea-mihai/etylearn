@@ -56,6 +56,28 @@ flowchart BT
     n17 -->|derived/inherited| n16
     n17 -->|derived| n21
     n18 -->|inherited| n19
+    click n0 "https://en.wiktionary.org/wiki/mother"
+    click n1 "https://en.wiktionary.org/wiki/mother"
+    click n2 "https://en.wiktionary.org/wiki/motherfucker"
+    click n3 "https://en.wiktionary.org/wiki/modren"
+    click n4 "https://en.wiktionary.org/wiki/modor"
+    click n5 "https://en.wiktionary.org/wiki/moder"
+    click n6 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/mu%C3%BEraz"
+    click n7 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/m%C5%8Dd%C4%93r"
+    click n8 "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/m%C5%8Dder"
+    click n9 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%C3%A9h%E2%82%82t%C4%93r"
+    click n10 "https://en.wiktionary.org/wiki/fucker"
+    click n11 "https://en.wiktionary.org/wiki/-en"
+    click n12 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%C3%BAHtrom"
+    click n13 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-t%E1%B8%97r"
+    click n14 "https://en.wiktionary.org/wiki/fuck"
+    click n15 "https://en.wiktionary.org/wiki/-an"
+    click n16 "https://en.wiktionary.org/wiki/fuccian"
+    click n17 "https://en.wiktionary.org/wiki/fukken"
+    click n18 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/fukk%C5%8Dn%C4%85"
+    click n19 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/pew%C7%B5-"
+    click n20 "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/-an"
+    click n21 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/fukk%C5%8Dn%C4%85"
     classDef recon stroke-dasharray:4 3;
     class n6,n7,n8,n9,n12,n13,n18,n19,n20,n21 recon;
 ```

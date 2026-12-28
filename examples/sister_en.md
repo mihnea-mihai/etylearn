@@ -30,6 +30,16 @@ flowchart BT
     n6 -->|affix| n7
     n6 -->|affix| n8
     n6 -->|affix| n9
+    click n0 "https://en.wiktionary.org/wiki/sister"
+    click n1 "https://en.wiktionary.org/wiki/sistren"
+    click n2 "https://en.wiktionary.org/wiki/suster"
+    click n3 "https://en.wiktionary.org/wiki/sweostor"
+    click n4 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/swest%C4%93r"
+    click n5 "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/swester"
+    click n6 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sw%C3%A9s%C5%8Dr"
+    click n7 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-s%C5%8Dr"
+    click n8 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9sh%E2%82%82r%CC%A5"
+    click n9 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sw%C3%A9"
     classDef recon stroke-dasharray:4 3;
     class n4,n5,n6,n7,n8,n9 recon;
 ```

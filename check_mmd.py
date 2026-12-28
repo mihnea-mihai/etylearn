@@ -27,6 +27,8 @@ def check(path):
             continue
         if s.startswith('classDef ') or s.startswith('class '):
             continue
+        if re.match(r'^\s*click n\d+ ".*"\s*$', l):
+            continue
         m = node_re.match(l)
         if m:
             ids.add(m.group(1))
