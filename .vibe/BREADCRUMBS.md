@@ -64,6 +64,22 @@ python etylearn.py info cat --lang en
 python check_mmd.py output_*.mmd                    # structural validation
 ```
 
+## Web app (added later)
+- `webapp.py` (project root): barebones stdlib-only server (`http.server`
+  ThreadingHTTPServer, no Flask/deps). Imports etylearn.py as a module and
+  reuses open_db/resolve_lang/bfs_ancestry/transitive_reduction/emit_mermaid
+  against input/etym.db (absolute path from script dir; chdir to script dir so
+  logs land in logs/etylearn.log per convention).
+- `GET /` serves one embedded HTML page: word + lang inputs, button, fetches
+  `GET /api/ancestry?word=..&lang=..` (JSON {mmd, warning} or {error} with
+  HTTP 400), renders via mermaid@11 UMD from jsdelivr CDN (browser needs
+  internet). Also shows raw Mermaid source in a collapsible <details>.
+- Run: `python webapp.py [--port 8000]` → http://127.0.0.1:8000/
+- Verified 2026-12-28: mother/en (46 nodes, passes check_mmd.py), Wasser via
+  lang name "German", unknown word/lang → 400 with clear message, no-edge word
+  → 200 + warning field. Test server stopped after verification.
+- Fixed during writing: typo etimearn→etylearn caught on re-read.
+
 ## Known limitations / future work
 - Same-lang affix/compound edges included (shape B); chain attachment inside an
   entry is star-style, so without reduction a word shows direct edges to all
