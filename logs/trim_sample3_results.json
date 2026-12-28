@@ -1,0 +1,159 @@
+{
+ "sampled_bytes": 201160141,
+ "sampled_lines": 83994,
+ "wall_s": 11.710403442382812,
+ "dump_bytes": 26613558507,
+ "field_shares": {
+  "forms": 0.38351255182307714,
+  "senses": 0.1962339696311905,
+  "etymology_templates": 0.08237183528321348,
+  "head_templates": 0.04451977392479557,
+  "categories": 0.03449960795165678,
+  "sounds": 0.03401907040818787,
+  "translations": 0.026903615065571068,
+  "etymology_links": 0.01735121074507499,
+  "etymology_text": 0.013416007697071559,
+  "inflection_templates": 0.012036206516677675,
+  "descendants": 0.008996871800760966,
+  "derived": 0.008428309860848627,
+  "synonyms": 0.008361119611663028,
+  "word": 0.005144682216145394,
+  "lang": 0.003966098830682367,
+  "related": 0.003669409836017166,
+  "pos": 0.002606555142551824,
+  "hyphenations": 0.0018095781708564224,
+  "lang_code": 0.0017159015612342406,
+  "hyponyms": 0.0009282604350530854,
+  "hypernyms": 0.000736467966583897,
+  "hyphenation": 0.0006735479470557738,
+  "coordinate_terms": 0.00026182125215352676,
+  "antonyms": 0.00011943220898816132,
+  "redirects": 9.947795771330266e-05,
+  "original_title": 8.916776410491779e-05,
+  "title": 6.108566010599485e-05,
+  "wikipedia": 5.923638719262978e-05,
+  "redirect": 5.783949018011476e-05,
+  "etymology_examples": 5.774006690520266e-05,
+  "etymology_number": 4.8702491215692676e-05,
+  "meronyms": 3.214851594282786e-05,
+  "anagrams": 2.418471162236857e-05,
+  "info_templates": 1.5017885675472856e-05,
+  "troponyms": 1.190096600697849e-05,
+  "holonyms": 8.97792172456272e-06,
+  "literal_meaning": 6.696157565330003e-06,
+  "proverbs": 6.611647781654717e-06,
+  "form_of": 3.077150358529526e-06,
+  "instances": 2.699341913863542e-06
+ },
+ "subfields": {
+  "senses": {
+   "categories": 15199231,
+   "examples": 4536822,
+   "links": 4508355,
+   "glosses": 4238233,
+   "tags": 2799689,
+   "form_of": 1091689,
+   "raw_glosses": 952031,
+   "synonyms": 588581
+  },
+  "forms": {
+   "tags": 30781647,
+   "form": 12071505,
+   "source": 8391841,
+   "links": 3303963,
+   "roman": 1041414,
+   "ipa": 43276,
+   "ruby": 26920,
+   "raw_tags": 1346
+  },
+  "sounds": {
+   "tags": 1340515,
+   "ipa": 994598,
+   "mp3_url": 955682,
+   "ogg_url": 819757,
+   "zh_pron": 300456,
+   "raw_tags": 226997,
+   "audio": 209669,
+   "note": 117531
+  },
+  "translations": {
+   "sense": 1390010,
+   "word": 556915,
+   "lang": 421677,
+   "tags": 218274,
+   "code": 178298,
+   "lang_code": 178298,
+   "roman": 149067,
+   "alt": 9047
+  },
+  "head_templates": {
+   "args": 2878790,
+   "expansion": 2550368,
+   "name": 690652
+  },
+  "etymology_links": {
+   "<scalar>": 3376305
+  },
+  "inflection_templates": {
+   "args": 1802427,
+   "name": 264016
+  },
+  "synonyms": {
+   "tags": 549893,
+   "word": 263488,
+   "raw_tags": 110541,
+   "roman": 46506,
+   "sense": 44376,
+   "source": 11051,
+   "english": 6302,
+   "translation": 6302
+  },
+  "derived": {
+   "word": 604963,
+   "sense": 257602,
+   "roman": 84948,
+   "english": 29686,
+   "translation": 29686,
+   "tags": 28696,
+   "ruby": 18831,
+   "taxonomic": 1686
+  },
+  "related": {
+   "word": 251943,
+   "tags": 68493,
+   "roman": 40580,
+   "english": 19034,
+   "translation": 19034,
+   "sense": 10962,
+   "ruby": 2805,
+   "source": 2392
+  },
+  "descendants": {
+   "descendants": 1353023,
+   "lang": 67901,
+   "word": 51845,
+   "raw_tags": 36761,
+   "lang_code": 32080,
+   "roman": 11236,
+   "tags": 2316,
+   "sense": 1175
+  },
+  "categories": {
+   "<scalar>": 6697468
+  }
+ },
+ "senses_bytes_share": 0.19532788555760655,
+ "glosses_share": 0.021068950235026928,
+ "examples_share": 0.022553285046663395,
+ "example_text_share": 0.00813417107318492,
+ "kept5_share": 0.11387911087216826,
+ "kept5_noexp_share": 0.04906508789929711,
+ "variants_gb": {
+  "A_kept5": 3.03072837992159,
+  "B_kept5_noexp": 1.3057965874590414,
+  "A_plus_glosses": 3.59144811968255,
+  "B_plus_glosses": 1.8665163272200016,
+  "A_plus_senses_no_examples": 7.628875319143128,
+  "A_plus_full_senses": 8.22909849025755
+ }
+}
