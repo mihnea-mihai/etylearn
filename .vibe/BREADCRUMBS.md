@@ -1020,3 +1020,19 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   run est. 30-60 min (run as background process). input/* is gitignored
   except data.lite.jsonl -> data.pruned.jsonl stays local-only unless
   .gitignore changes. Committed make_pruned.py + this note; NOT pushed.
+
+### make_pruned.py FULL RUN done (2026-12-29 ~00:43)
+
+- Full run (user approved): 11,121,531 lines in -> 11,121,531 out in 515 s
+  (~21.6k lines/s; sample-based 30-60 min estimate was pessimistic - average
+  lines are smaller than early-alphabet ones). Output input/data.pruned.jsonl
+  = 8,600,031,462 bytes (8.0 GiB, ~32% of the 26.6 GB input). Zero anomalies:
+  no blank/invalid/non-object lines, none pruned to {}. D: free space dropped
+  27 GB -> 19 GB (97% full) - watch this.
+- Post-run verification: wc -l exact match both files; stride check of every
+  1000th line (11,121 lines spanning the whole file) walked against the real
+  dump-lite.schema.json: 0 violations (keys == orig n schema props everywhere,
+  values unchanged); exercised 46 redirect lines, 73 nested-descendant lines,
+  6,157 open maps with extra arg keys, 3,424 non-en translations.
+- data.pruned.jsonl is gitignored (input/* except data.lite.jsonl) - local
+  artifact only. Script + breadcrumbs committed as 55064a8 + this note; not pushed.
