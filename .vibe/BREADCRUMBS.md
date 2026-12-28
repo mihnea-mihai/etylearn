@@ -1036,3 +1036,31 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   6,157 open maps with extra arg keys, 3,424 non-en translations.
 - data.pruned.jsonl is gitignored (input/* except data.lite.jsonl) - local
   artifact only. Script + breadcrumbs committed as 55064a8 + this note; not pushed.
+
+### extract_pruned_examples.py - field-coverage examples (2026-12-29 ~01:10)
+
+- User request: examples from input/data.pruned.jsonl covering EVERY field
+  of specs/dump-lite.schema.jsonc (their examples: an entry for
+  senses[].alt_of, another/same for senses[].compound_of). User picked
+  deliverable: committed root files extract_pruned_examples.py +
+  pruned-examples.jsonl + pruned-examples.md.
+- 35 canonical leaf field paths enumerated DYNAMICALLY from the JSONC
+  (same parser as make_pruned.py; recursive descendants subfields count at
+  any depth + one nesting marker descendants[].descendants[]). Coverage =
+  field present with non-trivial value; array-item fields count when any
+  item has them.
+- One scan pass over all 11,121,531 lines (167 s, ~66k lines/s): per-field
+  occurrence counts + first-100 candidate lines per field, then greedy set
+  cover -> 7 examples cover all 35/35 paths (exit 1 if any uncovered).
+- Rarest fields (whole-dump occurrence counts in the md table): root
+  alt_of[].word 14 lines (matches the schema note "14 lines in the profiled
+  dump"), senses[].instances[].word 30, root instances[].word 105,
+  descendants[].ruby[] 4900, senses[].compound_of[].word 33417. Example 7
+  sits at dump line 11,121,206 (near EOF) - the rare fields needed the
+  full-file hunt.
+- Verified independently: union of the 7 written jsonl lines re-covers all
+  35 paths; each example byte-matches its claimed dump line number. The md
+  has an examples table, a field->example coverage table with occurrence
+  counts, and per-field snippets (trimmed for display; full entries in the
+  .jsonl, 202 KB / 7 lines).
+- Committed script + outputs + breadcrumbs; NOT pushed.
