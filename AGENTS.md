@@ -8,7 +8,7 @@ Wait and/or coordinate if you risk being impacted.
 
 Commit but do not push your changes immediately after altering files, so other sessions might not be confused.
 
-Whenever I ask to conclude a session, push the changes.
+Whenever I ask to conclude a session, push the changes and archive the session.
 
 # Vibe overview
 
