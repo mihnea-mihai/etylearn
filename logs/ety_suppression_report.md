@@ -182,3 +182,33 @@ their own right.
 - `logs/crosscheck_ety.py` — DB cross-check (worktree 150/150)
 - `logs/reach_check_ety.py` — reachability spot-check
 - `logs/lite_rule_demo.py` — trigger-word graph diff demo
+
+---
+
+## Addendum: yield-based variant, full-dump re-run (2026-12-28 20:12)
+
+Re-ran the scanner with yield-based example collection (suppress other
+templates only when the line's ety/etymon templates yield >= 1 edge).
+Main parser only (the worktree parser path was removed with the PIE
+session's worktree cleanup). Full results:
+`logs/ety_suppression_results_yield.json`; compact example listing:
+`logs/ety_examples_yield_compact.txt`.
+
+| Metric (main parser) | Presence-based | Yield-based | Delta |
+|---|---|---|---|
+| Groups (words) with loss | 95,272 | 93,374 | −1,898 (−2.0%) |
+| Loose loss events | 107,477 | 103,371 | −4,106 (−3.8%) |
+| Strict loss events | 197,150 | 192,967 | −4,183 (−2.1%) |
+
+The entire spared margin comes from the 3,397 affected lines whose ety
+template is present but yields 0 edges (5,133 rel edges on them) — exactly
+the lines yield-based spares. In the capped 150-example sample: 9 children
+fully spared (e.g. `ab-/de`, `abdomen/la`, `in/la`, `o/pt` — header-only
+etymon + real `inh`/`der`/`suffix` templates), 4 more partially spared
+(13 edges). The bulk of the loss is NOT from ety-empty lines: top yield
+examples still lose 4–5 edges each (`cat/en`, `December/en`, `libre/fr`,
+`wolf/af`, `is/ang`, `dictionary/en`, …), so yield-based barely dents the
+headline conclusion. mother/en under yield-based: 19 nodes / 19 edges
+(vs 17/17 presence, 23/25 current) — saves `*-an` and `*-tḗr`; the muþraz
+and fukk- branches still die (details: `logs/mother_loss_detail.txt`,
+`logs/mother_yield_demo.py`).

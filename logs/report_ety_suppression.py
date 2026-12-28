@@ -117,6 +117,8 @@ class Ctx:
         self.ety_template_names = Counter()
         self.examples = []
         self.example_lang_count = Counter()
+        self.examples_yield = []
+        self.example_yield_lang_count = Counter()
         self.crosscheck = []
 
 
@@ -191,6 +193,21 @@ def finalize_group(key, gbs, ctxs, g, args):
                 'affected_lines_in_group': gb['affected_lines'],
             })
             ctx.example_lang_count[key[0]] += 1
+        # yield-based examples (rule fires only when ety yields >=1 edge)
+        if loss2_strict and len(ctx.examples_yield) < args.examples \
+                and ctx.example_yield_lang_count[key[0]] < 10:
+            templates = sorted({tn for (tn, _lk, sk, _cid, _rel) in gb['attr']
+                                if sk in loss2_strict})
+            ctx.examples_yield.append({
+                'child_lang': key[0], 'child_word': key[1],
+                'n_lost': len(loss2_strict),
+                'lost': sorted([list(k) for k in loss2_strict])[:20],
+                'ety_parents_present': sorted(
+                    [list(k) for k in gb['ety_loose_union']])[:20],
+                'templates': templates,
+                'affected_lines_in_group': gb['affected_lines'],
+            })
+            ctx.example_yield_lang_count[key[0]] += 1
         # crosscheck sample vs the built db (capped)
         if gb['cur_strict'] and len(ctx.crosscheck) < args.crosscheck_sample:
             ctx.crosscheck.append({
@@ -421,6 +438,7 @@ def main():
                 ctx.affected_rel_template_presence.most_common(40),
             'ety_template_names': ctx.ety_template_names.most_common(10),
             'examples': ctx.examples,
+            'examples_yield': ctx.examples_yield,
             'crosscheck_sample': ctx.crosscheck,
         }
     with open(args.out, 'w', encoding='utf-8') as f:

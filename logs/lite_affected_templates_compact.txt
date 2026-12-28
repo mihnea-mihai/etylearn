@@ -1,0 +1,94 @@
+distinct (template-list, lost) signatures: 31 over 48 affected lines
+L1,2 motherfucker/en pos=intj,noun
+   templates: ETY:etymon ign:glossary REL:com ign:calque ETY:etymon
+   lost under rule: none
+L3,4,5,6,7 fuck/en pos=adv,intj,noun,particle,verb
+   templates: ETY:etymon REL:inh ign:trim ign:circa REL:der REL:der REL:der REL:der REL:der ign:c.e. ign:ce ign:cog ign:glossary ign:glossary ign:senseno ETY:etymon
+   lost under rule: ang/fuccian, gem-pro/fukkōną, ine-pro/pewǵ-, non/fukka
+L8,9 father/en pos=noun,verb
+   templates: REL:root ETY:etymon ign:doublet ETY:etymon
+   lost under rule: ine-pro/peh₂-
+L10 mother/en pos=noun
+   templates: ETY:etymon REL:inh REL:inh REL:inh REL:inh REL:inh ign:doublet ign:noncog REL:der ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:sup ETY:etymon
+   lost under rule: ang/mōdor, gem-pro/muþraz, gem-pro/mōdēr, gmw-pro/mōder, ine-pro/méh₂tēr
+L14,15,16 brother/en pos=intj,noun,verb
+   templates: ign:dercat ign:langname ign:word ign:pie word ETY:etymon ign:yesno ign:glossary REL:inh REL:inh REL:inh REL:inh REL:inh REL:inh ign:dbt ign:col-top ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ETY:etymon
+   lost under rule: ang/brōþor, gem-pro/brōþēr, gmw-pro/brōþer, ine-pro/bʰréh₂tēr
+L17 brother/enm pos=noun
+   templates: ETY:etymon ign:yesno ign:glossary REL:inh REL:inh REL:inh REL:inh REL:inh ign:doublet ign:col-top ign:m ign:m ign:m ETY:etymon
+   lost under rule: gem-pro/brōþēr, gmw-pro/brōþer, ine-pro/bʰréh₂tēr
+L18,19 sister/en pos=noun,verb
+   templates: ETY:ety ign:doublet ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog REL:inh ign:taxfmt ign:semantic loan ign:cog ETY:ety
+   lost under rule: enm/sistren
+L21 -an/ang pos=suffix
+   templates: ETY:etymon REL:inh REL:inh ETY:etymon
+   lost under rule: none
+L22 -an/ang pos=suffix
+   templates: ETY:etymon REL:inh REL:inh ETY:etymon
+   lost under rule: gem-pro/-anē, gmw-pro/-anā
+L23 -an/ang pos=suffix
+   templates: ETY:etymon ign:yesno ign:glossary REL:inh REL:inh REL:inh ign:m ETY:etymon
+   lost under rule: gmw-pro/-an
+L27 -en/enm pos=suffix
+   templates: ETY:etymon REL:inh REL:bor REL:der REL:der ETY:etymon
+   lost under rule: gem-pro/-inaz, gmq-pro/-ᛁᚾᚨᛉ, non/-inn
+L28,42,55,56,68,69 -en/enm/broþor/ang/brōþer/gmw-pro/brōþēr/gem-pro/fader/gmw-pro/mōdēr/gem-pro pos=noun,suffix
+   templates: ETY:etymon REL:inh ETY:etymon
+   lost under rule: none
+L29 -en/enm pos=suffix
+   templates: ETY:etymon ign:yesno ign:glossary REL:inh REL:inh REL:inh REL:inh ETY:etymon
+   lost under rule: ang/-on, gem-pro/-ain, ine-pro/-oyh₁n̥t
+L30,57,74,77 -an/gmw-pro/-en/enm/swester/gmw-pro/swestēr/gem-pro pos=noun,suffix
+   templates: ETY:ety REL:inh ETY:ety
+   lost under rule: none
+L32 -en/enm pos=suffix
+   templates: ETY:ety REL:inh REL:inh REL:inh ETY:ety
+   lost under rule: gem-pro/-īnaz, gmw-pro/-īn
+L37 fader/enm pos=noun
+   templates: ETY:etymon ign:yesno ign:glossary REL:inh REL:inh REL:inh REL:inh REL:inh ETY:etymon
+   lost under rule: gem-pro/fadēr, gmw-pro/fader, ine-pro/ph₂tḗr
+L39 moder/enm pos=noun
+   templates: ETY:etymon ign:yesno ign:glossary REL:inh REL:inh REL:inh REL:inh REL:inh ETY:etymon
+   lost under rule: gem-pro/mōdēr, gmw-pro/mōder, ine-pro/méh₂tēr
+L40 fæder/ang pos=noun
+   templates: ETY:etymon REL:inh REL:inh REL:inh ign:cog ign:cog ign:cog ign:cog ign:cog ign:cog ETY:etymon
+   lost under rule: gem-pro/fadēr, ine-pro/ph₂tḗr
+L41 modor/ang pos=noun
+   templates: ETY:etymon REL:inh REL:inh REL:inh ign:cog ign:cog ign:cog ign:cog ign:cog ETY:etymon
+   lost under rule: gem-pro/mōdēr, ine-pro/méh₂tēr
+L43 suster/enm pos=noun
+   templates: ETY:ety REL:inh REL:inh REL:inh REL:inh ign:cog ETY:ety
+   lost under rule: gem-pro/swestēr, gmw-pro/swester, ine-pro/swésōr
+L44 sweostor/ang pos=noun
+   templates: ETY:ety REL:inh REL:inh REL:der ign:cog ign:cog ign:cog ign:cog ETY:ety
+   lost under rule: gem-pro/swestēr, ine-pro/swésōr
+L47 ph₂tḗr/ine-pro pos=noun
+   templates: ETY:etymon REL:suffix ETY:etymon
+   lost under rule: none
+L49 méh₂tēr/ine-pro pos=noun
+   templates: ETY:etymon REL:af ign:m-g ign:cog ign:cog ign:ncog ign:ncog ign:ncog ign:ncog ETY:etymon
+   lost under rule: ine-pro/-tḗr
+L51 swésōr/ine-pro pos=noun
+   templates: ETY:ety REL:af REL:af ETY:ety
+   lost under rule: ine-pro/-sōr, ine-pro/h₁ésh₂r̥, ine-pro/swé
+L54 fadēr/gem-pro pos=noun
+   templates: REL:root ETY:etymon REL:inh ETY:etymon
+   lost under rule: ine-pro/peh₂-
+L61 fukkōną/gem-pro pos=verb
+   templates: ETY:etymon REL:der ign:cog ign:cog ign:cog ETY:etymon
+   lost under rule: ine-pro/pug-
+L63 fukken/enm pos=verb
+   templates: ETY:etymon REL:der REL:der REL:bor REL:der REL:der ETY:etymon
+   lost under rule: gem-pro/fukkōną, ine-pro/pewǵ-, non/fukka
+L65 h₂eh₁ter-/ine-pro pos=noun
+   templates: ETY:etymon REL:suf ign:cog ign:cog ETY:etymon
+   lost under rule: none
+L73 fuccian/ang pos=verb
+   templates: ETY:etymon REL:inh REL:der REL:der ETY:etymon
+   lost under rule: gmw-pro/fukkōn, ine-pro/pewǵ-
+L75 mōder/gmw-pro pos=noun
+   templates: ETY:etymon ign:yesno ign:glossary REL:inh REL:inh ETY:etymon
+   lost under rule: none
+L76 -an/gmw-pro pos=suffix
+   templates: ETY:ety REL:inh REL:inh ETY:ety
+   lost under rule: ine-pro/-onom
