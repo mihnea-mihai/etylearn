@@ -313,3 +313,40 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   mother/en = 23 nodes 25 edges (new: múHtrom → -trom → -tḗr chain from suffix
   template parsing; meh₂tēr still only → -tḗr per accepted limitation).
   check_mmd.py OK on both; 36 unit tests pass.
+
+## List entries for a reconstruction page (2026-12-28, this session)
+
+- New script `list_reconstruction_entries.py` (repo root): streams the full dump
+  with a byte prefilter on `"word": "<word>"`, keeps lines matching
+  lang_code+word, writes raw lines + a summary, logs to `logs/etylearn.log`.
+  Usage: `python list_reconstruction_entries.py --dump D:/etylearn/input/data.jsonl
+  --lang ine-pro --word=-éh₂` — NOTE: pass the word as `--word=-éh₂` or rely on
+  the defaults; a quoted separate arg starting with `-` breaks argparse when the
+  command is launched through the process shell.
+- Reconstruction:Proto-Indo-European/-éh₂ has exactly 3 dump entries (verified by
+  full scan of D:/etylearn/input/data.jsonl, 11,121,531 lines; all share
+  original_title "Reconstruction:Proto-Indo-European/-éh₂", pos=suffix,
+  etymology_text "From *-h₂"):
+  1. head `*-éh₂ n` — "Creates collective nouns and mass nouns..." (DB etym_id
+     `collective nouns`); has a `derived` list (7 items incl. Proto-Anatolian
+     -aššaš, Proto-Italic *-āsios, Proto-Slavic -ьja).
+  2. head `*(o)-éh₂ f` — "Creates action nouns and abstract nouns", o-grade
+     (etym_id `o-grade`); `descendants`: gem-pro *-ō, grk-pro *-ā́ → grc -ᾱ́/-ή,
+     iir-pro *-áH; `related` (8) incl. (ó)-os, -iyā, Skt -यā, Lat -ia.
+  3. head `*(∅)-éh₂ f` — zero-grade (etym_id `zero-grade`), same gloss as 2,
+     no derived/descendants lists; inflects via ine-decl-noun-mf.
+  kaikki duplicates the page's full ety/etymon template pool (ids: collective
+  nouns / o-grade / zero-grade) into each of the 3 section entries.
+  Outputs kept: `logs/eh2_page_entries.jsonl` (raw lines), `logs/eh2_page_entries.txt`.
+- Direct children of node (ine-pro, -éh₂) in etym.db: 32 distinct (lang,word)
+  (grc -η/-α/-ια/κεφαλή, la -am/forda, fr/fro -e, it/ca -a, gem-pro -ō/-ǭ/sagō,
+  sa -आ/-या, hi -आ, ro -ă, kw -edh, sq dritë/shtrungë, cel-pro -yā, grk-pro -ā́,
+  iir-pro mazdʰáH, + 9 ine-pro internal: bʰréh₂tēr, bʰoréh₂, bʰoydʰéh₂, bʰugéh₂,
+  mneh₂-, sokʷh₂ṓy, -eh₂tos, -eh₂yéti, -néh₂). Full transitive closure = 106,884
+  nodes but NOISY (generic suffix hubs, e.g. en -ed has 1310 children; traversal
+  ignores etym_id so homographs merge; e.g. ja フェニキア → grc Φοινίκη →affix
+  grc -η → ine-pro -éh₂) — not a meaningful descendants list.
+- KNOWN GAP (observed, NOT fixed): ETY templates whose arg 2 is a component
+  rather than a ':rel' marker are skipped entirely by `extract_entry` (rel_arg
+  must start with ':'); all 3 -éh₂ entries have ety args 2='*-h₂<id:collective
+  nouns>' → no edge -éh₂ → -h₂ in the DB although every entry says "From *-h₂".

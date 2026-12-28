@@ -1,0 +1,61 @@
+# Entries for Reconstruction page: lang=ine-pro word='-éh₂'
+# 3 entries found in D:/etylearn/input/data.jsonl
+
+===== entry 1 =====
+word: '-éh₂'  lang: 'Proto-Indo-European' (ine-pro)  pos: 'suffix'
+etymology_text: From *-h₂.
+etymology_templates (4):
+  - ety: args={"1": "ine-pro", "id": "collective nouns", "2": "*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns, extended in Late PIE to also be a marker of feminine gender>", "pos": "suffix"}
+  - ety: args={"1": "ine-pro", "id": "collective nouns", "2": "*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns, extended in Late PIE to also be a marker of feminine gender>", "pos": "suffix"}
+  - etymon: args={"1": "ine-pro", "id": "o-grade", "2": "*-h₂<id:collective nouns>", "pos": "suffix"}
+  - etymon: args={"1": "ine-pro", "id": "zero-grade", "pos": "suffix"}
+etymology_links (1): [["*-h₂", "Reconstruction:Proto-Indo-European/-h₂"]]
+senses (1):
+  - glosses=['Creates collective nouns and mass nouns, corresponding to thematic formations with accent on the suffix.'] tags=['morpheme', 'neuter', 'reconstruction']
+other top-level keys: ['head_templates', 'categories', 'derived', 'original_title']
+  head_templates: [{"name": "head", "args": {"1": "ine-pro", "2": "suffix", "cat2": "noun-forming suffixes", "head": "*-éh₂", "g": "n"}, "expansion": "*-éh₂ n"}]
+  categories: ["Pages using catfix", "Pages with 1 entry", "Pages with entries", "Pages with etymon", "Proto-Indo-European entries with etymon", "Proto-Indo-European entries with incorrect language header", "Proto-Indo-European feminine suffixes", "Proto-Indo-European lemmas", "Proto-Indo-European neuter suffixes
+  derived: [{"english": "collective form of thematic neuters", "translation": "collective form of thematic neuters", "word": "-eh₂"}, {"sense": ">? Proto-Anatolian", "roman": "-aššaš", "word": "-𒀸𒊭𒀸"}, {"english": "see there for further descendants", "translation": "see there for further descendants", "alt": "
+  original_title: "Reconstruction:Proto-Indo-European/-éh₂"
+
+===== entry 2 =====
+word: '-éh₂'  lang: 'Proto-Indo-European' (ine-pro)  pos: 'suffix'
+etymology_text: From *-h₂.
+etymology_templates (5):
+  - etymon: args={"1": "ine-pro", "id": "o-grade", "2": "*-h₂<id:collective nouns>", "pos": "suffix"}
+  - ety: args={"1": "ine-pro", "id": "collective nouns", "2": "*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns, extended in Late PIE to also be a marker of feminine gender>", "pos": "suffix"}
+  - ety: args={"1": "ine-pro", "id": "collective nouns", "2": "*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns, extended in Late PIE to also be a marker of feminine gender>", "pos": "suffix"}
+  - etymon: args={"1": "ine-pro", "id": "o-grade", "2": "*-h₂<id:collective nouns>", "pos": "suffix"}
+  - etymon: args={"1": "ine-pro", "id": "zero-grade", "pos": "suffix"}
+etymology_links (1): [["*-h₂", "Reconstruction:Proto-Indo-European/-h₂"]]
+senses (1):
+  - glosses=['Creates action nouns and abstract nouns.'] tags=['feminine', 'morpheme', 'reconstruction']
+other top-level keys: ['head_templates', 'categories', 'wikipedia', 'inflection_templates', 'forms', 'related', 'descendants', 'original_title']
+  head_templates: [{"name": "head", "args": {"1": "ine-pro", "2": "suffix", "cat2": "noun-forming suffixes", "head": "*(o)-éh₂", "g": "f"}, "expansion": "*(o)-éh₂ f"}]
+  categories: ["Pages using catfix", "Pages with 1 entry", "Pages with entries", "Pages with etymon", "Proto-Indo-European entries with etymon", "Proto-Indo-European entries with incorrect language header", "Proto-Indo-European feminine suffixes", "Proto-Indo-European lemmas", "Proto-Indo-European neuter suffixes
+  wikipedia: ["de:Brian D. Joseph", "de:Matthias Andreas Fritz"]
+  inflection_templates: [{"name": "ine-decl-noun-mf", "args": {"1": "(o)-éh₂"}}]
+  forms: [{"form": "no-table-tags", "source": "inflection", "tags": ["table-tags"]}, {"form": "ine-decl-noun-mf", "source": "inflection", "tags": ["inflection-template"]}, {"form": "-éh₂", "tags": ["nominative", "singular"], "source": "inflection"}, {"form": "o-éh₂", "tags": ["nominative", "singular"], "sour
+  related: [{"tags": ["thematic"], "word": "(ó)-os"}, {"word": "(o)-ós"}, {"word": "(o)-eh₂yéti"}, {"english": "see there for further descendants", "translation": "see there for further descendants", "word": "-iyā"}, {"tags": ["Ancient-Greek"], "sense": "Proto-Hellenic", "roman": "-ĭ́ā", "word": "-ῐ́ᾱ"}, {"tag
+  descendants: [{"lang": "Proto-Germanic", "lang_code": "gem-pro", "word": "*-ō"}, {"lang": "Proto-Hellenic", "lang_code": "grk-pro", "word": "*-ā́", "descendants": [{"lang": "Ancient Greek", "lang_code": "grc", "word": "-ᾱ́", "roman": "-ā́"}, {"lang": "Ancient Greek", "lang_code": "grc", "word": "-ή", "roman": "-
+  original_title: "Reconstruction:Proto-Indo-European/-éh₂"
+
+===== entry 3 =====
+word: '-éh₂'  lang: 'Proto-Indo-European' (ine-pro)  pos: 'suffix'
+etymology_text: From *-h₂.
+etymology_templates (5):
+  - etymon: args={"1": "ine-pro", "id": "zero-grade", "pos": "suffix"}
+  - ety: args={"1": "ine-pro", "id": "collective nouns", "2": "*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns, extended in Late PIE to also be a marker of feminine gender>", "pos": "suffix"}
+  - ety: args={"1": "ine-pro", "id": "collective nouns", "2": "*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns, extended in Late PIE to also be a marker of feminine gender>", "pos": "suffix"}
+  - etymon: args={"1": "ine-pro", "id": "o-grade", "2": "*-h₂<id:collective nouns>", "pos": "suffix"}
+  - etymon: args={"1": "ine-pro", "id": "zero-grade", "pos": "suffix"}
+etymology_links (1): [["*-h₂", "Reconstruction:Proto-Indo-European/-h₂"]]
+senses (1):
+  - glosses=['Creates action nouns and abstract nouns.'] tags=['feminine', 'morpheme', 'reconstruction']
+other top-level keys: ['head_templates', 'categories', 'inflection_templates', 'forms', 'original_title']
+  head_templates: [{"name": "head", "args": {"1": "ine-pro", "2": "suffix", "cat2": "noun-forming suffixes", "head": "*(∅)-éh₂", "g": "f"}, "expansion": "*(∅)-éh₂ f"}]
+  categories: ["Pages using catfix", "Pages with 1 entry", "Pages with entries", "Pages with etymon", "Proto-Indo-European entries with etymon", "Proto-Indo-European entries with incorrect language header", "Proto-Indo-European feminine suffixes", "Proto-Indo-European lemmas", "Proto-Indo-European neuter suffixes
+  inflection_templates: [{"name": "ine-decl-noun-mf", "args": {"1": "(∅)-éh₂"}}]
+  forms: [{"form": "no-table-tags", "source": "inflection", "tags": ["table-tags"]}, {"form": "ine-decl-noun-mf", "source": "inflection", "tags": ["inflection-template"]}, {"form": "(∅)-éh₂", "tags": ["nominative", "singular"], "source": "inflection"}, {"form": "(∅)-éh₂h₁", "tags": ["dual", "nominative"], "s
+  original_title: "Reconstruction:Proto-Indo-European/-éh₂"
+
