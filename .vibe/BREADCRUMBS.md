@@ -990,3 +990,33 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   requests -> kept separate, per past practice.
 - Pushed to origin/main (fast-forward, was ahead 2 + breadcrumbs commit).
 - Session archived per conclude rule.
+
+### make_pruned.py - JSONC-driven field pruner (2026-12-29 ~00:40)
+
+- User request: input/data.pruned.jsonl = full data.jsonl with ONLY fields
+  pruned; ALL entries kept (explicit user clarification: unlike the lite
+  schema / make_lite.py, NO record filtering - redirect lines and non-en
+  translations stay, just field-trimmed). Keep-set read DYNAMICALLY from
+  specs/dump-lite.schema.jsonc at runtime (zero hardcoded field names) so
+  future sketch edits change what is kept.
+- Sketch conventions relied on (make_jsonc.py output, documented in sketch
+  header): string-aware // comment stripper; open maps (template args)
+  detected via the "open map" line comment -> inline { "1": "", "t": "" }
+  replaced by an @@open-map@@ sentinel before json.loads (value kept
+  whole); recursive nodes detected structurally as [ {} ] -> items pruned
+  with the enclosing object's shape; all other objects closed (only shown
+  keys kept recursively, input key order preserved, values never modified).
+  Loud ValueError if an "open map" comment has no inline object (conventions
+  changed). Output written via temp file + os.replace (no partial files).
+- Verified on a 20k-line sample with an INDEPENDENT walker against the real
+  specs/dump-lite.schema.json: 0 violations (pruned keys == orig keys n
+  schema props at every node; values unchanged). Exercised: 51k open maps
+  with arg keys beyond "1"/"t", 549 nested-descendant lines (depth <= 6),
+  9 redirect lines ({pos,redirect,title} -> {"pos": "hard-redirect"}),
+  332k non-en translations kept+trimmed. Dynamic test: sketch copy with
+  the etymology_number + glosses lines deleted -> output differed by
+  exactly those fields (0 unexpected diffs). --limit works.
+- Throughput ~6k lines/s on large early-alphabet entries; full 11.1M-line
+  run est. 30-60 min (run as background process). input/* is gitignored
+  except data.lite.jsonl -> data.pruned.jsonl stays local-only unless
+  .gitignore changes. Committed make_pruned.py + this note; NOT pushed.
