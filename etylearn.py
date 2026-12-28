@@ -255,13 +255,15 @@ def cmd_build(args):
         CREATE TABLE entries(lang TEXT NOT NULL, word TEXT NOT NULL,
                              pos TEXT NOT NULL DEFAULT '',
                              etym_id TEXT NOT NULL DEFAULT '',
-                             PRIMARY KEY(lang, word, pos, etym_id)) WITHOUT ROWID;
+                             source_id INTEGER NOT NULL,
+                             PRIMARY KEY(lang, word, pos, etym_id, source_id)) WITHOUT ROWID;
         CREATE TABLE edges(child_lang TEXT NOT NULL, child_word TEXT NOT NULL,
                            child_id TEXT NOT NULL DEFAULT '',
+                           child_source INTEGER NOT NULL,
                            parent_lang TEXT NOT NULL, parent_word TEXT NOT NULL,
                            parent_id TEXT NOT NULL DEFAULT '',
                            rel TEXT NOT NULL, gloss TEXT,
-                           PRIMARY KEY(child_lang, child_word, child_id,
+                           PRIMARY KEY(child_lang, child_word, child_id, child_source,
                                        parent_lang, parent_word, parent_id, rel)) WITHOUT ROWID;
         CREATE INDEX idx_edges_parent ON edges(parent_lang, parent_word, parent_id);
         CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
@@ -280,12 +282,15 @@ def cmd_build(args):
                             list(langs_batch.items()))
             langs_batch.clear()
         if entries_batch:
-            cur.executemany('INSERT OR IGNORE INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
-                            entries_batch)
+            cur.executemany(
+                'INSERT OR IGNORE INTO entries(lang, word, pos, etym_id, source_id) '
+                'VALUES (?, ?, ?, ?, ?)', entries_batch)
             entries_batch.clear()
         if edges_batch:
-            cur.executemany('INSERT OR IGNORE INTO edges(child_lang, child_word, child_id, parent_lang, parent_word, parent_id, rel, gloss) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-                            edges_batch)
+            cur.executemany(
+                'INSERT OR IGNORE INTO edges(child_lang, child_word, child_id, '
+                'child_source, parent_lang, parent_word, parent_id, rel, gloss) '
+                'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', edges_batch)
             edges_batch.clear()
         conn.commit()
 
@@ -320,10 +325,14 @@ def cmd_build(args):
             pos = obj.get('pos') or ''
             entry_ids, extracted = (extract_entry(obj)
                                     if obj.get('etymology_templates') else ([], []))
-            for etym_id in entry_storage_ids(entry_ids, extracted):
-                entries_batch.append((lc, w_clean, pos, etym_id))
             n_entries += 1
-            edges_batch.extend(extracted)
+            for etym_id in entry_storage_ids(entry_ids, extracted):
+                entries_batch.append((lc, w_clean, pos, etym_id, n_entries))
+            edges_batch.extend(
+                (child_lang, child_word, child_id, n_entries,
+                 parent_lang, parent_word, parent_id, rel, gloss)
+                for child_lang, child_word, child_id, parent_lang, parent_word,
+                parent_id, rel, gloss in extracted)
             n_edges += len(extracted)
             if len(entries_batch) >= BATCH:
                 flush()
@@ -381,7 +390,7 @@ def resolve_entry_word(conn, lang, word):
     return None
 
 
-def resolve_entry_nodes(conn, lang, word, etym_id=None):
+def resolve_entry_nodes(conn, lang, word, etym_id=None, source_id=None):
     """Resolve canonical (lang, word, etymology ID) nodes for a reference."""
     for query_word in query_word_variants(lang, word):
         sql = ('SELECT DISTINCT word, etym_id FROM entries '
@@ -390,6 +399,9 @@ def resolve_entry_nodes(conn, lang, word, etym_id=None):
         if etym_id is not None:
             sql += ' AND etym_id = ?'
             params.append(etym_id)
+        if source_id is not None:
+            sql += ' AND source_id = ?'
+            params.append(source_id)
         sql += ' ORDER BY etym_id'
         rows = list(conn.execute(sql, params))
         if rows:
@@ -397,14 +409,18 @@ def resolve_entry_nodes(conn, lang, word, etym_id=None):
     return []
 
 
-def get_parents(conn, lang, word, etym_id=None):
+def get_parents(conn, lang, word, etym_id=None, source_id=None):
     for query_word in query_word_variants(lang, word):
-        sql = ('SELECT parent_lang, parent_word, parent_id, rel FROM edges '
+        sql = ('SELECT DISTINCT parent_lang, parent_word, parent_id, rel FROM edges '
                'WHERE child_lang = ? AND child_word = ?')
         params = [lang, query_word]
         if etym_id is not None:
             sql += ' AND child_id = ?'
             params.append(etym_id)
+        if source_id is not None:
+            sql += ' AND child_source = ?'
+            params.append(source_id)
+        sql += ' ORDER BY parent_lang, parent_word, parent_id, rel'
         rows = list(conn.execute(sql, params))
         if rows:
             return [(r['parent_lang'], r['parent_word'], r['parent_id'], r['rel'])
@@ -414,20 +430,23 @@ def get_parents(conn, lang, word, etym_id=None):
 
 def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
     """Collect valid (lang, word, etymology ID) nodes and their edges."""
+    source_id = root[3] if len(root) > 3 else None
     roots = resolve_entry_nodes(conn, root[0], root[1],
-                                root[2] if len(root) > 2 else None)
+                                root[2] if len(root) > 2 else None, source_id)
     if not roots:
         return [], []
     visited = set(roots)
     order = list(roots)
-    queue = deque((node, 0) for node in roots)
+    queue = deque((node, 0, source_id) for node in roots)
     edges = []
     seen_edges = set()
     while queue:
-        node, depth = queue.popleft()
+        node, depth, child_source = queue.popleft()
         if depth >= max_depth:
             continue
-        for pl, pw, parent_id, rel in get_parents(conn, node[0], node[1], node[2]):
+        parents_to_visit = get_parents(
+            conn, node[0], node[1], node[2], child_source)
+        for pl, pw, parent_id, rel in parents_to_visit:
             if rel in exclude_rels:
                 continue
             parents = resolve_entry_nodes(conn, pl, pw, parent_id or None)
@@ -441,7 +460,7 @@ def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
                 if parent not in visited:
                     visited.add(parent)
                     order.append(parent)
-                    queue.append((parent, depth + 1))
+                    queue.append((parent, depth + 1, None))
                     if len(visited) > max_nodes:
                         logging.getLogger('ancestry').warning(
                             'node limit %d reached; graph truncated', max_nodes)
