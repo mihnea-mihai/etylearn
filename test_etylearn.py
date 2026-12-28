@@ -1,7 +1,10 @@
+import json
 import logging
 import os
 import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -714,6 +717,51 @@ class ExampleWriteTests(unittest.TestCase):
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
+
+
+class ReconstructionEntryScriptTests(unittest.TestCase):
+    """The reconstruction lister's final unterminated-line path."""
+
+    def run_script(self, obj):
+        with tempfile.TemporaryDirectory() as directory:
+            dump = os.path.join(directory, 'data.jsonl')
+            outdir = os.path.join(directory, 'out')
+            with open(dump, 'w', encoding='utf-8', newline='') as f:
+                f.write(json.dumps(obj, ensure_ascii=False))  # no final newline
+            script = os.path.abspath(os.path.join(
+                os.path.dirname(__file__), 'list_reconstruction_entries.py'))
+            result = subprocess.run([
+                sys.executable, '-X', 'utf8', script,
+                '--dump', dump, '--lang', 'ine-pro', '--word=-éh₂',
+                '--outdir', outdir,
+            ], cwd=directory, capture_output=True, text=True,
+                encoding='utf-8', timeout=30)
+            self.assertEqual(result.returncode, 0,
+                             result.stdout + '\n' + result.stderr)
+            with open(os.path.join(outdir, 'eh2_page_entries.jsonl'), 'rb') as f:
+                raw = f.read()
+            with open(os.path.join(outdir, 'eh2_page_entries.txt'),
+                      encoding='utf-8') as f:
+                summary = f.read()
+            return raw, summary
+
+    def test_unterminated_tail_rejects_nested_word_false_positive(self):
+        raw, summary = self.run_script({
+            'word': 'other', 'lang': 'Proto-Indo-European',
+            'lang_code': 'ine-pro', 'pos': 'suffix',
+            'derived': [{'word': '-éh₂'}],
+        })
+        self.assertEqual(raw, b'')
+        self.assertIn('# 0 entries found', summary)
+
+    def test_unterminated_tail_accepts_exact_word_and_lang(self):
+        raw, summary = self.run_script({
+            'word': '-éh₂', 'lang': 'Proto-Indo-European',
+            'lang_code': 'ine-pro', 'pos': 'suffix',
+        })
+        self.assertEqual(len(raw.splitlines()), 1)
+        self.assertEqual(json.loads(raw)['word'], '-éh₂')
+        self.assertIn('# 1 entries found', summary)
 
 
 class LiteSyncTests(unittest.TestCase):

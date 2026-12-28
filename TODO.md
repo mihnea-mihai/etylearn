@@ -14,7 +14,7 @@
   serializations remain skipped. All 3 `-éh₂` sections have one resolved edge
   to `ine-pro/-h₂` (`parent_id='collective nouns'`). Full DB rebuilt:
   11,071,367 entries / 4,479,678 edges after the final integrated rebuild;
-  75 tests and webapp checks pass.
+  77 tests and webapp checks pass.
 
 ## 1. (Done 2026-12-28) Add the missing `-éh₂ → *-h₂` etymology link (ety/etymon arg-2 component shape)
 
@@ -67,7 +67,7 @@ into bogus word nodes (2,525 templates in `logs/arg2_candidates.txt`).
 lists differ (3 vs 4 vs 3 raw edges, different `child_id`s, duplicates). The
 rebuilt full DB contains exactly one deduplicated edge per section, and each
 section's BFS/webapp ancestry resolves to 2 nodes / 1 edge. The lite regression
-build added exactly those 3 edges and removed none; 75 unit tests pass in the
+build added exactly those 3 edges and removed none; 77 unit tests pass in the
 final integrated state.
 Directly relevant to the parked etymology-entry conflation proposal — see
 `etymology-entry-conflation.md` (compare edge *sets*, ignoring `child_id` and
@@ -80,7 +80,7 @@ builds in a temporary directory and verifies dump coverage, full-depth
 main/lite ancestry graphs, and byte-identical examples before publishing.
 Latest verified state: main DB 11,071,367 entries / 4,479,678 edges; lite dump
 80 lines; lite DB 80 entries / 177 edges; 53 closure nodes. All four trigger
-graphs and example files match the main DB exactly; 75 tests and Mermaid
+graphs and example files match the main DB exactly; 77 tests and Mermaid
 validation pass.
 
 ## 2. (Parked) Dangling parent references

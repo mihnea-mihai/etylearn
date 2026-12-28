@@ -581,3 +581,14 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   code) reads the db per request, so a browser refresh already shows the full
   graph; restarting the webapp process additionally enables the new
   rebuild-warning banner (commit 534a492, unpushed).
+
+## Final independent review + reconstruction tail fix (2026-12-28)
+
+- Explore subagent reviewed all nine session commits and recommended KEEP for
+  every one / SQUASH none: distinct investigation, parser, verification, sync,
+  artifact, and origin-integration changes; no implementation was reverted.
+- It found one concrete edge case in list_reconstruction_entries.py: the final
+  unterminated-line path checked lang_code but not word, so a nested word
+  prefilter hit could become a false entry. Fixed with shared entry_matches()
+  for normal + tail paths. Two actual-CLI subprocess tests cover a no-newline
+  nested-word false positive and a genuine exact match. Final suite: 77/77.

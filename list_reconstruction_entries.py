@@ -29,6 +29,12 @@ def make_logger(log_path):
     return log
 
 
+def entry_matches(obj, lang, word):
+    """Return whether a decoded dump line matches the requested page."""
+    return (obj.get("lang_code") == lang
+            and obj.get("word") in (word, word.lstrip("*-")))
+
+
 def summarize(obj):
     """Human-readable summary of one dump entry (all top-level fields)."""
     out = []
@@ -103,8 +109,7 @@ def main():
                         obj = json.loads(line)
                     except Exception:
                         continue
-                    if obj.get("lang_code") == args.lang and obj.get("word") in (
-                        args.word, args.word.lstrip("*-")):
+                    if entry_matches(obj, args.lang, args.word):
                         matches.append(obj)
                         fraw.write(line + b"\n")
             if n_lines % 2_000_000 < 60_000:
@@ -114,7 +119,7 @@ def main():
             if any(p in tail for p in patterns):
                 try:
                     obj = json.loads(tail)
-                    if obj.get("lang_code") == args.lang:
+                    if entry_matches(obj, args.lang, args.word):
                         matches.append(obj)
                         fraw.write(tail + b"\n")
                 except Exception:
