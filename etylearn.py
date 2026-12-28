@@ -4,7 +4,7 @@ kaikki.org Wiktionary JSONL dump (input/data.jsonl).
 
 Subcommands:
   build     Stream the dump once and build a SQLite graph index (input/etym.db).
-  ancestry  Print the full ancestry of a word as Mermaid flowchart text.
+  ancestry  Print ancestry using valid dump entries only, as Mermaid text.
   info      Show what the dump knows about a word (pos, parents, children).
 
 All activity is logged to logs/etylearn.log.
@@ -17,6 +17,7 @@ import re
 import sqlite3
 import sys
 import time
+import unicodedata
 from collections import deque
 
 LOG_PATH = os.path.join('logs', 'etylearn.log')
@@ -43,6 +44,7 @@ SHAPE_B = {
 }
 
 ANNOT_RE = re.compile(r'<[^>]*>')
+STRIP_DIACRITICS_LANGS = frozenset({'ang'})
 
 
 def setup_logging():
@@ -75,6 +77,18 @@ def norm_node_word(w):
     if had_star:
         w = w[1:]
     return w, had_star
+
+
+def normalize_query_word(lang, word):
+    if lang not in STRIP_DIACRITICS_LANGS:
+        return word
+    return ''.join(c for c in unicodedata.normalize('NFD', word)
+                   if unicodedata.category(c) != 'Mn')
+
+
+def query_word_variants(lang, word):
+    normalized = normalize_query_word(lang, word)
+    return (word,) if normalized == word else (word, normalized)
 
 
 def numeric_args(args, start):
@@ -260,15 +274,35 @@ def resolve_lang(conn, langs, lang_arg):
                      f'{len(cands)} prefix matches: {cands[:10]}')
 
 
+def resolve_entry_word(conn, lang, word):
+    for query_word in query_word_variants(lang, word):
+        row = conn.execute(
+            'SELECT word FROM entries WHERE lang = ? AND word = ? LIMIT 1',
+            (lang, query_word)).fetchone()
+        if row:
+            return row['word']
+    return None
+
+
 def get_parents(conn, lang, word):
-    return [(r['parent_lang'], r['parent_word'], r['rel'])
-            for r in conn.execute(
-                'SELECT parent_lang, parent_word, rel FROM edges '
-                'WHERE child_lang = ? AND child_word = ?', (lang, word))]
+    for query_word in query_word_variants(lang, word):
+        rows = list(conn.execute(
+            'SELECT parent_lang, parent_word, rel FROM edges '
+            'WHERE child_lang = ? AND child_word = ?', (lang, query_word)))
+        if rows:
+            return [(r['parent_lang'], r['parent_word'], r['rel']) for r in rows]
+    return []
 
 
 def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
-    """Collect ancestor subgraph. Returns (nodes_in_order, edges[(u,v,rel)])."""
+    """Collect only valid entries; omit unresolved refs and their edges.
+
+    Returns (nodes_in_order, edges[(u,v,rel)]) with canonical entries.word labels.
+    """
+    root_word = resolve_entry_word(conn, root[0], root[1])
+    if root_word is None:
+        return [], []
+    root = (root[0], root_word)
     visited = {root}
     order = [root]
     queue = deque([(root, 0)])
@@ -280,7 +314,12 @@ def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
         for pl, pw, rel in get_parents(conn, node[0], node[1]):
             if rel in exclude_rels:
                 continue
-            parent = (pl, pw)
+            parent_word = resolve_entry_word(conn, pl, pw)
+            if parent_word is None:
+                continue
+            parent = (pl, parent_word)
+            if parent == node:
+                continue
             edges.append((node, parent, rel))
             if parent not in visited:
                 visited.add(parent)
@@ -370,16 +409,17 @@ def cmd_ancestry(args):
     langs = load_langs(conn)
     lang = resolve_lang(conn, langs, args.lang)
     word, _ = norm_node_word(clean_term(args.word) or args.word.strip())
+    entry_word = resolve_entry_word(conn, lang, word)
+    if entry_word is None:
+        raise SystemExit(f'word {word!r} ({lang}) not found in entries table')
+    word = entry_word
     root = (lang, word)
     t0 = time.time()
 
     poss = [r['pos'] for r in conn.execute(
         'SELECT DISTINCT pos FROM entries WHERE lang = ? AND word = ?',
         (lang, word))]
-    if not poss:
-        log.warning('word %r (%s) not found in entries table', word, lang)
-    else:
-        log.info('word %r (%s) pos: %s', word, langs.get(lang, lang), ', '.join(poss))
+    log.info('word %r (%s) pos: %s', word, langs.get(lang, lang), ', '.join(poss))
 
     exclude = frozenset(r.strip() for r in args.exclude_rels.split(',') if r.strip())
     if exclude:
@@ -406,10 +446,11 @@ def cmd_info(args):
     langs = load_langs(conn)
     lang = resolve_lang(conn, langs, args.lang)
     word, _ = norm_node_word(clean_term(args.word) or args.word.strip())
+    query_word = resolve_entry_word(conn, lang, word) or word
     print(f'== {word} ({langs.get(lang, lang)} / {lang}) ==')
     poss = [r['pos'] for r in conn.execute(
         'SELECT DISTINCT pos FROM entries WHERE lang = ? AND word = ?',
-        (lang, word))]
+        (lang, query_word))]
     print('pos:', ', '.join(poss) if poss else '(not in entries table)')
     parents = get_parents(conn, lang, word)
     print(f'direct parents ({len(parents)}):')
@@ -447,7 +488,8 @@ def main():
                     help='stop after N lines (for testing)')
     pb.set_defaults(func=cmd_build)
 
-    pa = sub.add_parser('ancestry', help='print Mermaid ancestry chart for a word')
+    pa = sub.add_parser(
+        'ancestry', help='print Mermaid ancestry using valid entries only')
     pa.add_argument('word')
     pa.add_argument('--lang', required=True, help='language code or name')
     pa.add_argument('--db', default=DEFAULT_DB)
