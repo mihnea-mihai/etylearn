@@ -17,6 +17,7 @@ import re
 import sqlite3
 import sys
 import time
+import unicodedata
 from collections import deque
 
 LOG_PATH = os.path.join('logs', 'etylearn.log')
@@ -43,6 +44,7 @@ SHAPE_B = {
 }
 
 ANNOT_RE = re.compile(r'<[^>]*>')
+STRIP_DIACRITICS_LANGS = frozenset({'ang'})
 
 
 def setup_logging():
@@ -75,6 +77,13 @@ def norm_node_word(w):
     if had_star:
         w = w[1:]
     return w, had_star
+
+
+def normalize_query_word(lang, word):
+    if lang not in STRIP_DIACRITICS_LANGS:
+        return word
+    return ''.join(c for c in unicodedata.normalize('NFD', word)
+                   if unicodedata.category(c) != 'Mn')
 
 
 def numeric_args(args, start):
@@ -261,10 +270,11 @@ def resolve_lang(conn, langs, lang_arg):
 
 
 def get_parents(conn, lang, word):
+    query_word = normalize_query_word(lang, word)
     return [(r['parent_lang'], r['parent_word'], r['rel'])
             for r in conn.execute(
                 'SELECT parent_lang, parent_word, rel FROM edges '
-                'WHERE child_lang = ? AND child_word = ?', (lang, word))]
+                'WHERE child_lang = ? AND child_word = ?', (lang, query_word))]
 
 
 def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
@@ -370,12 +380,13 @@ def cmd_ancestry(args):
     langs = load_langs(conn)
     lang = resolve_lang(conn, langs, args.lang)
     word, _ = norm_node_word(clean_term(args.word) or args.word.strip())
+    query_word = normalize_query_word(lang, word)
     root = (lang, word)
     t0 = time.time()
 
     poss = [r['pos'] for r in conn.execute(
         'SELECT DISTINCT pos FROM entries WHERE lang = ? AND word = ?',
-        (lang, word))]
+        (lang, query_word))]
     if not poss:
         log.warning('word %r (%s) not found in entries table', word, lang)
     else:
@@ -406,10 +417,11 @@ def cmd_info(args):
     langs = load_langs(conn)
     lang = resolve_lang(conn, langs, args.lang)
     word, _ = norm_node_word(clean_term(args.word) or args.word.strip())
+    query_word = normalize_query_word(lang, word)
     print(f'== {word} ({langs.get(lang, lang)} / {lang}) ==')
     poss = [r['pos'] for r in conn.execute(
         'SELECT DISTINCT pos FROM entries WHERE lang = ? AND word = ?',
-        (lang, word))]
+        (lang, query_word))]
     print('pos:', ', '.join(poss) if poss else '(not in entries table)')
     parents = get_parents(conn, lang, word)
     print(f'direct parents ({len(parents)}):')

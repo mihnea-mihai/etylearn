@@ -73,7 +73,8 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log):
         if len(order) >= max_nodes:
             log.warning('trigger %r reached max-nodes %d; closure may be truncated',
                         word, max_nodes)
-        nodes.update(order)
+        nodes.update((lang, etylearn.normalize_query_word(lang, node_word))
+                     for lang, node_word in order)
     return nodes
 
 

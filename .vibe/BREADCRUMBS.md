@@ -134,3 +134,21 @@ python check_mmd.py output_*.mmd                    # structural validation
   re-verify with the full-vs-lite ancestry diff.
 - Encoding (per AGENTS.md note): make_lite.py reconfigures stdout/stderr to
   UTF-8 itself; lite dump written as UTF-8 with ensure_ascii=False.
+
+## Diacritic-insensitive lookups (added 2026-12-28)
+- `STRIP_DIACRITICS_LANGS` currently contains only `ang` (Old English).
+  `get_parents` strips Unicode combining marks for the database lookup while
+  preserving the template spelling in graph labels; CLI/web entry existence
+  checks use the same normalization. Other languages are unchanged.
+- `make_lite.py` canonicalizes closure keys so a template reference such as
+  `ang/mōdor` selects the actual dump entry `ang/modor` during regeneration.
+- Cloud verification: `python -m unittest -v test_etylearn.py` passes (4 tests),
+  including BFS traversal and lite-closure coverage. The real lite-backed
+  mother command passes `check_mmd.py`, but its graph is unchanged because the
+  existing committed lite dump has no `ang/modor` entry. Full dump/db are not
+  available in the cloud session, so the full mother retest remains blocked.
+- Local follow-up: regenerate the lite dump with `python make_lite.py`, rebuild
+  `input/etym.lite.db`, then compare full-vs-lite mother ancestry using
+  `--exclude-rels "affix,surface analysis,compound,blend,clipping"`. Update
+  `output_mother.mmd` only from the verified full-db result; do not hand-edit
+  the generated lite dump.
