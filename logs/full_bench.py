@@ -55,6 +55,8 @@ VARIANTS = {
     'single_tx':   dict(batch=100000, single_tx=True,  pragmas={}),
     'combo':       dict(batch=100000, single_tx=False, pragmas=COMBO_PRAGMAS),
     'combo_single': dict(batch=100000, single_tx=True, pragmas=COMBO_PRAGMAS),
+    'combo500k':   dict(batch=500000, single_tx=False, pragmas=COMBO_PRAGMAS),
+    'combo500k_single': dict(batch=500000, single_tx=True, pragmas=COMBO_PRAGMAS),
 }
 DEFAULT_VARIANTS = ['b100k', 'b500k', 'combo', 'combo_single']
 
