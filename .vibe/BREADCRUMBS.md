@@ -399,3 +399,33 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   code) reads the db per request, so a browser refresh already shows the full
   graph; restarting the webapp process additionally enables the new
   rebuild-warning banner (commit 534a492, unpushed).
+
+## Ety/etymon suppression impact report (2026-12-28 evening, main-checkout session)
+- User question: what would we lose if we ignored ALL other templates whenever
+  ety/etymon is present in a line's etymology_templates list? Answer: a lot.
+- Tooling (all in logs/, read-only vs input/): report_ety_suppression.py
+  (single-pass group-buffered scanner, both parsers main 534a492 + worktree
+  58efd81, presence-based + yield-based rule variants, loose/strict edge keys),
+  crosscheck_ety.py (vs built DB: worktree 150/150 exact, main 146/150 with
+  only known affix vs affix-base rel-label diffs), reach_check_ety.py
+  (BFS reachability spot-check on the 150 examples), lite_rule_demo.py
+  (temp-DB rule vs no-rule ancestry diff on trigger words).
+- Full-dump results (logs/ety_suppression_results.json, scan 364s, 0 errors):
+  935,014 lines with ety; 217,220 lines with BOTH ety and other relation
+  templates (2.0% of lines, 23% of ety lines); 95,272 words lose >=1 parent;
+  107,476 distinct child->parent links vanish (2.6% of 4,074,755 word-level
+  DB edges; worktree parser agrees: 107,057). Strict (with rel): 197,149 main
+  / 152,828 worktree. Yield-based variant barely helps (-3.8%).
+- Losses concentrate in de (64.5K) + it (49.8K) = 58%, and in
+  suffix/prefix/compound/surf templates (loss rate ~2/line vs inh 0.33,
+  af 0.08). Reachability spot-check: >=58% of sampled lost parents become
+  unreachable (lower bound; approx overestimates survival). Lite demo:
+  mother/en 22->17 nodes, sister/en 10->6, modren/enm 10->8 under the rule.
+- 2.3% of line-level losses carry a different child etym_id than the ety
+  edges (suppression bleeds across etymology sections). Reverse direction:
+  ety mentions 65,773 parents plain templates don't - partial overlap both ways.
+- Report: logs/ety_suppression_report.md. Conclusion: edge-level dedup
+  (same parent AND rel) loses zero parent links; line-level suppression does not.
+- Coordination: PIE session (worktree) finished the full rebuild 17:58:52
+  (4,433,594 edges) and planned lite-sync branch push/PR; told them our
+  read-only report was done, no DB writes made by this session.
