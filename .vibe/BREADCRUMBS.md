@@ -807,3 +807,38 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   /ancestry?word=mother&lang=en on the real DB; check git status for
   regenerated tracked files (input/data.lite.jsonl, examples/) and commit if
   changed; final breadcrumbs + summary to user.
+
+## /ancestry + entry_json + example JSON: DONE (2026-12-28 ~21:55, this session)
+
+- FULL REBUILD COMPLETED exit 0 (process-37f65c0558c2): 11,121,531 lines in
+  366.0s (fast defaults), 11,071,367 entries == entry_json rows,
+  4,479,678 edges, new input/etym.db = 2.5 GB (0.86 + ~1.6 entry_json,
+  expansions dropped per user). Sentinel removed. D: ~13 GB free after.
+- NOTE: the build's `from make_lite import sync_lite` is a DEFERRED import
+  (runs after the main scan), so it picked up the write_examples JSON-section
+  code edited mid-build - the sync published examples WITH JSON sections and
+  its main-vs-lite byte-identity check passed with them.
+- entry_json independently verified: for all 287 lite-covered entries, the
+  full DB's stored trim == reference trim (KEEP_FIELDS minus template
+  expansions) of the lite dump lines; 0 missing, 0 mismatched.
+- write_examples (make_lite.py): new root_entry_json() (all entries rows of
+  the root word, ORDER BY source_id; [] on old-schema DBs via
+  OperationalError catch) + root_json_section() (one ```json fence; bare
+  object for a single root entry, array for several; wording 'the N root
+  entries'). Examples regenerated from the rebuilt main DB; main-vs-lite
+  byte-identical (35 files); input/data.lite.jsonl regenerated
+  byte-identical (untouched in git).
+- Verification all green: check_mmd.py 35/35 OK; logs/verify_lite.py 35
+  triggers 0 failures; 90/90 unit tests; live HTTP smoke test on the real
+  DB: / form 200, /ancestry?word=modren&lang=enm 200 (graph div + entry-json
+  + embedded mmd literal, no expansions), /ancestry?word=mother&lang=en
+  choices page with 4 links ALL resolving 200 with per-entry entry-json
+  (source_ids 17912-17915), unknown word 400, /api/ancestry unchanged.
+- SMOKE-TEST GOTCHA: when following choice hrefs in a script, html.unescape
+  the href and request it as-is; re-encoding the '+' in etym_id=female+parent
+  causes a spurious 400 (double-encoding bug in the test, not the app).
+- Commits (all on main, NOT pushed): 62e6a52 feature, 3133eed expansion drop,
+  d6f5f85 breadcrumbs, 73bcb47 write_examples JSON, dccbdeb examples regen +
+  wording fix + this note. User's own AGENTS.md edit still uncommitted.
+- User action left: restart the running webapp (old code) to pick up the new
+  /ancestry page; optionally push when concluding the session.
