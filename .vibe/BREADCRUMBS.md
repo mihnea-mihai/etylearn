@@ -429,3 +429,14 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Coordination: PIE session (worktree) finished the full rebuild 17:58:52
   (4,433,594 edges) and planned lite-sync branch push/PR; told them our
   read-only report was done, no DB writes made by this session.
+
+## Dump trim analysis (2026-12-28 ~19:06, main checkout, read-only)
+- Goal: shrink input/data.jsonl (26.6 GB) + speed rebuilds by dropping unused fields.
+- Build reads ONLY word, lang, lang_code, pos, etymology_templates (name+args; edge gloss from args t/t1). Verified in etylearn.py build loop + extract_entry; make_lite.py KEEP_FIELDS matches exactly.
+- Samplers (read-only; ran while worktree rebuild PID 18896 was in progress, added CPU/IO contention - build pace dipped 14.5K->13.1K lines/s): logs/trim_sample.py (16x20MB windows = 335MB), logs/trim_sample2.py (8x12MB = 100MB). Results: logs/trim_sample_results.json, logs/trim_sample2_results.json.
+- Field byte shares: forms 41.3%, senses 18.8%, etymology_templates 7.9%, head_templates 4.3%, categories 3.4%, sounds 3.1%, translations 2.8% (only 1.9% of lines but avg 3.7KB), etymology_links 1.6%, etymology_text 1.3%. Kept-5-fields ~11% of bytes.
+- Template internals: expansion = 74% of etymology_templates bytes and is NEVER read by etylearn.py/webapp.py/make_lite.py; name+args = 22%. Unknown-name templates (cog, affix, glossary, yesno, doublet, etymid...) = 22% of name+args bytes, produce no edges today - do NOT drop them (would freeze out future parser support).
+- Estimates: trimmed FULL dump (all 11.1M lines kept, 5 fields, templates whole) ~2.9-3.2 GB (-88%); also stripping template expansion ~1.3-1.5 GB (-95%). DB output identical (code-verified; lite-dump crosschecks previously showed edge equality).
+- Build speed: json.loads 19.3us -> 3.5us per line (5.5x, measured under contention) but parse is only ~25-30% of per-line build time (rest: extract_entry on 29% of lines, sqlite inserts, loop overhead; BATCH=20000, commit per flush, no PRAGMAs) => model predicts only ~1.2-1.3x overall (15 min -> ~11-13 min) plus I/O savings. Bigger build-side levers: sqlite pragmas (synchronous=OFF, journal_mode), larger BATCH/single transaction, extract_entry optimization.
+- 70.8% of lines have NO etymology_templates (31.6% of bytes); field-trim shrinks them to 6% of raw size. Dropping those lines entirely would save only ~0.5 GB more but changes entries/POS semantics - not recommended without care.
+- Coordination: ety/etymon session's watcher (PID 14948, logs/watch_rebuild_mother.py) fires when the worktree rebuild (PID 18896, parser 019c709, started 18:55) finishes - avoid heavy dump I/O until then. Awaiting user choice: implement trimmer (Option A ~3GB keeps templates whole vs Option B ~1.4GB also strips expansion), run after rebuild finishes.

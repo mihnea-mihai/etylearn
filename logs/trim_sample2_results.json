@@ -1,0 +1,81 @@
+{
+ "sampled_bytes": 100511965,
+ "sampled_lines": 41606,
+ "ety_lines": 11849,
+ "wall_s": 1.5462126731872559,
+ "template_count": 27378,
+ "template_bytes": 9073923,
+ "expansion_bytes": 6717813,
+ "expansion_share_of_templates": 0.7403427381960371,
+ "nameargs_bytes": 2000196,
+ "other_key_bytes": 355914,
+ "known_nameargs_bytes": 1557006,
+ "unknown_nameargs_bytes": 443190,
+ "unknown_share_of_nameargs": 0.22157328581798982,
+ "top_unknown_names": [
+  [
+   "cog",
+   3892
+  ],
+  [
+   "affix",
+   542
+  ],
+  [
+   "glossary",
+   539
+  ],
+  [
+   "yesno",
+   534
+  ],
+  [
+   "doublet",
+   198
+  ],
+  [
+   "etymid",
+   126
+  ],
+  [
+   "dercat",
+   106
+  ],
+  [
+   "m-g",
+   92
+  ],
+  [
+   "nonlemma",
+   87
+  ],
+  [
+   "lit",
+   87
+  ],
+  [
+   "m",
+   74
+  ],
+  [
+   "categorize",
+   61
+  ],
+  [
+   "vi-etym-sino",
+   57
+  ],
+  [
+   "ncog",
+   53
+  ],
+  [
+   "ko-etym-sino",
+   48
+  ]
+ ],
+ "kept5_share": 0.11973628214312594,
+ "kept5_noexp_share": 0.04935931756980375,
+ "trimmed_gb_kept5": 3.1866085502267416,
+ "trimmed_gb_kept5_noexp": 1.3136270860095651
+}

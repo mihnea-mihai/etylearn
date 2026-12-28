@@ -1,0 +1,386 @@
+{
+ "dump": "D:/etylearn/input/data.jsonl",
+ "dump_bytes": 26613558507,
+ "windows": 16,
+ "win_bytes": 20971520,
+ "sampled_bytes": 335342674,
+ "sampled_lines": 131329,
+ "bad_lines": 0,
+ "wall_s": 9.245338678359985,
+ "avg_line_bytes": 2553.454865262052,
+ "max_line_bytes": 338078,
+ "extrapolated_lines": 10422568.60266404,
+ "kept_fields": [
+  "word",
+  "lang",
+  "lang_code",
+  "pos",
+  "etymology_templates"
+ ],
+ "kept_bytes": 36258716,
+ "kept_share": 0.10812437190740598,
+ "trimmed_dump_gb": 2.877574297790376,
+ "full_parse_us_per_line": 19.339260939188925,
+ "trim_parse_us_per_line": 3.520711338764618,
+ "ety_lines": 38333,
+ "ety_line_share": 0.29188526524986863,
+ "ety_raw_share": 0.6843224462389776,
+ "noety_lines": 92996,
+ "noety_line_share": 0.7081147347501313,
+ "noety_raw_share": 0.31567755376102236,
+ "noety_kept_bytes": 6383080,
+ "fields": [
+  {
+   "field": "forms",
+   "bytes": 138571352,
+   "share": 0.41322313783422626,
+   "lines_present": 71421,
+   "presence": 0.5438326645295403,
+   "avg_bytes_when_present": 1940.2045896865068
+  },
+  {
+   "field": "senses",
+   "bytes": 63151718,
+   "share": 0.18831995715522923,
+   "lines_present": 130687,
+   "presence": 0.9951115138316746,
+   "avg_bytes_when_present": 483.22876797233084
+  },
+  {
+   "field": "etymology_templates",
+   "bytes": 26336450,
+   "share": 0.07853593366408237,
+   "lines_present": 38333,
+   "presence": 0.29188526524986863,
+   "avg_bytes_when_present": 687.0438003808729
+  },
+  {
+   "field": "head_templates",
+   "bytes": 14340691,
+   "share": 0.042764288925542474,
+   "lines_present": 128043,
+   "presence": 0.9749788698611883,
+   "avg_bytes_when_present": 111.9990237654538
+  },
+  {
+   "field": "categories",
+   "bytes": 11327524,
+   "share": 0.03377895173579966,
+   "lines_present": 31985,
+   "presence": 0.2435486450060535,
+   "avg_bytes_when_present": 354.1511333437549
+  },
+  {
+   "field": "sounds",
+   "bytes": 10496411,
+   "share": 0.031300552580432996,
+   "lines_present": 48625,
+   "presence": 0.37025333323180715,
+   "avg_bytes_when_present": 215.86449357326478
+  },
+  {
+   "field": "translations",
+   "bytes": 9394551,
+   "share": 0.028014779294090082,
+   "lines_present": 2525,
+   "presence": 0.019226522702525718,
+   "avg_bytes_when_present": 3720.6142574257424
+  },
+  {
+   "field": "etymology_links",
+   "bytes": 5488230,
+   "share": 0.01636603517988289,
+   "lines_present": 38964,
+   "presence": 0.2966899923093909,
+   "avg_bytes_when_present": 140.85386510625193
+  },
+  {
+   "field": "etymology_text",
+   "bytes": 4272993,
+   "share": 0.012742168925390032,
+   "lines_present": 40711,
+   "presence": 0.3099924616802077,
+   "avg_bytes_when_present": 104.95917565277198
+  },
+  {
+   "field": "inflection_templates",
+   "bytes": 2969659,
+   "share": 0.008855595276848064,
+   "lines_present": 14752,
+   "presence": 0.11232857936937006,
+   "avg_bytes_when_present": 201.30551789587852
+  },
+  {
+   "field": "synonyms",
+   "bytes": 2909662,
+   "share": 0.00867668276540313,
+   "lines_present": 3075,
+   "presence": 0.023414478142679836,
+   "avg_bytes_when_present": 946.2315447154472
+  },
+  {
+   "field": "descendants",
+   "bytes": 2093118,
+   "share": 0.006241728721946077,
+   "lines_present": 2704,
+   "presence": 0.020589511836684966,
+   "avg_bytes_when_present": 774.082100591716
+  },
+  {
+   "field": "derived",
+   "bytes": 2075849,
+   "share": 0.0061902321444481595,
+   "lines_present": 8207,
+   "presence": 0.062491909631536065,
+   "avg_bytes_when_present": 252.93639575971733
+  },
+  {
+   "field": "word",
+   "bytes": 1645676,
+   "share": 0.00490744580870134,
+   "lines_present": 130687,
+   "presence": 0.9951115138316746,
+   "avg_bytes_when_present": 12.592499636536152
+  },
+  {
+   "field": "lang",
+   "bytes": 1214190,
+   "share": 0.0036207440750591737,
+   "lines_present": 130687,
+   "presence": 0.9951115138316746,
+   "avg_bytes_when_present": 9.290824642083757
+  },
+  {
+   "field": "related",
+   "bytes": 1048510,
+   "share": 0.0031266822903666595,
+   "lines_present": 8206,
+   "presence": 0.06248429516709942,
+   "avg_bytes_when_present": 127.77358030709237
+  },
+  {
+   "field": "pos",
+   "bytes": 800900,
+   "share": 0.002388303255433575,
+   "lines_present": 131329,
+   "presence": 1.0,
+   "avg_bytes_when_present": 6.098424567308059
+  },
+  {
+   "field": "lang_code",
+   "bytes": 539286,
+   "share": 0.0016081639523158333,
+   "lines_present": 130687,
+   "presence": 0.9951115138316746,
+   "avg_bytes_when_present": 4.126546634324761
+  },
+  {
+   "field": "hyphenations",
+   "bytes": 493986,
+   "share": 0.0014730782518898862,
+   "lines_present": 14635,
+   "presence": 0.11143768703028273,
+   "avg_bytes_when_present": 33.753741031773146
+  },
+  {
+   "field": "coordinate_terms",
+   "bytes": 266330,
+   "share": 0.0007942025296786415,
+   "lines_present": 371,
+   "presence": 0.002824966305994868,
+   "avg_bytes_when_present": 717.8706199460917
+  },
+  {
+   "field": "hyphenation",
+   "bytes": 198667,
+   "share": 0.0005924298200115145,
+   "lines_present": 9060,
+   "presence": 0.06898704779599327,
+   "avg_bytes_when_present": 21.92792494481236
+  },
+  {
+   "field": "hyponyms",
+   "bytes": 156395,
+   "share": 0.0004663736891416331,
+   "lines_present": 282,
+   "presence": 0.0021472789711335654,
+   "avg_bytes_when_present": 554.5921985815603
+  },
+  {
+   "field": "hypernyms",
+   "bytes": 121252,
+   "share": 0.0003615764094491595,
+   "lines_present": 334,
+   "presence": 0.0025432311218390453,
+   "avg_bytes_when_present": 363.02994011976045
+  },
+  {
+   "field": "etymology_examples",
+   "bytes": 71200,
+   "share": 0.0002123201295878019,
+   "lines_present": 19,
+   "presence": 0.00014467482429623312,
+   "avg_bytes_when_present": 3747.3684210526317
+  },
+  {
+   "field": "antonyms",
+   "bytes": 40836,
+   "share": 0.00012177394398662188,
+   "lines_present": 507,
+   "presence": 0.0038605334693784313,
+   "avg_bytes_when_present": 80.54437869822485
+  },
+  {
+   "field": "redirects",
+   "bytes": 24114,
+   "share": 7.190853377640807e-05,
+   "lines_present": 1665,
+   "presence": 0.012678083287012008,
+   "avg_bytes_when_present": 14.482882882882883
+  },
+  {
+   "field": "original_title",
+   "bytes": 19570,
+   "share": 5.835821539372588e-05,
+   "lines_present": 492,
+   "presence": 0.0037463165028287734,
+   "avg_bytes_when_present": 39.77642276422764
+  },
+  {
+   "field": "wikipedia",
+   "bytes": 16701,
+   "share": 4.980278770008257e-05,
+   "lines_present": 514,
+   "presence": 0.003913834720434938,
+   "avg_bytes_when_present": 32.492217898832685
+  },
+  {
+   "field": "etymology_number",
+   "bytes": 14585,
+   "share": 4.3492824298287786e-05,
+   "lines_present": 4842,
+   "presence": 0.03686923680222952,
+   "avg_bytes_when_present": 3.0121850475010326
+  },
+  {
+   "field": "title",
+   "bytes": 12740,
+   "share": 3.799098947961511e-05,
+   "lines_present": 642,
+   "presence": 0.004888486168325351,
+   "avg_bytes_when_present": 19.84423676012461
+  },
+  {
+   "field": "redirect",
+   "bytes": 11968,
+   "share": 3.568886672621928e-05,
+   "lines_present": 642,
+   "presence": 0.004888486168325351,
+   "avg_bytes_when_present": 18.641744548286603
+  },
+  {
+   "field": "meronyms",
+   "bytes": 11425,
+   "share": 3.4069627535683094e-05,
+   "lines_present": 32,
+   "presence": 0.00024366286197260317,
+   "avg_bytes_when_present": 357.03125
+  },
+  {
+   "field": "anagrams",
+   "bytes": 5927,
+   "share": 1.767445797846772e-05,
+   "lines_present": 87,
+   "presence": 0.0006624584059880148,
+   "avg_bytes_when_present": 68.1264367816092
+  },
+  {
+   "field": "info_templates",
+   "bytes": 5681,
+   "share": 1.69408800026447e-05,
+   "lines_present": 41,
+   "presence": 0.0003121930419023978,
+   "avg_bytes_when_present": 138.5609756097561
+  },
+  {
+   "field": "holonyms",
+   "bytes": 2465,
+   "share": 7.350689879690051e-06,
+   "lines_present": 33,
+   "presence": 0.000251277326409247,
+   "avg_bytes_when_present": 74.6969696969697
+  },
+  {
+   "field": "literal_meaning",
+   "bytes": 1778,
+   "share": 5.30203919111112e-06,
+   "lines_present": 55,
+   "presence": 0.0004187955440154117,
+   "avg_bytes_when_present": 32.32727272727273
+  },
+  {
+   "field": "proverbs",
+   "bytes": 1330,
+   "share": 3.966092308311468e-06,
+   "lines_present": 1,
+   "presence": 7.614464436643849e-06,
+   "avg_bytes_when_present": 1330.0
+  },
+  {
+   "field": "instances",
+   "bytes": 1258,
+   "share": 3.751386559290095e-06,
+   "lines_present": 2,
+   "presence": 1.5228928873287698e-05,
+   "avg_bytes_when_present": 629.0
+  },
+  {
+   "field": "form_of",
+   "bytes": 662,
+   "share": 1.9741000812798432e-06,
+   "lines_present": 27,
+   "presence": 0.00020559053978938391,
+   "avg_bytes_when_present": 24.51851851851852
+  },
+  {
+   "field": "troponyms",
+   "bytes": 172,
+   "share": 5.129081782177237e-07,
+   "lines_present": 1,
+   "presence": 7.614464436643849e-06,
+   "avg_bytes_when_present": 172.0
+  },
+  {
+   "field": "abbreviations",
+   "bytes": 152,
+   "share": 4.5326769237845345e-07,
+   "lines_present": 4,
+   "presence": 3.0457857746575396e-05,
+   "avg_bytes_when_present": 38.0
+  }
+ ],
+ "build_models": [
+  {
+   "ref_pace_lines_s": 14500,
+   "old_build_min": 12.78336896551724,
+   "full_parse_us_per_line": 19.339260939188925,
+   "trim_parse_us_per_line": 3.520711338764618,
+   "nonparse_us_per_line": 49.62625630219039,
+   "new_us_per_line": 53.14696764095501,
+   "new_pace_lines_s": 18815.748938974288,
+   "new_build_min": 9.851260802914632,
+   "speedup": 1.2976378578602958
+  },
+  {
+   "ref_pace_lines_s": 11000,
+   "old_build_min": 16.850804545454547,
+   "full_parse_us_per_line": 19.339260939188925,
+   "trim_parse_us_per_line": 3.520711338764618,
+   "nonparse_us_per_line": 71.56982996990197,
+   "new_us_per_line": 75.09054130866659,
+   "new_pace_lines_s": 13317.25650890447,
+   "new_build_min": 13.918696382851936,
+   "speedup": 1.210659682627679
+  }
+ ]
+}
