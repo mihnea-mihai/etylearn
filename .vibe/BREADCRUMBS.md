@@ -96,3 +96,41 @@ python check_mmd.py output_*.mmd                    # structural validation
   clipping of "motherfucker" creates a real cycle with motherfucker→mother).
 - Possible v2: parse `etymology_links` as fallback for prose-only etymologies;
   POS-specific ancestry; smarter multi-form arg splitting.
+
+## Lite dump for committed/cloud testing (added 2026-12-28)
+- `make_lite.py` (project root): builds `input/data.lite.jsonl`, a committable
+  subset of the dump. TRIGGERS list at top of file = (word, lang) pairs,
+  currently `[('mother', 'en')]`; add pairs there to widen coverage.
+- How it works: per trigger, compute full ascendant closure from
+  input/etym.db (same BFS as ancestry; depth 100 / max-nodes 100000), then
+  stream input/data.jsonl once and keep lines whose (lang_code, normalized
+  word) is in the closure, stripped to KEEP_FIELDS = word, lang, lang_code,
+  pos, etymology_templates (exactly what `etylearn.py build` consumes).
+- Scan speed ~133s for 11.1M lines (~83k lines/s) thanks to a boolean
+  lang_code regex prefilter. WARNING: never extract fields with str.find -
+  nested objects (translations, derived, ...) carry their own
+  lang_code/word keys; the prefilter is boolean-only for that reason
+  (false positives OK, false negatives impossible: lang codes are ASCII and
+  always present top-level).
+- Self-check: every closure node present in the db entries table must be
+  found during the scan, else exit 1 (catches db/dump skew + dropped lines).
+- Result for mother/en: closure 46 nodes / 8 langs (en, ang, enm, gem-pro,
+  gmq-pro, gmw-pro, ine-pro, non); 33 nodes with dump lines, 13 leaf refs
+  (suffixes, runic forms - no entry lines, normal). 63 lines kept -> 66.1 KB.
+- Verified 2026-12-28: `build --dump input/data.lite.jsonl --db
+  input/etym.lite.db` -> 8 langs / 35 entries / 67 edges (= closure raw edge
+  count); `ancestry mother --lang en` and `ancestry moder --lang enm` outputs
+  BYTE-IDENTICAL between full db and lite db; check_mmd.py OK; webapp.py API
+  tested against the lite db (200 + correct mmd for mother/moder, 400 for
+  unknown word).
+- Cloud usage after clone: `python etylearn.py build --dump
+  input/data.lite.jsonl` (default --db input/etym.db) then webapp.py and
+  ancestry/info work unchanged - but only for words inside the trigger
+  closures. Locally, input/etym.lite.db also exists (gitignored).
+- .gitignore restructured to `input/*` + `!input/.gitkeep` +
+  `!input/data.lite.jsonl` (the old `input/` dir exclusion made negations
+  unreliable); data.jsonl / etym.db / etym.lite.db stay ignored.
+- To widen coverage: add TRIGGERS pairs, re-run make_lite.py (~2-3 min),
+  re-verify with the full-vs-lite ancestry diff.
+- Encoding (per AGENTS.md note): make_lite.py reconfigures stdout/stderr to
+  UTF-8 itself; lite dump written as UTF-8 with ensure_ascii=False.

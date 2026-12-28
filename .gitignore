@@ -1,6 +1,6 @@
-input/data.jsonl
-input/data.lite.jsonl
-input/data.reduced.jsonl
-logs/*.log
-input/
+# full dump + derived dbs are too big to commit; only the lite dump is kept
+input/*
 !input/.gitkeep
+!input/data.lite.jsonl
+logs/*.log
+__pycache__/
