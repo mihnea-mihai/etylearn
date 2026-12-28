@@ -480,3 +480,22 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Hand-offs sent: 'go' to bf1bf0f0 (lite-regen, its ~3-min make_lite scan window clear), round-2-done to 8dbe0cb1 (ety/etymon, released its scan hold). Both delivered start_turn ~20:32.
 - Disk verified after round 2: logs/bench_tmp EMPTY (0 bytes), D: 14.41GB free, only webapp PID 16884 running. Webapp restart at 20:14:45 was NOT the lite-regen session - presumably the user (banner pickup).
 - Still open: trimmed-dump variant choice (A 3.03GB / A+glosses 3.59GB / B 1.31GB / B+glosses 1.87GB) - user has the field examples (logs/field_examples.md), no decision yet; nothing multi-GB created (disk concern).
+
+## Coordination log (2026-12-28 ~20:32, main-checkout session)
+- Bench session ("Database dump trimming") round 2 DONE ~20:31, exit 0; my
+  full-dump scan hold RELEASED. Bench winner config: batch 500K +
+  journal_mode=MEMORY + synchronous=OFF + cache_size=-200000, per-flush
+  commits -> 309.0s vs 907.5s real build (-66%); write phase 364.6s -> 70.1s
+  (-81%). All variants row-identical (11,071,756 entries / 4,476,196 edges,
+  main-checkout parser rev). NOT applied to etylearn.py build - needs user
+  say-so. Results: logs/full_bench_results.json (their commit 9aafe19).
+- My suppression-report queue is EMPTY; no full-dump scans planned unless
+  the user asks. Yield-variant work committed as 7ed381c.
+- Lite-regen session (bf1bf0f0 "Multilingual examples regeneration", working
+  in D:/etylearn) has the go for its ~3-min dump scan - stay clear of
+  input/data.jsonl while it runs. It added 31 EN/DE/RO triggers to
+  make_lite.py (commit 3c233bd); its scratch logs/precheck_triggers.py is
+  untracked - not mine, do not commit.
+- Webapp restarted 20:14 (PID 16884) - rebuild-warning banner (534a492)
+  now live. PIE session archived after pushing its PR; its worktree dir
+  was removed (my scanner now runs main-parser-only).
