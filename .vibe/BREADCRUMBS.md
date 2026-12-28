@@ -350,3 +350,40 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   rather than a ':rel' marker are skipped entirely by `extract_entry` (rel_arg
   must start with ':'); all 3 -éh₂ entries have ety args 2='*-h₂<id:collective
   nouns>' → no edge -éh₂ → -h₂ in the DB although every entry says "From *-h₂".
+
+## Conflation feasibility + full DB rebuild (2026-12-28, this session, cont.)
+
+- Full DB REGENERATED with current code (source_id schema) at
+  D:/etylearn/input/etym.db: 11,121,531 lines in 1003.6s → 5,162 langs,
+  11,071,756 entries rows, 4,430,112 edges (old DB had 4,141,565; the new PK
+  keeps per-line edges separate via child_source). Run from cwd D:/etylearn so
+  DB + log land in the main checkout — LOG_PATH/DEFAULT_* are RELATIVE paths,
+  so cwd decides where logs and DB go (this caused a "VS Code log not
+  updating" confusion: two etylearn.log files exist, one per checkout).
+- The etym.db-journal file flickering during build = SQLite rollback journal,
+  one create/delete per batch commit (BATCH=20000 → ~every 1-2s). Normal.
+- TODO.md created. Item 1: ety/etymon arg-2-component gap, measured by
+  full-dump scan (scan_ety_arg2.py → logs/ety_arg2_scan.txt): 8,314 templates /
+  5,447 lines / 4,656 words affected; -éh₂ is the top word (10 templates);
+  top langs la/pl/en/pt/grc. The 423K arg2-MISSING ety templates were sampled
+  and are header-only section markers (no args 3+) → correctly skipped.
+  Item 2 (parked): 26.5% of sampled edges have dangling parent refs and are
+  silently dropped at query time.
+- Conflation feasibility investigated → etymology-entry-conflation.md;
+  scripts measure_conflation.py / count_edgeless_groups.py / variant_nodes.py,
+  raw numbers in logs/conflation_stats.txt. sigA = frozenset of
+  (parent_lang,parent_word,rel) per dump line. Key numbers: 579,144 multi-line
+  (lang,word) groups; literal rule collapses 491,226 to one node, but 379,442
+  (77.2%) are ALL-EDGELESS (empty-sig artifact; 225,476 of them span >1 pos) —
+  genuine identical-non-empty-sig groups = 111,784. Recommended rule (edgeless
+  lines stay separate): 10,933,541 nodes = −1.2% vs webapp rows but +5.2% vs
+  today's (lang,word,etym_id) query nodes, because today's nodes UNION edges
+  across lines sharing an etym_id (correctness-vs-compactness trade-off).
+  parent_id in the sig changes only 1,243 groups; 147,584 non-empty sigs are
+  shared across different words → conflation must be scoped per (lang,word).
+  Sampled edges: 63.7% resolve to a unique parent sig, 9.8% fan out, 26.5%
+  dangling. -éh₂: 3 lines (source_ids 8219363–8219365) → 9 rows, currently 0
+  edges; simulated arg-2 fix gives all 3 the identical sig
+  {(ine-pro,-h₂,rel)} → single node once TODO #1 lands.
+- Perf note: run heavy dump scans SOLO — scan_ety_arg2.py took ~15 min instead
+  of ~3 when run concurrently with measure_conflation.py (both reading D:).
