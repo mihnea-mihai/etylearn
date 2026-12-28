@@ -58,7 +58,7 @@ pre { background: #f6f6f6; padding: .5rem; overflow: auto; }
   <pre id="mmd"></pre>
 </details>
 <script>
-mermaid.initialize({ startOnLoad: false });
+mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });
 let counter = 0;
 document.getElementById('f').addEventListener('submit', async (e) => {
   e.preventDefault();

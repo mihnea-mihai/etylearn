@@ -34,6 +34,18 @@ flowchart BT
     n5 -->|affix| n9
     n5 -->|affix| n10
     n10 -->|affix| n11
+    click n0 "https://en.wiktionary.org/wiki/brother"
+    click n1 "https://en.wiktionary.org/wiki/bro%C3%BEor"
+    click n2 "https://en.wiktionary.org/wiki/brother"
+    click n3 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/br%C5%8D%C3%BE%C4%93r"
+    click n4 "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/br%C5%8D%C3%BEer"
+    click n5 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0r%C3%A9h%E2%82%82t%C4%93r"
+    click n6 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82"
+    click n7 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82"
+    click n8 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82"
+    click n9 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0er-"
+    click n10 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82eh%E2%82%81ter-"
+    click n11 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82eh%E2%82%81-"
     classDef recon stroke-dasharray:4 3;
     class n3,n4,n5,n6,n7,n8,n9,n10,n11 recon;
 ```

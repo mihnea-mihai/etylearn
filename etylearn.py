@@ -19,6 +19,7 @@ import sys
 import time
 import unicodedata
 from collections import Counter, deque
+from urllib.parse import quote
 
 LOG_PATH = os.path.join('logs', 'etylearn.log')
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
@@ -496,6 +497,20 @@ def is_recon(lang):
     return lang.endswith('-pro')
 
 
+def wiktionary_url(lang, word, langs):
+    """Return the English Wiktionary URL for a (lang, word) node.
+
+    Reconstructed terms (lang code ends '-pro') live under the
+    Reconstruction: namespace; all other words are direct entry pages.
+    """
+    encoded = quote(word, safe='')
+    if is_recon(lang):
+        lname = (langs.get(lang) or lang).replace(' ', '_')
+        return (f'https://en.wiktionary.org/wiki/'
+                f'Reconstruction:{lname}/{encoded}')
+    return f'https://en.wiktionary.org/wiki/{encoded}'
+
+
 def emit_mermaid(root, order, edges, langs):
     idx = {node: f'n{i}' for i, node in enumerate(order)}
     word_counts = Counter((node[0], node[1]) for node in order)
@@ -517,6 +532,10 @@ def emit_mermaid(root, order, edges, langs):
             continue
         lbl = rel.replace('|', '/').replace('"', "'")
         lines.append(f'    {idx[u]} -->|{lbl}| {idx[v]}')
+    for node in order:
+        lang, word, _etym_id = node
+        url = wiktionary_url(lang, word, langs)
+        lines.append(f'    click {idx[node]} "{url}"')
     if recon_ids:
         lines.append('    classDef recon stroke-dasharray:4 3;')
         lines.append('    class ' + ','.join(recon_ids) + ' recon;')

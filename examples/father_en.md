@@ -24,6 +24,13 @@ flowchart BT
     n4 -->|inherited| n6
     n5 -->|inherited| n4
     n6 -->|affix| n2
+    click n0 "https://en.wiktionary.org/wiki/father"
+    click n1 "https://en.wiktionary.org/wiki/fader"
+    click n2 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/peh%E2%82%82-"
+    click n3 "https://en.wiktionary.org/wiki/f%C3%A6der"
+    click n4 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/fad%C4%93r"
+    click n5 "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/fader"
+    click n6 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/ph%E2%82%82t%E1%B8%97r"
     classDef recon stroke-dasharray:4 3;
     class n2,n4,n5,n6 recon;
 ```

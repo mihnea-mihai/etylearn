@@ -73,6 +73,11 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertNotIn('mōdor', mmd)
         self.assertNotIn('missing', mmd)
         self.assertNotIn('absent', mmd)
+        self.assertIn('click n0 "https://en.wiktionary.org/wiki/moder"', mmd)
+        self.assertIn('click n1 "https://en.wiktionary.org/wiki/modor"', mmd)
+        self.assertIn(
+            'click n2 "https://en.wiktionary.org/wiki/'
+            'Reconstruction:Proto-West_Germanic/m%C5%8Dder"', mmd)
 
     def test_bfs_rejects_root_without_an_entry(self):
         self.assertEqual(
@@ -93,6 +98,56 @@ class AncestryQueryTests(unittest.TestCase):
             ('ang', 'modor', ''),
             ('gmw-pro', 'mōder', ''),
         })
+
+
+class WiktionaryUrlTests(unittest.TestCase):
+    def setUp(self):
+        self.langs = {
+            'en': 'English',
+            'enm': 'Middle English',
+            'ang': 'Old English',
+            'gmw-pro': 'Proto-West Germanic',
+            'ine-pro': 'Proto-Indo-European',
+            'gem-pro': 'Proto-Germanic',
+        }
+
+    def test_regular_word(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('en', 'mother', self.langs),
+            'https://en.wiktionary.org/wiki/mother')
+
+    def test_regular_word_with_diacritics(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('ang', 'mōdor', self.langs),
+            'https://en.wiktionary.org/wiki/m%C5%8Ddor')
+
+    def test_reconstructed_word(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('gem-pro', 'muþraz', self.langs),
+            'https://en.wiktionary.org/wiki/'
+            'Reconstruction:Proto-Germanic/mu%C3%BEraz')
+
+    def test_reconstructed_word_multi_word_lang_name(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('gmw-pro', 'mōder', self.langs),
+            'https://en.wiktionary.org/wiki/'
+            'Reconstruction:Proto-West_Germanic/m%C5%8Dder')
+
+    def test_reconstructed_word_unknown_lang(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('xyz-pro', 'foo', self.langs),
+            'https://en.wiktionary.org/wiki/Reconstruction:xyz-pro/foo')
+
+    def test_word_with_special_chars(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('ine-pro', 'ph₂tḗr', self.langs),
+            'https://en.wiktionary.org/wiki/'
+            'Reconstruction:Proto-Indo-European/ph%E2%82%82t%E1%B8%97r')
+
+    def test_word_with_hyphen(self):
+        self.assertEqual(
+            etylearn.wiktionary_url('enm', '-en', self.langs),
+            'https://en.wiktionary.org/wiki/-en')
 
 
 class EtyExtractionTests(unittest.TestCase):
