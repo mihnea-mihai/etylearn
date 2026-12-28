@@ -755,3 +755,9 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   session's uncommitted work); left untouched. Not pulling/restarting
   anything while the lite-regen session works in this checkout.
 - All holds released; my queue empty.
+
+## Post-merge resolution + check_mmd fix (2026-12-28 ~21:00, session bf1bf0f0)
+- Bench session 4bfbb82e merged origin/main (PR #6: parser 58efd81/019c709, -éh₂ fix, lite auto-sync) into main as cade5b0 per user instruction, keeping both sides (their parser + bfdc1fa build pragmas + our 35 TRIGGERS), regenerated lite artifacts with merged code (287 lines, 35 examples, closure 225 nodes), pushed. Merged suite 77/77 OK.
+- SKEW RESOLVED: logs/verify_lite.py now reports 35/35 PASS (full db == lite db == examples fences, byte-identical) under merged code — exactly as the pre-merge control experiment predicted (019c709-parser build of the lite dump reproduced the full db 35/35). The 8 previously-skewed triggers (brother/son/sun/moon en, Bruder/Sonne/Mond de, frate ro) now match.
+- check_mmd.py fixed per user choice: (1) orphan rule exempts root nodes (no incoming edges) — covers single-node graphs (ro aer/pământ, no parsed ancestry) and isolated root etymology variants (ro cer id:(none)); (2) evaluates all files instead of all() short-circuit (previously only 12/35 files were checked). Verified: 35/35 regenerated examples OK, exit 0; temp-file edge cases confirm unknown-node refs / bad headers / unrecognized lines still flagged and no short-circuit.
+- HONESTY NOTE: with the root exemption the orphan check can no longer fire on any input (isolated nodes always lack incoming edges) — documented in the code comment; user informed and offered outright removal as a follow-up. Other structural checks unaffected. 77/77 unit tests OK post-merge.
