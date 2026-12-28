@@ -5,10 +5,12 @@ flowchart BT
     n3["*brōþēr<br/>Proto-Germanic"]
     n4["*brōþer<br/>Proto-West Germanic"]
     n5["*bʰréh₂tēr<br/>Proto-Indo-European"]
-    n6["*-éh₂<br/>Proto-Indo-European"]
-    n7["*bʰer-<br/>Proto-Indo-European"]
-    n8["*h₂eh₁ter-<br/>Proto-Indo-European"]
-    n9["*h₂eh₁-<br/>Proto-Indo-European"]
+    n6["*-éh₂<br/>Proto-Indo-European<br/>id: collective nouns"]
+    n7["*-éh₂<br/>Proto-Indo-European<br/>id: o-grade"]
+    n8["*-éh₂<br/>Proto-Indo-European<br/>id: zero-grade"]
+    n9["*bʰer-<br/>Proto-Indo-European"]
+    n10["*h₂eh₁ter-<br/>Proto-Indo-European"]
+    n11["*h₂eh₁-<br/>Proto-Indo-European"]
     n0 -->|inherited| n2
     n1 -->|inherited| n4
     n2 -->|inherited| n1
@@ -17,6 +19,8 @@ flowchart BT
     n5 -->|affix| n6
     n5 -->|affix| n7
     n5 -->|affix| n8
-    n8 -->|affix| n9
+    n5 -->|affix| n9
+    n5 -->|affix| n10
+    n10 -->|affix| n11
     classDef recon stroke-dasharray:4 3;
-    class n3,n4,n5,n6,n7,n8,n9 recon;
+    class n3,n4,n5,n6,n7,n8,n9,n10,n11 recon;

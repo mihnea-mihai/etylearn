@@ -18,7 +18,7 @@ import sqlite3
 import sys
 import time
 import unicodedata
-from collections import deque
+from collections import Counter, deque
 
 LOG_PATH = os.path.join('logs', 'etylearn.log')
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
@@ -67,6 +67,7 @@ ETY_REL_MAP = {
 }
 
 ANNOT_RE = re.compile(r'<[^>]*>')
+ID_RE = re.compile(r'<id:([^>]*)>')
 STRIP_DIACRITICS_LANGS = frozenset({'ang'})
 
 
@@ -114,78 +115,128 @@ def query_word_variants(lang, word):
     return (word,) if normalized == word else (word, normalized)
 
 
-def numeric_args(args, start):
-    """Return values of numeric args >= start, in numeric order."""
+def clean_id(value):
+    return '' if value is None else str(value).strip()
+
+
+def referenced_id(word, args, key=None):
+    match = ID_RE.search(str(word or ''))
+    if match:
+        return clean_id(match.group(1))
+    return clean_id(args.get(key)) if key else ''
+
+
+def numeric_arg_items(args, start):
+    """Return (key, value) pairs for numeric args >= start, in numeric order."""
     out = []
     for k in sorted((k for k in args if k.isdigit()), key=int):
         if int(k) >= start:
-            out.append(args[k])
+            out.append((k, args[k]))
     return out
 
 
-def extract_edges(obj):
-    """Extract parent edges from one dump entry.
-    Returns list of (child_lang, child_word, parent_lang, parent_word, rel, gloss)."""
+def extract_entry_ids(obj):
+    """Return the distinct etymology IDs declared by one dump entry."""
+    ids = []
+    for t in obj.get('etymology_templates') or []:
+        if not isinstance(t, dict):
+            continue
+        name = (t.get('name') or '').lower().rstrip('+').strip()
+        args = t.get('args') or {}
+        if name not in ETY_TEMPLATES or not isinstance(args, dict):
+            continue
+        etym_id = clean_id(args.get('id'))
+        if etym_id and etym_id not in ids:
+            ids.append(etym_id)
+    return ids
+
+
+def extract_entry(obj):
+    """Return (entry IDs, ID-aware edges) for one dump entry."""
     entry_lang = (obj.get('lang_code') or '').strip()
     entry_word = clean_term(obj.get('word') or '')
     if not entry_lang or not entry_word:
-        return []
+        return [], []
     entry_word, _ = norm_node_word(entry_word)
+    templates = obj.get('etymology_templates') or []
+    entry_ids = extract_entry_ids(obj)
+    default_id = entry_ids[0] if len(entry_ids) == 1 else ''
     edges = []
-    for t in obj.get('etymology_templates') or []:
+    for t in templates:
         if not isinstance(t, dict):
             continue
         name = (t.get('name') or '').lower().rstrip('+').strip()
         args = t.get('args') or {}
         if not isinstance(args, dict):
             continue
+        child_id = default_id
         if name in SHAPE_A_SINGLE:
             plang = args.get('2')
-            words = [args.get('3')]
+            raw_word = args.get('3')
+            words = [(raw_word, referenced_id(raw_word, args, 'id'))]
             rel = SHAPE_A_SINGLE[name]
         elif name in SHAPE_A_MULTI:
             plang = args.get('2')
-            words = numeric_args(args, 3)
+            words = [(value, referenced_id(value, args, f'id{int(key) - 2}'))
+                     for key, value in numeric_arg_items(args, 3)]
             rel = SHAPE_A_MULTI[name]
         elif name in SHAPE_B:
             plang = args.get('1')
-            words = numeric_args(args, 2)
+            words = [(value, referenced_id(value, args, f'id{int(key) - 1}'))
+                     for key, value in numeric_arg_items(args, 2)]
             rel = SHAPE_B[name]
         elif name in ETY_TEMPLATES:
-            # first tree link only: arg 2 = ':rel', arg 3 = 'lang:word' or
-            # bare word (same lang as the entry)
+            child_id = clean_id(args.get('id')) or default_id
             rel_arg = clean_term(args.get('2'))
             if not rel_arg or not rel_arg.startswith(':'):
-                continue  # nl/id-only or bare-arg2 etymon form: not parsed
+                continue
             rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
             if not rel:
-                continue  # unknown relation token
-            ref = clean_term(args.get('3'))
+                continue
+            raw_ref = args.get('3')
+            ref = clean_term(raw_ref)
             if not ref:
                 continue
+            parent_id = referenced_id(raw_ref, args)
             if ':' in ref:
-                plang, _, w0 = ref.partition(':')
-                words = [w0]
+                plang, _, word = ref.partition(':')
             else:
-                plang = entry_lang  # bare word: same language as the entry
-                words = [ref]
+                plang = entry_lang
+                word = ref
+            words = [(word, parent_id)]
         else:
             continue
         plang = clean_term(plang)
         if not plang:
             continue
         gloss = args.get('t') or args.get('t1') or None
-        for w in words:
-            cw = clean_term(w)
+        for raw_word, parent_id in words:
+            cw = clean_term(raw_word)
             if not cw:
                 continue
             pw, _star = norm_node_word(cw)
             if not pw:
                 continue
             if plang == entry_lang and pw == entry_word:
-                continue  # self-loop
-            edges.append((entry_lang, entry_word, plang, pw, rel, gloss))
-    return edges
+                continue
+            edges.append((entry_lang, entry_word, child_id,
+                          plang, pw, parent_id, rel, gloss))
+    return entry_ids, edges
+
+
+def entry_storage_ids(entry_ids, edges):
+    ids = list(entry_ids)
+    if (not ids or any(edge[2] == '' for edge in edges)) and '' not in ids:
+        ids.append('')
+    return ids
+
+
+def extract_edges(obj):
+    """Extract parent edges as (child lang, word, parent lang, word, rel, gloss)."""
+    _entry_ids, edges = extract_entry(obj)
+    return [(child_lang, child_word, parent_lang, parent_word, rel, gloss)
+            for child_lang, child_word, _child_id, parent_lang, parent_word,
+            _parent_id, rel, gloss in edges]
 
 
 # --- build --------------------------------------------------------------------
@@ -202,13 +253,16 @@ def cmd_build(args):
         CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT);
         CREATE TABLE entries(lang TEXT NOT NULL, word TEXT NOT NULL,
                              pos TEXT NOT NULL DEFAULT '',
-                             PRIMARY KEY(lang, word, pos)) WITHOUT ROWID;
+                             etym_id TEXT NOT NULL DEFAULT '',
+                             PRIMARY KEY(lang, word, pos, etym_id)) WITHOUT ROWID;
         CREATE TABLE edges(child_lang TEXT NOT NULL, child_word TEXT NOT NULL,
+                           child_id TEXT NOT NULL DEFAULT '',
                            parent_lang TEXT NOT NULL, parent_word TEXT NOT NULL,
+                           parent_id TEXT NOT NULL DEFAULT '',
                            rel TEXT NOT NULL, gloss TEXT,
-                           PRIMARY KEY(child_lang, child_word, parent_lang,
-                                       parent_word, rel)) WITHOUT ROWID;
-        CREATE INDEX idx_edges_parent ON edges(parent_lang, parent_word);
+                           PRIMARY KEY(child_lang, child_word, child_id,
+                                       parent_lang, parent_word, parent_id, rel)) WITHOUT ROWID;
+        CREATE INDEX idx_edges_parent ON edges(parent_lang, parent_word, parent_id);
         CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
     ''')
     conn.commit()
@@ -225,11 +279,11 @@ def cmd_build(args):
                             list(langs_batch.items()))
             langs_batch.clear()
         if entries_batch:
-            cur.executemany('INSERT OR IGNORE INTO entries(lang, word, pos) VALUES (?, ?, ?)',
+            cur.executemany('INSERT OR IGNORE INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
                             entries_batch)
             entries_batch.clear()
         if edges_batch:
-            cur.executemany('INSERT OR IGNORE INTO edges(child_lang, child_word, parent_lang, parent_word, rel, gloss) VALUES (?, ?, ?, ?, ?, ?)',
+            cur.executemany('INSERT OR IGNORE INTO edges(child_lang, child_word, child_id, parent_lang, parent_word, parent_id, rel, gloss) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
                             edges_batch)
             edges_batch.clear()
         conn.commit()
@@ -263,12 +317,13 @@ def cmd_build(args):
             if lc not in langs_batch:
                 langs_batch[lc] = lang_name
             pos = obj.get('pos') or ''
-            entries_batch.append((lc, w_clean, pos))
+            entry_ids, extracted = (extract_entry(obj)
+                                    if obj.get('etymology_templates') else ([], []))
+            for etym_id in entry_storage_ids(entry_ids, extracted):
+                entries_batch.append((lc, w_clean, pos, etym_id))
             n_entries += 1
-            if '"etymology_templates": [{' in line:
-                for e in extract_edges(obj):
-                    edges_batch.append(e)
-                    n_edges += 1
+            edges_batch.extend(extracted)
+            n_edges += len(extracted)
             if len(entries_batch) >= BATCH:
                 flush()
     flush()
@@ -325,51 +380,71 @@ def resolve_entry_word(conn, lang, word):
     return None
 
 
-def get_parents(conn, lang, word):
+def resolve_entry_nodes(conn, lang, word, etym_id=None):
+    """Resolve canonical (lang, word, etymology ID) nodes for a reference."""
     for query_word in query_word_variants(lang, word):
-        rows = list(conn.execute(
-            'SELECT parent_lang, parent_word, rel FROM edges '
-            'WHERE child_lang = ? AND child_word = ?', (lang, query_word)))
+        sql = ('SELECT DISTINCT word, etym_id FROM entries '
+               'WHERE lang = ? AND word = ?')
+        params = [lang, query_word]
+        if etym_id is not None:
+            sql += ' AND etym_id = ?'
+            params.append(etym_id)
+        sql += ' ORDER BY etym_id'
+        rows = list(conn.execute(sql, params))
         if rows:
-            return [(r['parent_lang'], r['parent_word'], r['rel']) for r in rows]
+            return [(lang, row['word'], row['etym_id']) for row in rows]
+    return []
+
+
+def get_parents(conn, lang, word, etym_id=None):
+    for query_word in query_word_variants(lang, word):
+        sql = ('SELECT parent_lang, parent_word, parent_id, rel FROM edges '
+               'WHERE child_lang = ? AND child_word = ?')
+        params = [lang, query_word]
+        if etym_id is not None:
+            sql += ' AND child_id = ?'
+            params.append(etym_id)
+        rows = list(conn.execute(sql, params))
+        if rows:
+            return [(r['parent_lang'], r['parent_word'], r['parent_id'], r['rel'])
+                    for r in rows]
     return []
 
 
 def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
-    """Collect only valid entries; omit unresolved refs and their edges.
-
-    Returns (nodes_in_order, edges[(u,v,rel)]) with canonical entries.word labels.
-    """
-    root_word = resolve_entry_word(conn, root[0], root[1])
-    if root_word is None:
+    """Collect valid (lang, word, etymology ID) nodes and their edges."""
+    roots = resolve_entry_nodes(conn, root[0], root[1],
+                                root[2] if len(root) > 2 else None)
+    if not roots:
         return [], []
-    root = (root[0], root_word)
-    visited = {root}
-    order = [root]
-    queue = deque([(root, 0)])
+    visited = set(roots)
+    order = list(roots)
+    queue = deque((node, 0) for node in roots)
     edges = []
+    seen_edges = set()
     while queue:
         node, depth = queue.popleft()
         if depth >= max_depth:
             continue
-        for pl, pw, rel in get_parents(conn, node[0], node[1]):
+        for pl, pw, parent_id, rel in get_parents(conn, node[0], node[1], node[2]):
             if rel in exclude_rels:
                 continue
-            parent_word = resolve_entry_word(conn, pl, pw)
-            if parent_word is None:
-                continue
-            parent = (pl, parent_word)
-            if parent == node:
-                continue
-            edges.append((node, parent, rel))
-            if parent not in visited:
-                visited.add(parent)
-                order.append(parent)
-                queue.append((parent, depth + 1))
-                if len(visited) > max_nodes:
-                    logging.getLogger('ancestry').warning(
-                        'node limit %d reached; graph truncated', max_nodes)
-                    return order, edges
+            parents = resolve_entry_nodes(conn, pl, pw, parent_id or None)
+            for parent in parents:
+                if parent == node:
+                    continue
+                edge = (node, parent, rel)
+                if edge not in seen_edges:
+                    edges.append(edge)
+                    seen_edges.add(edge)
+                if parent not in visited:
+                    visited.add(parent)
+                    order.append(parent)
+                    queue.append((parent, depth + 1))
+                    if len(visited) > max_nodes:
+                        logging.getLogger('ancestry').warning(
+                            'node limit %d reached; graph truncated', max_nodes)
+                        return order, edges
     return order, edges
 
 
@@ -423,13 +498,17 @@ def is_recon(lang):
 
 def emit_mermaid(root, order, edges, langs):
     idx = {node: f'n{i}' for i, node in enumerate(order)}
+    word_counts = Counter((node[0], node[1]) for node in order)
     lines = ['flowchart BT']
     recon_ids = []
     for node in order:
-        lang, word = node
+        lang, word, etym_id = node
         disp = ('*' if is_recon(lang) else '') + word
         lname = langs.get(lang) or lang
-        label = f'{disp}<br/>{lname}'.replace('"', "'").replace('\n', ' ')
+        label = f'{disp}<br/>{lname}'
+        if word_counts[(lang, word)] > 1:
+            label += f'<br/>id: {etym_id or "(none)"}'
+        label = label.replace('"', "'").replace('\n', ' ')
         lines.append(f'    {idx[node]}["{label}"]')
         if is_recon(lang):
             recon_ids.append(idx[node])
@@ -495,8 +574,10 @@ def cmd_info(args):
     print('pos:', ', '.join(poss) if poss else '(not in entries table)')
     parents = get_parents(conn, lang, word)
     print(f'direct parents ({len(parents)}):')
-    for pl, pw, rel in parents:
+    for pl, pw, parent_id, rel in parents:
         disp = ('*' if is_recon(pl) else '') + pw
+        if parent_id:
+            disp += f' [id: {parent_id}]'
         print(f'  - {rel}: {disp} ({langs.get(pl, pl)} / {pl})')
     children = list(conn.execute(
         'SELECT child_lang, child_word, rel FROM edges '

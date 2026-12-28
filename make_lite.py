@@ -93,7 +93,8 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
 
     Returns (lines_scanned, lines_kept, nodes_seen).
     """
-    closure_langs = sorted({lang for lang, _ in nodes})
+    closure_words = {(lang, word) for lang, word, _etym_id in nodes}
+    closure_langs = sorted({lang for lang, _word in closure_words})
     # Boolean prefilter: a line can only belong to the closure if one of the
     # closure lang codes appears as a "lang_code" value in it.  Nested objects
     # (translations, derived, ...) may carry lang_code values too, which only
@@ -131,11 +132,13 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
             if not cw:
                 continue
             cw, _ = etylearn.norm_node_word(cw)
-            if (lc, cw) not in nodes:
+            if (lc, cw) not in closure_words:
                 continue
             strip = {k: obj[k] for k in KEEP_FIELDS if k in obj}
             fout.write(json.dumps(strip, ensure_ascii=False) + '\n')
-            seen.add((lc, cw))
+            entry_ids, extracted = etylearn.extract_entry(obj)
+            for etym_id in etylearn.entry_storage_ids(entry_ids, extracted):
+                seen.add((lc, cw, etym_id))
             n_kept += 1
     return n_lines, n_kept, seen
 
@@ -229,7 +232,7 @@ def main():
     finally:
         conn.close()
     log.info('closure: %d valid entry nodes; langs: %s', len(nodes),
-             sorted({lang for lang, _ in nodes}))
+             sorted({lang for lang, _word, _etym_id in nodes}))
 
     n_lines, n_kept, seen = scan_dump(args.dump, args.out, nodes, args.limit, log)
 
