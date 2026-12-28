@@ -398,6 +398,15 @@ def _build_database(args):
         os.remove(args.db)
     conn = sqlite3.connect(args.db)
     cur = conn.cursor()
+    # Build-time bulk-load pragmas (per-connection; query paths unaffected).
+    # Measured on the full dump (logs/full_bench_results.json, 2026-12-28):
+    # batch 500K + these pragmas cut a full build 907.5s -> 309.0s (-66%).
+    # Tradeoff: a crash mid-build can corrupt the DB, but build deletes and
+    # recreates it from the dump anyway.
+    for pragma in ('journal_mode=MEMORY', 'synchronous=OFF',
+                   'cache_size=-200000'):
+        cur.execute('PRAGMA ' + pragma)
+        cur.fetchall()
     cur.executescript('''
         CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT);
         CREATE TABLE entries(lang TEXT NOT NULL, word TEXT NOT NULL,
@@ -422,7 +431,7 @@ def _build_database(args):
     langs_batch = {}
     entries_batch = []
     edges_batch = []
-    BATCH = 20000
+    BATCH = 500000  # bulk-load batch; measured optimum with the build pragmas above
 
     def flush():
         if langs_batch:

@@ -499,3 +499,10 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Webapp restarted 20:14 (PID 16884) - rebuild-warning banner (534a492)
   now live. PIE session archived after pushing its PR; its worktree dir
   was removed (my scanner now runs main-parser-only).
+
+## Winner config APPLIED to etylearn.py (2026-12-28 20:35, main checkout)
+- User chose "apply as build defaults". Edits in _build_database: BATCH 20000 -> 500000; after connect, PRAGMA journal_mode=MEMORY, synchronous=OFF, cache_size=-200000 (per-connection, build only) with explanatory comment incl. crash-safety tradeoff.
+- Verification: A/B build on first 500 lines of data.jsonl (logs/smoke_*.db, deleted after): old code vs new code produce ROW-IDENTICAL langs(272)/entries(502)/edges(397)/meta. Full-scale bench already proved all 6 config variants row-identical (11,071,756/4,476,196).
+- Unit tests (test_etylearn.py) DEFERRED: they read input/data.lite.jsonl which bf1bf0f0's make_lite.py (PID 20372) is still rewriting; that session plans check_mmd.py + unit tests after its rebuild. Re-run tests once their scan finishes.
+- Note to 8dbe0cb1 (relayed in final reply): user chose defaults, wired in by this session - do not add a conflicting --fast flag.
+- Expected effect: full rebuild ~15 min -> ~5 min. Trimmed-dump variant choice still open (no multi-GB artifact created).
