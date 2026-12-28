@@ -39,6 +39,9 @@ SHAPE_A_MULTI = {'root': 'root'}
 # Shape B: {1: lang of components, 2..n: component words}
 SHAPE_B = {
     'af': 'affix', 'aff': 'affix', 'afeq': 'affix',
+    'suffix': 'affix', 'suf': 'affix',
+    'prefix': 'affix', 'pref': 'affix',
+    'confix': 'affix',
     'surf': 'surface analysis',
     'com': 'compound', 'compound': 'compound',
     'blend': 'blend', 'clipping': 'clipping',
@@ -194,17 +197,38 @@ def extract_entry(obj):
             rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
             if not rel:
                 continue
-            raw_ref = args.get('3')
-            ref = clean_term(raw_ref)
-            if not ref:
-                continue
-            parent_id = referenced_id(raw_ref, args)
-            if ':' in ref:
-                plang, _, word = ref.partition(':')
-            else:
-                plang = entry_lang
-                word = ref
-            words = [(word, parent_id)]
+            gloss = args.get('t') or args.get('t1') or None
+            # Extract all consecutive non-colon components from args 3+.
+            # A colon-prefixed arg starts a new (deeper) tree group — stop there.
+            # Multi-component relations (:af, :com, ...) list all components
+            # as consecutive args; single-parent relations (:inh, :bor, ...)
+            # have only args 3 before the next ':rel' marker.
+            for _key, raw_ref in numeric_arg_items(args, 3):
+                ref = clean_term(raw_ref)
+                if not ref:
+                    continue
+                if ref.startswith(':'):
+                    break
+                parent_id = referenced_id(raw_ref, args)
+                if ':' in ref:
+                    plang, _, word = ref.partition(':')
+                else:
+                    plang = entry_lang
+                    word = ref
+                plang = clean_term(plang)
+                if not plang:
+                    continue
+                cw = clean_term(word)
+                if not cw:
+                    continue
+                pw, _star = norm_node_word(cw)
+                if not pw:
+                    continue
+                if plang == entry_lang and pw == entry_word:
+                    continue
+                edges.append((entry_lang, entry_word, child_id,
+                              plang, pw, parent_id, rel, gloss))
+            continue
         else:
             continue
         plang = clean_term(plang)

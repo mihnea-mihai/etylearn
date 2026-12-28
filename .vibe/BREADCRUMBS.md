@@ -285,3 +285,31 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   Verified in a temp directory: this reproduced all 4 Markdown files
   identically (after line-ending normalization), and raw `.mmd` checking still
   passes too.
+
+## Affix template fixes (2026-12-28, local session)
+
+- Added `suffix`, `suf`, `prefix`, `pref`, `confix` to SHAPE_B (rel='affix').
+  These were completely ignored before; in a 500K-line sample they account for
+  ~11.5K templates (suffix 6698, suf 2054, prefix 1577, confix 1213).
+- ETY templates (ety/etymon) now extract ALL consecutive non-colon args from
+  args 3+ as components, stopping at the next ':rel' marker (deeper tree group).
+  Previously only args 3 was extracted, dropping second components of :af/:com.
+  The ETY branch now appends edges directly and `continue`s (each component can
+  have its own lang via `lang:word` prefix).
+- Result: *ph₂tḗr (father) now points to both *peh₂- and *-tḗr (was: only peh₂-).
+  Lite DB edges went 119 -> 126. All 36 unit tests pass.
+- KNOWN LIMITATION (user accepted "ship as-is"): *méh₂tēr (mother) still only
+  points to *-tḗr, not *meh₂-. Its `af` template genuinely lists only the suffix;
+  the root *meh₂- appears only as a plain wikilink in etymology_links
+  (["*meh₂-", "Reconstruction:Proto-Indo-European/meh₂-"]), not in any template.
+  `m`/`m+` templates ARE in the dump (3690 in 500K lines) but are general
+  mention templates (cf./see-also), not etymology relations — meh₂tēr has none
+  pointing to meh₂-. Parsing etymology_links was rejected due to false-positive
+  risk (e.g. *ph₂tḗr linked as "compare" reference).
+- FULL DB REBUILT with affix fixes: 11,121,531 lines in 940.5s, 5,162 langs,
+  10,805,972 entries (unchanged), 4,141,565 edges (was 3,104,221; +1,037,344,
+  +33% from suffix/suf/prefix/confix + multi-component ETY extraction).
+  Verified: father/en = 8 nodes 7 edges (ph₂tḗr → peh₂- AND -tḗr, both present);
+  mother/en = 23 nodes 25 edges (new: múHtrom → -trom → -tḗr chain from suffix
+  template parsing; meh₂tēr still only → -tḗr per accepted limitation).
+  check_mmd.py OK on both; 36 unit tests pass.

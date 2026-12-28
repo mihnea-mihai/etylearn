@@ -231,6 +231,126 @@ class EtyExtractionTests(unittest.TestCase):
             ('en', 'nonsense', 'en', 'sense', 'affix', None),
         ])
 
+    def test_ety_af_multi_component_extracts_all(self):
+        # {{etymon|ine-pro|:af|*peh₂-|*-tḗr}} — both components are direct parents
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'ine-pro', 'id': 'father', '2': ':af',
+            '3': '*peh₂-<id:protect><unc:1>',
+            '4': '*-tḗr<id:agent noun>', 'pos': 'word'}}],
+            word='ph₂tḗr', lang='ine-pro')
+        self.assertEqual(edges, [
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', 'peh₂-', 'affix', None),
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', '-tḗr', 'affix', None),
+        ])
+
+    def test_ety_af_stops_at_colon_rel(self):
+        # args 4 starts a new ':afeq' tree group — only args 3 is a direct parent
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'en', '2': ':af<surf>', '3': 'enm:dixionare<id:dictionary>',
+            '4': ':afeq', '5': 'diction', '6': '-ary', 'tree': '1'}}],
+            word='dictionary')
+        self.assertEqual(edges, [
+            ('en', 'dictionary', 'enm', 'dixionare', 'affix', None)])
+
+    def test_ety_com_multi_component(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', 'id': 'compound', '2': ':com',
+            '3': 'mother', '4': 'fucker'}}],
+            word='motherfucker', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'motherfucker', 'en', 'mother', 'compound', None),
+            ('en', 'motherfucker', 'en', 'fucker', 'compound', None),
+        ])
+
+    def test_ety_inh_single_parent_unchanged(self):
+        # Single-parent relations still extract only args 3
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', 'id': 'male parent', '2': ':inh',
+            '3': 'enm:fader<id:father>', 'tree': '1'}}],
+            word='father', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'father', 'enm', 'fader', 'inherited', None)])
+
+
+class ShapeBAffixTests(unittest.TestCase):
+    """Shape B affix templates: suffix, prefix, suf, pref, confix."""
+
+    def extract(self, templates, word='test', lang='en'):
+        obj = {'word': word, 'lang_code': lang, 'etymology_templates': templates}
+        return etylearn.extract_edges(obj)
+
+    def test_suffix_two_components(self):
+        edges = self.extract([{'name': 'suffix', 'args': {
+            '1': 'ine-pro', '2': '*peh₂-',
+            '3': '*-tḗr', 't1': 'to protect, shepherd',
+            'pos2': 'agentive nominal suffix'}}],
+            word='ph₂tḗr', lang='ine-pro')
+        # t1 gloss applies to all edges from the template (existing SHAPE_B behavior)
+        self.assertEqual(edges, [
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', 'peh₂-', 'affix', 'to protect, shepherd'),
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', '-tḗr', 'affix', 'to protect, shepherd'),
+        ])
+
+    def test_suffix_empty_base(self):
+        # {{suffix|ine-pro||*-trom}} — empty base, only suffix edge
+        edges = self.extract([{'name': 'suffix', 'args': {
+            '1': 'ine-pro', '2': '', '3': '*-trom'}}],
+            word='múHtrom', lang='ine-pro')
+        self.assertEqual(edges, [
+            ('ine-pro', 'múHtrom', 'ine-pro', '-trom', 'affix', None),
+        ])
+
+    def test_suf_template(self):
+        edges = self.extract([{'name': 'suf', 'args': {
+            '1': 'ine-pro', '2': '*h₂eh₁-',
+            '3': '*-tḗr', 'alt2': '*-tēr'}}],
+            word='h₂eh₁ter-', lang='ine-pro')
+        self.assertEqual(edges, [
+            ('ine-pro', 'h₂eh₁ter-', 'ine-pro', 'h₂eh₁-', 'affix', None),
+            ('ine-pro', 'h₂eh₁ter-', 'ine-pro', '-tḗr', 'affix', None),
+        ])
+
+    def test_prefix_template(self):
+        edges = self.extract([{'name': 'prefix', 'args': {
+            '1': 'en', '2': 'un-', '3': 'happy'}}],
+            word='unhappy', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'unhappy', 'en', 'un-', 'affix', None),
+            ('en', 'unhappy', 'en', 'happy', 'affix', None),
+        ])
+
+    def test_pref_template(self):
+        edges = self.extract([{'name': 'pref', 'args': {
+            '1': 'en', '2': 'un-', '3': 'happy'}}],
+            word='unhappy', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'unhappy', 'en', 'un-', 'affix', None),
+            ('en', 'unhappy', 'en', 'happy', 'affix', None),
+        ])
+
+    def test_confix_template(self):
+        edges = self.extract([{'name': 'confix', 'args': {
+            '1': 'en', '2': 'en-', '3': 'light', '4': '-en'}}],
+            word='enlighten', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'enlighten', 'en', 'en-', 'affix', None),
+            ('en', 'enlighten', 'en', 'light', 'affix', None),
+            ('en', 'enlighten', 'en', '-en', 'affix', None),
+        ])
+
+    def test_suffix_with_id2(self):
+        # id2 parameter identifies the suffix component's etymology
+        obj = {'word': 'h₂eh₁ter-', 'lang_code': 'ine-pro', 'etymology_templates': [
+            {'name': 'suf', 'args': {
+                '1': 'ine-pro', '2': '*h₂eh₁-',
+                '3': '*-tḗr', 'id2': 'agent noun'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, [])
+        self.assertEqual(edges, [
+            ('ine-pro', 'h₂eh₁ter-', '', 'ine-pro', 'h₂eh₁-', '', 'affix', None),
+            ('ine-pro', 'h₂eh₁ter-', '', 'ine-pro', '-tḗr', 'agent noun', 'affix', None),
+        ])
+
 
 class EtymologyIdTests(unittest.TestCase):
     def test_ety_id_identifies_child_and_inline_id_identifies_parent(self):
