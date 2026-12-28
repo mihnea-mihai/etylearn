@@ -244,7 +244,7 @@ class EtymologyIdTests(unittest.TestCase):
 
 
 class ExampleWriteTests(unittest.TestCase):
-    """make_lite.write_examples: per-trigger Mermaid files + stale cleanup."""
+    """make_lite.write_examples: Markdown/Mermaid files + stale cleanup."""
 
     def setUp(self):
         self.conn = sqlite3.connect(':memory:')
@@ -275,16 +275,26 @@ class ExampleWriteTests(unittest.TestCase):
         import os
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            stale = os.path.join(d, 'stale_en.mmd')
-            with open(stale, 'w', encoding='utf-8') as f:
-                f.write('flowchart BT\n')
+            stale_mmd = os.path.join(d, 'stale_en.mmd')
+            stale_md = os.path.join(d, 'stale_en.md')
+            for path in (stale_mmd, stale_md):
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write('stale\n')
             written = make_lite.write_examples(
                 self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
-            self.assertEqual(written, ['moder_enm.mmd'])
-            self.assertFalse(os.path.exists(stale))
-            with open(os.path.join(d, 'moder_enm.mmd'), encoding='utf-8') as f:
+            self.assertEqual(written, ['moder_enm.md'])
+            self.assertFalse(os.path.exists(stale_mmd))
+            self.assertFalse(os.path.exists(stale_md))
+            with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
                 content = f.read()
-            self.assertTrue(content.startswith('flowchart BT'))
+            self.assertTrue(content.startswith('# Ancestry: moder (enm)\n\n'))
+            self.assertIn('Lite etymology ancestry example for `moder` (`enm`).',
+                          content)
+            self.assertIn('- Language: Middle English\n', content)
+            self.assertIn('- Nodes: 2\n', content)
+            self.assertIn('- Edges: 1\n', content)
+            self.assertIn('```mermaid\nflowchart BT\n', content)
+            self.assertTrue(content.endswith('```\n'))
             self.assertIn('moder', content)
             self.assertIn('modor', content)
 
@@ -292,6 +302,9 @@ class ExampleWriteTests(unittest.TestCase):
         import os
         import tempfile
         with tempfile.TemporaryDirectory() as d:
+            legacy = os.path.join(d, 'nonexistent_enm.mmd')
+            with open(legacy, 'w', encoding='utf-8') as f:
+                f.write('flowchart BT\n')
             written = make_lite.write_examples(
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])

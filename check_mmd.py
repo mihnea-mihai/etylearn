@@ -1,11 +1,21 @@
-"""Structural sanity check for generated Mermaid flowchart files."""
+"""Structural sanity check for raw Mermaid or Markdown/Mermaid files."""
 import re
 import sys
 
 def check(path):
     problems = []
     with open(path, encoding='utf-8') as f:
-        lines = [l.rstrip('\n') for l in f]
+        text = f.read()
+    if path.lower().endswith('.md'):
+        blocks = re.findall(
+            r'^```mermaid[ \t]*\r?\n(.*?)^```[ \t]*\r?$', text,
+            flags=re.DOTALL | re.IGNORECASE | re.MULTILINE)
+        if len(blocks) != 1:
+            print(f'{path}: expected exactly one mermaid fence, '
+                  f'found {len(blocks)}')
+            return False
+        text = blocks[0]
+    lines = text.splitlines()
     if not lines or lines[0].strip() not in ('flowchart BT', 'flowchart TD', 'flowchart LR', 'flowchart RL'):
         problems.append(f'{path}: bad/missing flowchart header: {lines[0] if lines else "EMPTY"}')
     ids = set()

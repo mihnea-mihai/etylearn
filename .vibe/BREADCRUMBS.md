@@ -61,7 +61,7 @@ python etylearn.py ancestry mother --lang en --out mother.mmd
 python etylearn.py ancestry window --lang en --exclude-rels "affix,surface analysis,compound,blend,clipping"
 python etylearn.py ancestry Wasser --lang de        # lang name or code
 python etylearn.py info cat --lang en
-python check_mmd.py examples/*.mmd                   # structural validation
+python check_mmd.py examples/*.md                    # structural validation
 ```
 
 ## Web app (added later)
@@ -263,3 +263,25 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   (en) and modren (enm); examples/*.mmd all match full-DB outputs and pass
   check_mmd.py. 25 unit tests pass. No lite/examples regeneration needed -
   the cloud-regenerated lite dump is consistent with the full DB.
+
+## Markdown examples for GitHub (2026-12-28, local)
+
+- User parked the GitHub Pages/Pyodide discussion. For phone testing,
+  `make_lite.py` now writes `examples/<word>_<lang>.md` instead of raw `.mmd`:
+  a title, lite-example summary, node/edge counts, query settings, and one
+  fenced `mermaid` block that GitHub can render directly.
+- `write_examples` removes stale `.md` and all legacy `.mmd` files in the
+  dedicated examples directory. `check_mmd.py` now accepts both raw `.mmd`
+  files and `.md` files containing exactly one Mermaid fence.
+- Regenerated all 4 examples from `input/etym.lite.db`; every embedded Mermaid
+  block is byte-identical to the prior `.mmd`, which the other local session
+  had verified against the full DB. `python check_mmd.py examples/*.md` passes
+  and all 25 unit tests pass. Python webapp unchanged; no Pages/workflow or
+  deployment files added. The preceding full-DB verification notes were
+  preserved from the other session's uncommitted work.
+- Cloud regeneration needs no main DB: build a DB from tracked
+  `input/data.lite.jsonl` with `etylearn.cmd_build`, then call
+  `make_lite.write_examples(conn, make_lite.TRIGGERS, 'examples', log)`.
+  Verified in a temp directory: this reproduced all 4 Markdown files
+  identically (after line-ending normalization), and raw `.mmd` checking still
+  passes too.
