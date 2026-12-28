@@ -1108,3 +1108,16 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   D: free space recovered to 23 GB after the smaller pruned file replaced
   the old one.
 - Committed; NOT pushed.
+
+## SESSION CONCLUDED (2026-12-29 ~01:50)
+
+- Squash review per AGENTS.md: 4 session commits (55064a8 make_pruned.py;
+  ee59c2b breadcrumbs full-run; 4718e1e extract_pruned_examples.py +
+  examples; 2b014a1 schema reduction + pruned dump regen). NO squash: no
+  add-then-revert pattern - make_pruned.py and extract_pruned_examples.py
+  were never modified after their commits; pruned-examples.* were
+  REGENERATED in 2b014a1 because of a new user request (schema reduction),
+  not a revert; three distinct user requests kept separate per past
+  practice; breadcrumbs commits kept standalone per past pattern.
+- Conclude step: committed this note, pushed main -> origin/main
+  (fast-forward), archiving session per conclude rule.
