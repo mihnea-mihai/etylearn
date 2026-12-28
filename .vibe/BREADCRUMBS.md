@@ -471,3 +471,12 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Webapp restarted at 20:14:45 (old PID 22800 gone, new PID 16884 webapp.py) - by user or the new session; it is up. Old webapp log shows ancestry_mmd tracebacks (line 119) - from earlier DB-rebuild window probably.
 - Disk: logs/bench_tmp/full_combo500k_single.db ~537MB at 20:21 (within <1GB peak pattern, auto-deleted per variant). D: was 14.41GB free at 20:01.
 - Ety/etymon session (8dbe0cb1) committed 7ed381c (yield-based suppression variant results) on main between my commits - no conflicts.
+
+## Round 2 done - final bench table (2026-12-28 20:31, main checkout)
+- All 6 variants row-identical (11,071,756 entries / 4,476,196 edges, main-checkout parser). logs/full_bench_results.json committed.
+- FINAL clean totals vs real build 907.5s (batch 20K defaults): b100k 619.0s (-31.8%), b500k 459.9s (-49.3%), combo (100K+pragmas, clean re-run) 488.6s (-46.1%; round-1 549.2s was watcher-contaminated), combo500k (500K+pragmas) 309.0s (-66.0%) = WINNER, combo500k_single 313.9s (-65.4%, single tx adds nothing), combo_single 498.3s (round-1, contaminated, not re-run).
+- Write phase: b100k 364.6s (59% of its total) -> b500k 222.2s -> combo 82.9s -> combo500k 70.1s / combo500k_single 66.6s. Pragmas cut write ~81% at full scale; batch 500K cuts commits 111->23. Parse ~169-186s across runs (noise), extract ~34-39s.
+- WINNER CONFIG for etylearn.py build: BATCH=500000 + PRAGMA journal_mode=MEMORY, synchronous=OFF, cache_size=-200000 (per-connection, build-time only; crash mid-build can corrupt DB but build deletes/recreates DB anyway). Rebuild 15.1 min -> ~5.2 min. NOT yet applied to etylearn.py - asked user.
+- Hand-offs sent: 'go' to bf1bf0f0 (lite-regen, its ~3-min make_lite scan window clear), round-2-done to 8dbe0cb1 (ety/etymon, released its scan hold). Both delivered start_turn ~20:32.
+- Disk verified after round 2: logs/bench_tmp EMPTY (0 bytes), D: 14.41GB free, only webapp PID 16884 running. Webapp restart at 20:14:45 was NOT the lite-regen session - presumably the user (banner pickup).
+- Still open: trimmed-dump variant choice (A 3.03GB / A+glosses 3.59GB / B 1.31GB / B+glosses 1.87GB) - user has the field examples (logs/field_examples.md), no decision yet; nothing multi-GB created (disk concern).

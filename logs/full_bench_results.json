@@ -63,12 +63,12 @@
     4476196
    ],
    "flushes": 111,
-   "total_s": 549.1843771934509,
-   "t_read_s": 3.1200827930806554,
-   "t_parse_s": 192.7541853797302,
-   "t_extract_s": 40.305083313527575,
-   "t_write_s": 87.35775399999693,
-   "lines_s": 20250.996681361215,
+   "total_s": 488.642902135849,
+   "t_read_s": 2.8996009028851404,
+   "t_parse_s": 184.47856599295483,
+   "t_extract_s": 37.89518340370705,
+   "t_write_s": 82.87190530004591,
+   "lines_s": 22760.03795693746,
    "counts_match": true
   },
   "combo_single": {
@@ -94,6 +94,56 @@
    "t_extract_s": 38.75071239850513,
    "t_write_s": 70.01032410002517,
    "lines_s": 22318.54754145997,
+   "counts_match": true
+  },
+  "combo500k": {
+   "variant": "combo500k",
+   "batch": 500000,
+   "single_tx": false,
+   "pragmas": {
+    "journal_mode": "MEMORY",
+    "synchronous": "OFF",
+    "cache_size": "-200000"
+   },
+   "lines": 11121531,
+   "entries": 11071367,
+   "edges": 5950112,
+   "db_counts": [
+    11071756,
+    4476196
+   ],
+   "flushes": 23,
+   "total_s": 309.0034165382385,
+   "t_read_s": 2.670586791173264,
+   "t_parse_s": 176.21131180822704,
+   "t_extract_s": 35.22097770432447,
+   "t_write_s": 70.05794519999472,
+   "lines_s": 35991.6117581947,
+   "counts_match": true
+  },
+  "combo500k_single": {
+   "variant": "combo500k_single",
+   "batch": 500000,
+   "single_tx": true,
+   "pragmas": {
+    "journal_mode": "MEMORY",
+    "synchronous": "OFF",
+    "cache_size": "-200000"
+   },
+   "lines": 11121531,
+   "entries": 11071367,
+   "edges": 5950112,
+   "db_counts": [
+    11071756,
+    4476196
+   ],
+   "flushes": 23,
+   "total_s": 313.91551899909973,
+   "t_read_s": 3.0615929055275046,
+   "t_parse_s": 182.67126088956866,
+   "t_extract_s": 36.133070297590166,
+   "t_write_s": 66.56522949996724,
+   "lines_s": 35428.42047268104,
    "counts_match": true
   }
  },
