@@ -522,3 +522,10 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - check_mmd.py quirks found: (1) `all(check(p) for p in argv)` short-circuits at the first PROBLEMS file (only 12/35 files checked when aer_ro.md failed); (2) orphan rule flags the single node of edgeless graphs although the code comment says "every node except root" -> aer_ro.md (and pământ_ro.md once reached) flagged, exit 1. OPEN DECISION with user: minimal fix (exempt edgeless graphs + evaluate all files) vs leave red + document.
 - Unit tests re-run AFTER the lite rebuild (bench session had deferred them, see their 20:35 note): 62 tests OK (main code, post-bfdc1fa).
 - mother/brother examples changed vs previously committed versions because those predated the 19:10 worktree-parser full rebuild (mother 22->23 nodes adds *trom suffix chain; brother 13->14 adds *-h₂ collective-nouns node); new versions match the current full db.
+
+## SESSION CONCLUDED (2026-12-28 20:57)
+- Unit tests: 62/62 OK with the new build defaults (run after bf1bf0f0 finished regenerating data.lite.jsonl, its commit cb55893).
+- Squash review: this session's 7 commits (ab01c16, 800da03, 00cd75a, d7fb1ac, 70c710a, 9aafe19, bfdc1fa) are all additive, none reverted by a later commit; the breadcrumbs-only ones are interleaved with sister sessions' commits on shared main (7ed381c, 3c233bd, 8b77018, cb55893) -> NOT squashed (would rewrite sister sessions' history; no reverted changes to clean up).
+- Pushed main to origin (includes sister sessions' commits a07c604, 7ed381c, 3c233bd, 8b77018, cb55893 - shared branch).
+- Left untouched in working tree (not mine): modified check_mmd.py + untracked logs/precheck_triggers.py (bf1bf0f0's session, currently waiting_for_user).
+- Open items for future sessions: trimmed-dump variant choice (A 3.03GB / A+glosses 3.59GB / B 1.31GB / B+glosses 1.87GB; content examples in logs/field_examples.md, pricing in logs/trim_sample3_results.json); next full rebuild automatically uses the new defaults (~5 min expected vs ~15 min before).
