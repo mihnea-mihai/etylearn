@@ -1,6 +1,9 @@
 import logging
+import os
 import sqlite3
+import tempfile
 import unittest
+from types import SimpleNamespace
 
 import etylearn
 import make_lite
@@ -16,16 +19,19 @@ class AncestryQueryTests(unittest.TestCase):
             [('enm', 'Middle English'), ('ang', 'Old English'),
              ('gmw-pro', 'Proto-West Germanic'), ('ine-pro', 'Proto-Indo-European')])
         self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT)')
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '')")
         self.conn.executemany(
-            'INSERT INTO entries VALUES (?, ?, ?)',
+            'INSERT INTO entries(lang, word, pos) VALUES (?, ?, ?)',
             [('enm', 'moder', 'noun'), ('ang', 'modor', 'noun'),
              ('gmw-pro', 'mōder', 'noun')])
         self.conn.execute(
             'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            'parent_lang TEXT, parent_word TEXT, rel TEXT)')
+            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
         self.conn.executemany(
-            'INSERT INTO edges VALUES (?, ?, ?, ?, ?)',
+            'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
+            'VALUES (?, ?, ?, ?, ?)',
             [
                 ('enm', 'moder', 'ang', 'mōdor', 'inherited'),
                 ('enm', 'moder', 'ine-pro', 'missing', 'inherited'),
@@ -45,7 +51,7 @@ class AncestryQueryTests(unittest.TestCase):
 
     def test_exact_entry_spelling_is_preferred(self):
         self.conn.execute(
-            'INSERT INTO entries VALUES (?, ?, ?)', ('ang', 'mōdor', 'noun'))
+            'INSERT INTO entries(lang, word, pos) VALUES (?, ?, ?)', ('ang', 'mōdor', 'noun'))
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'ang', 'mōdor'), 'mōdor')
 
@@ -53,13 +59,13 @@ class AncestryQueryTests(unittest.TestCase):
         order, edges = etylearn.bfs_ancestry(
             self.conn, ('enm', 'moder'), max_depth=40, max_nodes=400)
         self.assertEqual(order, [
-            ('enm', 'moder'),
-            ('ang', 'modor'),
-            ('gmw-pro', 'mōder'),
+            ('enm', 'moder', ''),
+            ('ang', 'modor', ''),
+            ('gmw-pro', 'mōder', ''),
         ])
         self.assertEqual(edges, [
-            (('enm', 'moder'), ('ang', 'modor'), 'inherited'),
-            (('ang', 'modor'), ('gmw-pro', 'mōder'), 'inherited'),
+            (('enm', 'moder', ''), ('ang', 'modor', ''), 'inherited'),
+            (('ang', 'modor', ''), ('gmw-pro', 'mōder', ''), 'inherited'),
         ])
         mmd = etylearn.emit_mermaid(
             order[0], order, edges, etylearn.load_langs(self.conn))
@@ -77,15 +83,15 @@ class AncestryQueryTests(unittest.TestCase):
     def test_bfs_uses_canonical_root_entry(self):
         order, _ = etylearn.bfs_ancestry(
             self.conn, ('ang', 'mōdor'), max_depth=40, max_nodes=400)
-        self.assertEqual(order[0], ('ang', 'modor'))
+        self.assertEqual(order[0], ('ang', 'modor', ''))
 
     def test_lite_closure_contains_only_valid_canonical_entries(self):
         nodes = make_lite.compute_closure(
             self.conn, [('moder', 'enm')], 40, 400, logging.getLogger('test'))
         self.assertEqual(nodes, {
-            ('enm', 'moder'),
-            ('ang', 'modor'),
-            ('gmw-pro', 'mōder'),
+            ('enm', 'moder', ''),
+            ('ang', 'modor', ''),
+            ('gmw-pro', 'mōder', ''),
         })
 
 
@@ -171,6 +177,72 @@ class EtyExtractionTests(unittest.TestCase):
         ])
 
 
+class EtymologyIdTests(unittest.TestCase):
+    def test_ety_id_identifies_child_and_inline_id_identifies_parent(self):
+        obj = {'word': 'father', 'lang_code': 'en', 'etymology_templates': [
+            {'name': 'etymon', 'args': {
+                '1': 'en', 'id': 'male parent', '2': ':inh',
+                '3': 'enm:fader<id:father>'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['male parent'])
+        self.assertEqual(edges, [
+            ('en', 'father', 'male parent',
+             'enm', 'fader', 'father', 'inherited', None)])
+
+    def test_affix_id2_identifies_second_component(self):
+        obj = {'word': 'modren', 'lang_code': 'enm', 'etymology_templates': [
+            {'name': 'af', 'args': {
+                '1': 'enm', '2': 'moder', '3': '-en', 'id2': 'noun plural'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, [])
+        self.assertEqual(edges, [
+            ('enm', 'modren', '', 'enm', 'moder', '', 'affix', None),
+            ('enm', 'modren', '', 'enm', '-en', 'noun plural', 'affix', None)])
+
+    def test_multiple_ids_keep_ambiguous_edges_on_blank_id_node(self):
+        obj = {'word': '-janą', 'lang_code': 'gem-pro', 'etymology_templates': [
+            {'name': 'etymon', 'args': {
+                '1': 'gem-pro', 'id': 'denominative', '2': ':inh',
+                '3': 'ine-pro:*-yéti<id:intransitive verbs>'}},
+            {'name': 'etymon', 'args': {
+                '1': 'gem-pro', 'id': 'causative', '2': ':inh',
+                '3': 'ine-pro:*-éyeti<id:causative suffix>'}},
+            {'name': 'inh', 'args': {
+                '1': 'gem-pro', '2': 'ine-pro', '3': '*-éyeti'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['denominative', 'causative'])
+        self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges),
+                         ['denominative', 'causative', ''])
+        self.assertEqual([edge[2] for edge in edges],
+                         ['denominative', 'causative', ''])
+        self.assertEqual([edge[5] for edge in edges],
+                         ['intransitive verbs', 'causative suffix', ''])
+
+    def test_modren_follows_only_the_referenced_suffix_etymology(self):
+        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        with tempfile.TemporaryDirectory() as directory:
+            db = os.path.join(directory, 'etym.db')
+            etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
+            conn = etylearn.open_db(db)
+            try:
+                order, edges = etylearn.bfs_ancestry(
+                    conn, ('enm', 'modren'), max_depth=40, max_nodes=400)
+            finally:
+                conn.close()
+        self.assertEqual(
+            [node for node in order if node[:2] == ('enm', '-en')],
+            [('enm', '-en', 'noun plural')])
+        self.assertEqual(
+            [node for node in order if node[:2] == ('ang', '-an')],
+            [('ang', '-an', 'n-stem')])
+        self.assertIn(
+            (('enm', 'modren', ''), ('enm', '-en', 'noun plural'), 'affix'),
+            edges)
+        self.assertIn(
+            (('enm', '-en', 'noun plural'), ('ang', '-an', 'n-stem'), 'inherited'),
+            edges)
+
+
 class ExampleWriteTests(unittest.TestCase):
     """make_lite.write_examples: per-trigger Mermaid files + stale cleanup."""
 
@@ -181,15 +253,19 @@ class ExampleWriteTests(unittest.TestCase):
         self.conn.executemany(
             'INSERT INTO langs VALUES (?, ?)',
             [('enm', 'Middle English'), ('ang', 'Old English')])
-        self.conn.execute('CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT)')
+        self.conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '')")
         self.conn.executemany(
-            'INSERT INTO entries VALUES (?, ?, ?)',
+            'INSERT INTO entries(lang, word, pos) VALUES (?, ?, ?)',
             [('enm', 'moder', 'noun'), ('ang', 'modor', 'noun')])
         self.conn.execute(
             'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            'parent_lang TEXT, parent_word TEXT, rel TEXT)')
+            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
         self.conn.execute(
-            'INSERT INTO edges VALUES (?, ?, ?, ?, ?)',
+            'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
+            'VALUES (?, ?, ?, ?, ?)',
             ('enm', 'moder', 'ang', 'modor', 'inherited'))
 
     def tearDown(self):

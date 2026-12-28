@@ -218,3 +218,31 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   code paths unchanged; CLI verified against both DBs).
 - AGENTS.md has a user-added "# Large data: Never take a backup of the db
   before regenerating." section (user's own edit, uncommitted at the time).
+
+## Etymology ID disambiguation (2026-12-28, cloud)
+
+- `entries` now stores `etym_id`; `edges` stores `child_id` and `parent_id`.
+  BFS nodes are `(lang, word, etym_id)` rather than word-level pairs. Explicit
+  parent IDs resolve only that etymology section; references without an ID keep
+  the previous word-level fallback. Ambiguous edges in entries declaring
+  multiple IDs are preserved on a blank-ID node instead of being dropped or
+  attached to an arbitrary section.
+- In `ety`/`etymon`, `args.id` identifies the CURRENT entry. Parent IDs come
+  from inline `<id:...>` annotations or, for other template shapes, their
+  `id`/`idN` parameters. For shape B components, `id1` belongs to arg 2,
+  `id2` to arg 3, etc.; thus modren's `af` `id2="noun plural"` identifies its
+  `-en` component. Shape A-single uses `id` for its parent.
+- Verified on the committed lite data: modren reaches only enm `-en` ID
+  `noun plural`, then ang `-an` ID `n-stem`; it no longer reaches the other
+  -en etymologies. Its reduced graph has 10 nodes / 9 edges and passes
+  check_mmd.py.
+- Regenerated lite dump from the available lite data: 51 closure nodes / 6
+  langs, 78 lines (was 108). All 78 retained lines are unchanged; the 30
+  removed lines were unreachable over-linked sections. Source and regenerated
+  DB ancestry is byte-identical for mother/father/brother/sister and modren;
+  examples were regenerated. 25 unit tests, check_mmd.py, CLI info, and webapp
+  query smoke tests pass.
+- FULL-DUMP VERIFICATION STILL PENDING: input/data.jsonl and the full DB are
+  unavailable in this cloud session. A local session must rebuild the full DB
+  with the new schema (NO backup), regenerate lite + examples from that full
+  DB, and repeat full-vs-lite comparisons for all triggers and modren.
