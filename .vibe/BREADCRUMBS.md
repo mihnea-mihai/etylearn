@@ -1064,3 +1064,47 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   counts, and per-field snippets (trimmed for display; full entries in the
   .jsonl, 202 KB / 7 lines).
 - Committed script + outputs + breadcrumbs; NOT pushed.
+
+### Schema reduction 2026-12-29 (user request) + pruned dump regenerated
+
+- User asked to additionally remove: root forms/derived/descendants/
+  etymology_links/coordinate_terms/instances, senses[].compound_of,
+  senses[].instances, senses[].senseid, translations[].sense - and said
+  "remove them from the schema as well".
+- translations[]: user first said "supposed to only have a single entry -
+  the one with lang_code = en". Measured before implementing: lang_code on
+  translation items is the TARGET language; only 3 lines in all 11,121,531
+  have any en item (9 items total; 157,339 lines carry translations; line 1
+  'dictionary' has 552 items, none en; top targets fi/ru/de/es/fr). User
+  then chose: REMOVE translations[] entirely.
+- make_lite_schema.py updated (ROOT_REMOVE += forms, translations,
+  etymology_links, descendants, coordinate_terms, instances, derived;
+  SENSE_KEEP = glosses/form_of/alt_of; form/translation/linkPair blocks
+  deleted; descriptions updated) -> regenerated specs/dump-lite.schema.json:
+  11 root fields (word, lang, lang_code, pos, senses, etymology_text,
+  etymology_templates, etymology_number, form_of, alt_of, redirects), 4 defs
+  (wordEntry, sense, template, linkage). make_jsonc.py regenerated + verified
+  both sketches node-by-node (dump-lite.schema.jsonc now 60 lines, no consts,
+  no recursive markers).
+- validate_lite_schema.py updated to match (keep-sets, to_lite, 13 unit
+  tests, en-hunt removed, json.loads moved after the stride check). RUN
+  PASSED: meta-schema OK, ref integrity OK, 13/13 unit tests, simulation
+  11,121,531 lines scanned / 22,135 records validated / 109 sampled redirects
+  skipped / 0 failures, 2 real alt_of records OK.
+- make_pruned.py UNCHANGED (fields dynamic from the jsonc). Full re-run:
+  11,121,531 -> 11,121,531 lines in 311 s (~35.8k lines/s); new
+  input/data.pruned.jsonl = 4,453,032,022 bytes (4.15 GiB, was 8.6 GiB).
+  Verified: whole-file grep for removed keys -> 0 REAL keys (274 regex hits
+  are template ARG names like args.senseid inside open maps = false
+  positives); stride walk every 1000th line raw-vs-pruned against the new
+  schema: 0 violations, values unchanged, only the 11 allowed root keys.
+- extract_pruned_examples.py re-run on the new file (89 s): 15 canonical
+  field paths (was 35), 3 examples cover 15/15 - 月 (zh, dump line 17705),
+  kuuma (sw, 186146), bó (bbj, 570372 = rare root alt_of, 14 lines in dump).
+  Verified: union re-covers all 15 paths, examples byte-match dump lines.
+- Notes: ~0.4% of dump lines are redirect records (title/redirect/pos); in
+  the pruned file they keep only pos (user's earlier keep-all-entries rule).
+  data.lite.jsonl untouched (KEEP_FIELDS-based, independent of the schema).
+  D: free space recovered to 23 GB after the smaller pruned file replaced
+  the old one.
+- Committed; NOT pushed.

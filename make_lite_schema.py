@@ -3,15 +3,13 @@
 Applies the requested lite reductions:
 - redirectEntry excluded (root becomes a plain $ref to wordEntry;
   redirect records - lines with 'title' - are dropped from the lite dump)
-- root nodes removed: original_title + the 21 listed fields
-- each senses[] entry trimmed to: glosses, form_of, alt_of, compound_of,
-  instances, senseid
-- form objects (forms[]) trimmed to only: form
+- root nodes removed: original_title + the listed fields, plus (added
+  2026-12-29, user request) forms, translations, etymology_links,
+  descendants, coordinate_terms, instances, derived - removed entirely
+- each senses[] entry trimmed to: glosses, form_of, alt_of
 - linkage objects trimmed to only: word
-- translation objects trimmed to: lang_code, word, sense; only
-  English-language entries are kept, marked via lang_code const "en"
-  (required) - lang/code are removed, so lang_code carries the constraint
 - $defs that become unreachable after the trims are pruned automatically
+  (form, translation, descendant, linkPair, rubyPair fall out)
 
 Run: python make_lite_schema.py
 """
@@ -27,12 +25,15 @@ ROOT_REMOVE = [
     "holonyms", "meronyms", "troponyms", "related", "anagrams",
     "abbreviations", "proverbs", "info_templates", "hyphenations",
     "hyphenation", "wikipedia", "literal_meaning", "source",
+    # added 2026-12-29 (user request): removed entirely, root level
+    "forms", "translations", "etymology_links", "descendants",
+    "coordinate_terms", "instances", "derived",
 ]
 
-SENSE_KEEP = ["glosses", "form_of", "alt_of", "compound_of", "instances", "senseid"]
-FORM_KEEP = ["form"]
+SENSE_KEEP = ["glosses", "form_of", "alt_of"]
 LINKAGE_KEEP = ["word"]
-TRANSLATION_KEEP = ["lang_code", "word", "sense"]
+# forms[] and translations[] are removed entirely (see ROOT_REMOVE), so
+# FORM_KEEP / TRANSLATION_KEEP no longer exist.
 
 ROOT_DESCRIPTION = (
     "JSON schema for one line of the LITE kaikki.org Wiktionary dump, a reduced "
@@ -40,17 +41,14 @@ ROOT_DESCRIPTION = (
     "input/data.jsonl). Differences from the full schema: "
     "(1) redirect records are excluded (no redirectEntry; dump lines with "
     "'title' are dropped); "
-    "(2) these root nodes are removed: " + ", ".join(ROOT_REMOVE) + "; "
+    "(2) these root nodes are removed: " + ", ".join(ROOT_REMOVE) + " - "
+    "forms[], translations[], etymology_links[], descendants[], "
+    "coordinate_terms[], instances[] and derived[] are removed entirely; "
     "(3) each senses[] entry is trimmed to only: " + ", ".join(SENSE_KEEP) + "; "
-    "(4) form objects (forms[]) are trimmed to only: " + ", ".join(FORM_KEEP) + "; "
-    "(5) linkage objects are trimmed to only: " + ", ".join(LINKAGE_KEEP) + "; "
-    "(6) translation objects are trimmed to: " + ", ".join(TRANSLATION_KEEP) +
-    ", and translations[] keeps only English-language entries, marked via "
-    "lang_code const \"en\" (required) in the translation definition. "
+    "(4) linkage objects are trimmed to only: " + ", ".join(LINKAGE_KEEP) + ". "
     "All other root nodes are kept unchanged: word, lang, lang_code, pos, "
-    "senses, forms, translations, etymology_text, etymology_links, "
-    "etymology_templates, etymology_number, descendants, coordinate_terms, "
-    "instances, derived, form_of, alt_of, redirects. "
+    "senses, etymology_text, etymology_templates, etymology_number, form_of, "
+    "alt_of, redirects. "
     "additionalProperties remains false throughout (except the open template "
     "args maps), so the schema describes the lite dump exactly."
 )
@@ -76,14 +74,10 @@ def main():
     we["description"] = (
         "A word entry in the LITE dump (reduced variant of the full "
         "specs/dump.schema.json wordEntry): the root nodes listed in the root "
-        "description are removed, senses[]/forms[]/linkage/translation objects "
-        "are trimmed, and translations[] keeps only English-language entries."
-    )
-    we["properties"]["translations"]["description"] = (
-        "Non-disambiguated translation entries. LITE: only English-language "
-        "entries are kept and each entry is trimmed to lang_code, word, sense; "
-        "entries for all other languages are removed. Enforced by the "
-        "lang_code const \"en\" (required) in the translation definition."
+        "description are removed (forms[], translations[], etymology_links[], "
+        "descendants[], coordinate_terms[], instances[] and derived[] are "
+        "removed entirely), senses[] entries are trimmed, and linkage "
+        "objects keep only 'word'."
     )
 
     # --- sense: keep only the listed subnodes ------------------------------
@@ -94,18 +88,12 @@ def main():
         ", ".join(SENSE_KEEP) +
         " are kept per entry; all other sense subnodes (links, tags, "
         "categories, examples, raw_glosses, topics, qualifier, wikidata, "
-        "wikipedia, attestations, and all linkage lists except form_of/alt_of/"
-        "compound_of/instances) are removed."
+        "wikipedia, attestations, senseid, and all linkage lists except "
+        "form_of/alt_of (including compound_of and instances) are removed."
     )
 
-    # --- form: keep only 'form' --------------------------------------------
-    form = defs["form"]
-    trim_properties(form, FORM_KEEP, "form")
-    form["description"] = (
-        "One inflected or alternative form in forms[], LITE trim: only the "
-        "'form' subnode is kept; tags, raw_tags, source, roman, ipa, links, "
-        "ruby and head_nr are removed."
-    )
+    # (the form def is no longer touched: forms[] is removed entirely, so the
+    # def becomes unreachable and is auto-pruned below)
 
     # --- linkage: keep only 'word' -----------------------------------------
     linkage = defs["linkage"]
@@ -114,31 +102,12 @@ def main():
         "A link to another word, LITE trim: only the 'word' subfield is kept "
         "(alt, roman, sense, english, translation, extra, qualifier, source, "
         "taxonomic, tags, raw_tags, topics, urls, ruby are removed). Used by "
-        "the linkage lists kept in the lite schema (root: coordinate_terms, "
-        "instances, derived, form_of, alt_of; sense: form_of, alt_of, "
-        "compound_of, instances)."
+        "the linkage lists kept in the lite schema (root: form_of, alt_of; "
+        "sense: form_of, alt_of)."
     )
 
-    # --- translation: keep lang_code/word/sense, English-only via lang_code -
-    tr = defs["translation"]
-    trim_properties(tr, TRANSLATION_KEEP, "translation")
-    tr["required"] = ["lang_code"]
-    tr["properties"]["lang_code"] = {
-        "const": "en",
-        "description": (
-            "Wiktionary language code of the translation language. LITE: const "
-            "\"en\" (required) - this marks that only English-language "
-            "translation entries are kept; entries for other languages do not "
-            "validate against this schema."
-        ),
-    }
-    tr["description"] = (
-        "One translation entry in translations[], LITE trim: only lang_code, "
-        "word and sense are kept (lang, code, roman, alt, note, english, "
-        "translation, taxonomic, tags, raw_tags, topics are removed). Only "
-        "English-language entries are kept, marked by lang_code const \"en\" "
-        "(required)."
-    )
+    # (the translation def is no longer touched: translations[] is removed
+    # entirely, so the def becomes unreachable and is auto-pruned below)
 
     # --- description patches for defs whose user set changed --------------
     defs["template"]["description"] = (
@@ -149,10 +118,8 @@ def main():
     defs["template"]["properties"]["expansion"]["description"] = (
         "The cleaned text the template expands to."
     )
-    defs["linkPair"]["description"] = (
-        "A [display text, target] link pair, as in etymology_links. Targets "
-        "may retain language or sense anchors (e.g. \"vri#Middle_High_German\")."
-    )
+    # (linkPair needs no patch: etymology_links[] is removed entirely, so the
+    # def becomes unreachable and is auto-pruned below)
 
     # --- exclude redirectEntry ---------------------------------------------
     del defs["redirectEntry"]
