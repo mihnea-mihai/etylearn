@@ -1,5 +1,6 @@
 import logging
 import os
+import shutil
 import sqlite3
 import tempfile
 import unittest
@@ -712,6 +713,96 @@ class ExampleWriteTests(unittest.TestCase):
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
+
+
+class LiteSyncTests(unittest.TestCase):
+    """End-to-end main build -> lite dump/DB/examples synchronization."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.old_cwd = os.getcwd()
+        self.root = self.tempdir.name
+        os.makedirs(os.path.join(self.root, 'input'))
+        shutil.copyfile(
+            os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl'),
+            os.path.join(self.root, 'input', 'data.jsonl'))
+        os.chdir(self.root)
+
+    def tearDown(self):
+        os.chdir(self.old_cwd)
+        self.tempdir.cleanup()
+
+    def build_main(self, **kwargs):
+        args = SimpleNamespace(
+            dump=os.path.join('input', 'data.jsonl'),
+            db=os.path.join('input', 'etym.db'), limit=0, **kwargs)
+        etylearn.cmd_build(args)
+
+    def graph(self, db_path, word, lang_arg):
+        conn = etylearn.open_db(db_path)
+        try:
+            langs = etylearn.load_langs(conn)
+            code = etylearn.resolve_lang(conn, langs, lang_arg)
+            word, _ = etylearn.norm_node_word(
+                etylearn.clean_term(word) or word.strip())
+            entry_word = etylearn.resolve_entry_word(conn, code, word)
+            order, edges = etylearn.bfs_ancestry(
+                conn, (code, entry_word), make_lite.EXAMPLE_DEPTH,
+                make_lite.EXAMPLE_MAX_NODES)
+            if edges:
+                edges = etylearn.transitive_reduction(order, edges)
+            mmd = etylearn.emit_mermaid(
+                (code, entry_word), order, edges, langs)
+            return mmd, code
+        finally:
+            conn.close()
+
+    def test_full_build_publishes_matching_lite_db_and_examples(self):
+        self.build_main()
+        for path in (os.path.join('input', 'data.lite.jsonl'),
+                     os.path.join('input', 'etym.lite.db'), 'examples'):
+            self.assertTrue(os.path.exists(path), path)
+        self.assertEqual(len(os.listdir('examples')), len(make_lite.TRIGGERS))
+
+        for word, lang in make_lite.TRIGGERS:
+            main_mmd, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
+            lite_mmd, _ = self.graph(
+                os.path.join('input', 'etym.lite.db'), word, lang)
+            self.assertEqual(main_mmd, lite_mmd, word)
+            filename = '%s_%s.md' % (make_lite.sanitize_filename(word), code)
+            with open(os.path.join('examples', filename), encoding='utf-8') as f:
+                markdown = f.read()
+            self.assertIn('```mermaid\n' + main_mmd + '\n```', markdown)
+
+    def test_no_sync_lite_leaves_derived_artifacts_absent(self):
+        self.build_main(sync_lite=False)
+        self.assertTrue(os.path.exists(os.path.join('input', 'etym.db')))
+        self.assertFalse(os.path.exists(os.path.join('input', 'data.lite.jsonl')))
+        self.assertFalse(os.path.exists(os.path.join('input', 'etym.lite.db')))
+        self.assertFalse(os.path.exists('examples'))
+
+    def test_limited_sync_is_a_dry_run(self):
+        self.build_main(sync_lite=False)
+        stats = make_lite.sync_lite(
+            db_path=os.path.join('input', 'etym.db'),
+            dump_path=os.path.join('input', 'data.jsonl'),
+            limit=1, publish=False, log=logging.getLogger('test'))
+        self.assertFalse(stats['published'])
+        self.assertFalse(os.path.exists(os.path.join('input', 'data.lite.jsonl')))
+        self.assertFalse(os.path.exists(os.path.join('input', 'etym.lite.db')))
+        self.assertFalse(os.path.exists('examples'))
+
+    def test_sync_guard_excludes_lite_limited_and_opted_out_builds(self):
+        full = dict(dump='input/data.jsonl', db='input/etym.db', limit=0)
+        self.assertTrue(etylearn.should_sync_lite(SimpleNamespace(**full)))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, dump='input/data.lite.jsonl'))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, db='input/etym.lite.db'))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, limit=1))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, sync_lite=False))))
 
 
 if __name__ == '__main__':

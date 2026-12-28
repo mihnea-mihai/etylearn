@@ -4,6 +4,8 @@ kaikki.org Wiktionary JSONL dump (input/data.jsonl).
 
 Subcommands:
   build     Stream the dump once and build a SQLite graph index (input/etym.db).
+            Full data.jsonl builds also sync the lite dump, lite DB, and examples
+            (disable with --no-sync-lite).
   ancestry  Print ancestry using valid dump entries only, as Mermaid text.
   info      Show what the dump knows about a word (pos, parents, children).
 
@@ -384,6 +386,23 @@ def extract_edges(obj):
 
 # --- build --------------------------------------------------------------------
 
+def should_sync_lite(args):
+    """Return whether a build should refresh the derived lite artifacts.
+
+    Full ``data.jsonl`` builds opt in by default. Lite dumps/DBs, limited
+    runs, and an explicit ``sync_lite=False`` opt out. Output paths are relative
+    to the current working directory, so run the build from the project root.
+    """
+    if not getattr(args, 'sync_lite', True) or getattr(args, 'limit', 0):
+        return False
+    dump_name = os.path.basename(
+        os.path.normpath(os.fspath(args.dump))).lower()
+    db_name = os.path.basename(
+        os.path.normpath(os.fspath(args.db))).lower()
+    return (dump_name == 'data.jsonl'
+            and db_name not in (':memory:', 'etym.lite.db'))
+
+
 def cmd_build(args):
     log = logging.getLogger('build')
     t0 = time.time()
@@ -490,6 +509,17 @@ def cmd_build(args):
         log.info('table %s: %d rows', table, c)
     conn.close()
     log.info('build done: %d lines in %.1fs -> %s', n_lines, time.time() - t0, args.db)
+    if should_sync_lite(args):
+        log.info('main build complete; synchronizing lite dump, lite DB, and examples')
+        from make_lite import sync_lite
+        try:
+            stats = sync_lite(db_path=args.db, dump_path=args.dump, log=log)
+        except Exception:
+            log.exception('lite sync failed after main build %s', args.db)
+            raise
+        log.info('lite sync complete: published=%s nodes=%d examples=%d',
+                 stats.get('published'), stats.get('nodes', 0),
+                 stats.get('examples', 0))
 
 
 # --- query helpers ------------------------------------------------------------
@@ -812,7 +842,11 @@ def main():
     pb.add_argument('--dump', default=DEFAULT_DUMP)
     pb.add_argument('--db', default=DEFAULT_DB)
     pb.add_argument('--limit', type=int, default=0,
-                    help='stop after N lines (for testing)')
+                    help='stop after N lines (for testing; disables lite sync)')
+    pb.add_argument('--no-sync-lite', dest='sync_lite', action='store_false',
+                    default=True,
+                    help='do not regenerate the lite dump, lite DB, and examples '
+                         'after a full data.jsonl build')
     pb.set_defaults(func=cmd_build)
 
     pa = sub.add_parser(
