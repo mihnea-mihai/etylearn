@@ -4,7 +4,8 @@ dump = `input/data.jsonl`
 
 # Conventions
 
-All scripts should log to `logs/etylearn.log`.
+All scripts should write status and useful information to `logs/etylearn.log`.
+You can place them anywhere in the repository.
 
 # Encoding
 
