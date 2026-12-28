@@ -22,3 +22,120 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class luftuz_gem_pro,luftu_gmw_pro recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "Luft",
+  "lang": "German",
+  "lang_code": "de",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "etymon",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:luft<id:air>",
+        "id": "air"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmh",
+        "3": "luft",
+        "g": "m",
+        "g2": "f"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "goh",
+        "3": "luft"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmw-pro",
+        "3": "*luftu"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gem-pro",
+        "3": "*luftuz"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nl",
+        "2": "lucht"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nds",
+        "2": "Lucht"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "ang",
+        "2": "lyft"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "da",
+        "2": "luft"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "sv",
+        "2": "luft"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "is",
+        "2": "loft"
+      }
+    },
+    {
+      "name": "der",
+      "args": {
+        "1": "de",
+        "2": "gml",
+        "3": "luft"
+      }
+    },
+    {
+      "name": "etymon",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:luft<id:air>",
+        "id": "air"
+      }
+    }
+  ]
+}
+```

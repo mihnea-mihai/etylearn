@@ -22,3 +22,94 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class tata_ine_pro recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "tată",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "yesno",
+      "args": {
+        "1": "",
+        "2": "i",
+        "3": "I"
+      }
+    },
+    {
+      "name": "glossary",
+      "args": {
+        "1": "Inherited"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "tata",
+        "4": "",
+        "5": "",
+        "lit": "",
+        "pos": "",
+        "tr": "",
+        "ts": "",
+        "id": "",
+        "sc": "",
+        "g": "",
+        "g2": "",
+        "g3": "",
+        "nocat": "",
+        "sort": ""
+      }
+    },
+    {
+      "name": "inh+",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "tata"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "ine-pro",
+        "3": "*tatás"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "rup",
+        "2": "tatã"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "dlm",
+        "2": "tuota",
+        "3": "",
+        "4": "father"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nap",
+        "2": "tata",
+        "3": "",
+        "4": "father"
+      }
+    }
+  ]
+}
+```

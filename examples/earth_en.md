@@ -79,3 +79,1041 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class er_gem_pro_earth,er_u_gmw_pro,h_er_ine_pro_earth,i_gem_pro_abstract_nouns,iz_gem_pro_abstract_noun_suffix,i_u_gmw_pro,i_gmw_pro_abstract_noun_suffix,tis_ine_pro,uz_gem_pro_nominative,tus_ine_pro_action_noun,teh_ine_pro_suffix,is_ine_pro_suffix,t_s_ine_pro_verbal_adjectives recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "earth",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:erthe<id:earth>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "erthe"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "eorþe"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*erþu"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*erþō",
+          "4": "",
+          "5": "dirt, ground, earth"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*h₁er-",
+          "4": "*h₁érteh₂",
+          "5": "earth",
+          "id": "earth"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "erd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "eard"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "eerd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Idde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "ierde",
+          "t": "earth; soil; ground"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Ëërde",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Erd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Ääd",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "èerda",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "aard"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Erde",
+          "t": "earth; soil; ground; world"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Eer",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "eerd",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Äerd",
+          "t": "earth; soil"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "Ād",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "ערד",
+          "t": "earth; soil"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "jord",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo",
+          "2": "jørð",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "jörð",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nrn",
+          "2": "yurn",
+          "t": "the earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌰𐌹𐍂𐌸𐌰",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "ōra",
+          "t": "border, edge, rim"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "br",
+          "2": "erv",
+          "t": "ridge between furrows"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "erw",
+          "t": "acre"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἔραζε",
+          "t": "to the ground"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "erdvė",
+          "t": "expanse, space"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "varr"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "āre",
+          "t": "dust, loose earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "उर्वरा",
+          "t": "fertile soil, field yielding crops"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hit",
+          "2": "𒅕𒄩𒀸",
+          "tr": "er-ḫa-aš",
+          "ts": "erḫaš",
+          "t": "border, boundary, line"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "xcl",
+          "2": "երկիր",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sem-pro",
+          "2": "*ʔarṣ́-"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "ar",
+          "2": "أَرْض"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "he",
+          "2": "אֶרֶץ",
+          "tr": "ʾereṣ"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:erthe<id:earth>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "earth",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:erthe<id:earth>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "erthe"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "eorþe"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*erþu"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*erþō",
+          "4": "",
+          "5": "dirt, ground, earth"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*h₁er-",
+          "4": "*h₁érteh₂",
+          "5": "earth",
+          "id": "earth"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "erd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "eard"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "eerd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Idde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "ierde",
+          "t": "earth; soil; ground"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Ëërde",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Erd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Ääd",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "èerda",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "aard"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Erde",
+          "t": "earth; soil; ground; world"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Eer",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "eerd",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Äerd",
+          "t": "earth; soil"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "Ād",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "ערד",
+          "t": "earth; soil"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "jord",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo",
+          "2": "jørð",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "jörð",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nrn",
+          "2": "yurn",
+          "t": "the earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌰𐌹𐍂𐌸𐌰",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "ōra",
+          "t": "border, edge, rim"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "br",
+          "2": "erv",
+          "t": "ridge between furrows"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "erw",
+          "t": "acre"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἔραζε",
+          "t": "to the ground"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "erdvė",
+          "t": "expanse, space"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "varr"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "āre",
+          "t": "dust, loose earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "उर्वरा",
+          "t": "fertile soil, field yielding crops"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hit",
+          "2": "𒅕𒄩𒀸",
+          "tr": "er-ḫa-aš",
+          "ts": "erḫaš",
+          "t": "border, boundary, line"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "xcl",
+          "2": "երկիր",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sem-pro",
+          "2": "*ʔarṣ́-"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "ar",
+          "2": "أَرْض"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "he",
+          "2": "אֶרֶץ",
+          "tr": "ʾereṣ"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:erthe<id:earth>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "earth",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:erthe<id:earth>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "erthe"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "eorþe"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*erþu"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*erþō",
+          "4": "",
+          "5": "dirt, ground, earth"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*h₁er-",
+          "4": "*h₁érteh₂",
+          "5": "earth",
+          "id": "earth"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "erd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "eard"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "eerd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Idde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "ierde",
+          "t": "earth; soil; ground"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Ëërde",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Erd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Ääd",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "èerda",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "aard"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Erde",
+          "t": "earth; soil; ground; world"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Eer",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "eerd",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Äerd",
+          "t": "earth; soil"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "Ād",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "ערד",
+          "t": "earth; soil"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "jord",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo",
+          "2": "jørð",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "jörð",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nrn",
+          "2": "yurn",
+          "t": "the earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌰𐌹𐍂𐌸𐌰",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "ōra",
+          "t": "border, edge, rim"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "br",
+          "2": "erv",
+          "t": "ridge between furrows"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "erw",
+          "t": "acre"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἔραζε",
+          "t": "to the ground"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "erdvė",
+          "t": "expanse, space"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "varr"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "āre",
+          "t": "dust, loose earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "उर्वरा",
+          "t": "fertile soil, field yielding crops"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hit",
+          "2": "𒅕𒄩𒀸",
+          "tr": "er-ḫa-aš",
+          "ts": "erḫaš",
+          "t": "border, boundary, line"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "xcl",
+          "2": "երկիր",
+          "t": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sem-pro",
+          "2": "*ʔarṣ́-"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "ar",
+          "2": "أَرْض"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "he",
+          "2": "אֶרֶץ",
+          "tr": "ʾereṣ"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:erthe<id:earth>",
+          "tree": "1"
+        }
+      }
+    ]
+  }
+]
+```

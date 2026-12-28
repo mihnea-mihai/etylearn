@@ -62,3 +62,1554 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class sunn_gem_pro_Sun,sunn_gmw_pro_Sun,s_h_wl_ine_pro_Sun,sunn_gmw_pro,sunn_gem_pro_Sun_1,node_gem_pro_adverb,node_gem_pro_agent,t_s_ine_pro_verbal_adjectives,w_s_ine_pro_adjectival_suffix,node_ine_pro_individualizing_nouns recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "sun",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "dercat",
+        "args": {
+          "1": "en",
+          "2": "ine-pro"
+        }
+      },
+      {
+        "name": "langname",
+        "args": {
+          "1": "ine-pro"
+        }
+      },
+      {
+        "name": "word",
+        "args": {
+          "1": "en",
+          "2": "ine",
+          "3": "sóh₂wl̥"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:sonne",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "soen"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "sunna"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*sunnā"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*sunnǭ",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "",
+          "4": "*sh₂wen-"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*sóh₂wl̥",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "sun",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "zin",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "san"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Sunne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sinne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "ŝchunna"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "sonde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Sonne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "Ṣon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Sünn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Sonn",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "sunn",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "zun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "zunne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "זון",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "sunna",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "sune",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍃𐌿𐌽𐌽𐍉",
+          "t": "the Sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw",
+          "2": "howl",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "súil",
+          "t": "eye; expectation, hope"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "sooill",
+          "t": "eye"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "sùil",
+          "t": "eye; vision; glance, look; expectation, hope"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "haul"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "sōl",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "ήλιος",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "diell",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ltg,lv",
+          "2": "saule",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "saulė",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be",
+          "2": "со́нца",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg",
+          "2": "слъ́нце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "slunce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mk",
+          "2": "солнце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "słońce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "со́лнце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "су̑нце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sk",
+          "2": "slnce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sl",
+          "2": "sonce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "uk",
+          "2": "со́нце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ae",
+          "2": "𐬵𐬎𐬎𐬀𐬭𐬆",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb",
+          "2": "خۆر",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hac",
+          "2": "وەر",
+          "t": "sun; front"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "хор"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "هور",
+          "tr": "hur"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sgh",
+          "2": "хӣр",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yai",
+          "2": "хур",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "swāñco",
+          "t": "beam, ray, sunbeam"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hi",
+          "2": "सूर्य"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्वर्",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "sol",
+          "id1": "day",
+          "3": "Sol",
+          "4": "Surya",
+          "5": "Helios",
+          "notext": "1"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:sonne",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sun",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "dercat",
+        "args": {
+          "1": "en",
+          "2": "ine-pro"
+        }
+      },
+      {
+        "name": "langname",
+        "args": {
+          "1": "ine-pro"
+        }
+      },
+      {
+        "name": "word",
+        "args": {
+          "1": "en",
+          "2": "ine",
+          "3": "sóh₂wl̥"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:sonne",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "soen"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "sunna"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*sunnā"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*sunnǭ",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "",
+          "4": "*sh₂wen-"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*sóh₂wl̥",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "sun",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "zin",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "san"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Sunne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sinne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "ŝchunna"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "sonde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Sonne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "Ṣon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Sünn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Sonn",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "sunn",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "zun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "zunne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "זון",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "sunna",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "sune",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍃𐌿𐌽𐌽𐍉",
+          "t": "the Sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw",
+          "2": "howl",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "súil",
+          "t": "eye; expectation, hope"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "sooill",
+          "t": "eye"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "sùil",
+          "t": "eye; vision; glance, look; expectation, hope"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "haul"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "sōl",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "ήλιος",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "diell",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ltg,lv",
+          "2": "saule",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "saulė",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be",
+          "2": "со́нца",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg",
+          "2": "слъ́нце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "slunce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mk",
+          "2": "солнце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "słońce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "со́лнце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "су̑нце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sk",
+          "2": "slnce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sl",
+          "2": "sonce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "uk",
+          "2": "со́нце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ae",
+          "2": "𐬵𐬎𐬎𐬀𐬭𐬆",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb",
+          "2": "خۆر",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hac",
+          "2": "وەر",
+          "t": "sun; front"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "хор"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "هور",
+          "tr": "hur"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sgh",
+          "2": "хӣр",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yai",
+          "2": "хур",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "swāñco",
+          "t": "beam, ray, sunbeam"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hi",
+          "2": "सूर्य"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्वर्",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "sol",
+          "id1": "day",
+          "3": "Sol",
+          "4": "Surya",
+          "5": "Helios",
+          "notext": "1"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:sonne",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sun",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "dercat",
+        "args": {
+          "1": "en",
+          "2": "ine-pro"
+        }
+      },
+      {
+        "name": "langname",
+        "args": {
+          "1": "ine-pro"
+        }
+      },
+      {
+        "name": "word",
+        "args": {
+          "1": "en",
+          "2": "ine",
+          "3": "sóh₂wl̥"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:sonne",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "soen"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "sunna"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*sunnā"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*sunnǭ",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "",
+          "4": "*sh₂wen-"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*sóh₂wl̥",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "sun",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "zin",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "san"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Sunne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sinne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "ŝchunna"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "sonde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Sonne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "Ṣon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Sünn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Sonn",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "sunn",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "zun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "zunne",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "זון",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "sunna",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "sune",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍃𐌿𐌽𐌽𐍉",
+          "t": "the Sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw",
+          "2": "howl",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "súil",
+          "t": "eye; expectation, hope"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "sooill",
+          "t": "eye"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "sùil",
+          "t": "eye; vision; glance, look; expectation, hope"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "haul"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "sōl",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "ήλιος",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "diell",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ltg,lv",
+          "2": "saule",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "saulė",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be",
+          "2": "со́нца",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg",
+          "2": "слъ́нце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "slunce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mk",
+          "2": "солнце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "słońce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "со́лнце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "су̑нце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sk",
+          "2": "slnce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sl",
+          "2": "sonce",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "uk",
+          "2": "со́нце",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ae",
+          "2": "𐬵𐬎𐬎𐬀𐬭𐬆",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb",
+          "2": "خۆر",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hac",
+          "2": "وەر",
+          "t": "sun; front"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "хор"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "هور",
+          "tr": "hur"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sgh",
+          "2": "хӣр",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yai",
+          "2": "хур",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "swāñco",
+          "t": "beam, ray, sunbeam"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hi",
+          "2": "सूर्य"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्वर्",
+          "t": "sun"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "sol",
+          "id1": "day",
+          "3": "Sol",
+          "4": "Surya",
+          "5": "Helios",
+          "notext": "1"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:sonne",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sun",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ja",
+          "3": "寸",
+          "tr": "sun"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "cun"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sun",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun"
+  }
+]
+```

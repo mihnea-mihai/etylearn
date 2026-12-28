@@ -22,3 +22,97 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class h_k_eh_ine_pro_water recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "apă",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "yesno",
+      "args": {
+        "1": "",
+        "2": "i",
+        "3": "I"
+      }
+    },
+    {
+      "name": "glossary",
+      "args": {
+        "1": "Inherited"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "aqua",
+        "4": "",
+        "5": "",
+        "lit": "",
+        "pos": "",
+        "tr": "",
+        "ts": "",
+        "id": "",
+        "sc": "",
+        "g": "",
+        "g2": "",
+        "g3": "",
+        "nocat": "",
+        "sort": ""
+      }
+    },
+    {
+      "name": "inh+",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "aqua"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "ine-pro",
+        "3": "*h₂ekʷeh₂"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "rup",
+        "2": "apã"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "ruq",
+        "2": "apu"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "ruo",
+        "2": "åpę"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "sc",
+        "2": "abba"
+      }
+    }
+  ]
+}
+```

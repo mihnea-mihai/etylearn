@@ -50,3 +50,746 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class f_r_gem_pro,fuir_gmw_pro,p_h_wr_ine_pro_fire,r_ine_pro_mass_nouns,wr_ine_pro_heteroclitic recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "fire",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "noun",
+          "2": ":inh",
+          "3": "enm:fyr<id:fire>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "fyr"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "fȳr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*fuir"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*fōr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*péh₂wr̥"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "feier"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "vier"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Fjuur"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "fjoer",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Füür",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Feia",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Fauer"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "bôar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "vier"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Feuer",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Füer"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Feier",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "vaier",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "faojer",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "vier",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "פֿײַער",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "fyr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "funi",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍆𐍉𐌽",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "հուր",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "πυρ",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "pūrgō",
+          "t": "to clean, cleanse, clear, purge, purify"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xum",
+          "2": "𐌐𐌉𐌓",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg",
+          "2": "фир",
+          "t": "ooze, pickle, soak"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "perz",
+          "t": "smoke"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hit",
+          "2": "𒉺𒄴𒄯",
+          "tr": "paḫḫur",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xlu",
+          "2": "𒉺𒀀𒄷𒌋𒌨",
+          "tr": "pāhūr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ine-pro",
+          "2": "*h₁n̥gʷnis"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "noun",
+          "2": ":inh",
+          "3": "enm:fyr<id:fire>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "fire",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "adj",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "noun",
+          "2": ":inh",
+          "3": "enm:fyr<id:fire>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "fyr"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "fȳr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*fuir"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*fōr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*péh₂wr̥"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "feier"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "vier"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Fjuur"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "fjoer",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Füür",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Feia",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Fauer"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "bôar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "vier"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Feuer",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Füer"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Feier",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "vaier",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "faojer",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "vier",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "פֿײַער",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "fyr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "funi",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍆𐍉𐌽",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "հուր",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "πυρ",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "pūrgō",
+          "t": "to clean, cleanse, clear, purge, purify"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xum",
+          "2": "𐌐𐌉𐌓",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg",
+          "2": "фир",
+          "t": "ooze, pickle, soak"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "perz",
+          "t": "smoke"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hit",
+          "2": "𒉺𒄴𒄯",
+          "tr": "paḫḫur",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xlu",
+          "2": "𒉺𒀀𒄷𒌋𒌨",
+          "tr": "pāhūr",
+          "t": "fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ine-pro",
+          "2": "*h₁n̥gʷnis"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "noun",
+          "2": ":inh",
+          "3": "enm:fyr<id:fire>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "fire",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "firen"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "fȳrian",
+          "t": "to make a fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ofs",
+          "2": "fioria",
+          "t": "to light a fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "fjuurje",
+          "t": "to fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "dum",
+          "2": "vûren"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "vuren",
+          "t": "to fire, shoot"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "goh",
+          "2": "fiuren",
+          "t": "to ignite, set on fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "feuern",
+          "t": "to fire"
+        }
+      }
+    ]
+  },
+  {
+    "word": "fire",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "intj",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "firen"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "fȳrian",
+          "t": "to make a fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ofs",
+          "2": "fioria",
+          "t": "to light a fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "fjuurje",
+          "t": "to fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "dum",
+          "2": "vûren"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "vuren",
+          "t": "to fire, shoot"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "goh",
+          "2": "fiuren",
+          "t": "to ignite, set on fire"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "feuern",
+          "t": "to fire"
+        }
+      }
+    ]
+  }
+]
+```

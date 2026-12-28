@@ -14,3 +14,116 @@ flowchart BT
     p_m_nt_ro["pământ<br/>Romanian"]
     click p_m_nt_ro "https://en.wiktionary.org/wiki/p%C4%83m%C3%A2nt"
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "pământ",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "yesno",
+      "args": {
+        "1": "",
+        "2": "i",
+        "3": "I"
+      }
+    },
+    {
+      "name": "glossary",
+      "args": {
+        "1": "Inherited"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "pavīmentum",
+        "4": "",
+        "5": "floor composed of small stones beaten down",
+        "lit": "",
+        "pos": "",
+        "tr": "",
+        "ts": "",
+        "id": "",
+        "sc": "",
+        "g": "",
+        "g2": "",
+        "g3": "",
+        "nocat": "",
+        "sort": ""
+      }
+    },
+    {
+      "name": "inh+",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "pavīmentum",
+        "4": "",
+        "5": "floor composed of small stones beaten down"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la-vul",
+        "3": "",
+        "4": "paumentum"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "it",
+        "2": "pavimento"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "rup",
+        "2": "pimintu"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "ruo",
+        "2": "pemint"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "sc",
+        "2": "pamentu",
+        "3": "",
+        "4": "floor"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "fur",
+        "2": "palment"
+      }
+    },
+    {
+      "name": "doublet",
+      "args": {
+        "1": "ro",
+        "2": "paviment"
+      }
+    }
+  ]
+}
+```

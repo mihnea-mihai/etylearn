@@ -57,3 +57,65 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class br_r_gem_pro,br_er_gmw_pro,b_r_h_t_r_ine_pro,h_ine_pro_collective_nouns,h_ine_pro_o_grade,h_ine_pro_zero_grade,b_er_ine_pro_bear,h_eh_ter_ine_pro_fire,h_ine_pro_collective_nouns_1,t_r_ine_pro_agent_noun,h_eh_ine_pro_to_be_hot recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "Bruder",
+  "lang": "German",
+  "lang_code": "de",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmh",
+        "3": "bruoder"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "goh",
+        "3": "bruoder"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmw-pro",
+        "3": "*brōþer"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gem-pro",
+        "3": "*brōþēr"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "ine-pro",
+        "3": "*bʰréh₂tēr"
+      }
+    },
+    {
+      "name": "doublet",
+      "args": {
+        "1": "de",
+        "2": "Frater"
+      }
+    }
+  ]
+}
+```

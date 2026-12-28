@@ -61,3 +61,268 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class sunn_gem_pro_Sun,sunn_gmw_pro_Sun,sunn_gem_pro_Sun_1,sunj_gem_pro,sunnju_gmw_pro,node_gem_pro_adverb,node_gem_pro_agent,t_s_ine_pro_verbal_adjectives,w_s_ine_pro_adjectival_suffix,s_h_wl_ine_pro_Sun,h_es_ine_pro_be,node_ine_pro_individualizing_nouns recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "Sonne",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "sunne"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "sunna"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*sunnā"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gem-pro",
+          "3": "*sunnǭ"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "ine-pro",
+          "3": "",
+          "4": "*sh̥₂uén-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Sünn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sinne"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "sunna"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "sōl"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἥλιος"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "सूर्य",
+          "3": "",
+          "tr": "sū́rya"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "солнце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "saulė"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "haul"
+        }
+      }
+    ]
+  },
+  {
+    "word": "Sonne",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "sunne"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "sunna"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*sunnā"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gem-pro",
+          "3": "*sunnǭ"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "ine-pro",
+          "3": "",
+          "4": "*sh̥₂uén-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Sünn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "sun"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sinne"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "sunna"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "sōl"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἥλιος"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "सूर्य",
+          "3": "",
+          "tr": "sū́rya"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "солнце"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "saulė"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "haul"
+        }
+      }
+    ]
+  }
+]
+```

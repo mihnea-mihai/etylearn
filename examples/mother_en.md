@@ -85,3 +85,202 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class mu_raz_gem_pro,m_d_r_gem_pro_mother,m_der_gmw_pro_mother,m_h_t_r_ine_pro_mother,m_Htrom_ine_pro,t_r_ine_pro_agent_noun,trom_ine_pro_tool_noun,fukk_n_gem_pro_strike,pew_ine_pro_punch,an_gmw_pro_n_stem,fukk_n_gem_pro_blow recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "mother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "female parent",
+          "2": ":inh",
+          "3": "enm:moder<id:mother>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "moder"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "mōdor"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*mōder"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*mōdēr"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*méh₂tēr"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "Madeira",
+          "3": "mata",
+          "4": "mater",
+          "5": "matrix",
+          "6": "matter"
+        }
+      },
+      {
+        "name": "noncog",
+        "args": {
+          "1": "dum",
+          "2": "modder",
+          "t": "filth"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*muþraz",
+          "t": "sediment"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "moer"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fr",
+          "2": "mère de vinaigre"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Essigmutter"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "it",
+          "2": "madre"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la-med",
+          "2": "māter"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "es",
+          "2": "madre"
+        }
+      },
+      {
+        "name": "sup",
+        "args": {
+          "1": "2"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "female parent",
+          "2": ":inh",
+          "3": "enm:moder<id:mother>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "mother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "modren"
+        }
+      }
+    ]
+  },
+  {
+    "word": "mother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "clipping",
+        "args": {
+          "1": "en",
+          "2": "motherfucker"
+        }
+      }
+    ]
+  },
+  {
+    "word": "mother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymid",
+        "args": {
+          "1": "en",
+          "2": "catch moths"
+        }
+      }
+    ]
+  }
+]
+```

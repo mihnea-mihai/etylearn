@@ -37,3 +37,166 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class h_ews_ine_pro_dawn,h_ews_ine_pro_draw,h_ews_r_ine_pro_dawn,r_ine_pro_adverb recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "air",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:aire",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*h₂ews-",
+          "id": "dawn"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "aire"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "fro",
+          "3": "air"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "la",
+          "3": "āēr"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "grc",
+          "3": "ἀήρ"
+        }
+      },
+      {
+        "name": "ncog",
+        "args": {
+          "1": "ang",
+          "2": "lyft"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:aire",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "air",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:aire",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*h₂ews-",
+          "id": "dawn"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "aire"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "fro",
+          "3": "air"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "la",
+          "3": "āēr"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "grc",
+          "3": "ἀήρ"
+        }
+      },
+      {
+        "name": "ncog",
+        "args": {
+          "1": "ang",
+          "2": "lyft"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:aire",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "air",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb"
+  }
+]
+```

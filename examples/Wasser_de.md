@@ -34,3 +34,106 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class wat_r_gem_pro_water,watar_gmw_pro_water,w_d_r_ine_pro,wed_ine_pro_water,w_dr_ine_pro_water,r_ine_pro_mass_nouns recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "Wasser",
+  "lang": "German",
+  "lang_code": "de",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "etymon",
+      "args": {
+        "1": "de",
+        "id": "water",
+        "2": ":inh",
+        "3": "gmh:waȥȥer<id:water>",
+        "tree": "1"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmh",
+        "3": "waȥȥer"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "goh",
+        "3": "waȥȥar"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmw-pro",
+        "3": "*watar"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gem-pro",
+        "3": "*watōr"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "ine-pro",
+        "3": "*wédōr"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nds",
+        "2": "Water"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nl",
+        "2": "water"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "en",
+        "2": "water"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "da",
+        "2": "vand"
+      }
+    },
+    {
+      "name": "etymon",
+      "args": {
+        "1": "de",
+        "id": "water",
+        "2": ":inh",
+        "3": "gmh:waȥȥer<id:water>",
+        "tree": "1"
+      }
+    }
+  ]
+}
+```

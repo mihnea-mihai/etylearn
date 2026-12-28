@@ -48,3 +48,100 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class b_r_h_t_r_ine_pro,fr_t_r_itc_pro_brother,h_ine_pro_collective_nouns,h_ine_pro_o_grade,h_ine_pro_zero_grade,b_er_ine_pro_bear,h_eh_ter_ine_pro_fire,h_ine_pro_collective_nouns_1,t_r_ine_pro_agent_noun,h_eh_ine_pro_to_be_hot recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "frate",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "yesno",
+      "args": {
+        "1": "",
+        "2": "i",
+        "3": "I"
+      }
+    },
+    {
+      "name": "glossary",
+      "args": {
+        "1": "Inherited"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la-lat",
+        "3": "fratre",
+        "4": "",
+        "5": "",
+        "lit": "",
+        "pos": "",
+        "tr": "",
+        "ts": "",
+        "id": "",
+        "sc": "",
+        "g": "",
+        "g2": "",
+        "g3": "",
+        "nocat": "",
+        "sort": ""
+      }
+    },
+    {
+      "name": "inh+",
+      "args": {
+        "1": "ro",
+        "2": "la-lat",
+        "3": "fratre"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "frāter"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "itc-pro",
+        "3": "*frātēr"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "ine-pro",
+        "3": "*bʰréh₂tēr"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "rup",
+        "2": "frati"
+      }
+    },
+    {
+      "name": "doublet",
+      "args": {
+        "1": "ro",
+        "2": "brat",
+        "3": "bărat"
+      }
+    }
+  ]
+}
+```

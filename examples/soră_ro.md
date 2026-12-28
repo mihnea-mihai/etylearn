@@ -17,3 +17,87 @@ flowchart BT
     click sor_ro "https://en.wiktionary.org/wiki/sor%C4%83"
     click soror_la "https://en.wiktionary.org/wiki/soror"
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "soră",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "dercat",
+      "args": {
+        "1": "ro",
+        "2": "itc-pro",
+        "3": "ine-pro",
+        "inh": "2"
+      }
+    },
+    {
+      "name": "yesno",
+      "args": {
+        "1": "1",
+        "2": "i",
+        "3": "I"
+      }
+    },
+    {
+      "name": "glossary",
+      "args": {
+        "1": "inherited"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "soror",
+        "4": "",
+        "5": "",
+        "lit": "",
+        "pos": "",
+        "tr": "",
+        "ts": "",
+        "id": "",
+        "sc": "",
+        "g": "",
+        "g2": "",
+        "g3": "",
+        "nocat": "",
+        "sort": ""
+      }
+    },
+    {
+      "name": "inh+",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "soror",
+        "nocap": "1"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la-vul",
+        "3": "-"
+      }
+    },
+    {
+      "name": "m+",
+      "args": {
+        "1": "la",
+        "2": "soror",
+        "3": "sorōres"
+      }
+    }
+  ]
+}
+```

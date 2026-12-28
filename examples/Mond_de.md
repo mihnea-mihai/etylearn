@@ -31,3 +31,314 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class m_n_gmw_pro_Moon,m_n_gem_pro_Moon,m_h_n_s_ine_pro_Moon,meh_ine_pro_measure,med_ine_pro_measure recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "Mond",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "de",
+          "2": ":inh",
+          "3": "gmh:māne<ety:inh<goh:māno>>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "māne"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "māno"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*mānō"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "måne"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "måne"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "máni"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "mēnsis",
+          "3": "",
+          "4": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "μήν",
+          "3": "",
+          "4": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "मास",
+          "3": "",
+          "4": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "месяц",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "mėnulis"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "ماه",
+          "tr": "mâh",
+          "3": "",
+          "4": "moon, month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "mañ"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "de",
+          "2": ":inh",
+          "3": "gmh:māne<ety:inh<goh:māno>>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "Mond",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "de",
+          "2": ":inh",
+          "3": "gmh:māne<ety:inh<goh:māno>>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "māne"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "māno"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*mānō"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "måne"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "måne"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "máni"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "mēnsis",
+          "3": "",
+          "4": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "μήν",
+          "3": "",
+          "4": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "मास",
+          "3": "",
+          "4": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "месяц",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "mėnulis"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "ماه",
+          "tr": "mâh",
+          "3": "",
+          "4": "moon, month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "mañ"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "de",
+          "2": ":inh",
+          "3": "gmh:māne<ety:inh<goh:māno>>",
+          "tree": "1"
+        }
+      }
+    ]
+  }
+]
+```

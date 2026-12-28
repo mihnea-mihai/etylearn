@@ -28,3 +28,386 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class skiwj_gem_pro,s_kewH_ine_pro_to_cover recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "sky",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*(s)kewH-"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "noun"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "sky",
+          "t": "sky; cloud; mist"
+        }
+      },
+      {
+        "name": "nb...",
+        "args": {
+          "1": "schi, schie, schye, sci, scki, scky, scy, skei, skiʒe, skiȝe, sky, skye, (Early Middle English) skige",
+          "otherforms": "1"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "non",
+          "3": "ský",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*skiwją",
+          "t": "cloud; sky"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ang",
+          "2": "sċēo",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "enm",
+          "2": "skew",
+          "t": "air; sky; (rare) cloud"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*(s)kewH-",
+          "t": "to cover; to conceal, hide"
+        }
+      },
+      {
+        "name": "sup",
+        "args": {
+          "1": "1"
+        }
+      },
+      {
+        "name": "ncog",
+        "args": {
+          "1": "ang",
+          "2": "heofon"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "verb"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ang",
+          "2": "scēo",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "osx",
+          "2": "scio"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nb",
+          "2": "sky",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sga",
+          "2": "ceo",
+          "t": "mist, fog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "ceo",
+          "t": "mist, fog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ang",
+          "2": "scūa",
+          "t": "shadow, darkness"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "obscūrus",
+          "t": "dark, shadowy"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्कुनाति",
+          "t": "he covers"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sky",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*(s)kewH-"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "noun"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "sky",
+          "t": "sky; cloud; mist"
+        }
+      },
+      {
+        "name": "nb...",
+        "args": {
+          "1": "schi, schie, schye, sci, scki, scky, scy, skei, skiʒe, skiȝe, sky, skye, (Early Middle English) skige",
+          "otherforms": "1"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "non",
+          "3": "ský",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*skiwją",
+          "t": "cloud; sky"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ang",
+          "2": "sċēo",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "enm",
+          "2": "skew",
+          "t": "air; sky; (rare) cloud"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*(s)kewH-",
+          "t": "to cover; to conceal, hide"
+        }
+      },
+      {
+        "name": "sup",
+        "args": {
+          "1": "1"
+        }
+      },
+      {
+        "name": "ncog",
+        "args": {
+          "1": "ang",
+          "2": "heofon"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "verb"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ang",
+          "2": "scēo",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "osx",
+          "2": "scio"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nb",
+          "2": "sky",
+          "t": "cloud"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sga",
+          "2": "ceo",
+          "t": "mist, fog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "ceo",
+          "t": "mist, fog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ang",
+          "2": "scūa",
+          "t": "shadow, darkness"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "obscūrus",
+          "t": "dark, shadowy"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्कुनाति",
+          "t": "he covers"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sky",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun"
+  }
+]
+```

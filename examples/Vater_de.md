@@ -37,3 +37,111 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class fad_r_gem_pro_father,fader_gmw_pro_father,ph_t_r_ine_pro_father,peh_ine_pro_protect,t_r_ine_pro_agent_noun recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "Vater",
+  "lang": "German",
+  "lang_code": "de",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "ety",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:vater",
+        "tree": "1"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmh",
+        "3": "vater"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "goh",
+        "3": "fater"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmw-pro",
+        "3": "*fader"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gem-pro",
+        "3": "*fadēr"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "ine-pro",
+        "3": "*ph₂tḗr"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nl",
+        "2": "vader"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nds",
+        "2": "Vader"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "en",
+        "2": "father"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "da",
+        "2": "fader"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "got",
+        "2": "𐍆𐌰𐌳𐌰𐍂"
+      }
+    },
+    {
+      "name": "ety",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:vater",
+        "tree": "1"
+      }
+    }
+  ]
+}
+```

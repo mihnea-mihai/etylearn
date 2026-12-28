@@ -14,3 +14,38 @@ flowchart BT
     aer_ro["aer<br/>Romanian"]
     click aer_ro "https://en.wiktionary.org/wiki/aer"
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "aer",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "etymon",
+      "args": {
+        "1": "ro",
+        "2": ":inh",
+        "3": "la:āēr",
+        "tree": "1",
+        "text": "+"
+      }
+    },
+    {
+      "name": "etymon",
+      "args": {
+        "1": "ro",
+        "2": ":inh",
+        "3": "la:āēr",
+        "tree": "1",
+        "text": "+"
+      }
+    }
+  ]
+}
+```

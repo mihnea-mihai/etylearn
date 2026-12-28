@@ -28,3 +28,224 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class er_gem_pro_earth,er_u_gmw_pro,h_er_ine_pro_arrive,h_er_ine_pro_earth recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "Erde",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "ërde"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "ërda"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*erþu"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gem-pro",
+          "3": "*erþō"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "ine-pro",
+          "3": "*h₁er-",
+          "4": "*h₁érteh₂",
+          "5": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Erdn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Erde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "aarde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "ierde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Eerde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "jord"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌰𐌹𐍂𐌸𐌰"
+        }
+      }
+    ]
+  },
+  {
+    "word": "Erde",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "ërde"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "ërda"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*erþu"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gem-pro",
+          "3": "*erþō"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "ine-pro",
+          "3": "*h₁er-",
+          "4": "*h₁érteh₂",
+          "5": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "Erdn"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Erde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "aarde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "ierde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds",
+          "2": "Eerde"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "earth"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "jord"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌰𐌹𐍂𐌸𐌰"
+        }
+      }
+    ]
+  }
+]
+```

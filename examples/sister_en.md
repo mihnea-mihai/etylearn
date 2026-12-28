@@ -43,3 +43,426 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class swest_r_gem_pro,swester_gmw_pro,sw_s_r_ine_pro_sister,s_r_ine_pro,h_sh_r_ine_pro_blood,sw_ine_pro_self recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "sister",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:suster",
+          "tree": "1",
+          "text": ":ine-pro"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "soror"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sus"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zuster",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Schwester",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nb",
+          "2": "søster",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nn",
+          "2": "-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "syster",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "systir",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍃𐍅𐌹𐍃𐍄𐌰𐍂",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "soror",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "сестра́",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "sesuo",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "vajzë",
+          "3": "",
+          "4": "girl, maiden"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्वसृ",
+          "3": "",
+          "4": "sister",
+          "tr": "svásṛ"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "خواهر",
+          "3": "",
+          "4": "sister",
+          "tr": "xâhar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "non",
+          "2": "systir",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "sistren"
+        }
+      },
+      {
+        "name": "taxfmt",
+        "args": {
+          "1": "Adelpha",
+          "2": "genus"
+        }
+      },
+      {
+        "name": "semantic loan",
+        "args": {
+          "nocap": "1",
+          "1": "en",
+          "2": "mul",
+          "3": "Adelpha"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἀδελφή",
+          "t": "sister"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:suster",
+          "tree": "1",
+          "text": ":ine-pro"
+        }
+      }
+    ]
+  },
+  {
+    "word": "sister",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:suster",
+          "tree": "1",
+          "text": ":ine-pro"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "soror"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "sus"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "zuster",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Schwester",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nb",
+          "2": "søster",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nn",
+          "2": "-"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "syster",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "systir",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍃𐍅𐌹𐍃𐍄𐌰𐍂",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "soror",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "сестра́",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "sesuo",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "vajzë",
+          "3": "",
+          "4": "girl, maiden"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "स्वसृ",
+          "3": "",
+          "4": "sister",
+          "tr": "svásṛ"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "خواهر",
+          "3": "",
+          "4": "sister",
+          "tr": "xâhar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "non",
+          "2": "systir",
+          "3": "",
+          "4": "sister"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "sistren"
+        }
+      },
+      {
+        "name": "taxfmt",
+        "args": {
+          "1": "Adelpha",
+          "2": "genus"
+        }
+      },
+      {
+        "name": "semantic loan",
+        "args": {
+          "nocap": "1",
+          "1": "en",
+          "2": "mul",
+          "3": "Adelpha"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ἀδελφή",
+          "t": "sister"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:suster",
+          "tree": "1",
+          "text": ":ine-pro"
+        }
+      }
+    ]
+  }
+]
+```

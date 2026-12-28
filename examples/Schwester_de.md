@@ -31,3 +31,93 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class swest_r_gem_pro,sw_s_r_ine_pro_sister,s_r_ine_pro,h_sh_r_ine_pro_blood,sw_ine_pro_self recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "Schwester",
+  "lang": "German",
+  "lang_code": "de",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "ety",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:swëster<ety:inh<goh:swëster>>"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmh",
+        "3": "swëster"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "goh",
+        "3": "swëster"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gem-pro",
+        "3": "*swestēr"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nds",
+        "2": "swester"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nl",
+        "2": "zuster"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "en",
+        "2": "sister"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "da",
+        "2": "søster"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "sv",
+        "2": "syster"
+      }
+    },
+    {
+      "name": "ety",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:swëster<ety:inh<goh:swëster>>"
+      }
+    }
+  ]
+}
+```

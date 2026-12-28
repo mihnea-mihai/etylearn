@@ -49,3 +49,521 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class wat_r_gem_pro_water,w_dr_ine_pro_water,watar_gmw_pro_water,wed_ine_pro_water,watar_n_gmw_pro,w_d_r_ine_pro,r_ine_pro_mass_nouns recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "water",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*wed-"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "liquid",
+          "2": ":inh",
+          "3": "enm:water<id:liquid>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "water"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "wæter",
+          "t": "water"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*watar"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*watōr",
+          "t": "water"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*wódr̥",
+          "t": "water"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "watter",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "wadher,waudher",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "waar,weeder,weeter,woar,woor,wååder,wåår",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Woater",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "wetter",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "bassar,bazzar",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "water",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "af",
+          "2": "water",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-nl",
+          "2": "water,wotter",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Wasser",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Water,Woter",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-gts",
+          "2": "boßər,bàsser",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "Waater,water",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Waasser",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "bòsser",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "woser",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "woater",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "וואַסער",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "vand",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ovd",
+          "2": "wattn",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo",
+          "2": "vatn",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "vatn",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nn",
+          "2": "vatn",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nb",
+          "2": "vann",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "vatten",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐍅𐌰𐍄𐍉",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sga",
+          "2": "coin fodorne",
+          "3": "",
+          "4": "otters",
+          "lit": "water-dogs"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "unda",
+          "t": "wave"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "vanduõ",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "woda",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ru",
+          "2": "вода́",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "ujë",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "ὕδωρ",
+          "t": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "գետ",
+          "t": "river"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "उदन्",
+          "tr": "udán",
+          "t": "wave, water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hit",
+          "2": "𒉿𒀀𒋻",
+          "tr": "wa-a-tar",
+          "sc": "Xsux",
+          "t": "water"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "liquid",
+          "2": ":inh",
+          "3": "enm:water<id:liquid>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "water",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "wateren"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "wæterian"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*watrōną"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*watōr",
+          "t": "water"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*wódr̥",
+          "t": "water"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "watter",
+          "3": "",
+          "4": "water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "woaterje",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "wetterje",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "wateren",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "watern",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "wässern",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "vande",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "vattna",
+          "t": "to water"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "is",
+          "2": "vatna",
+          "t": "to water"
+        }
+      }
+    ]
+  }
+]
+```

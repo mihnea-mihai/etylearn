@@ -57,3 +57,1728 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class br_r_gem_pro,br_er_gmw_pro,b_r_h_t_r_ine_pro,h_ine_pro_collective_nouns,h_ine_pro_o_grade,h_ine_pro_zero_grade,b_er_ine_pro_bear,h_eh_ter_ine_pro_fire,h_ine_pro_collective_nouns_1,t_r_ine_pro_agent_noun,h_eh_ine_pro_to_be_hot recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "brother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "dercat",
+        "args": {
+          "1": "en",
+          "2": "ine-pro"
+        }
+      },
+      {
+        "name": "langname",
+        "args": {
+          "1": "ine-pro"
+        }
+      },
+      {
+        "name": "word",
+        "args": {
+          "1": "en",
+          "2": "ine",
+          "3": "bʰréh₂tēr",
+          "id": ""
+        }
+      },
+      {
+        "name": "PIE word",
+        "args": {
+          "1": "en",
+          "2": "bʰréh₂tēr"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male sibling",
+          "2": ":inh",
+          "3": "enm:brother<id:male sibling>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "yesno",
+        "args": {
+          "1": "",
+          "2": "i",
+          "3": "I"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "Inherited"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "brother",
+          "4": "",
+          "5": "",
+          "lit": "",
+          "pos": "",
+          "tr": "",
+          "ts": "",
+          "id": "",
+          "sc": "",
+          "g": "",
+          "g2": "",
+          "g3": "",
+          "nocat": "",
+          "sort": ""
+        }
+      },
+      {
+        "name": "inh+",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "brother"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "brōþor"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*brōþer"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*brōþēr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*bʰréh₂tēr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "dbt",
+        "args": {
+          "1": "en",
+          "2": "bhai",
+          "3": "bru",
+          "4": "frater",
+          "5": "friar",
+          "6": "pal",
+          "7": "vai"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "breeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "brover"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "brouder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Brour"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "broer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "briöder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "pruadar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Broder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "pruadar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "broeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Bruder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Broor",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "broor"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Brudder",
+          "t": "brother; monk"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "pruader",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "brüder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "ברודער",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "broder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ovd",
+          "2": "bruoðer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo,is",
+          "2": "bróðir",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "bruder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌱𐍂𐍉𐌸𐌰𐍂",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "br",
+          "2": "breur",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw",
+          "2": "broder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "bráthair",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "braar",
+          "t": "brother; friar, monk"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "bràthair",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "brawd",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "frāter",
+          "t": "brother; sibling"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "βρά",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xpg",
+          "2": "βρατερε",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xld",
+          "2": "𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ltg",
+          "2": "bruoļs",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lv",
+          "2": "brālis",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "brólis",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "prg",
+          "2": "brāti"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be,bg,mk,ru,uk",
+          "2": "брат",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "bratr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl,sk,sl",
+          "2": "brat",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "бра̏т"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "ապեր"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bal",
+          "2": "برات",
+          "tr": "barát",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb,sdh",
+          "2": "برا",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kmr",
+          "2": "bira",
+          "t": "as a brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "ӕрвад"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ps",
+          "2": "ورور",
+          "tr": "wror",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "برادر",
+          "tr": "barādar, birādar / barâdar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ask",
+          "2": "břa",
+          "t": "younger brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bsh",
+          "2": "břo",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "trm",
+          "2": "brā",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wbk",
+          "2": "brā"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "pracar",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "procer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "भ्रातृ",
+          "t": "brother; friend"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male sibling",
+          "2": ":inh",
+          "3": "enm:brother<id:male sibling>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "brother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "dercat",
+        "args": {
+          "1": "en",
+          "2": "ine-pro"
+        }
+      },
+      {
+        "name": "langname",
+        "args": {
+          "1": "ine-pro"
+        }
+      },
+      {
+        "name": "word",
+        "args": {
+          "1": "en",
+          "2": "ine",
+          "3": "bʰréh₂tēr",
+          "id": ""
+        }
+      },
+      {
+        "name": "PIE word",
+        "args": {
+          "1": "en",
+          "2": "bʰréh₂tēr"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male sibling",
+          "2": ":inh",
+          "3": "enm:brother<id:male sibling>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "yesno",
+        "args": {
+          "1": "",
+          "2": "i",
+          "3": "I"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "Inherited"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "brother",
+          "4": "",
+          "5": "",
+          "lit": "",
+          "pos": "",
+          "tr": "",
+          "ts": "",
+          "id": "",
+          "sc": "",
+          "g": "",
+          "g2": "",
+          "g3": "",
+          "nocat": "",
+          "sort": ""
+        }
+      },
+      {
+        "name": "inh+",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "brother"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "brōþor"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*brōþer"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*brōþēr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*bʰréh₂tēr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "dbt",
+        "args": {
+          "1": "en",
+          "2": "bhai",
+          "3": "bru",
+          "4": "frater",
+          "5": "friar",
+          "6": "pal",
+          "7": "vai"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "breeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "brover"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "brouder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Brour"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "broer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "briöder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "pruadar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Broder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "pruadar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "broeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Bruder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Broor",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "broor"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Brudder",
+          "t": "brother; monk"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "pruader",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "brüder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "ברודער",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "broder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ovd",
+          "2": "bruoðer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo,is",
+          "2": "bróðir",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "bruder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌱𐍂𐍉𐌸𐌰𐍂",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "br",
+          "2": "breur",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw",
+          "2": "broder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "bráthair",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "braar",
+          "t": "brother; friar, monk"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "bràthair",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "brawd",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "frāter",
+          "t": "brother; sibling"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "βρά",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xpg",
+          "2": "βρατερε",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xld",
+          "2": "𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ltg",
+          "2": "bruoļs",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lv",
+          "2": "brālis",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "brólis",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "prg",
+          "2": "brāti"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be,bg,mk,ru,uk",
+          "2": "брат",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "bratr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl,sk,sl",
+          "2": "brat",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "бра̏т"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "ապեր"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bal",
+          "2": "برات",
+          "tr": "barát",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb,sdh",
+          "2": "برا",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kmr",
+          "2": "bira",
+          "t": "as a brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "ӕрвад"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ps",
+          "2": "ورور",
+          "tr": "wror",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "برادر",
+          "tr": "barādar, birādar / barâdar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ask",
+          "2": "břa",
+          "t": "younger brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bsh",
+          "2": "břo",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "trm",
+          "2": "brā",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wbk",
+          "2": "brā"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "pracar",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "procer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "भ्रातृ",
+          "t": "brother; friend"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male sibling",
+          "2": ":inh",
+          "3": "enm:brother<id:male sibling>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "brother",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "intj",
+    "etymology_templates": [
+      {
+        "name": "dercat",
+        "args": {
+          "1": "en",
+          "2": "ine-pro"
+        }
+      },
+      {
+        "name": "langname",
+        "args": {
+          "1": "ine-pro"
+        }
+      },
+      {
+        "name": "word",
+        "args": {
+          "1": "en",
+          "2": "ine",
+          "3": "bʰréh₂tēr",
+          "id": ""
+        }
+      },
+      {
+        "name": "PIE word",
+        "args": {
+          "1": "en",
+          "2": "bʰréh₂tēr"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male sibling",
+          "2": ":inh",
+          "3": "enm:brother<id:male sibling>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "yesno",
+        "args": {
+          "1": "",
+          "2": "i",
+          "3": "I"
+        }
+      },
+      {
+        "name": "glossary",
+        "args": {
+          "1": "Inherited"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "brother",
+          "4": "",
+          "5": "",
+          "lit": "",
+          "pos": "",
+          "tr": "",
+          "ts": "",
+          "id": "",
+          "sc": "",
+          "g": "",
+          "g2": "",
+          "g3": "",
+          "nocat": "",
+          "sort": ""
+        }
+      },
+      {
+        "name": "inh+",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "brother"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "brōþor"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*brōþer"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*brōþēr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*bʰréh₂tēr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "dbt",
+        "args": {
+          "1": "en",
+          "2": "bhai",
+          "3": "bru",
+          "4": "frater",
+          "5": "friar",
+          "6": "pal",
+          "7": "vai"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "breeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "brover"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "brouder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Brour"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "broer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "briöder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "pruadar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Broder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "pruadar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "broeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Bruder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nds-de",
+          "2": "Broor",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "broor"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Brudder",
+          "t": "brother; monk"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "pruader",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "brüder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "ברודער",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "broder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ovd",
+          "2": "bruoðer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo,is",
+          "2": "bróðir",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "bruder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌱𐍂𐍉𐌸𐌰𐍂",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "br",
+          "2": "breur",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw",
+          "2": "broder",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "bráthair",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "braar",
+          "t": "brother; friar, monk"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "bràthair",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cy",
+          "2": "brawd",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "frāter",
+          "t": "brother; sibling"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "grc",
+          "2": "βρά",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xpg",
+          "2": "βρατερε",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xld",
+          "2": "𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ltg",
+          "2": "bruoļs",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lv",
+          "2": "brālis",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "brólis",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "prg",
+          "2": "brāti"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be,bg,mk,ru,uk",
+          "2": "брат",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "bratr",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl,sk,sl",
+          "2": "brat",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "бра̏т"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "ապեր"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bal",
+          "2": "برات",
+          "tr": "barát",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb,sdh",
+          "2": "برا",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kmr",
+          "2": "bira",
+          "t": "as a brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "ӕрвад"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ps",
+          "2": "ورور",
+          "tr": "wror",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "برادر",
+          "tr": "barādar, birādar / barâdar"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ask",
+          "2": "břa",
+          "t": "younger brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bsh",
+          "2": "břo",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "trm",
+          "2": "brā",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wbk",
+          "2": "brā"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "pracar",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "procer",
+          "t": "brother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "भ्रातृ",
+          "t": "brother; friend"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male sibling",
+          "2": ":inh",
+          "3": "enm:brother<id:male sibling>",
+          "tree": "1"
+        }
+      }
+    ]
+  }
+]
+```

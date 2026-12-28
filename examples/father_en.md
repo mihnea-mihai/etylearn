@@ -37,3 +37,112 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class peh_ine_pro_protect,fad_r_gem_pro_father,fader_gmw_pro_father,ph_t_r_ine_pro_father,t_r_ine_pro_agent_noun recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "father",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*peh₂-"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male parent",
+          "2": ":inh",
+          "3": "enm:fader<id:father>",
+          "tree": "1",
+          "text": "++"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "ayr",
+          "3": "faeder",
+          "4": "athair",
+          "5": "padre",
+          "6": "pater",
+          "7": "père"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male parent",
+          "2": ":inh",
+          "3": "enm:fader<id:father>",
+          "tree": "1",
+          "text": "++"
+        }
+      }
+    ]
+  },
+  {
+    "word": "father",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "root",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*peh₂-"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male parent",
+          "2": ":inh",
+          "3": "enm:fader<id:father>",
+          "tree": "1",
+          "text": "++"
+        }
+      },
+      {
+        "name": "doublet",
+        "args": {
+          "1": "en",
+          "2": "ayr",
+          "3": "faeder",
+          "4": "athair",
+          "5": "padre",
+          "6": "pater",
+          "7": "père"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male parent",
+          "2": ":inh",
+          "3": "enm:fader<id:father>",
+          "tree": "1",
+          "text": "++"
+        }
+      }
+    ]
+  }
+]
+```

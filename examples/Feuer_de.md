@@ -37,3 +37,93 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class fuir_gmw_pro,f_r_gem_pro,p_h_wr_ine_pro_fire,r_ine_pro_mass_nouns,wr_ine_pro_heteroclitic recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "Feuer",
+  "lang": "German",
+  "lang_code": "de",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "etymon",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:viur"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmh",
+        "3": "viur"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "goh",
+        "3": "fiur"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "de",
+        "2": "gmw-pro",
+        "3": "*fuir"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nl",
+        "2": "vuur"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "nds",
+        "2": "Füer"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "fy",
+        "2": "fjoer"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "en",
+        "2": "fire"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "da",
+        "2": "fyr"
+      }
+    },
+    {
+      "name": "etymon",
+      "args": {
+        "1": "de",
+        "2": ":inh",
+        "3": "gmh:viur"
+      }
+    }
+  ]
+}
+```

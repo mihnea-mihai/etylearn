@@ -37,3 +37,59 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class duht_r_gem_pro,dohter_gmw_pro,d_ugh_t_r_ine_pro_daughter,t_r_ine_pro_agent_noun,d_ewg_ine_pro_hit recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "daughter",
+  "lang": "English",
+  "lang_code": "en",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "inh",
+      "args": {
+        "1": "en",
+        "2": "enm",
+        "3": "doghter"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "en",
+        "2": "ang",
+        "3": "dohtor",
+        "t": "daughter"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "en",
+        "2": "gmw-pro",
+        "3": "*dohter"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "en",
+        "2": "gem-pro",
+        "3": "*duhtēr"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "en",
+        "2": "ine-pro",
+        "3": "*dʰugh₂tḗr"
+      }
+    }
+  ]
+}
+```

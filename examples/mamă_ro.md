@@ -20,3 +20,110 @@ flowchart BT
     click mamma_la_breast "https://en.wiktionary.org/wiki/mamma"
     click node_grc "https://en.wiktionary.org/wiki/%CE%BC%CE%AC%CE%BC%CE%BC%CE%B7"
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "mamă",
+    "lang": "Romanian",
+    "lang_code": "ro",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "2": ":inh",
+          "3": "la:mamma",
+          "text": "+",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "rup",
+          "2": "mamã"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "rm",
+          "2": "mamma"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sc",
+          "2": "mama"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "2": ":inh",
+          "3": "la:mamma",
+          "text": "+",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "mamă",
+    "lang": "Romanian",
+    "lang_code": "ro",
+    "pos": "intj",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "2": ":inh",
+          "3": "la:mamma",
+          "text": "+",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "rup",
+          "2": "mamã"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "rm",
+          "2": "mamma"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sc",
+          "2": "mama"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "2": ":inh",
+          "3": "la:mamma",
+          "text": "+",
+          "tree": "1"
+        }
+      }
+    ]
+  }
+]
+```

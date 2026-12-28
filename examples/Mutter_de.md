@@ -34,3 +34,179 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class m_d_r_gem_pro_mother,m_der_gmw_pro_mother,m_h_t_r_ine_pro_mother,t_r_ine_pro_agent_noun recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "Mutter",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "muoter"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "muoter"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*mōder"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gem-pro",
+          "3": "*mōdēr"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "ine-pro",
+          "3": "*méh₂tēr"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "moeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "mother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "moder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "moder"
+        }
+      }
+    ]
+  },
+  {
+    "word": "Mutter",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmh",
+          "3": "muoter"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "goh",
+          "3": "muoter"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gmw-pro",
+          "3": "*mōder"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "gem-pro",
+          "3": "*mōdēr"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "de",
+          "2": "ine-pro",
+          "3": "*méh₂tēr"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "moeder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "en",
+          "2": "mother"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da",
+          "2": "moder"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sv",
+          "2": "moder"
+        }
+      }
+    ]
+  },
+  {
+    "word": "Mutter",
+    "lang": "German",
+    "lang_code": "de",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "moer"
+        }
+      }
+    ]
+  }
+]
+```

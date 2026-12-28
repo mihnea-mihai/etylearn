@@ -31,3 +31,100 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class lewk_ine_pro_bright,l_wksneh_ine_pro_moon,louksn_itc_pro_moon,n_s_ine_pro_verbal_adjectives,sneh_ine_pro_noun recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "lună",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "yesno",
+      "args": {
+        "1": "",
+        "2": "i",
+        "3": "I"
+      }
+    },
+    {
+      "name": "glossary",
+      "args": {
+        "1": "Inherited"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "lūna",
+        "4": "",
+        "5": "",
+        "lit": "",
+        "pos": "",
+        "tr": "",
+        "ts": "",
+        "id": "",
+        "sc": "",
+        "g": "",
+        "g2": "",
+        "g3": "",
+        "nocat": "",
+        "sort": ""
+      }
+    },
+    {
+      "name": "inh+",
+      "args": {
+        "1": "ro",
+        "2": "la",
+        "3": "lūna"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "itc-ola",
+        "3": "losna"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "itc-pro",
+        "3": "*louksnā"
+      }
+    },
+    {
+      "name": "inh",
+      "args": {
+        "1": "ro",
+        "2": "ine-pro",
+        "3": "*lówksneh₂"
+      }
+    },
+    {
+      "name": "der",
+      "args": {
+        "1": "ro",
+        "2": "ine-pro",
+        "3": "*lewk-"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "rup",
+        "2": "lunã"
+      }
+    }
+  ]
+}
+```

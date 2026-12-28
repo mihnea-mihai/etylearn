@@ -234,12 +234,12 @@ def root_json_section(trims):
     if not trims:
         return ''
     if len(trims) == 1:
-        payload, noun = trims[0], 'entry'
+        payload, phrase = trims[0], 'root entry'
     else:
-        payload, noun = trims, f'{len(trims)} root entries'
+        payload, phrase = trims, f'{len(trims)} root entries'
     return (
         '\n## Root entry JSON\n\n'
-        f'Trimmed dump JSON of the root {noun} (KEEP_FIELDS, template '
+        f'Trimmed dump JSON of the {phrase} (KEEP_FIELDS, template '
         "expansions dropped), from the DB's entry_json table - the same "
         'per-entry data the webapp\'s /ancestry page renders.\n\n'
         '```json\n'

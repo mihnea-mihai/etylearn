@@ -28,3 +28,45 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class b_eh_ine_pro_shine,b_eh_ine_pro_speak,d_eg_ine_pro_burn recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+{
+  "word": "foc",
+  "lang": "Romanian",
+  "lang_code": "ro",
+  "pos": "noun",
+  "etymology_templates": [
+    {
+      "name": "ety",
+      "args": {
+        "1": "ro",
+        "2": ":inh",
+        "3": "la:focus",
+        "text": "+",
+        "tree": "1"
+      }
+    },
+    {
+      "name": "cog",
+      "args": {
+        "1": "rup",
+        "2": "foc"
+      }
+    },
+    {
+      "name": "ety",
+      "args": {
+        "1": "ro",
+        "2": ":inh",
+        "3": "la:focus",
+        "text": "+",
+        "tree": "1"
+      }
+    }
+  ]
+}
+```

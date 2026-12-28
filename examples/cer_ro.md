@@ -44,3 +44,78 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class kh_eyd_ine_pro_to_cut,k_h_ilos_ine_pro_whole,kailom_itc_pro,yti_ine_pro,sek_ine_pro_cut,sek_ine_pro_dry_out recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "cer",
+    "lang": "Romanian",
+    "lang_code": "ro",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "id": "sky",
+          "2": ":inh",
+          "3": "la:caelum",
+          "text": "+",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "id": "sky",
+          "2": ":inh",
+          "3": "la:caelum",
+          "text": "+",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "cer",
+    "lang": "Romanian",
+    "lang_code": "ro",
+    "pos": "verb"
+  },
+  {
+    "word": "cer",
+    "lang": "Romanian",
+    "lang_code": "ro",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "id": "Turkey oak",
+          "2": ":inh",
+          "3": "la:cerrus",
+          "text": "+",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "ety",
+        "args": {
+          "1": "ro",
+          "id": "Turkey oak",
+          "2": ":inh",
+          "3": "la:cerrus",
+          "text": "+",
+          "tree": "1"
+        }
+      }
+    ]
+  }
+]
+```

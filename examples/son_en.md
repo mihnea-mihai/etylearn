@@ -45,3 +45,124 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class sunuz_gem_pro_son,sunu_gmw_pro_son,sewH_ine_pro_give_birth,suHn_s_ine_pro_son recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "son",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male offspring",
+          "2": ":inh",
+          "3": "enm:sone<id:son>"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "sonn"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "sunu",
+          "4": "",
+          "5": "son"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*sunu"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*sunuz",
+          "t": "son"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*suHnús",
+          "t": "son"
+        }
+      },
+      {
+        "name": "der",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*sewH-",
+          "t": "to bear; give birth"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "id": "male offspring",
+          "2": ":inh",
+          "3": "enm:sone<id:son>"
+        }
+      }
+    ]
+  },
+  {
+    "word": "son",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "sonen"
+        }
+      }
+    ]
+  },
+  {
+    "word": "son",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "bor",
+        "args": {
+          "1": "en",
+          "2": "es",
+          "3": "son",
+          "lit": "tone, sound"
+        }
+      }
+    ]
+  }
+]
+```

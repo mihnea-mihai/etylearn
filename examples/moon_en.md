@@ -37,3 +37,1458 @@ flowchart BT
     classDef recon stroke-dasharray:4 3;
     class m_n_gem_pro_Moon,m_n_gmw_pro_Moon,m_h_n_s_ine_pro_Moon,meh_ine_pro_measure,med_ine_pro_measure recon;
 ```
+
+## Root entry JSON
+
+Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+
+```json
+[
+  {
+    "word": "moon",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "name",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:mone<id:moon>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "mone",
+          "id": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "mōna",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*mānō"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*mēnô",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*mḗh₁n̥s",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "muin"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "mona"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "moune"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Moune",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "moanne",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "mone",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Mond",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "ma"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Mond",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "maon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Mound",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "mu'",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "mönd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "moane",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "מאָנט",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "måne",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo,is",
+          "2": "máni",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nrn",
+          "2": "måni",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "mine",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌼𐌴𐌽𐌰",
+          "t": "the Moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw,cy",
+          "2": "mis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "mí",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "mee",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "mìos",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "mēnsis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xum",
+          "2": "𐌌𐌄𐌍𐌆𐌍𐌄",
+          "t": "Moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "μήνας",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "muaj",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lv",
+          "2": "mēnesis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "mėnuo",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be,ru",
+          "2": "ме́сяц",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg,mk",
+          "2": "ме́сец",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "měsíc",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "miesiąc"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "ме̏се̄ц"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sk",
+          "2": "mesiac",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sl",
+          "2": "mesec",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "uk",
+          "2": "мі́сяць",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "ամիս",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ae",
+          "2": "𐬨𐬃𐬢𐬵",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xbc",
+          "2": "μαο"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb,sdh",
+          "2": "مانگ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kmr",
+          "2": "meh",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "мӕй",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ps",
+          "2": "مياشت",
+          "tr": "myâšt",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "مه",
+          "tr": "mah"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "tg",
+          "2": "моҳ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "mañ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "meñe",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "मस्"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:mone<id:moon>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "moon",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "noun",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:mone<id:moon>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "mone",
+          "id": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "mōna",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*mānō"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*mēnô",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*mḗh₁n̥s",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "muin"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "mona"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "moune"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Moune",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "moanne",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "mone",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Mond",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "ma"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Mond",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "maon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Mound",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "mu'",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "mönd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "moane",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "מאָנט",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "måne",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo,is",
+          "2": "máni",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nrn",
+          "2": "måni",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "mine",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌼𐌴𐌽𐌰",
+          "t": "the Moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw,cy",
+          "2": "mis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "mí",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "mee",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "mìos",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "mēnsis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xum",
+          "2": "𐌌𐌄𐌍𐌆𐌍𐌄",
+          "t": "Moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "μήνας",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "muaj",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lv",
+          "2": "mēnesis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "mėnuo",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be,ru",
+          "2": "ме́сяц",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg,mk",
+          "2": "ме́сец",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "měsíc",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "miesiąc"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "ме̏се̄ц"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sk",
+          "2": "mesiac",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sl",
+          "2": "mesec",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "uk",
+          "2": "мі́сяць",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "ամիս",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ae",
+          "2": "𐬨𐬃𐬢𐬵",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xbc",
+          "2": "μαο"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb,sdh",
+          "2": "مانگ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kmr",
+          "2": "meh",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "мӕй",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ps",
+          "2": "مياشت",
+          "tr": "myâšt",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "مه",
+          "tr": "mah"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "tg",
+          "2": "моҳ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "mañ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "meñe",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "मस्"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:mone<id:moon>",
+          "tree": "1"
+        }
+      }
+    ]
+  },
+  {
+    "word": "moon",
+    "lang": "English",
+    "lang_code": "en",
+    "pos": "verb",
+    "etymology_templates": [
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:mone<id:moon>",
+          "tree": "1"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "enm",
+          "3": "mone",
+          "id": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ang",
+          "3": "mōna",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gmw-pro",
+          "3": "*mānō"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "gem-pro",
+          "3": "*mēnô",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "inh",
+        "args": {
+          "1": "en",
+          "2": "ine-pro",
+          "3": "*mḗh₁n̥s",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "col-top",
+        "args": {
+          "1": "2",
+          "2": "cog"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sco",
+          "2": "muin"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yol",
+          "2": "mona"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "frr",
+          "2": "moune"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "stq",
+          "2": "Moune",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fy",
+          "2": "moanne",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gsw",
+          "2": "Maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bar",
+          "2": "mone",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gmw-cfr",
+          "2": "Mond",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cim",
+          "2": "ma"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nl",
+          "2": "maan"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "de",
+          "2": "Mond",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "li",
+          "2": "maon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lb",
+          "2": "Mound",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "mhn",
+          "2": "mu'",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "wym",
+          "2": "mönd"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "vls",
+          "2": "moane",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "yi",
+          "2": "מאָנט",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "da,nb,nn,sv",
+          "2": "måne",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fo,is",
+          "2": "máni",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "nrn",
+          "2": "måni",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gme-cgo",
+          "2": "mine",
+          "t": "moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "got",
+          "2": "𐌼𐌴𐌽𐌰",
+          "t": "the Moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kw,cy",
+          "2": "mis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ga",
+          "2": "mí",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gv",
+          "2": "mee",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "gd",
+          "2": "mìos",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "la",
+          "2": "mēnsis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xum",
+          "2": "𐌌𐌄𐌍𐌆𐌍𐌄",
+          "t": "Moon"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "el",
+          "2": "μήνας",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sq",
+          "2": "muaj",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lv",
+          "2": "mēnesis",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "lt",
+          "2": "mėnuo",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "be,ru",
+          "2": "ме́сяц",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "bg,mk",
+          "2": "ме́сец",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "cs",
+          "2": "měsíc",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "pl",
+          "2": "miesiąc"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sh",
+          "2": "ме̏се̄ц"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sk",
+          "2": "mesiac",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sl",
+          "2": "mesec",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "uk",
+          "2": "мі́сяць",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "hy",
+          "2": "ամիս",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ae",
+          "2": "𐬨𐬃𐬢𐬵",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xbc",
+          "2": "μαο"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ckb,sdh",
+          "2": "مانگ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "kmr",
+          "2": "meh",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "os",
+          "2": "мӕй",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "ps",
+          "2": "مياشت",
+          "tr": "myâšt",
+          "t": "month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "fa",
+          "2": "مه",
+          "tr": "mah"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "tg",
+          "2": "моҳ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "xto",
+          "2": "mañ",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "txb",
+          "2": "meñe",
+          "t": "moon; month"
+        }
+      },
+      {
+        "name": "cog",
+        "args": {
+          "1": "sa",
+          "2": "मस्"
+        }
+      },
+      {
+        "name": "etymon",
+        "args": {
+          "1": "en",
+          "2": ":inh",
+          "3": "enm:mone<id:moon>",
+          "tree": "1"
+        }
+      }
+    ]
+  }
+]
+```
