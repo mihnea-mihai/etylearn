@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import etylearn
 import make_lite
+import webapp
 
 
 class AncestryQueryTests(unittest.TestCase):
@@ -73,10 +74,10 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertNotIn('mōdor', mmd)
         self.assertNotIn('missing', mmd)
         self.assertNotIn('absent', mmd)
-        self.assertIn('click n0 "https://en.wiktionary.org/wiki/moder"', mmd)
-        self.assertIn('click n1 "https://en.wiktionary.org/wiki/modor"', mmd)
+        self.assertIn('click moder_enm "https://en.wiktionary.org/wiki/moder"', mmd)
+        self.assertIn('click modor_ang "https://en.wiktionary.org/wiki/modor"', mmd)
         self.assertIn(
-            'click n2 "https://en.wiktionary.org/wiki/'
+            'click m_der_gmw_pro "https://en.wiktionary.org/wiki/'
             'Reconstruction:Proto-West_Germanic/m%C5%8Dder"', mmd)
 
     def test_bfs_rejects_root_without_an_entry(self):
@@ -98,6 +99,103 @@ class AncestryQueryTests(unittest.TestCase):
             ('ang', 'modor', ''),
             ('gmw-pro', 'mōder', ''),
         })
+
+
+class SourceAwareAncestryTests(unittest.TestCase):
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        db = os.path.join(self.tempdir.name, 'etym.db')
+        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
+        self.conn = etylearn.open_db(db)
+
+    def tearDown(self):
+        self.conn.close()
+        self.tempdir.cleanup()
+
+    def test_same_pos_blank_id_sources_keep_distinct_root_edges(self):
+        rows = list(self.conn.execute(
+            "SELECT source_id, pos, etym_id FROM entries "
+            "WHERE lang = 'en' AND word = 'mother' ORDER BY source_id"))
+        self.assertEqual(len(rows), 4)
+        parents = [etylearn.get_parents(
+            self.conn, 'en', 'mother', row['etym_id'], row['source_id'])
+            for row in rows]
+        self.assertEqual(parents[1], [('enm', 'modren', '', 'inherited')])
+        self.assertEqual(parents[2], [('en', 'motherfucker', '', 'clipping')])
+        self.assertEqual(parents[3], [])
+
+        root = ('en', 'mother', rows[1]['etym_id'], rows[1]['source_id'])
+        order, edges = etylearn.bfs_ancestry(self.conn, root, 40, 400)
+        root_node = ('en', 'mother', '')
+        self.assertIn(root_node, order)
+        self.assertEqual(
+            [edge for edge in edges if edge[0] == root_node],
+            [(root_node, ('enm', 'modren', ''), 'inherited')])
+
+
+class WebAppDisambiguationTests(unittest.TestCase):
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tempdir.name, 'etym.db')
+        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        etylearn.cmd_build(SimpleNamespace(dump=dump, db=self.db, limit=0))
+        self.old_db_path = webapp.DB_PATH
+        webapp.DB_PATH = self.db
+
+    def tearDown(self):
+        webapp.DB_PATH = self.old_db_path
+        self.tempdir.cleanup()
+
+    def ambiguous_candidates(self):
+        with self.assertRaises(webapp.AmbiguousEntryError) as raised:
+            webapp.ancestry_mmd('mother', 'en')
+        return raised.exception.candidates
+
+    def test_ambiguous_lookup_returns_all_four_labeled_sources(self):
+        candidates = self.ambiguous_candidates()
+        self.assertEqual(len(candidates), 4)
+        self.assertEqual(len({c['source_id'] for c in candidates}), 4)
+        self.assertEqual([c['pos'] for c in candidates],
+                         ['noun', 'verb', 'noun', 'noun'])
+        self.assertEqual(candidates[0]['etym_id'], 'female parent')
+        self.assertIn('modren', candidates[1]['label'])
+        self.assertIn('motherfucker', candidates[2]['label'])
+        self.assertIn('no parsed etymology edges', candidates[3]['label'])
+
+    def test_selected_blank_id_source_uses_only_its_own_edges(self):
+        candidates = self.ambiguous_candidates()
+        mmd, warning = webapp.ancestry_mmd(
+            'mother', 'en', candidates[1]['source_id'], candidates[1]['etym_id'])
+        self.assertIsNone(warning)
+        self.assertIn('modren', mmd)
+        self.assertNotIn('motherfucker', mmd)
+
+        mmd, warning = webapp.ancestry_mmd(
+            'mother', 'en', candidates[2]['source_id'], candidates[2]['etym_id'])
+        self.assertIsNone(warning)
+        self.assertIn('motherfucker', mmd)
+
+    def test_selected_source_without_edges_returns_its_warning(self):
+        candidates = self.ambiguous_candidates()
+        mmd, warning = webapp.ancestry_mmd(
+            'mother', 'en', candidates[3]['source_id'], candidates[3]['etym_id'])
+        self.assertIn('mother', mmd)
+        self.assertNotIn('-->', mmd)
+        self.assertEqual(warning, "no etymology edges found for 'mother' (en)")
+
+    def test_invalid_selection_is_rejected(self):
+        candidates = self.ambiguous_candidates()
+        with self.assertRaisesRegex(ValueError, 'selected entry not found'):
+            webapp.ancestry_mmd(
+                'mother', 'en', candidates[0]['source_id'], 'not an etymology')
+        with self.assertRaisesRegex(ValueError, 'source_id must be an integer'):
+            webapp.ancestry_mmd('mother', 'en', 'invalid', '')
+
+    def test_single_source_lookup_does_not_require_selection(self):
+        mmd, _warning = webapp.ancestry_mmd('modren', 'enm')
+        self.assertIn('flowchart BT', mmd)
+        self.assertIn('modren', mmd)
 
 
 class WiktionaryUrlTests(unittest.TestCase):
