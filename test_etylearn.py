@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -730,6 +731,67 @@ class ExampleWriteTests(unittest.TestCase):
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
+
+    def test_write_examples_includes_root_entry_json(self):
+        import os
+        import tempfile
+        # Upgrade the in-memory DB to the entry_json schema: two root rows
+        # for 'moder' (noun + verb) and one for the parent 'modor'.
+        self.conn.execute(
+            'ALTER TABLE entries ADD COLUMN source_id INTEGER NOT NULL DEFAULT 0')
+        self.conn.execute("UPDATE entries SET source_id = 1 WHERE word = 'moder'")
+        self.conn.execute(
+            "INSERT INTO entries(lang, word, pos, source_id) "
+            "VALUES ('enm', 'moder', 'verb', 2)")
+        self.conn.execute("UPDATE entries SET source_id = 3 WHERE word = 'modor'")
+        self.conn.execute(
+            'CREATE TABLE entry_json(source_id INTEGER PRIMARY KEY, '
+            'json TEXT NOT NULL)')
+        trims = {
+            1: {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun'},
+            2: {'word': 'moder', 'lang_code': 'enm', 'pos': 'verb'},
+            3: {'word': 'modor', 'lang_code': 'ang', 'pos': 'noun'},
+        }
+        self.conn.executemany(
+            'INSERT INTO entry_json VALUES (?, ?)',
+            [(sid, json.dumps(t)) for sid, t in trims.items()])
+        with tempfile.TemporaryDirectory() as d:
+            written = make_lite.write_examples(
+                self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
+            self.assertEqual(written, ['moder_enm.md'])
+            with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
+                content = f.read()
+            self.assertIn('## Root entry JSON', content)
+            m = re.search(r'```json\n(.*?)\n```', content, re.S)
+            self.assertIsNotNone(m)
+            # Two root rows -> a JSON array ordered by source_id; the parent
+            # 'modor' trim (source_id 3) must not appear.
+            payload = json.loads(m.group(1))
+            self.assertEqual(payload, [trims[1], trims[2]])
+            self.assertTrue(content.endswith('```\n'))
+
+    def test_write_examples_single_root_entry_renders_bare_object(self):
+        import os
+        import tempfile
+        self.conn.execute(
+            'ALTER TABLE entries ADD COLUMN source_id INTEGER NOT NULL DEFAULT 0')
+        self.conn.execute("UPDATE entries SET source_id = 1 WHERE word = 'moder'")
+        self.conn.execute("UPDATE entries SET source_id = 3 WHERE word = 'modor'")
+        self.conn.execute(
+            'CREATE TABLE entry_json(source_id INTEGER PRIMARY KEY, '
+            'json TEXT NOT NULL)')
+        trim = {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun',
+                'etymology_templates': [{'name': 'inh', 'args': {'1': 'enm'}}]}
+        self.conn.execute(
+            'INSERT INTO entry_json VALUES (?, ?)', (1, json.dumps(trim)))
+        with tempfile.TemporaryDirectory() as d:
+            make_lite.write_examples(
+                self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
+            with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
+                content = f.read()
+            m = re.search(r'```json\n(.*?)\n```', content, re.S)
+            self.assertIsNotNone(m)
+            self.assertEqual(json.loads(m.group(1)), trim)
 
 
 class ReconstructionEntryScriptTests(unittest.TestCase):
