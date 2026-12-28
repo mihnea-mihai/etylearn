@@ -1,0 +1,113 @@
+// dump-lite.schema.jsonc - friendly sketch of specs/dump-lite.schema.json
+// JSON schema for one line of the LITE kaikki.org Wiktionary dump, a reduced variant of specs/dump.schema.json
+// (which describes the full raw dump, input/data.jsonl). Differences from the full schema: (1) redirect records
+// are excluded (no redirectEntry; dump lines with 'title' are dropped); (2) these root nodes are removed:
+// original_title, head_templates, inflection_templates, sounds, categories, etymology_examples, synonyms,
+// antonyms, hypernyms, hyponyms, holonyms, meronyms, troponyms, related, anagrams, abbreviations, proverbs,
+// info_templates, hyphenations, hyphenation, wikipedia, literal_meaning, source; (3) each senses[] entry is
+// trimmed to only: glosses, form_of, alt_of, compound_of, instances, senseid; (4) form objects (forms[]) are
+// trimmed to only: form; (5) linkage objects are trimmed to only: word; (6) translation objects are trimmed to:
+// lang_code, word, sense, and translations[] keeps only English-language entries, marked via lang_code const
+// "en" (required) in the translation definition. All other root nodes are kept unchanged: word, lang, lang_code,
+// pos, senses, forms, translations, etymology_text, etymology_links, etymology_templates, etymology_number,
+// descendants, coordinate_terms, instances, derived, form_of, alt_of, redirects. additionalProperties remains
+// false throughout (except the open template args maps), so the schema describes the lite dump exactly.
+// Conventions: leaf values are empty-string placeholders
+// (const values are shown as-is); // comments carry each
+// node's description; (required) marks required nodes; arrays
+// show a single example item; objects are closed
+// (additionalProperties: false) except template args maps.
+
+{
+  "word": "", // The word form (the page-section title). (required)
+  "lang": "", // Language name, e.g. "English". (required)
+  "lang_code": "", // Wiktionary language code corresponding to lang, e.g. "en". (required)
+  "pos": "", // Part of speech, e.g. "noun", "verb", "suffix", "root". The value set is wiktextract's PARTS_OF_SPEECH plus edition-specific values. Absent only on Thesaurus: pages (2 lines in the profiled dump).
+  "senses": [ // Word senses of this entry. Present on every word entry. (required)
+    {
+      "glosses": [""], // Cleaned gloss strings (usually exactly one).
+      "form_of": [ // Words this sense is an inflected form of (items: word plus optional extra).
+        {
+          "word": "" // The word this links to. (required)
+        }
+      ],
+      "alt_of": [ // Words this sense is an alternative form of (items: word plus optional extra).
+        {
+          "word": "" // The word this links to. (required)
+        }
+      ],
+      "compound_of": [ // Words this sense is a compound of (items: word plus optional extra).
+        {
+          "word": "" // The word this links to. (required)
+        }
+      ],
+      "instances": [ // Sense-disambiguated instance linkages.
+        {
+          "word": "" // The word this links to. (required)
+        }
+      ],
+      "senseid": [""] // Textual sense identifiers, e.g. "en:Q388450".
+    }
+  ],
+  "forms": [ // Inflected or alternative forms of the word (plural, comparatives, conjugations, ...).
+    {
+      "form": "" // The form text; "-" marks a form the word is marked as not having. (required)
+    }
+  ],
+  "translations": [ // Non-disambiguated translation entries. LITE: only English-language entries are kept and each entry is trimmed to lang_code, word, sense; entries for all other languages are removed. Enforced by the lang_code const "en" (required) in the translation definition.
+    {
+      "lang_code": "en", // Wiktionary language code of the translation language. LITE: const "en" (required) - this marks that only English-language translation entries are kept; entries for other languages do not validate against this schema. (required)
+      "word": "", // The translation in the specified language (may be missing when note is present).
+      "sense": "" // Free-text sense indicator for the translation.
+    }
+  ],
+  "etymology_text": "", // The etymology section as cleaned human-readable text (templates expanded).
+  "etymology_links": [ ["", ""] ], // Links in the etymology as [display text, target] pairs; targets retain language/sense anchors.
+  "etymology_templates": [ // Templates from the etymology section (including nested templates), with arguments and expansions. The primary machine-readable etymology source.
+    {
+      "name": "", // Template name, e.g. "inh", "cog", "der", "de-adj". (required)
+      "args": { "1": "", "t": "" }, // Template arguments. Keys are positional parameter numbers as strings ("1", "2", ...) and/or named parameters ("t", "tr", "gloss", ...); the key set is open and template-specific. All values are strings. (required) // open map: argument name -> string value
+      "expansion": "" // The cleaned text the template expands to.
+    }
+  ],
+  "etymology_number": "", // For words with multiple numbered etymologies, the number of the etymology under which this entry appeared (a string, e.g. "1").
+  "descendants": [ // Recursive descendants tree from the Descendants section (also Derived terms/Extensions sections for reconstructed-language roots).
+    {
+      "lang": "", // Language name of this descendants level. (required)
+      "lang_code": "", // Wiktionary language code of this level. (required)
+      "word": "", // The descendant word in this language.
+      "roman": "", // Romanization of the descendant word.
+      "sense": "", // Sense/context text for the descendant.
+      "tags": [""], // Tags for the descendant (e.g. "archaic", "calque").
+      "raw_tags": [""], // Relation tags such as "borrowed" or "inherited".
+      "ruby": [ ["", ""] ], // Ruby (base, reading) annotation pairs.
+      "descendants": [ {} ] // Child nodes: descendants of this language node. // recursive: same node structure as this object
+    }
+  ],
+  "coordinate_terms": [ // Non-disambiguated coordinate term linkages.
+    {
+      "word": "" // The word this links to. (required)
+    }
+  ],
+  "instances": [ // Non-disambiguated instance linkages (very rare).
+    {
+      "word": "" // The word this links to. (required)
+    }
+  ],
+  "derived": [ // Non-disambiguated derived-term linkages.
+    {
+      "word": "" // The word this links to. (required)
+    }
+  ],
+  "form_of": [ // Words this entry is an inflected form of, at word level (rare; usually sense-level).
+    {
+      "word": "" // The word this links to. (required)
+    }
+  ],
+  "alt_of": [ // Words this entry is an alternative form of, at word level (very rare; 14 lines in the profiled dump).
+    {
+      "word": "" // The word this links to. (required)
+    }
+  ],
+  "redirects": [""] // Soft-redirect target page titles.
+}

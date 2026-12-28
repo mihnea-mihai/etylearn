@@ -1,0 +1,777 @@
+// dump.schema.jsonc - friendly sketch of specs/dump.schema.json
+// JSON schema for one line of the kaikki.org Wiktionary dump (input/data.jsonl in the etylearn project), as
+// produced by wiktextract (https://github.com/tatuylonen/wiktextract). Derived empirically from the full dump
+// (11,121,531 lines, file dated 2025-12-19): top-level key presence was measured on every line, nested structure
+// on a 556,076-line sample, and field semantics follow the wiktextract README. Two disjoint record shapes exist:
+// word entries (99.55% of lines, have 'word') and redirect records (0.45%, have 'title'). 'additionalProperties'
+// is false throughout (except the open template 'args' maps), so the schema describes this dump exactly;
+// wiktextract adds fields over time, so set it to true for forward compatibility with newer dumps.
+// Conventions: leaf values are empty-string placeholders
+// (const values are shown as-is); // comments carry each
+// node's description; (required) marks required nodes; arrays
+// show a single example item; objects are closed
+// (additionalProperties: false) except template args maps.
+
+// Root shape shown below: wordEntry.
+// Alternative root shape(s) sketched at the bottom.
+
+{
+  "word": "", // The word form (the page-section title). (required)
+  "original_title": "", // Original full page title for entries on Reconstruction: pages, e.g. "Reconstruction:Proto-Indo-European/gerh2-" (the entry's word is the reconstructed form; original_title keeps the page title).
+  "lang": "", // Language name, e.g. "English". (required)
+  "lang_code": "", // Wiktionary language code corresponding to lang, e.g. "en". (required)
+  "pos": "", // Part of speech, e.g. "noun", "verb", "suffix", "root". The value set is wiktextract's PARTS_OF_SPEECH plus edition-specific values. Absent only on Thesaurus: pages (2 lines in the profiled dump).
+  "senses": [ // Word senses of this entry. Present on every word entry. (required)
+    {
+      "glosses": [""], // Cleaned gloss strings (usually exactly one).
+      "raw_glosses": [""], // Gloss strings with less cleaning; parenthesized qualifiers parsed into tags/topics are still present.
+      "links": [ ["", ""] ], // Links in the gloss as [display text, target] pairs.
+      "tags": [""], // Qualifiers and tags for the sense (e.g. "archaic", "plural", "uncountable").
+      "raw_tags": [""], // Qualifier text that could not be parsed into tags.
+      "categories": [""], // Sense-disambiguated category names.
+      "topics": [""], // Sense-disambiguated topic names.
+      "examples": [ // Usage examples and quotations for this sense.
+        {
+          "text": "", // The example text.
+          "type": "", // Example type: "example" or "quotation".
+          "ref": "", // Source reference for the example/quotation.
+          "english": "", // English translation of the example.
+          "translation": "", // English translation of the example (newer duplicate of 'english'; both appear together in this dump).
+          "roman": "", // Romanization of the example text.
+          "literal_meaning": "", // Literal meaning of the example (rare).
+          "note": "", // English-language note from the start of a non-English example (very rare).
+          "tags": [""], // Tags for the example (e.g. "collocation").
+          "raw_tags": [""], // Unparsed qualifier text.
+          "ruby": [ ["", ""] ], // Ruby (base, reading) annotation pairs.
+          "bold_text_offsets": [ ["", ""] ], // [start, end) character offsets of bold segments in text.
+          "bold_translation_offsets": [ ["", ""] ], // [start, end) character offsets of bold segments in the translation.
+          "bold_roman_offsets": [ ["", ""] ], // [start, end) character offsets of bold segments in roman.
+          "bold_literal_offsets": [ ["", ""] ] // [start, end) character offsets of bold segments in literal_meaning (rare).
+        }
+      ],
+      "form_of": [ // Words this sense is an inflected form of (items: word plus optional extra).
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "alt_of": [ // Words this sense is an alternative form of (items: word plus optional extra).
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "compound_of": [ // Words this sense is a compound of (items: word plus optional extra).
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "synonyms": [ // Sense-disambiguated synonym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "antonyms": [ // Sense-disambiguated antonym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "hypernyms": [ // Sense-disambiguated hypernym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "hyponyms": [ // Sense-disambiguated hyponym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "holonyms": [ // Sense-disambiguated holonym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "meronyms": [ // Sense-disambiguated meronym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "coordinate_terms": [ // Sense-disambiguated coordinate term linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "related": [ // Sense-disambiguated related-word linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "troponyms": [ // Sense-disambiguated troponym linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "instances": [ // Sense-disambiguated instance linkages.
+        {
+          "word": "", // The word this links to. (required)
+          "alt": "", // Alternative form of the target (e.g. different script).
+          "roman": "", // Romanization of the linked word.
+          "sense": "", // Text identifying the word sense or context.
+          "english": "", // English text associated with the linkage (usually identifying the target sense).
+          "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+          "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+          "qualifier": "", // Unparsed qualifier text (rare).
+          "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+          "taxonomic": "", // Taxonomic name associated with the linkage.
+          "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+          "raw_tags": [""], // Unparsed qualifier text.
+          "topics": [""], // Topic descriptors for the linkage.
+          "urls": [""], // External URLs associated with the linkage (rare).
+          "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+        }
+      ],
+      "qualifier": "", // A qualifier that could not be parsed into tags/topics (rare).
+      "senseid": [""], // Textual sense identifiers, e.g. "en:Q388450".
+      "wikidata": [""], // Wikidata QIDs for the sense, e.g. "Q388450".
+      "wikipedia": [""], // Wikipedia page titles for the sense.
+      "attestations": [ // Attestation dates/references for the sense (rare).
+        {
+          "date": "", // Attestation date text, e.g. "from c. 1480". (required)
+          "references": [ // References for the attestation (often empty). (required)
+            {
+              "refn": "", // Reference name, e.g. "OED".
+              "text": "" // Reference text.
+            }
+          ]
+        }
+      ],
+      "info_templates": [ // Info templates attached to the sense (rare).
+        {
+          "name": "", // Template name. (required)
+          "args": { "1": "", "t": "" }, // Template arguments; open key set, all values strings. (required) // open map: argument name -> string value
+          "expansion": "", // The cleaned expansion text.
+          "extra_data": { // Parsed structured data extracted from the template.
+            "words": [""], // Words parsed out of the template arguments.
+            "tags": [""] // Tags parsed out of the template arguments.
+          }
+        }
+      ],
+      "head_nr": "", // Head-word number for homograph numbering (rare).
+      "taxonomic": "" // Taxonomic name associated with the sense (very rare).
+    }
+  ],
+  "head_templates": [ // Part-of-speech head-word templates (name, args, expansion).
+    {
+      "name": "", // Template name, e.g. "inh", "cog", "der", "de-adj". (required)
+      "args": { "1": "", "t": "" }, // Template arguments. Keys are positional parameter numbers as strings ("1", "2", ...) and/or named parameters ("t", "tr", "gloss", ...); the key set is open and template-specific. All values are strings. (required) // open map: argument name -> string value
+      "expansion": "" // The cleaned text the template expands to. Absent on inflection_templates items.
+    }
+  ],
+  "inflection_templates": [ // Conjugation/declension templates. Items carry name and args only (no expansion).
+    {
+      "name": "", // Template name, e.g. "inh", "cog", "der", "de-adj". (required)
+      "args": { "1": "", "t": "" }, // Template arguments. Keys are positional parameter numbers as strings ("1", "2", ...) and/or named parameters ("t", "tr", "gloss", ...); the key set is open and template-specific. All values are strings. (required) // open map: argument name -> string value
+      "expansion": "" // The cleaned text the template expands to. Absent on inflection_templates items.
+    }
+  ],
+  "forms": [ // Inflected or alternative forms of the word (plural, comparatives, conjugations, ...).
+    {
+      "form": "", // The form text; "-" marks a form the word is marked as not having. (required)
+      "tags": [""], // Tags identifying the form type (e.g. "masculine", "nominative", "plural").
+      "raw_tags": [""], // Unparsed qualifier text.
+      "source": "", // Origin of the form, e.g. "declension".
+      "roman": "", // Romanization of the form (non-Latin scripts).
+      "ipa": "", // IPA pronunciation of the form.
+      "links": [ ["", ""] ], // Links associated with the form as [display, target] pairs.
+      "ruby": [ ["", ""] ], // Ruby (base, reading) annotation pairs.
+      "head_nr": "" // Head-word number (rare).
+    }
+  ],
+  "sounds": [ // Pronunciation, hyphenation, rhyming and audio information.
+    {
+      "ipa": "", // IPA pronunciation, /.../ or [...].
+      "enpr": "", // English pronunciation respelling (enPR).
+      "zh_pron": "", // Chinese pronunciation (e.g. pinyin with tone marks).
+      "audio": "", // Name of the sound file in Wikimedia Commons.
+      "ogg_url": "", // URL of the OGG Vorbis sound file.
+      "mp3_url": "", // URL of the MP3 sound file.
+      "wav_url": "", // URL of a WAV sound file (rare).
+      "oga_url": "", // URL of an OGA sound file (very rare).
+      "opus_url": "", // URL of an Opus sound file (very rare).
+      "audio-ipa": "", // IPA transcription of the audio file content (very rare).
+      "rhymes": "", // Rhyming part, e.g. "-aɪ̯".
+      "homophone": "", // A homophone of the word.
+      "other": "", // Other pronunciation text (e.g. Japanese reading).
+      "hangeul": "", // Korean hangeul pronunciation.
+      "roman": "", // Romanization of the pronunciation.
+      "note": "", // Note about the pronunciation (e.g. dialect variety).
+      "text": "", // Text associated with an audio file (rare).
+      "form": "", // Form the pronunciation belongs to (very rare).
+      "tags": [""], // Labels/context for the pronunciation (region, dialect, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""] // Topic descriptors (rare).
+    }
+  ],
+  "categories": [""], // Non-disambiguated category names for the word.
+  "translations": [ // Non-disambiguated translation entries.
+    {
+      "lang": "", // Name of the language the translation is for. (required)
+      "code": "", // Wiktionary language code for the translation language.
+      "lang_code": "", // Wiktionary language code (duplicate of 'code' in this dump).
+      "word": "", // The translation in the specified language (may be missing when note is present).
+      "sense": "", // Free-text sense indicator for the translation.
+      "roman": "", // Romanization of the translation.
+      "alt": "", // Alternative form of the translation (e.g. different script).
+      "note": "", // Comment on the translation.
+      "english": "", // English text clarifying the target sense.
+      "translation": "", // English text clarifying the target sense (newer duplicate of 'english').
+      "taxonomic": "", // Taxonomic name of an organism mentioned in the translation.
+      "tags": [""], // Qualifiers for the translation (e.g. gender).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""] // Topic descriptors.
+    }
+  ],
+  "etymology_text": "", // The etymology section as cleaned human-readable text (templates expanded).
+  "etymology_links": [ ["", ""] ], // Links in the etymology as [display text, target] pairs; targets retain language/sense anchors.
+  "etymology_templates": [ // Templates from the etymology section (including nested templates), with arguments and expansions. The primary machine-readable etymology source.
+    {
+      "name": "", // Template name, e.g. "inh", "cog", "der", "de-adj". (required)
+      "args": { "1": "", "t": "" }, // Template arguments. Keys are positional parameter numbers as strings ("1", "2", ...) and/or named parameters ("t", "tr", "gloss", ...); the key set is open and template-specific. All values are strings. (required) // open map: argument name -> string value
+      "expansion": "" // The cleaned text the template expands to. Absent on inflection_templates items.
+    }
+  ],
+  "etymology_number": "", // For words with multiple numbered etymologies, the number of the etymology under which this entry appeared (a string, e.g. "1").
+  "etymology_examples": [ // Quotations/examples given in the etymology section (rare).
+    {
+      "text": "", // The example text.
+      "type": "", // Example type: "example" or "quotation".
+      "ref": "", // Source reference for the example/quotation.
+      "english": "", // English translation of the example.
+      "translation": "", // English translation of the example (newer duplicate of 'english'; both appear together in this dump).
+      "roman": "", // Romanization of the example text.
+      "literal_meaning": "", // Literal meaning of the example (rare).
+      "note": "", // English-language note from the start of a non-English example (very rare).
+      "tags": [""], // Tags for the example (e.g. "collocation").
+      "raw_tags": [""], // Unparsed qualifier text.
+      "ruby": [ ["", ""] ], // Ruby (base, reading) annotation pairs.
+      "bold_text_offsets": [ ["", ""] ], // [start, end) character offsets of bold segments in text.
+      "bold_translation_offsets": [ ["", ""] ], // [start, end) character offsets of bold segments in the translation.
+      "bold_roman_offsets": [ ["", ""] ], // [start, end) character offsets of bold segments in roman.
+      "bold_literal_offsets": [ ["", ""] ] // [start, end) character offsets of bold segments in literal_meaning (rare).
+    }
+  ],
+  "descendants": [ // Recursive descendants tree from the Descendants section (also Derived terms/Extensions sections for reconstructed-language roots).
+    {
+      "lang": "", // Language name of this descendants level. (required)
+      "lang_code": "", // Wiktionary language code of this level. (required)
+      "word": "", // The descendant word in this language.
+      "roman": "", // Romanization of the descendant word.
+      "sense": "", // Sense/context text for the descendant.
+      "tags": [""], // Tags for the descendant (e.g. "archaic", "calque").
+      "raw_tags": [""], // Relation tags such as "borrowed" or "inherited".
+      "ruby": [ ["", ""] ], // Ruby (base, reading) annotation pairs.
+      "descendants": [ {} ] // Child nodes: descendants of this language node. // recursive: same node structure as this object
+    }
+  ],
+  "synonyms": [ // Non-disambiguated synonym linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "antonyms": [ // Non-disambiguated antonym linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "hypernyms": [ // Non-disambiguated hypernym linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "hyponyms": [ // Non-disambiguated hyponym linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "holonyms": [ // Non-disambiguated holonym linkages (part-of relations; not systematically encoded).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "meronyms": [ // Non-disambiguated meronym linkages (has-part relations; rare).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "coordinate_terms": [ // Non-disambiguated coordinate term linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "troponyms": [ // Non-disambiguated troponym linkages (very rare).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "instances": [ // Non-disambiguated instance linkages (very rare).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "derived": [ // Non-disambiguated derived-term linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "related": [ // Non-disambiguated related-word linkages.
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "anagrams": [ // Anagram linkages (rare).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "abbreviations": [ // Abbreviation linkages (very rare).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "proverbs": [ // Proverb linkages (very rare).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "form_of": [ // Words this entry is an inflected form of, at word level (rare; usually sense-level).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "alt_of": [ // Words this entry is an alternative form of, at word level (very rare; 14 lines in the profiled dump).
+    {
+      "word": "", // The word this links to. (required)
+      "alt": "", // Alternative form of the target (e.g. different script).
+      "roman": "", // Romanization of the linked word.
+      "sense": "", // Text identifying the word sense or context.
+      "english": "", // English text associated with the linkage (usually identifying the target sense).
+      "translation": "", // English text associated with the linkage (newer duplicate of 'english').
+      "extra": "", // Additional text (used by form_of/alt_of/compound_of items).
+      "qualifier": "", // Unparsed qualifier text (rare).
+      "source": "", // Linkage source, e.g. "Thesaurus:shrew".
+      "taxonomic": "", // Taxonomic name associated with the linkage.
+      "tags": [""], // Qualifiers for the linkage (field of study, region, style, ...).
+      "raw_tags": [""], // Unparsed qualifier text.
+      "topics": [""], // Topic descriptors for the linkage.
+      "urls": [""], // External URLs associated with the linkage (rare).
+      "ruby": [ ["", ""] ] // Ruby (base, reading) annotation pairs.
+    }
+  ],
+  "info_templates": [ // Info templates with parsed extra_data (rare).
+    {
+      "name": "", // Template name. (required)
+      "args": { "1": "", "t": "" }, // Template arguments; open key set, all values strings. (required) // open map: argument name -> string value
+      "expansion": "", // The cleaned expansion text.
+      "extra_data": { // Parsed structured data extracted from the template.
+        "words": [""], // Words parsed out of the template arguments.
+        "tags": [""] // Tags parsed out of the template arguments.
+      }
+    }
+  ],
+  "redirects": [""], // Soft-redirect target page titles.
+  "hyphenations": [ // Hyphenations as lists of parts.
+    {
+      "parts": [""], // The hyphenation parts. (required)
+      "tags": [""], // Tags for the hyphenation (rare).
+      "raw_tags": [""] // Unparsed qualifier text (rare).
+    }
+  ],
+  "hyphenation": [""], // Hyphenation strings with separator marks, e.g. "um\u2027sonst".
+  "wikipedia": [""], // Wikipedia page titles (possibly language-code prefixed).
+  "literal_meaning": "", // Literal meaning of the word (very rare).
+  "source": "" // Source of the entry, e.g. "thesaurus" (very rare).
+}
+
+// --- alternative root shape: redirectEntry ---
+// {
+//   "title": "", // Title of the redirecting page. (required)
+//   "redirect": "", // Title of the target page. (required)
+//   "original_title": "", // Original page title (rare; most original_title values occur on word entries of Reconstruction: pages).
+//   "pos": "" // Redirect marker, e.g. "hard-redirect". (required)
+// }

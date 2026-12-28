@@ -929,3 +929,52 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   wiktextract_README.md} + this breadcrumbs file. Deleted before commit:
   scan_dump_structure.py (superseded), logs/dump_profile.json (1.6MB,
   regenerable via profile_dump_structure.py), empty failures file.
+
+### LITE schema session (2026-12-28 ~23:50, in progress)
+
+- User moved dump.schema.json -> specs/dump.schema.json (uncommitted move)
+  and requested specs/dump-lite.schema.json with reductions:
+  redirectEntry excluded; original_title + 21 listed root nodes removed;
+  senses[] trimmed to glosses/form_of/alt_of/compound_of/instances/senseid;
+  translations[] English-only (marked in schema); then (follow-up):
+  form objects -> only 'form'; linkage objects -> only 'word';
+  translation objects -> only lang_code/word/sense.
+- Interpretation decisions (stated to user):
+  - root nodes NOT in the removal list are kept (18 remain: word, lang,
+    lang_code, pos, senses, forms, translations, etymology_text,
+    etymology_links, etymology_templates, etymology_number, descendants,
+    coordinate_terms, instances, derived, form_of, alt_of, redirects)
+  - English-only marking moved to lang_code const "en" (required) because
+    lang/code leave the translation object
+  - unreachable $defs auto-pruned (sound, example, hyphenation,
+    attestation, attestationRef, infoTemplate, offsetPair); rubyPair
+    survives via descendant.ruby, linkPair via etymology_links
+- make_lite_schema.py generates the lite schema from specs/dump.schema.json
+  (re-runnable); validate_lite_schema.py verifies: meta-schema, ref
+  integrity, 11 unit tests, and a simulation that transforms real dump
+  records to lite form and validates them (stride sample + whole-file hunt
+  for English-translation records + real alt_of records).
+
+### JSONC friendly sketches (2026-12-28 ~23:55)
+
+- User requested .jsonc companions: specs/dump.schema.jsonc (777 lines) and
+  specs/dump-lite.schema.jsonc (113 lines). Format: nodes as keys with
+  empty-string placeholder values (consts shown as-is, e.g. "en"), // comment
+  after each line with the node description, (required) markers, arrays show
+  a single example item (object with its nodes / pair / empty string),
+  recursive descendant shown as [ {} ] with a recursion note, full schema's
+  redirectEntry sketched as a commented block at the bottom.
+- make_jsonc.py generates both from the .schema.json files and verifies each
+  by stripping comments, json.loads, and comparing the skeleton node-by-node
+  against the schema (both verified OK).
+
+### LITE schema FINAL (2026-12-28 ~23:59)
+
+- validate_lite_schema.py: meta-schema OK, ref integrity OK, 11/11 unit
+  tests, simulation over all 11,121,531 lines: 22,138 lite records
+  validated, 0 failures (109 redirect records skipped); whole-file hunt
+  found 3 records with 9 real English translation entries - all validate
+  against lang_code const "en"; 2 real top-level alt_of records OK.
+- Committed: specs/dump.schema.json (user's move), specs/dump-lite.schema.json,
+  specs/dump.schema.jsonc, specs/dump-lite.schema.jsonc, make_lite_schema.py,
+  validate_lite_schema.py, make_jsonc.py, breadcrumbs. Not pushed.

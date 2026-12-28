@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dump-lite.schema.json",
+  "title": "Kaikki.org Wiktionary dump entry - LITE subset (one JSONL line)",
+  "description": "JSON schema for one line of the LITE kaikki.org Wiktionary dump, a reduced variant of specs/dump.schema.json (which describes the full raw dump, input/data.jsonl). Differences from the full schema: (1) redirect records are excluded (no redirectEntry; dump lines with 'title' are dropped); (2) these root nodes are removed: original_title, head_templates, inflection_templates, sounds, categories, etymology_examples, synonyms, antonyms, hypernyms, hyponyms, holonyms, meronyms, troponyms, related, anagrams, abbreviations, proverbs, info_templates, hyphenations, hyphenation, wikipedia, literal_meaning, source; (3) each senses[] entry is trimmed to only: glosses, form_of, alt_of, compound_of, instances, senseid; (4) form objects (forms[]) are trimmed to only: form; (5) linkage objects are trimmed to only: word; (6) translation objects are trimmed to: lang_code, word, sense, and translations[] keeps only English-language entries, marked via lang_code const \"en\" (required) in the translation definition. All other root nodes are kept unchanged: word, lang, lang_code, pos, senses, forms, translations, etymology_text, etymology_links, etymology_templates, etymology_number, descendants, coordinate_terms, instances, derived, form_of, alt_of, redirects. additionalProperties remains false throughout (except the open template args maps), so the schema describes the lite dump exactly.",
+  "$ref": "#/$defs/wordEntry",
+  "$defs": {
+    "wordEntry": {
+      "type": "object",
+      "description": "A word entry in the LITE dump (reduced variant of the full specs/dump.schema.json wordEntry): the root nodes listed in the root description are removed, senses[]/forms[]/linkage/translation objects are trimmed, and translations[] keeps only English-language entries.",
+      "required": [
+        "word",
+        "lang",
+        "lang_code",
+        "senses"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "type": "string",
+          "description": "The word form (the page-section title)."
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language name, e.g. \"English\"."
+        },
+        "lang_code": {
+          "type": "string",
+          "description": "Wiktionary language code corresponding to lang, e.g. \"en\"."
+        },
+        "pos": {
+          "type": "string",
+          "description": "Part of speech, e.g. \"noun\", \"verb\", \"suffix\", \"root\". The value set is wiktextract's PARTS_OF_SPEECH plus edition-specific values. Absent only on Thesaurus: pages (2 lines in the profiled dump)."
+        },
+        "senses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sense"
+          },
+          "description": "Word senses of this entry. Present on every word entry."
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/form"
+          },
+          "description": "Inflected or alternative forms of the word (plural, comparatives, conjugations, ...)."
+        },
+        "translations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/translation"
+          },
+          "description": "Non-disambiguated translation entries. LITE: only English-language entries are kept and each entry is trimmed to lang_code, word, sense; entries for all other languages are removed. Enforced by the lang_code const \"en\" (required) in the translation definition."
+        },
+        "etymology_text": {
+          "type": "string",
+          "description": "The etymology section as cleaned human-readable text (templates expanded)."
+        },
+        "etymology_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkPair"
+          },
+          "description": "Links in the etymology as [display text, target] pairs; targets retain language/sense anchors."
+        },
+        "etymology_templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/template"
+          },
+          "description": "Templates from the etymology section (including nested templates), with arguments and expansions. The primary machine-readable etymology source."
+        },
+        "etymology_number": {
+          "type": "string",
+          "description": "For words with multiple numbered etymologies, the number of the etymology under which this entry appeared (a string, e.g. \"1\")."
+        },
+        "descendants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/descendant"
+          },
+          "description": "Recursive descendants tree from the Descendants section (also Derived terms/Extensions sections for reconstructed-language roots)."
+        },
+        "coordinate_terms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Non-disambiguated coordinate term linkages."
+        },
+        "instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Non-disambiguated instance linkages (very rare)."
+        },
+        "derived": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Non-disambiguated derived-term linkages."
+        },
+        "form_of": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Words this entry is an inflected form of, at word level (rare; usually sense-level)."
+        },
+        "alt_of": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Words this entry is an alternative form of, at word level (very rare; 14 lines in the profiled dump)."
+        },
+        "redirects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Soft-redirect target page titles."
+        }
+      }
+    },
+    "sense": {
+      "type": "object",
+      "description": "One word sense within senses[], LITE trim: only glosses, form_of, alt_of, compound_of, instances, senseid are kept per entry; all other sense subnodes (links, tags, categories, examples, raw_glosses, topics, qualifier, wikidata, wikipedia, attestations, and all linkage lists except form_of/alt_of/compound_of/instances) are removed.",
+      "additionalProperties": false,
+      "properties": {
+        "glosses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cleaned gloss strings (usually exactly one)."
+        },
+        "form_of": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Words this sense is an inflected form of (items: word plus optional extra)."
+        },
+        "alt_of": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Words this sense is an alternative form of (items: word plus optional extra)."
+        },
+        "compound_of": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Words this sense is a compound of (items: word plus optional extra)."
+        },
+        "instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkage"
+          },
+          "description": "Sense-disambiguated instance linkages."
+        },
+        "senseid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Textual sense identifiers, e.g. \"en:Q388450\"."
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "description": "A Wiktionary template with its arguments and expansion. In the lite schema used only by etymology_templates (head_templates, inflection_templates and info_templates are removed).",
+      "required": [
+        "name",
+        "args"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Template name, e.g. \"inh\", \"cog\", \"der\", \"de-adj\"."
+        },
+        "args": {
+          "type": "object",
+          "description": "Template arguments. Keys are positional parameter numbers as strings (\"1\", \"2\", ...) and/or named parameters (\"t\", \"tr\", \"gloss\", ...); the key set is open and template-specific. All values are strings.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "expansion": {
+          "type": "string",
+          "description": "The cleaned text the template expands to."
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "description": "One inflected or alternative form in forms[], LITE trim: only the 'form' subnode is kept; tags, raw_tags, source, roman, ipa, links, ruby and head_nr are removed.",
+      "required": [
+        "form"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "type": "string",
+          "description": "The form text; \"-\" marks a form the word is marked as not having."
+        }
+      }
+    },
+    "linkage": {
+      "type": "object",
+      "description": "A link to another word, LITE trim: only the 'word' subfield is kept (alt, roman, sense, english, translation, extra, qualifier, source, taxonomic, tags, raw_tags, topics, urls, ruby are removed). Used by the linkage lists kept in the lite schema (root: coordinate_terms, instances, derived, form_of, alt_of; sense: form_of, alt_of, compound_of, instances).",
+      "required": [
+        "word"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "type": "string",
+          "description": "The word this links to."
+        }
+      }
+    },
+    "translation": {
+      "type": "object",
+      "description": "One translation entry in translations[], LITE trim: only lang_code, word and sense are kept (lang, code, roman, alt, note, english, translation, taxonomic, tags, raw_tags, topics are removed). Only English-language entries are kept, marked by lang_code const \"en\" (required).",
+      "required": [
+        "lang_code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lang_code": {
+          "const": "en",
+          "description": "Wiktionary language code of the translation language. LITE: const \"en\" (required) - this marks that only English-language translation entries are kept; entries for other languages do not validate against this schema."
+        },
+        "word": {
+          "type": "string",
+          "description": "The translation in the specified language (may be missing when note is present)."
+        },
+        "sense": {
+          "type": "string",
+          "description": "Free-text sense indicator for the translation."
+        }
+      }
+    },
+    "descendant": {
+      "type": "object",
+      "description": "One node of the recursive descendants tree (descendants[]). Each node is a language; child nodes are nested under 'descendants'.",
+      "required": [
+        "lang",
+        "lang_code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "type": "string",
+          "description": "Language name of this descendants level."
+        },
+        "lang_code": {
+          "type": "string",
+          "description": "Wiktionary language code of this level."
+        },
+        "word": {
+          "type": "string",
+          "description": "The descendant word in this language."
+        },
+        "roman": {
+          "type": "string",
+          "description": "Romanization of the descendant word."
+        },
+        "sense": {
+          "type": "string",
+          "description": "Sense/context text for the descendant."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tags for the descendant (e.g. \"archaic\", \"calque\")."
+        },
+        "raw_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Relation tags such as \"borrowed\" or \"inherited\"."
+        },
+        "ruby": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rubyPair"
+          },
+          "description": "Ruby (base, reading) annotation pairs."
+        },
+        "descendants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/descendant"
+          },
+          "description": "Child nodes: descendants of this language node."
+        }
+      }
+    },
+    "linkPair": {
+      "type": "array",
+      "description": "A [display text, target] link pair, as in etymology_links. Targets may retain language or sense anchors (e.g. \"vri#Middle_High_German\").",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "items": false
+    },
+    "rubyPair": {
+      "type": "array",
+      "description": "A [base text, reading] ruby annotation pair (e.g. [\"重\", \"おも\"]).",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "items": false
+    }
+  }
+}
