@@ -1,0 +1,127 @@
+# ety/etymon arg-2 shape scan
+# dump: D:/etylearn/input/data.jsonl
+# lines scanned: 11,121,531
+
+## template-level shape counts
+ety        arg2-component     5,158
+ety        arg2-empty         3
+ety        arg2-missing       419,041
+ety        arg2-relmarker     1,328,785
+etymon     arg2-component     3,156
+etymon     arg2-missing       4,058
+etymon     arg2-relmarker     107,328
+
+## line-level
+lines with >=1 arg2-component template: 5,447
+distinct (lang,word) affected: 4,656
+
+## top languages by gap-template count
+la         1,301
+pl         1,064
+en         795
+pt         697
+grc        490
+ar         415
+sa         342
+tl         312
+ine-pro    267
+es         251
+rsk        177
+fr         166
+el         146
+gem-pro    139
+sla-pro    139
+uk         126
+de         99
+ta         84
+it         82
+sw         72
+fro        67
+phl        55
+tpw        51
+eo         49
+hi         48
+
+## top (lang,word) by gap-template count
+en         'pog'                          10
+ine-pro    '-éh₂'                         10
+en         'jack'                         8
+la         'fractura'                     8
+ar         'رفق'                          8
+ar         'فاعل'                         8
+ar         'هجر'                          8
+en         'pants'                        6
+pt         'Salvador'                     6
+en         'physics'                      6
+tl         'Tagalog'                      6
+en         'random'                       6
+tl         'amen'                         6
+ar         'مسلم'                         6
+en         'hardcore'                     6
+nl         '-s'                           6
+la         'ille'                         6
+pl         'gula'                         6
+es         'chino'                        6
+en         'macro'                        6
+la         'trivium'                      6
+es         'jubilado'                     6
+en         'Kirk'                         6
+en         'Republican'                   6
+pt         'peru'                         6
+la         'factum'                       6
+ang        'agen'                         6
+la         'modo'                         6
+la         'persica'                      6
+ar         'بالغ'                         6
+es         'pijo'                         6
+sa         'सर्प'                         6
+fro        'guarde'                       6
+la         'hiberno'                      6
+la         'intra'                        6
+la         'altum'                        6
+ar         'يعني'                         6
+la         'ruptura'                      6
+sa         'पूर'                          6
+pl         'Nowak'                        6
+
+## examples (first 40)
+{"lang": "la", "word": "December", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"decem<id:ten>\"}"}
+{"lang": "la", "word": "December", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"decem<id:ten>\"}"}
+{"lang": "la", "word": "December", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"decem<id:ten>\"}"}
+{"lang": "la", "word": "December", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"decem<id:ten>\"}"}
+{"lang": "la", "word": "September", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"septem<id:seven>\"}"}
+{"lang": "la", "word": "September", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"septem<id:seven>\"}"}
+{"lang": "la", "word": "September", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"septem<id:seven>\"}"}
+{"lang": "la", "word": "September", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"septem<id:seven>\"}"}
+{"lang": "la", "word": "October", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"octō<id:eight>\", \"id\": \"tenth month\"}"}
+{"lang": "la", "word": "October", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"octō<id:eight>\", \"id\": \"tenth month\"}"}
+{"lang": "la", "word": "October", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"octō<id:eight>\", \"id\": \"tenth month\"}"}
+{"lang": "la", "word": "October", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"octō<id:eight>\", \"id\": \"tenth month\"}"}
+{"lang": "la", "word": "November", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"novem<id:nine>\"}"}
+{"lang": "la", "word": "November", "pos": "adj", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"novem<id:nine>\"}"}
+{"lang": "la", "word": "November", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"novem<id:nine>\"}"}
+{"lang": "la", "word": "November", "pos": "name", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"novem<id:nine>\"}"}
+{"lang": "tl", "word": "day", "pos": "noun", "template": "ety", "args": "{\"1\": \"tl\", \"2\": \"'day\"}"}
+{"lang": "de", "word": "ab-", "pos": "prefix", "template": "etymon", "args": "{\"1\": \"de\", \"id\": \"away\", \"2\": \"ab<id:from>\"}"}
+{"lang": "de", "word": "ab-", "pos": "prefix", "template": "etymon", "args": "{\"1\": \"de\", \"id\": \"away\", \"2\": \"ab<id:from>\"}"}
+{"lang": "fro", "word": "abandoner", "pos": "verb", "template": "ety", "args": "{\"1\": \"fro\", \"2\": \"a ban doner<ety:af<a><ban<ety:der<frk:*bann<ety:der<gem-pro:*bannaną>>>>><doner>>\", \"tree\": \"1\"}"}
+{"lang": "fro", "word": "abandoner", "pos": "verb", "template": "ety", "args": "{\"1\": \"fro\", \"2\": \"[<LINK(['a']){} >, ' ', <LINK(['ban']){} >, ' ', <LINK(['doner']){} >, '<ety:af<a><ban<ety:der<frk:*bann<ety:der<gem-pro:*bannaną>>>>><doner>>']\", \"tree\": \"1\"}"}
+{"lang": "en", "word": "abetter", "pos": "noun", "template": "ety", "args": "{\"1\": \"en\", \"2\": \"[':inh<ref:', <TEMPLATE(['R:OED Online'], ['pos=n'], ['id=1076374758']){} >, '<<name:OED>>>']\", \"3\": \"enm:abetter\", \"4\": \":af<surf>\", \"5\": \"abet\", \"6\": \"-er<id:agent noun>\", \"text\": \"+\", \"tree\": \"1\"}"}
+{"lang": "la", "word": "abscissa", "pos": "noun", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"abscissus\"}"}
+{"lang": "la", "word": "abscissa", "pos": "noun", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"abscissus\"}"}
+{"lang": "la", "word": "abscissa", "pos": "noun", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"abscissus\"}"}
+{"lang": "la", "word": "abscissa", "pos": "noun", "template": "etymon", "args": "{\"1\": \"la\", \"2\": \"abscissus\"}"}
+{"lang": "cs", "word": "robot", "pos": "noun", "template": "etymon", "args": "{\"1\": \"cs\", \"id\": \"Q11012\", \"2\": \"robota<id:serfdom><t:drudgery, servitude>\", \"tree\": \"1\"}"}
+{"lang": "cs", "word": "robot", "pos": "noun", "template": "etymon", "args": "{\"1\": \"cs\", \"id\": \"Q11012\", \"2\": \"robota<id:serfdom><t:drudgery, servitude>\", \"tree\": \"1\"}"}
+{"lang": "cs", "word": "robot", "pos": "noun", "template": "etymon", "args": "{\"1\": \"cs\", \"id\": \"Q11012\", \"2\": \"robota<id:serfdom><t:drudgery, servitude>\", \"tree\": \"1\"}"}
+{"lang": "cs", "word": "robot", "pos": "noun", "template": "etymon", "args": "{\"1\": \"cs\", \"id\": \"Q11012\", \"2\": \"robota<id:serfdom><t:drudgery, servitude>\", \"tree\": \"1\"}"}
+{"lang": "eo", "word": "en", "pos": "prep", "template": "ety", "args": "{\"1\": \"eo\", \"2\": \"[':bor<conj:and><ref:', <TEMPLATE(['R:Vilborg EVE'], ['volume=2'], ['page=25']){} >, ' !!! ', <TEMPLATE(['R:KEV 2003']){} >, '>']\", \"3\": \"en:in<id:preposition>\", \"4\": \"it:in\", \"5\": \"de:in<id:preposition>\", \"6\": \"ca:en<id:preposition>\", \"7\": \"fr:en<id:preposition>\", \"8\": \"oc:en\", \"t"}
+{"lang": "la", "word": "in", "pos": "prep", "template": "etymon", "args": "{\"1\": \"la\", \"id\": \"preposition\", \"2\": \"itc-ola:en<id:in>\"}"}
+{"lang": "la", "word": "in", "pos": "prep", "template": "etymon", "args": "{\"1\": \"la\", \"id\": \"preposition\", \"2\": \"itc-ola:en<id:in>\"}"}
+{"lang": "en", "word": "cum", "pos": "noun", "template": "etymon", "args": "{\"1\": \"en\", \"id\": \"ejaculate\", \"2\": \"come<id:approach>\", \"tree\": \"1\"}"}
+{"lang": "en", "word": "cum", "pos": "noun", "template": "etymon", "args": "{\"1\": \"en\", \"id\": \"ejaculate\", \"2\": \"come<id:approach>\", \"tree\": \"1\"}"}
+{"lang": "en", "word": "cum", "pos": "verb", "template": "etymon", "args": "{\"1\": \"en\", \"id\": \"ejaculate\", \"2\": \"come<id:approach>\", \"tree\": \"1\"}"}
+{"lang": "en", "word": "cum", "pos": "verb", "template": "etymon", "args": "{\"1\": \"en\", \"id\": \"ejaculate\", \"2\": \"come<id:approach>\", \"tree\": \"1\"}"}
+{"lang": "fr", "word": "représentant", "pos": "verb", "template": "ety", "args": "{\"1\": \"fr\", \"2\": \"représenter\"}"}
+{"lang": "fr", "word": "représentant", "pos": "noun", "template": "ety", "args": "{\"1\": \"fr\", \"2\": \"représenter\"}"}
+{"lang": "pt", "word": "amoral", "pos": "adj", "template": "ety", "args": "{\"1\": \"pt\", \"2\": \"[':af<ref:', <TEMPLATE(['R:pt:Infopédia']){} >, ' !!! ', <TEMPLATE(['R:pt:Priberam']){} >, '>']\", \"3\": \"a-<id:not>\", \"4\": \"moral\", \"text\": \"+\", \"tree\": \"1\"}"}

@@ -1,6 +1,10 @@
+import json
 import logging
 import os
+import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -250,7 +254,7 @@ class WiktionaryUrlTests(unittest.TestCase):
 
 
 class EtyExtractionTests(unittest.TestCase):
-    """Shape C: ety/etymon etymology-tree templates (first link only)."""
+    """Shape C: ety/etymon etymology-tree templates."""
 
     def extract(self, templates, word='father', lang='en'):
         obj = {'word': word, 'lang_code': lang, 'etymology_templates': templates}
@@ -298,10 +302,51 @@ class EtyExtractionTests(unittest.TestCase):
             word='livre', lang='pt')
         self.assertEqual(edges, [])
 
-    def test_etymon_bare_arg2_skipped(self):
-        # {{etymon|la|decem}} form (no colon rel) is not parsed (v1)
+    def test_etymon_bare_arg2_defaults_to_derived(self):
+        # {{etymon|la|decem}} has no colon relation; Wiktionary treats the
+        # bare etymon as derived and arg 2 as the parent component.
         edges = self.extract([{'name': 'etymon', 'args': {
             '1': 'la', '2': 'decem<id:ten>'}}], word='December', lang='la')
+        self.assertEqual(edges, [
+            ('la', 'December', 'la', 'decem', 'derived', None)])
+
+    def test_eh2_bare_arg2_preserves_child_and_parent_ids(self):
+        obj = {'word': '-éh₂', 'lang_code': 'ine-pro', 'etymology_templates': [
+            {'name': 'ety', 'args': {
+                '1': 'ine-pro', 'id': 'collective nouns',
+                '2': '*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns>'},
+            }]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['collective nouns'])
+        self.assertEqual(edges, [
+            ('ine-pro', '-éh₂', 'collective nouns',
+             'ine-pro', '-h₂', 'collective nouns', 'derived', None)])
+
+    def test_bare_arg2_extracts_consecutive_components(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': 'net<id:mesh>', '3': 'work<id:employment>'}}],
+            word='network', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'network', 'en', 'net', 'derived', None),
+            ('en', 'network', 'en', 'work', 'derived', None)])
+
+    def test_bare_arg2_stops_at_next_relation_marker(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': 'ice', '3': ':pcal', '4': 'nl:ijsberg'}}],
+            word='iceberg', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'iceberg', 'en', 'ice', 'derived', None)])
+
+    def test_bare_arg2_tree_artifact_skipped(self):
+        # Nested tree serialization must not become a word containing '>'.
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'la', '2': '*anterus<ety:inh<ine-pro:*h₂énteros>>'}}],
+            word='anterior', lang='la')
+        self.assertEqual(edges, [])
+
+    def test_ety_missing_arg2_does_not_use_arg3(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '3': 'enm:foo'}}], word='foo', lang='en')
         self.assertEqual(edges, [])
 
     def test_ety_missing_ref_skipped(self):
@@ -528,7 +573,8 @@ class EtymologyIdTests(unittest.TestCase):
             ('enm', 'modren', '', 'enm', 'moder', '', 'affix-base', None),
             ('enm', 'modren', '', 'enm', '-en', 'noun plural', 'affix', None)])
 
-    def test_multiple_ids_keep_ambiguous_edges_on_blank_id_node(self):
+    def test_multiple_ids_collapse_to_first_main_id(self):
+        # One dump line -> one entries row; all edges carry the main ID.
         obj = {'word': '-janą', 'lang_code': 'gem-pro', 'etymology_templates': [
             {'name': 'etymon', 'args': {
                 '1': 'gem-pro', 'id': 'denominative', '2': ':inh',
@@ -539,13 +585,43 @@ class EtymologyIdTests(unittest.TestCase):
             {'name': 'inh', 'args': {
                 '1': 'gem-pro', '2': 'ine-pro', '3': '*-éyeti'}}]}
         entry_ids, edges = etylearn.extract_entry(obj)
-        self.assertEqual(entry_ids, ['denominative', 'causative'])
+        self.assertEqual(entry_ids, ['denominative'])
         self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges),
-                         ['denominative', 'causative', ''])
+                         ['denominative'])
         self.assertEqual([edge[2] for edge in edges],
-                         ['denominative', 'causative', ''])
+                         ['denominative', 'denominative', 'denominative'])
         self.assertEqual([edge[5] for edge in edges],
                          ['intransitive verbs', 'causative suffix', ''])
+
+    def test_main_id_skips_idless_templates(self):
+        obj = {'word': 'x', 'lang_code': 'en', 'etymology_templates': [
+            {'name': 'etymon', 'args': {'1': 'en', '2': ':inh', '3': 'enm:y'}},
+            {'name': 'ety', 'args': {'1': 'en', 'id': 'second', '2': ':inh',
+                                     '3': 'enm:z'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['second'])
+        self.assertEqual([edge[2] for edge in edges], ['second', 'second'])
+
+    def test_main_id_none_when_no_template_id(self):
+        obj = {'word': 'x', 'lang_code': 'en', 'etymology_templates': [
+            {'name': 'etymon', 'args': {'1': 'en', '2': ':inh', '3': 'enm:y'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, [])
+        self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges), [''])
+        self.assertEqual([edge[2] for edge in edges], [''])
+
+    def test_main_id_first_template_wins_like_own_section(self):
+        # -éh₂ line 1 shape: own-section template first (ety collective nouns),
+        # other sections' templates after -> main ID is the own section's.
+        obj = {'word': '-éh₂', 'lang_code': 'ine-pro', 'etymology_templates': [
+            {'name': 'ety', 'args': {'1': 'ine-pro', 'id': 'collective nouns',
+                                     '2': ':inh', '3': 'ine-pro:*-h₂'}},
+            {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'o-grade',
+                                        '2': ':inh', '3': 'ine-pro:*-h₂'}},
+            {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'zero-grade'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['collective nouns'])
+        self.assertEqual(etylearn.main_entry_id(obj), 'collective nouns')
 
     def test_modren_follows_only_the_referenced_suffix_etymology(self):
         dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
@@ -641,6 +717,155 @@ class ExampleWriteTests(unittest.TestCase):
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
+
+
+class ReconstructionEntryScriptTests(unittest.TestCase):
+    """The reconstruction lister's final unterminated-line path."""
+
+    def run_script(self, obj):
+        with tempfile.TemporaryDirectory() as directory:
+            dump = os.path.join(directory, 'data.jsonl')
+            outdir = os.path.join(directory, 'out')
+            with open(dump, 'w', encoding='utf-8', newline='') as f:
+                f.write(json.dumps(obj, ensure_ascii=False))  # no final newline
+            script = os.path.abspath(os.path.join(
+                os.path.dirname(__file__), 'list_reconstruction_entries.py'))
+            result = subprocess.run([
+                sys.executable, '-X', 'utf8', script,
+                '--dump', dump, '--lang', 'ine-pro', '--word=-éh₂',
+                '--outdir', outdir,
+            ], cwd=directory, capture_output=True, text=True,
+                encoding='utf-8', timeout=30)
+            self.assertEqual(result.returncode, 0,
+                             result.stdout + '\n' + result.stderr)
+            with open(os.path.join(outdir, 'eh2_page_entries.jsonl'), 'rb') as f:
+                raw = f.read()
+            with open(os.path.join(outdir, 'eh2_page_entries.txt'),
+                      encoding='utf-8') as f:
+                summary = f.read()
+            return raw, summary
+
+    def test_unterminated_tail_rejects_nested_word_false_positive(self):
+        raw, summary = self.run_script({
+            'word': 'other', 'lang': 'Proto-Indo-European',
+            'lang_code': 'ine-pro', 'pos': 'suffix',
+            'derived': [{'word': '-éh₂'}],
+        })
+        self.assertEqual(raw, b'')
+        self.assertIn('# 0 entries found', summary)
+
+    def test_unterminated_tail_accepts_exact_word_and_lang(self):
+        raw, summary = self.run_script({
+            'word': '-éh₂', 'lang': 'Proto-Indo-European',
+            'lang_code': 'ine-pro', 'pos': 'suffix',
+        })
+        self.assertEqual(len(raw.splitlines()), 1)
+        self.assertEqual(json.loads(raw)['word'], '-éh₂')
+        self.assertIn('# 1 entries found', summary)
+
+
+class LiteSyncTests(unittest.TestCase):
+    """End-to-end main build -> lite dump/DB/examples synchronization."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.old_cwd = os.getcwd()
+        self.root = self.tempdir.name
+        os.makedirs(os.path.join(self.root, 'input'))
+        shutil.copyfile(
+            os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl'),
+            os.path.join(self.root, 'input', 'data.jsonl'))
+        os.chdir(self.root)
+
+    def tearDown(self):
+        os.chdir(self.old_cwd)
+        self.tempdir.cleanup()
+
+    def build_main(self, **kwargs):
+        args = SimpleNamespace(
+            dump=os.path.join('input', 'data.jsonl'),
+            db=os.path.join('input', 'etym.db'), limit=0, **kwargs)
+        etylearn.cmd_build(args)
+
+    def graph(self, db_path, word, lang_arg):
+        conn = etylearn.open_db(db_path)
+        try:
+            langs = etylearn.load_langs(conn)
+            code = etylearn.resolve_lang(conn, langs, lang_arg)
+            word, _ = etylearn.norm_node_word(
+                etylearn.clean_term(word) or word.strip())
+            entry_word = etylearn.resolve_entry_word(conn, code, word)
+            order, edges = etylearn.bfs_ancestry(
+                conn, (code, entry_word), make_lite.EXAMPLE_DEPTH,
+                make_lite.EXAMPLE_MAX_NODES)
+            if edges:
+                edges = etylearn.transitive_reduction(order, edges)
+            mmd = etylearn.emit_mermaid(
+                (code, entry_word), order, edges, langs)
+            return mmd, code
+        finally:
+            conn.close()
+
+    def test_full_build_publishes_matching_lite_db_and_examples(self):
+        self.build_main()
+        for path in (os.path.join('input', 'data.lite.jsonl'),
+                     os.path.join('input', 'etym.lite.db'), 'examples'):
+            self.assertTrue(os.path.exists(path), path)
+        self.assertEqual(len(os.listdir('examples')), len(make_lite.TRIGGERS))
+
+        for word, lang in make_lite.TRIGGERS:
+            main_mmd, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
+            lite_mmd, _ = self.graph(
+                os.path.join('input', 'etym.lite.db'), word, lang)
+            self.assertEqual(main_mmd, lite_mmd, word)
+            filename = '%s_%s.md' % (make_lite.sanitize_filename(word), code)
+            with open(os.path.join('examples', filename), encoding='utf-8') as f:
+                markdown = f.read()
+            self.assertIn('```mermaid\n' + main_mmd + '\n```', markdown)
+
+    def test_rebuild_sentinel_covers_the_lite_sync(self):
+        sentinel = etylearn.rebuild_sentinel_path(os.path.join('input', 'etym.db'))
+        seen = []
+        real_sync = make_lite.sync_lite
+
+        def checking_sync(*args, **kwargs):
+            seen.append(os.path.exists(sentinel))
+            return real_sync(*args, **kwargs)
+
+        with mock.patch.object(make_lite, 'sync_lite', side_effect=checking_sync):
+            self.build_main()
+        self.assertEqual(seen, [True])
+        self.assertFalse(os.path.exists(sentinel))
+
+    def test_no_sync_lite_leaves_derived_artifacts_absent(self):
+        self.build_main(sync_lite=False)
+        self.assertTrue(os.path.exists(os.path.join('input', 'etym.db')))
+        self.assertFalse(os.path.exists(os.path.join('input', 'data.lite.jsonl')))
+        self.assertFalse(os.path.exists(os.path.join('input', 'etym.lite.db')))
+        self.assertFalse(os.path.exists('examples'))
+
+    def test_limited_sync_is_a_dry_run(self):
+        self.build_main(sync_lite=False)
+        stats = make_lite.sync_lite(
+            db_path=os.path.join('input', 'etym.db'),
+            dump_path=os.path.join('input', 'data.jsonl'),
+            limit=1, publish=False, log=logging.getLogger('test'))
+        self.assertFalse(stats['published'])
+        self.assertFalse(os.path.exists(os.path.join('input', 'data.lite.jsonl')))
+        self.assertFalse(os.path.exists(os.path.join('input', 'etym.lite.db')))
+        self.assertFalse(os.path.exists('examples'))
+
+    def test_sync_guard_excludes_lite_limited_and_opted_out_builds(self):
+        full = dict(dump='input/data.jsonl', db='input/etym.db', limit=0)
+        self.assertTrue(etylearn.should_sync_lite(SimpleNamespace(**full)))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, dump='input/data.lite.jsonl'))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, db='input/etym.lite.db'))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, limit=1))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, sync_lite=False))))
 
 
 class RebuildSentinelTests(unittest.TestCase):

@@ -14,23 +14,26 @@ produces a small subset dump that CAN be committed:
      words), and strip every field except KEEP_FIELDS.
   3. Write the result to input/data.lite.jsonl.
 
-From the lite dump a small db can be built that reproduces the trigger
-words' ancestry graphs exactly:
+A successful full run also builds input/etym.lite.db and verifies that its
+trigger graphs and generated examples are byte-identical to the main DB:
 
-    python etylearn.py build --dump input/data.lite.jsonl --db input/etym.lite.db
+    python make_lite.py
     python etylearn.py ancestry mother --lang en --db input/etym.lite.db
+
+The same sync runs automatically after a full `etylearn.py build` of
+data.jsonl (unless --no-sync-lite is passed). Limited runs are dry-runs and
+never publish partial artifacts.
 
 To cover more words, add (word, lang) pairs to TRIGGERS below and re-run;
 the lite dump then covers the union of all their ascendant closures.
 
-Examples: after a successful full scan, one Markdown ancestry file per
-trigger is written to --examples-dir (default: examples/), generated from
-the source DB with the same query defaults as `etylearn.py ancestry`.
-Each .md file contains basic summary text and a fenced `mermaid` code block,
-so GitHub can render the diagram directly.  Stale .md and legacy .mmd files
-in that folder are removed, so it only ever contains examples for the words
-that make up the lite dump.  The lite DB built from the resulting dump
-reproduces these examples byte-identically.
+Examples: during a successful full sync, one Markdown ancestry file per
+trigger is generated independently from the main and lite DBs using the same
+query defaults as `etylearn.py ancestry`. The two sets must be byte-identical
+before anything is published to --examples-dir (default: examples/). Each .md
+file contains basic summary text and a fenced `mermaid` code block, so GitHub
+can render the diagram directly. Stale .md and legacy .mmd files in that
+folder are removed only during the verified publish step.
 
 NOTE: --db must be an index built from the same dump passed via --dump
 (the default input/etym.db is). Every closure node is a valid entries row;
@@ -40,12 +43,16 @@ reports any miss as an error.
 Logs to logs/etylearn.log per project convention.
 """
 import argparse
+import errno
 import json
 import logging
 import os
 import re
+import shutil
 import sys
+import tempfile
 import time
+from types import SimpleNamespace
 
 import etylearn
 
@@ -104,17 +111,20 @@ KEEP_FIELDS = ('word', 'lang', 'lang_code', 'pos', 'etymology_templates')
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')
 DEFAULT_OUT = os.path.join('input', 'data.lite.jsonl')
+DEFAULT_LITE_DB = os.path.join('input', 'etym.lite.db')
 DEFAULT_EXAMPLES_DIR = 'examples'
 
 
-def compute_closure(conn, triggers, max_depth, max_nodes, log):
-    """Union valid entry nodes from all trigger ascendant closures."""
+def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
+    """Union valid entry nodes, optionally retaining each trigger's raw graph."""
     langs = etylearn.load_langs(conn)
     nodes = set()
     for word, lang_arg in triggers:
         code = etylearn.resolve_lang(conn, langs, lang_arg)
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word.strip())
         order, edges = etylearn.bfs_ancestry(conn, (code, w), max_depth, max_nodes)
+        if graphs is not None:
+            graphs[(word, lang_arg)] = (order, edges)
         log.info('trigger %r (%s): %d nodes, %d raw edges',
                  word, code, len(order), len(edges))
         if len(order) >= max_nodes:
@@ -251,6 +261,162 @@ def write_examples(conn, triggers, out_dir, log):
     return written
 
 
+def _example_map(directory):
+    """Return Markdown example names and bytes for exact comparisons."""
+    result = {}
+    for name in os.listdir(directory):
+        if name.endswith('.md'):
+            with open(os.path.join(directory, name), 'rb') as f:
+                result[name] = f.read()
+    return result
+
+
+def _publish_file(source, target):
+    """Publish one verified file, including across Windows drive boundaries."""
+    target = os.path.abspath(target)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    try:
+        os.replace(source, target)
+    except OSError as exc:
+        if exc.errno != errno.EXDEV:
+            raise
+        shutil.copy2(source, target)
+
+
+def _publish_examples(source_dir, target_dir):
+    """Replace generated examples and remove only stale generated suffixes."""
+    os.makedirs(target_dir, exist_ok=True)
+    names = {name for name in os.listdir(source_dir) if name.endswith('.md')}
+    for name in sorted(names):
+        _publish_file(os.path.join(source_dir, name),
+                      os.path.join(target_dir, name))
+    for name in os.listdir(target_dir):
+        if ((name.endswith('.md') and name not in names)
+                or name.endswith('.mmd')):
+            os.remove(os.path.join(target_dir, name))
+
+
+def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
+              lite_db_path=DEFAULT_LITE_DB,
+              examples_dir=DEFAULT_EXAMPLES_DIR, depth=100, max_nodes=100000,
+              limit=0, publish=True, log=None):
+    """Regenerate and verify the lite dump, lite DB, and examples from a main DB.
+
+    The complete sync is built in a temporary directory. Coverage, full-depth
+    main/lite ancestry graphs, and byte-identical examples are checked before
+    any real artifact is replaced. Limited/dry-run scans never publish partial
+    artifacts.
+    """
+    log = log or logging.getLogger('make_lite')
+    t0 = time.time()
+    db_path = os.path.abspath(db_path)
+    dump_path = os.path.abspath(dump_path)
+    out_path = os.path.abspath(out_path)
+    lite_db_path = os.path.abspath(lite_db_path)
+    examples_dir = os.path.abspath(examples_dir) if examples_dir else ''
+    if out_path == dump_path:
+        raise ValueError('lite output must not overwrite the source dump')
+    if lite_db_path == db_path:
+        raise ValueError('lite DB must not overwrite the main DB')
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    stats = {'published': False, 'missing': 0, 'examples': 0}
+
+    with tempfile.TemporaryDirectory(
+            prefix='.lite-sync-', dir=os.path.dirname(out_path)) as temp_dir:
+        temp_out = os.path.join(temp_dir, 'data.lite.jsonl')
+        temp_db = os.path.join(temp_dir, 'etym.lite.db')
+        main_examples_dir = os.path.join(temp_dir, 'examples-main')
+        lite_examples_dir = os.path.join(temp_dir, 'examples-lite')
+        main_graphs = {}
+
+        conn = etylearn.open_db(db_path)
+        try:
+            nodes = compute_closure(
+                conn, TRIGGERS, depth, max_nodes, log, graphs=main_graphs)
+            if not nodes:
+                raise RuntimeError('lite sync closure is empty; nothing to publish')
+            truncated = [key for key, (order, _edges) in main_graphs.items()
+                         if len(order) >= max_nodes]
+            if truncated:
+                raise RuntimeError(
+                    'lite sync closure reached max-nodes for %r; nothing published'
+                    % truncated)
+            if examples_dir and publish and not limit:
+                write_examples(conn, TRIGGERS, main_examples_dir, log)
+        finally:
+            conn.close()
+        log.info('lite sync closure: %d valid entry nodes', len(nodes))
+
+        n_lines, n_kept, seen = scan_dump(
+            dump_path, temp_out, nodes, limit, log)
+        missing = nodes - seen
+        stats.update(lines=n_lines, kept=n_kept, nodes=len(nodes),
+                     missing=len(missing))
+        if missing and not limit:
+            raise RuntimeError(
+                'lite sync coverage failed: %d main-DB nodes were not found '
+                'in the source dump; existing artifacts were not replaced'
+                % len(missing))
+        if limit or not publish:
+            log.info('limited/dry-run lite sync: no artifacts published')
+            stats['elapsed'] = time.time() - t0
+            return stats
+
+        # Build the candidate lite DB with the post-build hook explicitly
+        # disabled, preventing recursive main/lite synchronization.
+        etylearn.cmd_build(SimpleNamespace(
+            dump=temp_out, db=temp_db, limit=0, sync_lite=False))
+
+        conn = etylearn.open_db(temp_db)
+        try:
+            lite_graphs = {}
+            lite_nodes = compute_closure(
+                conn, TRIGGERS, depth, max_nodes, log, graphs=lite_graphs)
+            if lite_nodes != nodes:
+                raise RuntimeError(
+                    'main/lite closure mismatch: %d main nodes vs %d lite nodes; '
+                    'existing artifacts were not replaced'
+                    % (len(nodes), len(lite_nodes)))
+            different = [key for key in set(main_graphs) | set(lite_graphs)
+                         if main_graphs.get(key) != lite_graphs.get(key)]
+            if different:
+                raise RuntimeError(
+                    'main/lite ancestry mismatch at depth %d for %s; existing '
+                    'artifacts were not replaced'
+                    % (depth, ', '.join(repr(key) for key in sorted(different))))
+            if examples_dir:
+                write_examples(conn, TRIGGERS, lite_examples_dir, log)
+        finally:
+            conn.close()
+
+        if examples_dir:
+            main_examples = _example_map(main_examples_dir)
+            lite_examples = _example_map(lite_examples_dir)
+            if main_examples != lite_examples:
+                names = sorted(set(main_examples) | set(lite_examples))
+                different = [name for name in names
+                             if main_examples.get(name) != lite_examples.get(name)]
+                raise RuntimeError(
+                    'main/lite example mismatch: %s; existing artifacts were '
+                    'not replaced' % ', '.join(different))
+            stats['examples'] = len(lite_examples)
+
+        # All checks have passed; only now replace the real artifacts.
+        _publish_file(temp_out, out_path)
+        _publish_file(temp_db, lite_db_path)
+        if examples_dir:
+            _publish_examples(lite_examples_dir, examples_dir)
+        stats['published'] = True
+        stats['out_path'] = out_path
+        stats['lite_db_path'] = lite_db_path
+        stats['examples_dir'] = examples_dir
+        log.info('lite sync published: %s, %s, %s', out_path, lite_db_path,
+                 examples_dir or '(examples disabled)')
+
+    stats['elapsed'] = time.time() - t0
+    return stats
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -258,12 +424,14 @@ def main():
     ap.add_argument('--dump', default=DEFAULT_DUMP)
     ap.add_argument('--db', default=DEFAULT_DB)
     ap.add_argument('--out', default=DEFAULT_OUT)
+    ap.add_argument('--lite-db', default=None,
+                    help='lite DB path (default: etym.lite.db beside --out)')
     ap.add_argument('--depth', type=int, default=100,
                     help='max BFS depth per trigger closure (default 100)')
     ap.add_argument('--max-nodes', type=int, default=100000,
                     help='max nodes per trigger closure (default 100000)')
     ap.add_argument('--limit', type=int, default=0,
-                    help='stop after N dump lines (for testing)')
+                    help='dry-run after N dump lines; never publishes artifacts')
     ap.add_argument('--examples-dir', default=DEFAULT_EXAMPLES_DIR,
                     help='folder for per-trigger Markdown/Mermaid examples '
                          '(default: examples; pass "" to disable)')
@@ -277,53 +445,34 @@ def main():
     etylearn.setup_logging()
     log = logging.getLogger('make_lite')
     t0 = time.time()
-
-    conn = etylearn.open_db(args.db)
+    lite_db_path = args.lite_db or os.path.join(
+        os.path.dirname(args.out), 'etym.lite.db')
     try:
-        nodes = compute_closure(conn, TRIGGERS, args.depth, args.max_nodes, log)
-    finally:
-        conn.close()
-    log.info('closure: %d valid entry nodes; langs: %s', len(nodes),
-             sorted({lang for lang, _word, _etym_id in nodes}))
-
-    n_lines, n_kept, seen = scan_dump(args.dump, args.out, nodes, args.limit, log)
-
-    missing = nodes - seen
-    dt = time.time() - t0
-    size_kb = os.path.getsize(args.out) / 1024 if os.path.exists(args.out) else 0
-    log.info('scanned %d lines in %.1fs; kept %d lines -> %s (%.1f KB)',
-             n_lines, dt, n_kept, args.out, size_kb)
-    if missing:
-        if args.limit:
-            log.warning('limited scan: %d expected nodes not reached: %s',
-                        len(missing), sorted(missing)[:20])
-        else:
-            log.error('MISSING %d closure nodes that exist in the db but were '
-                      'not found in the dump: %s',
-                      len(missing), sorted(missing)[:20])
-            log.error('db and dump may be out of sync, or lines were dropped')
-            sys.exit(1)
-    else:
-        log.info('coverage OK: all %d closure nodes with dump lines found',
-                 len(nodes))
-    if args.examples_dir and not args.limit and not missing:
-        conn2 = etylearn.open_db(args.db)
-        try:
-            written = write_examples(conn2, TRIGGERS, args.examples_dir, log)
-        finally:
-            conn2.close()
-        print('examples: %d file(s) written to %s'
-              % (len(written), args.examples_dir))
-    log.info('done in %.1fs', dt)
-
-    print(f'closure : {len(nodes)} valid entry nodes')
-    print(f'scanned : {n_lines} lines in {dt:.1f}s')
-    print(f'kept    : {n_kept} lines -> {args.out} ({size_kb:.1f} KB)')
-    if missing and not args.limit:
-        print(f'ERROR   : {len(missing)} expected nodes missing (see log)')
+        stats = sync_lite(
+            db_path=args.db, dump_path=args.dump, out_path=args.out,
+            lite_db_path=lite_db_path, examples_dir=args.examples_dir,
+            depth=args.depth, max_nodes=args.max_nodes, limit=args.limit,
+            publish=not args.limit, log=log)
+    except RuntimeError as exc:
+        log.error('lite sync failed: %s', exc)
         sys.exit(1)
-    print('next    : python etylearn.py build --dump %s --db input/etym.lite.db'
-          % args.out)
+
+    dt = time.time() - t0
+    print(f"closure : {stats['nodes']} valid entry nodes")
+    print(f"scanned : {stats['lines']} lines in {dt:.1f}s")
+    if stats['published']:
+        size_kb = os.path.getsize(stats['out_path']) / 1024
+        print(f"kept    : {stats['kept']} lines -> {stats['out_path']} "
+              f"({size_kb:.1f} KB)")
+        print(f"lite db : {stats['lite_db_path']}")
+        if stats['examples_dir']:
+            print(f"examples: {stats['examples']} file(s) -> "
+                  f"{stats['examples_dir']}")
+    else:
+        print(f"kept    : {stats['kept']} lines (dry run; nothing published)")
+    if stats['missing']:
+        print(f"warning : {stats['missing']} closure nodes not reached")
+    log.info('done in %.1fs', dt)
 
 
 if __name__ == '__main__':
