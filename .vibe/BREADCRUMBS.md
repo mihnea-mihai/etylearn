@@ -736,3 +736,22 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Merged test suite: 77/77 OK (merged test_etylearn.py == origin/main version; local had made no test changes since merge-base 42c566c - remote added the 15 extra tests).
 - Merged etylearn.py == origin/main + only bfdc1fa pragmas; merged make_lite.py == origin/main + only the 31 new TRIGGERS (35 total). Both verified via git diff origin/main.
 - Merge committed and pushed to origin/main. bf1bf0f0's uncommitted check_mmd.py edit + logs/precheck_triggers.py left untouched/unstaged; they will verify check_mmd against the regenerated examples and commit it themselves.
+
+## Merge cade5b0 pushed to origin/main (~20:35, bench session per user instruction)
+- PR #6 merged into local main keeping BOTH sides: parser is now
+  019c709-line (ETY_DEFAULT_REL arg-2 fix, -eh2) PLUS main's AFFIX_BASE_RELS
+  affix/base roles; build pragmas applied from bfdc1fa (BATCH=500000,
+  journal_mode=MEMORY, synchronous=OFF, cache_size=-200000). Lite
+  regenerated with merged code: 287 lines, 35 examples, closure 225 nodes;
+  merged suite 77/77 OK. Main's parser now matches the parser that built
+  the current input/etym.db.
+- Implication for my suppression artifacts: report_ety_suppression.py's
+  "main" parser is now effectively the DB-build parser; the old
+  dual-parser caveat (main 534a492-line vs worktree 019c709) is retired.
+  Report numbers were computed pre-merge; loose loss agreed within 0.4%
+  between the two parsers, so conclusions hold. Future scans can run
+  single-parser.
+- Working tree note: check_mmd.py shows as modified - NOT mine (another
+  session's uncommitted work); left untouched. Not pulling/restarting
+  anything while the lite-regen session works in this checkout.
+- All holds released; my queue empty.
