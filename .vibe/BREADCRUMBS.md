@@ -458,3 +458,9 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Disk: logs/bench_tmp verified EMPTY (0 bytes) after round 1; D: 14.41GB free; peak usage <1GB (one ~534MB temp DB at a time, deleted per variant). User warned about disk space - keep peak low, confirm before any multi-GB artifact (trimmed dump ~3GB not created).
 - Coordination: sent start_turn message to ety/etymon session (8dbe0cb1): round 2 (combo500k, combo500k_single, clean combo re-run; ~25 min) gated on their scan PID 14848 (report_ety_suppression.py, started 19:59:23, ~6 min) exiting; asked them to hold further full-dump scans until round 2 done. Their scan is read-only, output logs/ety_suppression_results_yield.json.
 - Round 2 launcher: logs/run_round2.sh (waits for PID 14848 exit, max 20 min, then runs full_bench.py --variants combo500k,combo500k_single,combo). full_bench.py VARIANTS extended with combo500k/combo500k_single.
+
+## Coordination update (2026-12-28 20:04)
+- Ety/etymon session gave green light for round 2; their scan PID 14848 ETA ~20:05, watcher PID 18508 exits with it, they hold all further full-dump scans until my round-2-done message. Nothing else queued on their side.
+- Timestamp correction (queued back to them): my bench exited 19:58:54, their scan started 19:59:23 (29s later) - scan never overlapped bench; only the polling watcher (18508, from 19:45:56) was concurrent during combo/combo_single, likely cause of inflated parse/overhead if it polls aggressively.
+- They flagged row counts: current input/etym.db = 11,071,367 entries / 4,479,678 edges (worktree @019c709) vs my bench 11,071,756 / 4,476,196 (main parser) - parser rev difference, already caveated.
+- Round-2 wrapper process-5e6154a846d0-e5b7dab09d0938e24d5f00fc (bash logs/run_round2.sh) armed at ~20:02, waiting on PID 14848 exit (max 20 min), then runs full_bench.py --variants combo500k,combo500k_single,combo (~25 min). Will report final table + message other session when done.
