@@ -535,8 +535,33 @@ def wiktionary_url(lang, word, langs):
     return f'https://en.wiktionary.org/wiki/{encoded}'
 
 
+def sanitize_id(s):
+    """Sanitize a string for use in a Mermaid node ID.
+
+    Keeps only alphanumerics and underscores, collapses runs of
+    underscores, and strips leading/trailing underscores.
+    """
+    s = re.sub(r'[^a-zA-Z0-9_]', '_', str(s))
+    s = re.sub(r'_+', '_', s).strip('_')
+    return s or 'node'
+
+
 def emit_mermaid(root, order, edges, langs):
-    idx = {node: f'n{i}' for i, node in enumerate(order)}
+    idx = {}
+    used_ids = set()
+    for node in order:
+        lang, word, etym_id = node
+        parts = [sanitize_id(word), sanitize_id(lang)]
+        if etym_id:
+            parts.append(sanitize_id(etym_id))
+        base = '_'.join(parts)
+        node_id = base
+        counter = 1
+        while node_id in used_ids:
+            node_id = f'{base}_{counter}'
+            counter += 1
+        used_ids.add(node_id)
+        idx[node] = node_id
     word_counts = Counter((node[0], node[1]) for node in order)
     lines = ['flowchart BT']
     recon_ids = []
