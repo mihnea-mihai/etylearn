@@ -249,7 +249,7 @@ class WiktionaryUrlTests(unittest.TestCase):
 
 
 class EtyExtractionTests(unittest.TestCase):
-    """Shape C: ety/etymon etymology-tree templates (first link only)."""
+    """Shape C: ety/etymon etymology-tree templates."""
 
     def extract(self, templates, word='father', lang='en'):
         obj = {'word': word, 'lang_code': lang, 'etymology_templates': templates}
@@ -297,10 +297,51 @@ class EtyExtractionTests(unittest.TestCase):
             word='livre', lang='pt')
         self.assertEqual(edges, [])
 
-    def test_etymon_bare_arg2_skipped(self):
-        # {{etymon|la|decem}} form (no colon rel) is not parsed (v1)
+    def test_etymon_bare_arg2_defaults_to_derived(self):
+        # {{etymon|la|decem}} has no colon relation; Wiktionary treats the
+        # bare etymon as derived and arg 2 as the parent component.
         edges = self.extract([{'name': 'etymon', 'args': {
             '1': 'la', '2': 'decem<id:ten>'}}], word='December', lang='la')
+        self.assertEqual(edges, [
+            ('la', 'December', 'la', 'decem', 'derived', None)])
+
+    def test_eh2_bare_arg2_preserves_child_and_parent_ids(self):
+        obj = {'word': '-éh₂', 'lang_code': 'ine-pro', 'etymology_templates': [
+            {'name': 'ety', 'args': {
+                '1': 'ine-pro', 'id': 'collective nouns',
+                '2': '*-h₂<id:collective nouns><pos:suffix originally used to form collective nouns>'},
+            }]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['collective nouns'])
+        self.assertEqual(edges, [
+            ('ine-pro', '-éh₂', 'collective nouns',
+             'ine-pro', '-h₂', 'collective nouns', 'derived', None)])
+
+    def test_bare_arg2_extracts_consecutive_components(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': 'net<id:mesh>', '3': 'work<id:employment>'}}],
+            word='network', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'network', 'en', 'net', 'derived', None),
+            ('en', 'network', 'en', 'work', 'derived', None)])
+
+    def test_bare_arg2_stops_at_next_relation_marker(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': 'ice', '3': ':pcal', '4': 'nl:ijsberg'}}],
+            word='iceberg', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'iceberg', 'en', 'ice', 'derived', None)])
+
+    def test_bare_arg2_tree_artifact_skipped(self):
+        # Nested tree serialization must not become a word containing '>'.
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'la', '2': '*anterus<ety:inh<ine-pro:*h₂énteros>>'}}],
+            word='anterior', lang='la')
+        self.assertEqual(edges, [])
+
+    def test_ety_missing_arg2_does_not_use_arg3(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '3': 'enm:foo'}}], word='foo', lang='en')
         self.assertEqual(edges, [])
 
     def test_ety_missing_ref_skipped(self):

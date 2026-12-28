@@ -49,12 +49,16 @@ SHAPE_B = {
 # Shape C: etymology-tree templates {ety, etymon}.
 #   args: {1: entry lang, 2: ':rel' (colon-prefixed, may carry <..> annotations),
 #          3: 'lang:word' or bare 'word' (then same lang as the entry)}.
-# Only the FIRST link (args 2+3) is extracted: the direct parent edge.
-# Deeper tree groups (args 4+) are redundant with the parent entries' own
-# template lines, which query-time recursion already follows (star-style).
-# Not parsed (v1): bare-arg2 {{etymon|lang|word}} form (no colon rel),
-# nl/id-only templates, unknown relation tokens.
+# A bare arg 2 is itself the first component; Wiktionary treats an etymon
+# without an explicit derivation keyword as derived. Components continue
+# through consecutive non-colon args, stopping at the next tree group.
+# Deeper tree groups are redundant with the parent entries' own template
+# lines, which query-time recursion already follows (star-style).
+# Not parsed: nl/id-only templates, unknown relation tokens, and malformed
+# nested/list tree serializations that leave bracket artifacts after cleaning.
 ETY_TEMPLATES = {'ety', 'etymon'}
+ETY_DEFAULT_REL = 'derived'
+ETY_COMPONENT_ARTIFACT_RE = re.compile(r'[\[\]{}<>]')
 ETY_REL_MAP = {
     'inh': 'inherited', 'der': 'derived', 'bor': 'borrowed',
     'lbor': 'learned borrowing', 'slbor': 'semi-learned borrowing',
@@ -204,22 +208,37 @@ def extract_entry(obj):
             rel = SHAPE_B[name]
         elif name in ETY_TEMPLATES:
             rel_arg = clean_term(args.get('2'))
-            if not rel_arg or not rel_arg.startswith(':'):
+            if not rel_arg:
+                # Header-only markers have no parent information. Kaikki
+                # numbers positional args contiguously, so args 3+ cannot
+                # rescue a missing arg 2.
                 continue
-            rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
-            if not rel:
-                continue
+            bare_component = not rel_arg.startswith(':')
+            if bare_component:
+                # With no derivation keyword, Wiktionary's etymon template
+                # treats the component as derived. Arg 2 is the first parent,
+                # not a relation marker.
+                rel = ETY_DEFAULT_REL
+                component_start = 2
+            else:
+                rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
+                if not rel:
+                    continue
+                component_start = 3
             gloss = args.get('t') or args.get('t1') or None
-            # Extract all consecutive non-colon components from args 3+.
-            # A colon-prefixed arg starts a new (deeper) tree group — stop there.
-            # Multi-component relations (:af, :com, ...) list all components
-            # as consecutive args; single-parent relations (:inh, :bor, ...)
-            # have only args 3 before the next ':rel' marker.
-            for _key, raw_ref in numeric_arg_items(args, 3):
+            # Extract all consecutive non-colon components. A colon-prefixed
+            # arg starts a new (deeper) tree group — stop there. In the bare
+            # form, start at arg 2 instead of arg 3.
+            for _key, raw_ref in numeric_arg_items(args, component_start):
                 ref = clean_term(raw_ref)
                 if not ref:
                     continue
                 if ref.startswith(':'):
+                    break
+                if bare_component and ETY_COMPONENT_ARTIFACT_RE.search(ref):
+                    # Nested <ety:...> trees and Python-like list/template
+                    # serializations are not reliable word references. Do not
+                    # turn their leftover brackets into graph nodes.
                     break
                 parent_id = referenced_id(raw_ref, args)
                 if ':' in ref:
