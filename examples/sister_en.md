@@ -28,8 +28,8 @@ flowchart BT
     swest_r_gem_pro -->|derived/inherited| sw_s_r_ine_pro_sister
     swester_gmw_pro -->|inherited| swest_r_gem_pro
     sw_s_r_ine_pro_sister -->|affix| s_r_ine_pro
-    sw_s_r_ine_pro_sister -->|affix| h_sh_r_ine_pro_blood
-    sw_s_r_ine_pro_sister -->|affix| sw_ine_pro_self
+    sw_s_r_ine_pro_sister -->|affix-base| h_sh_r_ine_pro_blood
+    sw_s_r_ine_pro_sister -->|affix-base| sw_ine_pro_self
     click sister_en "https://en.wiktionary.org/wiki/sister"
     click sistren_enm "https://en.wiktionary.org/wiki/sistren"
     click suster_enm "https://en.wiktionary.org/wiki/suster"

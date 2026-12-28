@@ -39,9 +39,9 @@ SHAPE_A_MULTI = {'root': 'root'}
 # Shape B: {1: lang of components, 2..n: component words}
 SHAPE_B = {
     'af': 'affix', 'aff': 'affix', 'afeq': 'affix',
-    'suffix': 'affix', 'suf': 'affix',
-    'prefix': 'affix', 'pref': 'affix',
-    'confix': 'affix',
+    'suffix': 'suffix', 'suf': 'suffix',
+    'prefix': 'prefix', 'pref': 'prefix',
+    'confix': 'confix',
     'surf': 'surface analysis',
     'com': 'compound', 'compound': 'compound',
     'blend': 'blend', 'clipping': 'clipping',
@@ -66,6 +66,9 @@ ETY_REL_MAP = {
     'cal': 'calque', 'calque': 'calque', 'pcal': 'partial calque',
     'root': 'root',
     'af': 'affix', 'afeq': 'affix', 'aff': 'affix',
+    'suffix': 'suffix', 'suf': 'suffix',
+    'prefix': 'prefix', 'pref': 'prefix',
+    'confix': 'confix',
     'surf': 'surface analysis',
     'com': 'compound', 'compound': 'compound',
     'blend': 'blend', 'clipping': 'clipping', 'clip': 'clipping',
@@ -74,8 +77,27 @@ ETY_REL_MAP = {
     'univ': 'derived',
 }
 
+AFFIX_BASE_RELS = {
+    'affix': 'affix-base',
+    'suffix': 'suffix-base',
+    'prefix': 'prefix-base',
+    'confix': 'confix-base',
+}
+AFFIX_TYPE_ROLES = {
+    'prefix': 'affix', 'pre': 'affix',
+    'suffix': 'affix', 'suf': 'affix',
+    'infix': 'affix', 'in': 'affix',
+    'interfix': 'affix', 'inter': 'affix',
+    'circumfix': 'affix', 'circum': 'affix',
+    'non-affix': 'base', 'naf': 'base', 'root': 'base',
+}
+
 ANNOT_RE = re.compile(r'<[^>]*>')
 ID_RE = re.compile(r'<id:([^>]*)>')
+TYPE_RE = re.compile(r'<type:\s*([^>]+?)\s*>', re.IGNORECASE)
+SHORTHAND_TYPE_RE = re.compile(
+    r'<\s*(prefix|pre|suffix|suf|infix|in|interfix|inter|circumfix|circum|'
+    r'non-affix|naf|root)\s*>', re.IGNORECASE)
 STRIP_DIACRITICS_LANGS = frozenset({'ang'})
 
 
@@ -132,6 +154,55 @@ def referenced_id(word, args, key=None):
     if match:
         return clean_id(match.group(1))
     return clean_id(args.get(key)) if key else ''
+
+
+def affix_type_role(word, args, position):
+    values = [args.get(f'type{position + 1}')]
+    raw_word = str(word or '')
+    match = TYPE_RE.search(raw_word) or SHORTHAND_TYPE_RE.search(raw_word)
+    if match:
+        values.append(match.group(1))
+    for value in values:
+        if value is not None:
+            role = AFFIX_TYPE_ROLES.get(str(value).strip().lower())
+            if role:
+                return role
+    return None
+
+
+def is_affix_component(word, args, position):
+    role = affix_type_role(word, args, position)
+    if role:
+        return role == 'affix'
+    cleaned = clean_term(word)
+    if not cleaned:
+        return False
+    if ':' in cleaned:
+        cleaned = cleaned.partition(':')[2]
+    cleaned, _ = norm_node_word(cleaned)
+    return cleaned.startswith('-') or cleaned.endswith('-')
+
+
+def component_relations(rel, words, args):
+    base_rel = AFFIX_BASE_RELS.get(rel)
+    if not base_rel:
+        return [rel] * len(words)
+    if rel == 'affix':
+        valid = [i for i, (word, _parent_id, _position) in enumerate(words)
+                 if clean_term(word)]
+        base = [i for i in valid
+                if not is_affix_component(words[i][0], args, words[i][2])]
+        if not base and len(valid) > 1:
+            base = [valid[0]]
+    elif rel == 'suffix':
+        base = [i for i, word in enumerate(words) if word[2] == 0]
+    elif rel == 'prefix':
+        base = [i for i, word in enumerate(words) if word[2] == 1]
+    else:
+        last_position = max((word[2] for word in words), default=-1)
+        base = [i for i, word in enumerate(words)
+                if 0 < word[2] < last_position]
+    return [base_rel if i in base else rel for i in range(len(words))]
 
 
 def numeric_arg_items(args, start):
@@ -194,16 +265,18 @@ def extract_entry(obj):
         if name in SHAPE_A_SINGLE:
             plang = args.get('2')
             raw_word = args.get('3')
-            words = [(raw_word, referenced_id(raw_word, args, 'id'))]
+            words = [(raw_word, referenced_id(raw_word, args, 'id'), 0)]
             rel = SHAPE_A_SINGLE[name]
         elif name in SHAPE_A_MULTI:
             plang = args.get('2')
-            words = [(value, referenced_id(value, args, f'id{int(key) - 2}'))
+            words = [(value, referenced_id(value, args, f'id{int(key) - 2}'),
+                      int(key) - 3)
                      for key, value in numeric_arg_items(args, 3)]
             rel = SHAPE_A_MULTI[name]
         elif name in SHAPE_B:
             plang = args.get('1')
-            words = [(value, referenced_id(value, args, f'id{int(key) - 1}'))
+            words = [(value, referenced_id(value, args, f'id{int(key) - 1}'),
+                      int(key) - 2)
                      for key, value in numeric_arg_items(args, 2)]
             rel = SHAPE_B[name]
         elif name in ETY_TEMPLATES:
@@ -228,8 +301,10 @@ def extract_entry(obj):
             gloss = args.get('t') or args.get('t1') or None
             # Extract all consecutive non-colon components. A colon-prefixed
             # arg starts a new (deeper) tree group — stop there. In the bare
-            # form, start at arg 2 instead of arg 3.
-            for _key, raw_ref in numeric_arg_items(args, component_start):
+            # form, start at arg 2 instead of arg 3. Keep origin/main's
+            # component-position tracking for affix/base role assignment.
+            components = []
+            for key, raw_ref in numeric_arg_items(args, component_start):
                 ref = clean_term(raw_ref)
                 if not ref:
                     continue
@@ -257,8 +332,16 @@ def extract_entry(obj):
                     continue
                 if plang == entry_lang and pw == entry_word:
                     continue
+                components.append((plang, pw, parent_id, raw_ref,
+                                   int(key) - component_start))
+            relation_words = [(raw_ref, parent_id, position)
+                              for _plang, _pw, parent_id, raw_ref, position
+                              in components]
+            rels = component_relations(rel, relation_words, args)
+            for (plang, pw, parent_id, _raw_ref, _position), word_rel in zip(
+                    components, rels):
                 edges.append((entry_lang, entry_word, child_id,
-                              plang, pw, parent_id, rel, gloss))
+                              plang, pw, parent_id, word_rel, gloss))
             continue
         else:
             continue
@@ -266,7 +349,8 @@ def extract_entry(obj):
         if not plang:
             continue
         gloss = args.get('t') or args.get('t1') or None
-        for raw_word, parent_id in words:
+        rels = component_relations(rel, words, args)
+        for (raw_word, parent_id, _position), word_rel in zip(words, rels):
             cw = clean_term(raw_word)
             if not cw:
                 continue
@@ -276,7 +360,7 @@ def extract_entry(obj):
             if plang == entry_lang and pw == entry_word:
                 continue
             edges.append((entry_lang, entry_word, child_id,
-                          plang, pw, parent_id, rel, gloss))
+                          plang, pw, parent_id, word_rel, gloss))
     return entry_ids, edges
 
 

@@ -459,3 +459,18 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   is now mother 23/25 vs 22/23 nodes/edges (new -trom path), brother 14/15 vs
   13/12 (new -éh₂ → -h₂ paths), while father 8/7 and sister 10/9 remain
   byte-identical. Caveat recorded in TODO.md; do not silently rewrite examples.
+## Affix base edge roles (2026-12-28, cloud)
+
+- Generic `af`/`aff`/`afeq` now distinguish `affix` from `affix-base` using
+  inline/`typeN` role overrides and hyphenation. If a multi-component template
+  has no apparent base, the first valid component is the fallback base; a
+  single affix remains `affix`. Components with no affix role are all bases.
+- `suffix`/`suf`, `prefix`/`pref`, and `confix` now emit their own relation and
+  `*-base` labels using documented argument positions. ETY relation tokens for
+  these templates use the same role logic.
+- Regenerated all four examples from a temporary DB built from the lite dump.
+  Node/edge counts match the HEAD parser; father/brother additions in the diff
+  were already produced by HEAD but missing from the stale checked-in examples.
+- Verification: 54 unit tests, `check_mmd.py examples/*.md`, `py_compile`, and
+  `git diff --check` pass. Full `data.jsonl`/DB is unavailable in this cloud
+  session; a local session should rebuild the full DB and verify full-data output.

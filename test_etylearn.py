@@ -279,7 +279,7 @@ class EtyExtractionTests(unittest.TestCase):
             '4': ':afeq', '5': 'diction', '6': '-ary', 'tree': '1'}}],
             word='dictionary')
         # only the first link (args 2+3); deeper tree groups not parsed (v1)
-        self.assertEqual(edges, [('en', 'dictionary', 'enm', 'dixionare', 'affix', None)])
+        self.assertEqual(edges, [('en', 'dictionary', 'enm', 'dixionare', 'affix-base', None)])
 
     def test_ety_star_word_normalized(self):
         edges = self.extract([{'name': 'etymon', 'args': {
@@ -367,7 +367,7 @@ class EtyExtractionTests(unittest.TestCase):
         self.assertEqual(edges, [
             ('en', 'nonsense', 'enm', 'fader', 'inherited', None),
             ('en', 'nonsense', 'en', 'non-', 'affix', None),
-            ('en', 'nonsense', 'en', 'sense', 'affix', None),
+            ('en', 'nonsense', 'en', 'sense', 'affix-base', None),
         ])
 
     def test_ety_af_multi_component_extracts_all(self):
@@ -378,7 +378,7 @@ class EtyExtractionTests(unittest.TestCase):
             '4': '*-tḗr<id:agent noun>', 'pos': 'word'}}],
             word='ph₂tḗr', lang='ine-pro')
         self.assertEqual(edges, [
-            ('ine-pro', 'ph₂tḗr', 'ine-pro', 'peh₂-', 'affix', None),
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', 'peh₂-', 'affix-base', None),
             ('ine-pro', 'ph₂tḗr', 'ine-pro', '-tḗr', 'affix', None),
         ])
 
@@ -389,7 +389,21 @@ class EtyExtractionTests(unittest.TestCase):
             '4': ':afeq', '5': 'diction', '6': '-ary', 'tree': '1'}}],
             word='dictionary')
         self.assertEqual(edges, [
-            ('en', 'dictionary', 'enm', 'dixionare', 'affix', None)])
+            ('en', 'dictionary', 'enm', 'dixionare', 'affix-base', None)])
+
+    def test_ety_explicit_affix_roles(self):
+        edges = self.extract([
+            {'name': 'etymon', 'args': {
+                '1': 'en', '2': ':suffix', '3': 'do', '4': '-ing'}},
+            {'name': 'etymon', 'args': {
+                '1': 'en', '2': ':prefix', '3': 'un-', '4': 'do'}},
+        ], word='word')
+        self.assertEqual(edges, [
+            ('en', 'word', 'en', 'do', 'suffix-base', None),
+            ('en', 'word', 'en', '-ing', 'suffix', None),
+            ('en', 'word', 'en', 'un-', 'prefix', None),
+            ('en', 'word', 'en', 'do', 'prefix-base', None),
+        ])
 
     def test_ety_com_multi_component(self):
         edges = self.extract([{'name': 'etymon', 'args': {
@@ -412,7 +426,7 @@ class EtyExtractionTests(unittest.TestCase):
 
 
 class ShapeBAffixTests(unittest.TestCase):
-    """Shape B affix templates: suffix, prefix, suf, pref, confix."""
+    """Shape B affix templates and component roles."""
 
     def extract(self, templates, word='test', lang='en'):
         obj = {'word': word, 'lang_code': lang, 'etymology_templates': templates}
@@ -426,8 +440,8 @@ class ShapeBAffixTests(unittest.TestCase):
             word='ph₂tḗr', lang='ine-pro')
         # t1 gloss applies to all edges from the template (existing SHAPE_B behavior)
         self.assertEqual(edges, [
-            ('ine-pro', 'ph₂tḗr', 'ine-pro', 'peh₂-', 'affix', 'to protect, shepherd'),
-            ('ine-pro', 'ph₂tḗr', 'ine-pro', '-tḗr', 'affix', 'to protect, shepherd'),
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', 'peh₂-', 'suffix-base', 'to protect, shepherd'),
+            ('ine-pro', 'ph₂tḗr', 'ine-pro', '-tḗr', 'suffix', 'to protect, shepherd'),
         ])
 
     def test_suffix_empty_base(self):
@@ -436,7 +450,7 @@ class ShapeBAffixTests(unittest.TestCase):
             '1': 'ine-pro', '2': '', '3': '*-trom'}}],
             word='múHtrom', lang='ine-pro')
         self.assertEqual(edges, [
-            ('ine-pro', 'múHtrom', 'ine-pro', '-trom', 'affix', None),
+            ('ine-pro', 'múHtrom', 'ine-pro', '-trom', 'suffix', None),
         ])
 
     def test_suf_template(self):
@@ -445,8 +459,8 @@ class ShapeBAffixTests(unittest.TestCase):
             '3': '*-tḗr', 'alt2': '*-tēr'}}],
             word='h₂eh₁ter-', lang='ine-pro')
         self.assertEqual(edges, [
-            ('ine-pro', 'h₂eh₁ter-', 'ine-pro', 'h₂eh₁-', 'affix', None),
-            ('ine-pro', 'h₂eh₁ter-', 'ine-pro', '-tḗr', 'affix', None),
+            ('ine-pro', 'h₂eh₁ter-', 'ine-pro', 'h₂eh₁-', 'suffix-base', None),
+            ('ine-pro', 'h₂eh₁ter-', 'ine-pro', '-tḗr', 'suffix', None),
         ])
 
     def test_prefix_template(self):
@@ -454,8 +468,8 @@ class ShapeBAffixTests(unittest.TestCase):
             '1': 'en', '2': 'un-', '3': 'happy'}}],
             word='unhappy', lang='en')
         self.assertEqual(edges, [
-            ('en', 'unhappy', 'en', 'un-', 'affix', None),
-            ('en', 'unhappy', 'en', 'happy', 'affix', None),
+            ('en', 'unhappy', 'en', 'un-', 'prefix', None),
+            ('en', 'unhappy', 'en', 'happy', 'prefix-base', None),
         ])
 
     def test_pref_template(self):
@@ -463,8 +477,8 @@ class ShapeBAffixTests(unittest.TestCase):
             '1': 'en', '2': 'un-', '3': 'happy'}}],
             word='unhappy', lang='en')
         self.assertEqual(edges, [
-            ('en', 'unhappy', 'en', 'un-', 'affix', None),
-            ('en', 'unhappy', 'en', 'happy', 'affix', None),
+            ('en', 'unhappy', 'en', 'un-', 'prefix', None),
+            ('en', 'unhappy', 'en', 'happy', 'prefix-base', None),
         ])
 
     def test_confix_template(self):
@@ -472,9 +486,50 @@ class ShapeBAffixTests(unittest.TestCase):
             '1': 'en', '2': 'en-', '3': 'light', '4': '-en'}}],
             word='enlighten', lang='en')
         self.assertEqual(edges, [
-            ('en', 'enlighten', 'en', 'en-', 'affix', None),
-            ('en', 'enlighten', 'en', 'light', 'affix', None),
-            ('en', 'enlighten', 'en', '-en', 'affix', None),
+            ('en', 'enlighten', 'en', 'en-', 'confix', None),
+            ('en', 'enlighten', 'en', 'light', 'confix-base', None),
+            ('en', 'enlighten', 'en', '-en', 'confix', None),
+        ])
+
+    def test_confix_without_base(self):
+        edges = self.extract([{'name': 'confix', 'args': {
+            '1': 'en', '2': 'neuro-', '3': '-genic'}}],
+            word='neurogenic', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'neurogenic', 'en', 'neuro-', 'confix', None),
+            ('en', 'neurogenic', 'en', '-genic', 'confix', None),
+        ])
+
+    def test_generic_affix_type_overrides(self):
+        arg_variants = [
+            {'1': 'en', '2': 'pre-', '3': 'base-<type:root>', '4': '-ness'},
+            {'1': 'en', '2': 'pre-', '3': 'base-', '4': '-ness', 'type2': 'root'},
+        ]
+        for args in arg_variants:
+            with self.subTest(args=args):
+                edges = self.extract([{'name': 'af', 'args': args}],
+                                     word='prebase-ness', lang='en')
+                self.assertEqual(edges, [
+                    ('en', 'prebase-ness', 'en', 'pre-', 'affix', None),
+                    ('en', 'prebase-ness', 'en', 'base-', 'affix-base', None),
+                    ('en', 'prebase-ness', 'en', '-ness', 'affix', None),
+                ])
+
+    def test_generic_affix_with_only_an_affix_keeps_affix_role(self):
+        edges = self.extract([{'name': 'af', 'args': {
+            '1': 'ine-pro', '2': '*-tḗr'}}],
+            word='méh₂tēr', lang='ine-pro')
+        self.assertEqual(edges, [
+            ('ine-pro', 'méh₂tēr', 'ine-pro', '-tḗr', 'affix', None),
+        ])
+
+    def test_generic_affix_without_affixes_marks_all_components_as_bases(self):
+        edges = self.extract([{'name': 'af', 'args': {
+            '1': 'en', '2': 'volley', '3': 'ball'}}],
+            word='volleyball', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'volleyball', 'en', 'volley', 'affix-base', None),
+            ('en', 'volleyball', 'en', 'ball', 'affix-base', None),
         ])
 
     def test_suffix_with_id2(self):
@@ -486,8 +541,8 @@ class ShapeBAffixTests(unittest.TestCase):
         entry_ids, edges = etylearn.extract_entry(obj)
         self.assertEqual(entry_ids, [])
         self.assertEqual(edges, [
-            ('ine-pro', 'h₂eh₁ter-', '', 'ine-pro', 'h₂eh₁-', '', 'affix', None),
-            ('ine-pro', 'h₂eh₁ter-', '', 'ine-pro', '-tḗr', 'agent noun', 'affix', None),
+            ('ine-pro', 'h₂eh₁ter-', '', 'ine-pro', 'h₂eh₁-', '', 'suffix-base', None),
+            ('ine-pro', 'h₂eh₁ter-', '', 'ine-pro', '-tḗr', 'agent noun', 'suffix', None),
         ])
 
 
@@ -510,7 +565,7 @@ class EtymologyIdTests(unittest.TestCase):
         entry_ids, edges = etylearn.extract_entry(obj)
         self.assertEqual(entry_ids, [])
         self.assertEqual(edges, [
-            ('enm', 'modren', '', 'enm', 'moder', '', 'affix', None),
+            ('enm', 'modren', '', 'enm', 'moder', '', 'affix-base', None),
             ('enm', 'modren', '', 'enm', '-en', 'noun plural', 'affix', None)])
 
     def test_multiple_ids_collapse_to_first_main_id(self):
@@ -580,6 +635,9 @@ class EtymologyIdTests(unittest.TestCase):
         self.assertEqual(
             [node for node in order if node[:2] == ('ang', '-an')],
             [('ang', '-an', 'n-stem')])
+        self.assertIn(
+            (('enm', 'modren', ''), ('enm', 'moder', 'mother'), 'affix-base'),
+            edges)
         self.assertIn(
             (('enm', 'modren', ''), ('enm', '-en', 'noun plural'), 'affix'),
             edges)

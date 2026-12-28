@@ -37,18 +37,18 @@ flowchart BT
     mother_en -->|inherited| modren_enm
     mother_en_female_parent -->|inherited| moder_enm_mother
     mother_en_female_parent -->|derived| mu_raz_gem_pro
-    motherfucker_en_contemptible_individual -->|compound| fucker_en_undesirable_person
+    motherfucker_en_contemptible_individual -->|compound/affix-base| fucker_en_undesirable_person
     motherfucker_en_contemptible_individual -->|compound| mother_en
-    motherfucker_en_contemptible_individual -->|compound/affix| mother_en_female_parent
+    motherfucker_en_contemptible_individual -->|compound/affix-base| mother_en_female_parent
     modren_enm -->|affix| en_enm_noun_plural
-    modren_enm -->|affix| moder_enm_mother
+    modren_enm -->|affix-base| moder_enm_mother
     modor_ang_mother -->|inherited| m_der_gmw_pro_mother
     moder_enm_mother -->|inherited| modor_ang_mother
     mu_raz_gem_pro -->|inherited| m_Htrom_ine_pro
     m_d_r_gem_pro_mother -->|inherited| m_h_t_r_ine_pro_mother
     m_der_gmw_pro_mother -->|inherited| m_d_r_gem_pro_mother
     m_h_t_r_ine_pro_mother -->|affix| t_r_ine_pro_agent_noun
-    fucker_en_undesirable_person -->|affix| fuck_en_copulate
+    fucker_en_undesirable_person -->|affix-base| fuck_en_copulate
     en_enm_noun_plural -->|inherited| an_ang_n_stem
     fuck_en_copulate -->|inherited| fukken_enm_copulate
     an_ang_n_stem -->|inherited| an_gmw_pro_n_stem
