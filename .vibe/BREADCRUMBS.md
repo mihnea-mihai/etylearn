@@ -385,3 +385,17 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   scripts (universal-newline read, write with newline='\r\n'). Also heredoc
   transport collapses double backslashes - avoid backslash escapes in
   generated code (use print() instead of f.write(... + '\n')).
+
+## Outcome (2026-12-28 17:59): sister graph verified complete post-rebuild
+- Other session's full rebuild finished 17:58:52 (11,121,531 lines). Watcher
+  (logs/watch_sister.py, deleted after) confirmed on the finished DB:
+  gmw-pro/swester + gem-pro/swestēr entries present; sister/en = 10 nodes /
+  9 reduced edges with the full chain sister -> suster -> sweostor ->
+  *swester (gmw-pro) -> *swestēr (gem-pro) -> *swésōr (ine-pro); all 5
+  watcher checks PASS, exit 0. Other session independently verified the same
+  + check_mmd.py passes + its three new -éh₂ -> -h₂ edges resolve.
+- Confirms the user's missing-node report was purely the half-built-DB
+  artifact; no parser bug, no further rebuild needed. Running webapp (old
+  code) reads the db per request, so a browser refresh already shows the full
+  graph; restarting the webapp process additionally enables the new
+  rebuild-warning banner (commit 534a492, unpushed).
