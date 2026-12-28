@@ -15,6 +15,19 @@ import make_lite
 import webapp
 
 
+def reference_trim(obj):
+    """Independent re-implementation of etylearn.trim_entry for tests."""
+    trim = {k: obj[k] for k in ('word', 'lang', 'lang_code', 'pos',
+                                'etymology_templates') if k in obj}
+    templates = trim.get('etymology_templates')
+    if templates:
+        trim['etymology_templates'] = [
+            {k: v for k, v in t.items() if k != 'expansion'}
+            if isinstance(t, dict) else t
+            for t in templates]
+    return trim
+
+
 class AncestryQueryTests(unittest.TestCase):
     def setUp(self):
         self.conn = sqlite3.connect(':memory:')
@@ -983,6 +996,199 @@ class WebAppRebuildWarningTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=10)
+
+
+class EntryJsonTests(unittest.TestCase):
+    """build stores each dump line's KEEP_FIELDS trim in the entry_json table."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tempdir.name, 'etym.db')
+        self.dump = os.path.join(
+            os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        etylearn.cmd_build(SimpleNamespace(dump=self.dump, db=self.db, limit=0))
+
+    def tearDown(self):
+        self.tempdir.cleanup()
+
+    def lite_lines_by_key(self):
+        """Map (lang, word, pos, etym_id) -> set of canonical line JSONs.
+
+        Independent reference computed straight from the dump, applying the
+        same word normalization and main-ID rules as the build.
+        """
+        expected = {}
+        with open(self.dump, encoding='utf-8') as f:
+            for line in f:
+                obj = json.loads(line)
+                cw = etylearn.clean_term(obj.get('word'))
+                if not obj.get('lang_code') or not cw:
+                    continue
+                w = etylearn.norm_node_word(cw)[0]
+                ids, extracted = etylearn.extract_entry(obj)
+                for etym_id in etylearn.entry_storage_ids(ids, extracted):
+                    key = (obj['lang_code'], w, obj.get('pos') or '', etym_id)
+                    expected.setdefault(key, set()).add(
+                        json.dumps(reference_trim(obj), sort_keys=True))
+        return expected
+
+    def test_entry_json_matches_dump_lines(self):
+        expected = self.lite_lines_by_key()
+        conn = etylearn.open_db(self.db)
+        try:
+            rows = list(conn.execute(
+                'SELECT lang, word, pos, etym_id, source_id FROM entries'))
+            self.assertTrue(rows)
+            count = conn.execute('SELECT COUNT(*) FROM entry_json').fetchone()[0]
+            self.assertEqual(len(rows), count)
+            for row in rows:
+                stored = etylearn.get_entry_json(conn, row['source_id'])
+                self.assertIsNotNone(stored)
+                key = (row['lang'], row['word'], row['pos'], row['etym_id'])
+                self.assertIn(key, expected)
+                self.assertIn(json.dumps(stored, sort_keys=True), expected[key])
+        finally:
+            conn.close()
+
+    def test_entry_json_keeps_only_keep_fields(self):
+        conn = etylearn.open_db(self.db)
+        try:
+            row = conn.execute(
+                "SELECT source_id FROM entry_json "
+                "WHERE json LIKE '%etymology_templates%' LIMIT 1").fetchone()
+            self.assertIsNotNone(row)
+            stored = etylearn.get_entry_json(conn, row['source_id'])
+            self.assertTrue(set(stored) <= set(etylearn.KEEP_FIELDS))
+            self.assertIn('word', stored)
+            self.assertIn('lang_code', stored)
+            templates = stored['etymology_templates']
+            self.assertTrue(templates)
+            for template in templates:
+                if isinstance(template, dict):
+                    self.assertNotIn('expansion', template)
+            self.assertTrue(any(isinstance(t, dict) and 'args' in t
+                                for t in templates))
+        finally:
+            conn.close()
+
+    def test_unknown_source_id_returns_none(self):
+        conn = etylearn.open_db(self.db)
+        try:
+            self.assertIsNone(etylearn.get_entry_json(conn, 999999999))
+        finally:
+            conn.close()
+
+    def test_missing_table_returns_none(self):
+        conn = etylearn.open_db(self.db)
+        try:
+            conn.execute('DROP TABLE entry_json')
+            conn.commit()
+            row = conn.execute('SELECT source_id FROM entries LIMIT 1').fetchone()
+            self.assertIsNone(etylearn.get_entry_json(conn, row['source_id']))
+        finally:
+            conn.close()
+
+
+class WebAppAncestryPageTests(unittest.TestCase):
+    """GET /ancestry renders graph + trimmed entry; GET / is a GET form."""
+
+    def setUp(self):
+        import threading
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tempdir.name, 'etym.db')
+        self.dump = os.path.join(
+            os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        etylearn.cmd_build(SimpleNamespace(dump=self.dump, db=self.db, limit=0))
+        self.old_db_path = webapp.DB_PATH
+        webapp.DB_PATH = self.db
+        self.server = webapp.ThreadingHTTPServer(('127.0.0.1', 0), webapp.Handler)
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever,
+                                       daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=10)
+        webapp.DB_PATH = self.old_db_path
+        self.tempdir.cleanup()
+
+    def get(self, path):
+        import urllib.error
+        import urllib.request
+        url = 'http://127.0.0.1:' + str(self.port) + path
+        try:
+            with urllib.request.urlopen(url, timeout=10) as res:
+                return res.status, res.read().decode('utf-8')
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode('utf-8')
+
+    def test_form_page_submits_get_to_ancestry(self):
+        status, body = self.get('/')
+        self.assertEqual(status, 200)
+        self.assertIn('action="/ancestry"', body)
+        self.assertIn('method="get"', body)
+        self.assertIn('name="word"', body)
+        self.assertIn('name="lang"', body)
+
+    def test_ancestry_page_renders_graph_and_trimmed_entry(self):
+        import html as html_module
+        status, body = self.get('/ancestry?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        self.assertIn('modren', body)
+        self.assertIn('id="graph"', body)
+        self.assertIn('id="entry-json"', body)
+        self.assertIn('etymology_templates', body)
+        self.assertIn('mermaid', body)
+        data = webapp.ancestry_data('modren', 'enm')
+        self.assertIsNotNone(data['entry'])
+        pretty = json.dumps(data['entry'], ensure_ascii=False, indent=2)
+        self.assertIn(html_module.escape(pretty), body)
+
+    def test_ancestry_entry_matches_lite_dump_line(self):
+        data = webapp.ancestry_data('modren', 'enm')
+        with open(self.dump, encoding='utf-8') as f:
+            lines = [reference_trim(json.loads(line)) for line in f]
+        self.assertIn(data['entry'], lines)
+        templates = data['entry'].get('etymology_templates') or []
+        self.assertTrue(all('expansion' not in t for t in templates
+                            if isinstance(t, dict)))
+
+    def test_ancestry_page_ambiguous_shows_choice_links(self):
+        status, body = self.get('/ancestry?word=mother&lang=en')
+        self.assertEqual(status, 200)
+        self.assertIn('Several entries match', body)
+        with self.assertRaises(webapp.AmbiguousEntryError) as raised:
+            webapp.ancestry_data('mother', 'en')
+        candidates = raised.exception.candidates
+        self.assertTrue(candidates)
+        for candidate in candidates:
+            self.assertIn('source_id=' + str(candidate['source_id']), body)
+
+    def test_ancestry_page_selected_entry_renders(self):
+        import urllib.parse
+        with self.assertRaises(webapp.AmbiguousEntryError) as raised:
+            webapp.ancestry_data('mother', 'en')
+        candidate = raised.exception.candidates[0]
+        query = urllib.parse.urlencode({
+            'word': 'mother', 'lang': 'en',
+            'source_id': candidate['source_id'],
+            'etym_id': candidate['etym_id']})
+        status, body = self.get('/ancestry?' + query)
+        self.assertEqual(status, 200)
+        self.assertIn('id="graph"', body)
+        self.assertIn('id="entry-json"', body)
+
+    def test_ancestry_page_unknown_word_returns_400(self):
+        status, body = self.get('/ancestry?word=qqqzzz&lang=en')
+        self.assertEqual(status, 400)
+        self.assertIn('not found', body)
+
+    def test_ancestry_page_missing_params_returns_400(self):
+        status, body = self.get('/ancestry')
+        self.assertEqual(status, 400)
+        self.assertIn('required', body)
 
 
 if __name__ == '__main__':

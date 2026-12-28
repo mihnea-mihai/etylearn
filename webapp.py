@@ -1,24 +1,35 @@
 #!/usr/bin/env python3
 """Barebones web UI for etylearn.
 
-Serves one page: enter a word + language, click the button, see the
-Mermaid ancestry graph rendered in the browser (mermaid.js via CDN,
-so the browser needs internet access).
+Serves two pages:
+  GET /          search form (word + language); submits GET to /ancestry
+  GET /ancestry  the ancestry page for one specific entry: the Mermaid
+                 ancestry graph plus the entry's trimmed dump JSON (the
+                 KEEP_FIELDS strip with template expansions dropped, stored
+                 at build time in the db's entry_json table). URL params: word, lang, plus optional
+                 source_id and etym_id to pick one entry when several
+                 match (ambiguous lookups render a choice list linking to
+                 the per-entry URLs). Mermaid renders in the browser via
+                 CDN, so the browser needs internet access.
+
+JSON API (unchanged): GET /api/status, GET /api/ancestry.
 
 Usage:
     python webapp.py [--port 8000]
     then open http://127.0.0.1:8000/
 
 Reuses etylearn.py's query functions against input/etym.db (run
-"python etylearn.py build" first if the db is missing).
-Logs to logs/etylearn.log like the CLI.
+"python etylearn.py build" first if the db is missing). A db built before
+the entry_json table existed still serves graphs but shows a note instead
+of the trimmed JSON. Logs to logs/etylearn.log like the CLI.
 """
 import argparse
+import html
 import json
 import logging
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 import etylearn
 
@@ -42,13 +53,8 @@ def rebuild_status():
         since = ''
     return {'since': since}
 
-PAGE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>etylearn</title>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<style>
+
+STYLE = """
 body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
 #f { display: flex; gap: .5rem; margin-bottom: 1rem; }
 input { padding: .4rem .6rem; font-size: 1rem; }
@@ -57,44 +63,37 @@ button { padding: .4rem 1rem; font-size: 1rem; cursor: pointer; }
 #warn { color: #a60; margin: .5rem 0; }
 #rebuild { display: none; background: #fff3cd; border: 1px solid #e0c060; border-radius: .25rem; padding: .6rem .8rem; margin: .5rem 0; color: #614c00; }
 #graph { overflow: auto; border: 1px solid #ddd; padding: 1rem; min-height: 150px; }
-#choices { margin: 1rem 0; }
-.choice { display: block; border: 1px solid #ddd; border-radius: .25rem; padding: .7rem; margin: .5rem 0; cursor: pointer; }
+.choice { display: block; border: 1px solid #ddd; border-radius: .25rem; padding: .7rem; margin: .5rem 0; color: inherit; text-decoration: none; }
 .choice:hover { background: #f6f6f6; }
-.choice input { width: auto; margin-right: .6rem; }
-#choice-form button { margin-top: .5rem; }
 details { margin-top: 1rem; }
 pre { background: #f6f6f6; padding: .5rem; overflow: auto; }
-</style>
-</head>
-<body>
-<h1>etylearn</h1>
+.meta { color: #666; }
+.note { color: #666; }
+"""
+
+MERMAID_CDN = ('<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/'
+               'mermaid.min.js"></script>\n')
+
+
+def page_head(title, mermaid=False):
+    """Shared HTML head; mermaid=True also loads the mermaid.js CDN script."""
+    scripts = MERMAID_CDN if mermaid else ''
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<title>' + html.escape(title) + '</title>\n' + scripts +
+            '<style>' + STYLE + '</style>\n</head>\n<body>\n')
+
+
+PAGE = page_head('etylearn') + """<h1>etylearn</h1>
 <div id="rebuild"></div>
-<form id="f">
-  <input id="word" placeholder="word (e.g. mother)" required>
-  <input id="lang" placeholder="lang code or name" value="en" required>
+<form id="f" action="/ancestry" method="get">
+  <input name="word" placeholder="word (e.g. mother)" required>
+  <input name="lang" placeholder="lang code or name" value="en" required>
   <button type="submit">Ancestry</button>
 </form>
-<div id="err"></div>
-<div id="warn"></div>
-<div id="choices" style="display:none">
-  <p>Several entries match. Choose the etymology you mean:</p>
-  <form id="choice-form">
-    <div id="choice-list"></div>
-    <button type="submit">Show ancestry</button>
-  </form>
-</div>
-<div id="graph"></div>
-<details id="src" style="display:none">
-  <summary>Mermaid source</summary>
-  <pre id="mmd"></pre>
-</details>
+<p class="note">The ancestry graph and the entry's trimmed dump JSON render
+at the <a href="/ancestry">/ancestry</a> URL.</p>
 <script>
-mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });
-let counter = 0;
-const err = document.getElementById('err');
-const warn = document.getElementById('warn');
 const rebuildBanner = document.getElementById('rebuild');
-
 function showRebuildStatus(status) {
   if (status) {
     rebuildBanner.textContent = 'Warning: database rebuild in progress' +
@@ -106,7 +105,6 @@ function showRebuildStatus(status) {
     rebuildBanner.style.display = 'none';
   }
 }
-
 async function refreshRebuildStatus() {
   try {
     const res = await fetch('/api/status');
@@ -116,87 +114,101 @@ async function refreshRebuildStatus() {
 }
 refreshRebuildStatus();
 setInterval(refreshRebuildStatus, 5000);
-const graph = document.getElementById('graph');
-const choices = document.getElementById('choices');
-const choiceList = document.getElementById('choice-list');
-const choiceForm = document.getElementById('choice-form');
-
-function showChoices(candidates, word, lang) {
-  choiceList.textContent = '';
-  candidates.forEach((candidate, index) => {
-    const label = document.createElement('label');
-    label.className = 'choice';
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.name = 'entry';
-    radio.value = String(index);
-    radio.required = true;
-    const text = document.createElement('span');
-    text.textContent = candidate.label;
-    label.appendChild(radio);
-    label.appendChild(text);
-    choiceList.appendChild(label);
-  });
-  choices.style.display = 'block';
-  choiceForm.onsubmit = (e) => {
-    e.preventDefault();
-    const selected = choiceList.querySelector('input[name="entry"]:checked');
-    if (selected) {
-      loadAncestry(word, lang, candidates[Number(selected.value)]);
-    }
-  };
-}
-
-async function loadAncestry(word, lang, selection) {
-  err.textContent = '';
-  warn.textContent = '';
-  choices.style.display = 'none';
-  graph.textContent = 'Loading...';
-  document.getElementById('src').style.display = 'none';
-  document.getElementById('mmd').textContent = '';
-  try {
-    let url = '/api/ancestry?word=' + encodeURIComponent(word) +
-              '&lang=' + encodeURIComponent(lang);
-    if (selection) {
-      url += '&source_id=' + encodeURIComponent(selection.source_id) +
-             '&etym_id=' + encodeURIComponent(selection.etym_id);
-    }
-    const res = await fetch(url);
-    const data = await res.json();
-    if ('rebuilding' in data) {
-      showRebuildStatus(data.rebuilding);
-    }
-    if (!res.ok || data.error) {
-      graph.textContent = '';
-      err.textContent = data.error || ('HTTP ' + res.status);
-      return;
-    }
-    if (data.candidates) {
-      graph.textContent = '';
-      showChoices(data.candidates, word, lang);
-      return;
-    }
-    const { svg } = await mermaid.render('graph' + (++counter), data.mmd);
-    graph.innerHTML = svg;
-    warn.textContent = data.warning || '';
-    document.getElementById('mmd').textContent = data.mmd;
-    document.getElementById('src').style.display = 'block';
-  } catch (ex) {
-    graph.textContent = '';
-    err.textContent = String(ex);
-  }
-}
-
-document.getElementById('f').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const word = document.getElementById('word').value.trim();
-  const lang = document.getElementById('lang').value.trim();
-  loadAncestry(word, lang);
-});
 </script>
 </body>
 </html>
 """
+
+
+def _js_string(s):
+    """Encode a string as a JS literal safe inside an inline <script> block."""
+    return json.dumps(s).replace('</', '<\\/')
+
+
+def _rebuild_banner(rebuild):
+    """Server-rendered rebuild warning div ('' when no rebuild is running)."""
+    if not rebuild:
+        return ''
+    text = 'Warning: database rebuild in progress'
+    if rebuild.get('since'):
+        text += ' (started ' + rebuild['since'] + ')'
+    text += ' - graphs may be incomplete or incorrect until it finishes.'
+    return ('<div id="rebuild" style="display:block">' + html.escape(text) +
+            '</div>\n')
+
+
+def render_ancestry_page(data, rebuild):
+    """HTML for GET /ancestry once the entry resolved: graph + trimmed JSON."""
+    parts = [page_head('etylearn ancestry: ' + data['word'], mermaid=True),
+             '<h1>etylearn ancestry</h1>\n',
+             _rebuild_banner(rebuild),
+             '<p><a href="/">&#8592; new search</a></p>\n',
+             '<h2>' + html.escape(data['word']) + ' (' +
+             html.escape(data['lang_name']) + ')</h2>\n']
+    meta = 'source_id ' + str(data['source_id'])
+    if data['pos']:
+        meta += ' · ' + data['pos']
+    if data['etym_id']:
+        meta += ' · etymology ID: ' + data['etym_id']
+    parts.append('<p class="meta">' + html.escape(meta) + '</p>\n')
+    if data['warning']:
+        parts.append('<div id="warn">' + html.escape(data['warning']) +
+                     '</div>\n')
+    parts.append('<div id="graph">Loading graph...</div>\n')
+    parts.append('<details id="src"><summary>Mermaid source</summary><pre>' +
+                 html.escape(data['mmd']) + '</pre></details>\n')
+    parts.append('<h2>Trimmed dump entry</h2>\n')
+    entry = data['entry']
+    if entry is None:
+        parts.append('<p class="note">No trimmed JSON stored for this entry: '
+                     'the database predates the entry_json table (rebuild '
+                     'with "python etylearn.py build") or the entry is '
+                     'missing.</p>\n')
+    else:
+        pretty = json.dumps(entry, ensure_ascii=False, indent=2)
+        parts.append('<pre id="entry-json">' + html.escape(pretty) +
+                     '</pre>\n')
+    parts.append('<script>\n'
+                 "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });\n"
+                 'const mmd = ' + _js_string(data['mmd']) + ';\n'
+                 "mermaid.render('ancestry-graph', mmd).then(({ svg }) => {\n"
+                 "  document.getElementById('graph').innerHTML = svg;\n"
+                 '}).catch((ex) => {\n'
+                 "  document.getElementById('graph').textContent =\n"
+                 "    'Mermaid render failed: ' + ex;\n"
+                 '});\n'
+                 '</script>\n</body>\n</html>\n')
+    return ''.join(parts)
+
+
+def render_choices_page(candidates, word, lang, rebuild):
+    """HTML for GET /ancestry when several entries match: one link each."""
+    parts = [page_head('etylearn ancestry: ' + word),
+             '<h1>etylearn ancestry</h1>\n',
+             _rebuild_banner(rebuild),
+             '<p><a href="/">&#8592; new search</a></p>\n',
+             '<h2>' + html.escape(word) + ' (' + html.escape(lang) +
+             ')</h2>\n',
+             '<p>Several entries match. Choose the etymology you mean:</p>\n']
+    for candidate in candidates:
+        query = urlencode({'word': word, 'lang': lang,
+                           'source_id': candidate['source_id'],
+                           'etym_id': candidate['etym_id']})
+        parts.append('<a class="choice" href="/ancestry?' +
+                     html.escape(query, quote=True) + '">' +
+                     html.escape(candidate['label']) + '</a>\n')
+    parts.append('</body>\n</html>\n')
+    return ''.join(parts)
+
+
+def render_error_page(message, rebuild):
+    """HTML for a failed GET /ancestry (bad input, unknown word, ...)."""
+    return ''.join([page_head('etylearn ancestry'),
+                    '<h1>etylearn ancestry</h1>\n',
+                    _rebuild_banner(rebuild),
+                    '<p><a href="/">&#8592; new search</a></p>\n',
+                    '<div id="err">' + html.escape(message) + '</div>\n',
+                    '</body>\n</html>\n'])
 
 
 class AmbiguousEntryError(ValueError):
@@ -250,8 +262,14 @@ def entry_candidates(conn, lang, word, langs):
     return candidates
 
 
-def ancestry_mmd(word, lang, source_id=None, etym_id=None):
-    """Return (mermaid_text, warning_or_None). Raises ValueError on bad input."""
+def ancestry_data(word, lang, source_id=None, etym_id=None):
+    """Resolve one entry; return its ancestry graph + trimmed dump JSON.
+
+    Returns a dict with keys: word, lang, lang_name, pos, source_id, etym_id,
+    mmd, warning, entry (the KEEP_FIELDS-trimmed dump entry, or None when the
+    db has no entry_json table). Raises ValueError on bad input and
+    AmbiguousEntryError when several entries match without a selection.
+    """
     word = (word or '').strip()
     lang = (lang or '').strip()
     if not word or not lang:
@@ -298,9 +316,25 @@ def ancestry_mmd(word, lang, source_id=None, etym_id=None):
             warning = None
         else:
             warning = f'no etymology edges found for {w!r} ({code})'
-        return etylearn.emit_mermaid(root[:3], order, edges, langs), warning
+        return {
+            'word': entry_word,
+            'lang': code,
+            'lang_name': langs.get(code) or code,
+            'pos': selected['pos'],
+            'source_id': selected['source_id'],
+            'etym_id': selected['etym_id'],
+            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs),
+            'warning': warning,
+            'entry': etylearn.get_entry_json(conn, selected['source_id']),
+        }
     finally:
         conn.close()
+
+
+def ancestry_mmd(word, lang, source_id=None, etym_id=None):
+    """Return (mermaid_text, warning_or_None). Raises ValueError on bad input."""
+    data = ancestry_data(word, lang, source_id, etym_id)
+    return data['mmd'], data['warning']
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -316,6 +350,29 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == '/':
             self._send(200, PAGE, 'text/html; charset=utf-8')
+        elif parsed.path == '/ancestry':
+            qs = parse_qs(parsed.query, keep_blank_values=True)
+            word = qs.get('word', [''])[0]
+            lang = qs.get('lang', [''])[0]
+            source_id = qs.get('source_id', [None])[0]
+            etym_id = qs.get('etym_id', [None])[0]
+            rebuild = rebuild_status()
+            try:
+                data = ancestry_data(word, lang, source_id, etym_id)
+                self._send(200, render_ancestry_page(data, rebuild),
+                           'text/html; charset=utf-8')
+            except AmbiguousEntryError as e:
+                self._send(200, render_choices_page(
+                    e.candidates, word, lang, rebuild),
+                    'text/html; charset=utf-8')
+            except ValueError as e:
+                self._send(400, render_error_page(str(e), rebuild),
+                           'text/html; charset=utf-8')
+            except Exception as e:
+                logging.getLogger('webapp').exception('ancestry page failed')
+                self._send(500, render_error_page(
+                    f'internal error: {e}', rebuild),
+                    'text/html; charset=utf-8')
         elif parsed.path == '/api/status':
             self._send(200, json.dumps({'rebuilding': rebuild_status()}),
                        'application/json; charset=utf-8')

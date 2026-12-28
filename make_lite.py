@@ -102,11 +102,11 @@ TRIGGERS = [
     ('cer', 'ro'),
 ]
 
-# Fields kept in the lite dump; everything else is stripped.  These are
-# exactly the fields `etylearn.py build` consumes:
+# Fields kept in the lite dump; everything else is stripped.  Shared with
+# `etylearn.py build`, which stores the same trim per entry in entry_json:
 #   word, lang, lang_code, pos  -> langs / entries tables
 #   etymology_templates         -> edges table
-KEEP_FIELDS = ('word', 'lang', 'lang_code', 'pos', 'etymology_templates')
+KEEP_FIELDS = etylearn.KEEP_FIELDS
 
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')

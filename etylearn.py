@@ -3,7 +3,9 @@
 kaikki.org Wiktionary JSONL dump (input/data.jsonl).
 
 Subcommands:
-  build     Stream the dump once and build a SQLite graph index (input/etym.db).
+  build     Stream the dump once and build a SQLite graph index (input/etym.db),
+            storing each entry's trimmed JSON (KEEP_FIELDS, template expansions
+            dropped) in entry_json.
             Full data.jsonl builds also sync the lite dump, lite DB, and examples
             (disable with --no-sync-lite).
   ancestry  Print ancestry using valid dump entries only, as Mermaid text.
@@ -26,6 +28,29 @@ from urllib.parse import quote
 LOG_PATH = os.path.join('logs', 'etylearn.log')
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')
+
+# Dump fields kept in the trimmed per-entry JSON stored at build time
+# (entry_json table) and in the lite dump (make_lite.py shares this list):
+# exactly the fields `build` consumes - word, lang, lang_code, pos feed the
+# langs/entries tables, etymology_templates feeds the edges table.
+KEEP_FIELDS = ('word', 'lang', 'lang_code', 'pos', 'etymology_templates')
+
+
+def trim_entry(obj):
+    """Return the KEEP_FIELDS trim of one dump entry, for entry_json storage.
+
+    Template 'expansion' strings (the rendered text, ~74% of template
+    bytes) are dropped per user request; name, args, and any other
+    template keys are kept. make_lite.py's lite dump keeps expansions.
+    """
+    trim = {k: obj[k] for k in KEEP_FIELDS if k in obj}
+    templates = trim.get('etymology_templates')
+    if templates:
+        trim['etymology_templates'] = [
+            {k: v for k, v in t.items() if k != 'expansion'}
+            if isinstance(t, dict) else t
+            for t in templates]
+    return trim
 
 # --- Relation templates -------------------------------------------------------
 # Shape A-single: {1: child_lang, 2: parent_lang, 3: parent_word}
@@ -478,6 +503,7 @@ def _build_database(args):
                            PRIMARY KEY(child_lang, child_word, child_id, child_source,
                                        parent_lang, parent_word, parent_id, rel)) WITHOUT ROWID;
         CREATE INDEX idx_edges_parent ON edges(parent_lang, parent_word, parent_id);
+        CREATE TABLE entry_json(source_id INTEGER PRIMARY KEY, json TEXT NOT NULL);
         CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
     ''')
     conn.commit()
@@ -486,6 +512,7 @@ def _build_database(args):
     langs_batch = {}
     entries_batch = []
     edges_batch = []
+    entry_json_batch = []
     BATCH = 500000  # bulk-load batch; measured optimum with the build pragmas above
 
     def flush():
@@ -504,6 +531,11 @@ def _build_database(args):
                 'child_source, parent_lang, parent_word, parent_id, rel, gloss) '
                 'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', edges_batch)
             edges_batch.clear()
+        if entry_json_batch:
+            cur.executemany(
+                'INSERT OR REPLACE INTO entry_json(source_id, json) VALUES (?, ?)',
+                entry_json_batch)
+            entry_json_batch.clear()
         conn.commit()
 
     log.info('scanning dump %s -> %s', args.dump, args.db)
@@ -538,6 +570,8 @@ def _build_database(args):
             entry_ids, extracted = (extract_entry(obj)
                                     if obj.get('etymology_templates') else ([], []))
             n_entries += 1
+            entry_json_batch.append(
+                (n_entries, json.dumps(trim_entry(obj), ensure_ascii=False)))
             for etym_id in entry_storage_ids(entry_ids, extracted):
                 entries_batch.append((lc, w_clean, pos, etym_id, n_entries))
             edges_batch.extend(
@@ -581,6 +615,21 @@ def open_db(path):
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def get_entry_json(conn, source_id):
+    """Return the trimmed dump entry stored at build time, or None.
+
+    The entry is the dump line stripped to KEEP_FIELDS (the same shape as
+    make_lite.py's lite dump lines). Returns None when the db predates the
+    entry_json table or no entry has this source_id.
+    """
+    try:
+        row = conn.execute('SELECT json FROM entry_json WHERE source_id = ?',
+                           (source_id,)).fetchone()
+    except sqlite3.OperationalError:
+        return None
+    return json.loads(row['json']) if row else None
 
 
 def load_langs(conn):
