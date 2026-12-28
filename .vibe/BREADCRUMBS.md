@@ -978,3 +978,15 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Committed: specs/dump.schema.json (user's move), specs/dump-lite.schema.json,
   specs/dump.schema.jsonc, specs/dump-lite.schema.jsonc, make_lite_schema.py,
   validate_lite_schema.py, make_jsonc.py, breadcrumbs. Not pushed.
+
+## SESSION CONCLUDED (2026-12-28 ~23:59)
+
+- Squash review per AGENTS.md: 2 session commits (6645da7 full schema +
+  pipeline; f18dd64 user's move to specs/ + lite schema + JSONC sketches).
+  NO squash: no add-then-revert pattern. Verified specs/dump.schema.json is
+  SEMANTICALLY IDENTICAL to 6645da7:dump.schema.json (user's move also
+  re-serialized formatting to indent=2 expanded style; parsed objects
+  compare equal) - a rename+reformat, not a revert. Two distinct user
+  requests -> kept separate, per past practice.
+- Pushed to origin/main (fast-forward, was ahead 2 + breadcrumbs commit).
+- Session archived per conclude rule.
