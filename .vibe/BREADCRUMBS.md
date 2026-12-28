@@ -242,7 +242,24 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   DB ancestry is byte-identical for mother/father/brother/sister and modren;
   examples were regenerated. 25 unit tests, check_mmd.py, CLI info, and webapp
   query smoke tests pass.
-- FULL-DUMP VERIFICATION STILL PENDING: input/data.jsonl and the full DB are
-  unavailable in this cloud session. A local session must rebuild the full DB
-  with the new schema (NO backup), regenerate lite + examples from that full
-  DB, and repeat full-vs-lite comparisons for all triggers and modren.
+- FULL-DUMP VERIFICATION DONE 2026-12-28 (local session): full DB rebuilt with
+  the new schema (NO backup): 11,121,531 lines in 844.0s, 5,162 langs,
+  10,805,972 entries (was 10,798,036; entries now keyed by etym_id too),
+  3,104,221 edges (was 3,093,483). Local lite DB also rebuilt from the
+  committed 78-line lite dump (6 langs / 71 entries / 119 edges).
+- Root cause of "web app asks for etym_id" bug report: the local full DB
+  predated the schema merge, so every query failed with
+  "no such column: etym_id" (surfaced in the web UI as internal error).
+  webapp.py needed NO code changes - all its etylearn.py calls are
+  signature-compatible with the ID-aware model (2-tuple root resolves all
+  etym_id variants, same as CLI cmd_ancestry).
+- Verified on the rebuilt full DB: webapp ancestry_mmd OK for
+  mother/father/brother/sister (en), modren (enm), Wasser (de); unknown word
+  -> clean ValueError. End-to-end HTTP test (ThreadingHTTPServer on :8123):
+  GET / 200, /api/ancestry?word=mother&lang=en 200 (48-line mmd), unknown
+  word 400 with clear message. CLI ancestry OK; mother/en now renders two
+  separate etymology sections (id: (none) vs id: female parent).
+- Full-vs-lite ancestry BYTE-IDENTICAL for mother/father/brother/sister
+  (en) and modren (enm); examples/*.mmd all match full-DB outputs and pass
+  check_mmd.py. 25 unit tests pass. No lite/examples regeneration needed -
+  the cloud-regenerated lite dump is consistent with the full DB.
