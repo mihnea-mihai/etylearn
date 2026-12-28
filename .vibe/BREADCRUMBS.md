@@ -842,3 +842,20 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   wording fix + this note. User's own AGENTS.md edit still uncommitted.
 - User action left: restart the running webapp (old code) to pick up the new
   /ancestry page; optionally push when concluding the session.
+
+## SESSION CONCLUDED (2026-12-28 ~23:05)
+
+- Squash review per AGENTS.md: 62e6a52 (entry_json WITH expansions) +
+  3133eed (drop expansions after user's mid-session correction) were the
+  add-then-revert pair -> squashed into ed42984 via cherry-pick -n on a
+  temp branch off 71d9c9e; the rest replayed. Tree verified BYTE-IDENTICAL
+  before/after (9296839eefaba5c24988e100c3b7e04ef5989f78b9caf39857818d7b849245c0,
+  empty git diff). Hash mapping: 62e6a52+3133eed -> ed42984,
+  d6f5f85 -> 7456785, 73bcb47 -> dcdd927, dccbdeb -> cd72b3c,
+  6a3b255 -> a7cceb2, user's a34bd1c "archive" -> 8b0d9e9 (author
+  Mihnea Mihai preserved, new hash only). Kept unsquashed (not revert
+  patterns, per past practice): the two breadcrumbs status commits and
+  the code-vs-artifacts pair (write_examples / examples regen).
+- Final state pushed to origin/main (was 71d9c9e, fast-forward).
+  90/90 unit tests pass on the final tree. Session archived per the
+  user's updated AGENTS.md conclude rule.
