@@ -472,7 +472,8 @@ class EtymologyIdTests(unittest.TestCase):
             ('enm', 'modren', '', 'enm', 'moder', '', 'affix', None),
             ('enm', 'modren', '', 'enm', '-en', 'noun plural', 'affix', None)])
 
-    def test_multiple_ids_keep_ambiguous_edges_on_blank_id_node(self):
+    def test_multiple_ids_collapse_to_first_main_id(self):
+        # One dump line -> one entries row; all edges carry the main ID.
         obj = {'word': '-janą', 'lang_code': 'gem-pro', 'etymology_templates': [
             {'name': 'etymon', 'args': {
                 '1': 'gem-pro', 'id': 'denominative', '2': ':inh',
@@ -483,13 +484,43 @@ class EtymologyIdTests(unittest.TestCase):
             {'name': 'inh', 'args': {
                 '1': 'gem-pro', '2': 'ine-pro', '3': '*-éyeti'}}]}
         entry_ids, edges = etylearn.extract_entry(obj)
-        self.assertEqual(entry_ids, ['denominative', 'causative'])
+        self.assertEqual(entry_ids, ['denominative'])
         self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges),
-                         ['denominative', 'causative', ''])
+                         ['denominative'])
         self.assertEqual([edge[2] for edge in edges],
-                         ['denominative', 'causative', ''])
+                         ['denominative', 'denominative', 'denominative'])
         self.assertEqual([edge[5] for edge in edges],
                          ['intransitive verbs', 'causative suffix', ''])
+
+    def test_main_id_skips_idless_templates(self):
+        obj = {'word': 'x', 'lang_code': 'en', 'etymology_templates': [
+            {'name': 'etymon', 'args': {'1': 'en', '2': ':inh', '3': 'enm:y'}},
+            {'name': 'ety', 'args': {'1': 'en', 'id': 'second', '2': ':inh',
+                                     '3': 'enm:z'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['second'])
+        self.assertEqual([edge[2] for edge in edges], ['second', 'second'])
+
+    def test_main_id_none_when_no_template_id(self):
+        obj = {'word': 'x', 'lang_code': 'en', 'etymology_templates': [
+            {'name': 'etymon', 'args': {'1': 'en', '2': ':inh', '3': 'enm:y'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, [])
+        self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges), [''])
+        self.assertEqual([edge[2] for edge in edges], [''])
+
+    def test_main_id_first_template_wins_like_own_section(self):
+        # -éh₂ line 1 shape: own-section template first (ety collective nouns),
+        # other sections' templates after -> main ID is the own section's.
+        obj = {'word': '-éh₂', 'lang_code': 'ine-pro', 'etymology_templates': [
+            {'name': 'ety', 'args': {'1': 'ine-pro', 'id': 'collective nouns',
+                                     '2': ':inh', '3': 'ine-pro:*-h₂'}},
+            {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'o-grade',
+                                        '2': ':inh', '3': 'ine-pro:*-h₂'}},
+            {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'zero-grade'}}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['collective nouns'])
+        self.assertEqual(etylearn.main_entry_id(obj), 'collective nouns')
 
     def test_modren_follows_only_the_referenced_suffix_etymology(self):
         dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')

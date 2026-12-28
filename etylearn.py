@@ -139,9 +139,16 @@ def numeric_arg_items(args, start):
     return out
 
 
-def extract_entry_ids(obj):
-    """Return the distinct etymology IDs declared by one dump entry."""
-    ids = []
+def main_entry_id(obj):
+    """Return the entry's single main etymology ID.
+
+    The id of the first ety/etymon template with a non-empty 'id' arg; ''
+    when the entry declares none. Verified against the full dump
+    (2026-12-28, 230 multi-ID lines): identical to the id of the
+    x2-duplicated own-section template on all 222 lines where that signal
+    exists, and deterministic for the 8 multi-ID lines without one.
+    One dump line -> one entries row.
+    """
     for t in obj.get('etymology_templates') or []:
         if not isinstance(t, dict):
             continue
@@ -150,21 +157,27 @@ def extract_entry_ids(obj):
         if name not in ETY_TEMPLATES or not isinstance(args, dict):
             continue
         etym_id = clean_id(args.get('id'))
-        if etym_id and etym_id not in ids:
-            ids.append(etym_id)
-    return ids
+        if etym_id:
+            return etym_id
+    return ''
 
 
 def extract_entry(obj):
-    """Return (entry IDs, ID-aware edges) for one dump entry."""
+    """Return (entry IDs, ID-aware edges) for one dump entry.
+
+    entry IDs is [main_id] ([] when the entry declares no etymology ID) and
+    every edge carries child_id = main_id, so all of a line's edges are found
+    through its single entries row.
+    """
     entry_lang = (obj.get('lang_code') or '').strip()
     entry_word = clean_term(obj.get('word') or '')
     if not entry_lang or not entry_word:
         return [], []
     entry_word, _ = norm_node_word(entry_word)
     templates = obj.get('etymology_templates') or []
-    entry_ids = extract_entry_ids(obj)
-    default_id = entry_ids[0] if len(entry_ids) == 1 else ''
+    main_id = main_entry_id(obj)
+    entry_ids = [main_id] if main_id else []
+    default_id = main_id
     edges = []
     for t in templates:
         if not isinstance(t, dict):
@@ -190,7 +203,6 @@ def extract_entry(obj):
                      for key, value in numeric_arg_items(args, 2)]
             rel = SHAPE_B[name]
         elif name in ETY_TEMPLATES:
-            child_id = clean_id(args.get('id')) or default_id
             rel_arg = clean_term(args.get('2'))
             if not rel_arg or not rel_arg.startswith(':'):
                 continue
@@ -250,10 +262,13 @@ def extract_entry(obj):
 
 
 def entry_storage_ids(entry_ids, edges):
+    """Return the single storage ID for one dump line ('' when none).
+
+    A dump line never creates more than one entries row. `edges` is unused;
+    kept for call-signature compatibility.
+    """
     ids = list(entry_ids)
-    if (not ids or any(edge[2] == '' for edge in edges)) and '' not in ids:
-        ids.append('')
-    return ids
+    return [ids[0]] if ids else ['']
 
 
 def extract_edges(obj):

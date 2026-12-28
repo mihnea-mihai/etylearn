@@ -1,5 +1,14 @@
 # TODO
 
+## Done (2026-12-28)
+
+- **One main etymology ID per dump line.** Main ID = id of the first
+  ety/etymon template with a non-empty `id`; one entries row per dump line;
+  all of a line's edges remapped to that ID. `-éh₂`: 9 webapp candidates -> 3
+  (`collective nouns` / `o-grade` / `zero-grade`). Only 230 dump lines had
+  >1 template ID; every other line is unchanged. Full DB rebuilt.
+  (Conflation investigation parked — see `etymology-entry-conflation.md`.)
+
 ## 1. Add the missing `-éh₂ → *-h₂` etymology link (ety/etymon arg-2 component shape)
 
 **Observed:** 2026-12-28 while listing the entries of

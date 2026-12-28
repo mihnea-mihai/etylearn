@@ -387,3 +387,36 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   {(ine-pro,-h₂,rel)} → single node once TODO #1 lands.
 - Perf note: run heavy dump scans SOLO — scan_ety_arg2.py took ~15 min instead
   of ~3 when run concurrently with measure_conflation.py (both reading D:).
+
+## One main etymology ID per dump line (2026-12-28, this session, cont.)
+
+- Rule (confirmed with user via 2 question rounds): main ID = id of the FIRST
+  ety/etymon template with a non-empty 'id' arg ('' if none); ONE entries row
+  per dump line (entry_storage_ids always returns a single id); ALL of a
+  line's edges get child_id = main ID. Implemented in etylearn.py:
+  main_entry_id() (new), extract_entry(), entry_storage_ids(); the old
+  extract_entry_ids() was removed (superseded). Conflation stays PARKED.
+- Evidence (full-dump scans, scripts + outputs committed): only 230 of 11.1M
+  lines have >1 distinct ety/etymon template id (logs/multi_id_lines.txt;
+  133 of them ine-pro). On all 222 lines with a x2-duplicated template,
+  "first id-bearing template" == "first x2-dup template" (0 disagreements) —
+  the user's own-section rule and the first-template rule coincide; the 8
+  no-dup lines (en/SIM, ine-pro pel-/ḱer-/sep-/yeh₁-, la/-ios, la/mariscus,
+  bnt-pro kʊ̀-) fall back to the first section's id. 63 lines have >1 dup id;
+  first-in-order tiebreak agrees with first-template everywhere.
+  logs/base_template_scan.txt has the broader counts (935,014 lines with
+  ety/etymon templates; 46,207 with a x2-dup but single id).
+- Effect: -éh₂ 9 candidate rows -> 3 (collective nouns / o-grade / zero-grade,
+  one per dump line, distinct webapp labels); wer-/men-/h₃ed-/h₂ep- similarly.
+  Single-ID and no-ID lines unchanged. Verified: 52 unit tests pass; lite DB
+  84 -> 78 rows (= one per line); old vs new code produce byte-identical
+  examples/ output (the committed examples/ drift vs current code is
+  PRE-EXISTING from c1a52c9 affix fixes — father example 7 nodes committed vs
+  8 now; regen left to user/evening session, not done unasked).
+- Parent <id:...> annotations reference section IDs; each section line's main
+  ID is its own section ID, so strict parent matching (user's choice, no
+  lenient fallback) keeps working. Dangling parents (~26.5% of edges) remain
+  TODO #2.
+- Full DB rebuilt with the new code from the worktree cwd with explicit D:
+  paths (DB lands in the main checkout; build log goes to the WORKTREE
+  logs/etylearn.log because LOG_PATH is relative).
