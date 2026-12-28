@@ -18,3 +18,7 @@ On cloud sessions, it is not.
 When called from a cloud session, use `data.lite.jsonl` if enough and if not just
 perform the changes blindly to the best of your ability, without testing on the real data.
 An evening local session will perform the testing.
+
+# Large data
+
+Never take a backup of the db before regenerating.
