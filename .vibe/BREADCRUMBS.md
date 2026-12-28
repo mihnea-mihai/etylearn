@@ -454,11 +454,11 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Local gitignored `input/etym.lite.db` was refreshed after verification:
   78 entries / 173 edges, including the 3 new -éh₂ edges. Tracked lite input
   and examples remain untouched.
-- TRACKED LITE/EXAMPLES NOT REGENERATED (left to user, as with the pre-existing
-  stale examples). The old lite closure predates this parser fix: full vs lite
-  is now mother 23/25 vs 22/23 nodes/edges (new -trom path), brother 14/15 vs
-  13/12 (new -éh₂ → -h₂ paths), while father 8/7 and sister 10/9 remain
-  byte-identical. Caveat recorded in TODO.md; do not silently rewrite examples.
+- INTERMEDIATE STATE, SUPERSEDED LATER IN THIS SESSION: tracked lite/examples
+  had not yet been regenerated; full vs lite was mother 23/25 vs 22/23 and
+  brother 14/15 vs 13/12, while father/sister matched. The user then requested
+  automatic synchronization; see the final lite-sync section below.
+
 ## Affix base edge roles (2026-12-28, cloud)
 
 - Generic `af`/`aff`/`afeq` now distinguish `affix` from `affix-base` using
@@ -474,3 +474,38 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Verification: 54 unit tests, `check_mmd.py examples/*.md`, `py_compile`, and
   `git diff --check` pass. Full `data.jsonl`/DB is unavailable in this cloud
   session; a local session should rebuild the full DB and verify full-data output.
+
+## Automatic lite sync + final integrated rebuild (2026-12-28, this session)
+
+- User requested that lite DB/examples always follow main-DB regeneration, then
+  commit/push this branch and attempt a GitHub PR merge into origin/main. Local
+  D:/etylearn main and other sessions' uncommitted files are explicitly out of
+  scope. Origin/main was merged at 1762630 (merge commit c698ed5); the ETY
+  conflict resolution preserves both bare-arg2 extraction and affix/base roles,
+  with component positions relative to component_start.
+- `etylearn.should_sync_lite()` opts in full data.jsonl builds by default;
+  data.lite.jsonl, etym.lite.db, limited runs, and sync_lite=False opt out.
+  CLI: `--no-sync-lite`. Output paths are cwd-relative; run from project root.
+- `make_lite.sync_lite()` builds candidates in a temporary directory, checks
+  dump coverage, non-truncated full-depth main/lite raw ancestry graphs, and
+  byte-identical rendered examples before publishing. It builds the candidate
+  lite DB with sync_lite=False to prevent recursion. `python make_lite.py` now
+  performs the whole sync itself; --limit is a non-publishing dry-run.
+- Verification before the real rebuild: 66/66 tests (4 new LiteSyncTests), an
+  actual CLI build in a temporary project root, independent graph/example
+  comparisons, py_compile, check_mmd, and git diff --check all pass.
+- FINAL FULL BUILD with sync enabled (commit 019c709): 11,121,531 lines in
+  907.5s -> main DB 5,162 langs / 11,071,367 entries / 4,479,678 edges.
+  Automatic sync scanned the dump in ~83s: 53 closure nodes, 80 lite-dump lines,
+  lite DB 6 langs / 80 entries / 177 edges. Examples: mother 23n/25e, father
+  8n/7e, brother 14n/15e, sister 10n/9e.
+- Independent post-build verification: raw full-depth graphs are exactly equal
+  between main and lite for all 4 triggers; every published Markdown fence
+  contains the main DB's exact Mermaid graph; all 66 tests and check_mmd pass.
+  The 3 -éh₂ → -h₂ derived edges still resolve 2n/1e per section, and sister
+  retains both gmw-pro/swester and gem-pro/swestēr. No .lite-sync temp dirs remain.
+- Origin/main advanced during the work to 42c566c (adds the rebuild sentinel +
+  sister breadcrumbs). Fetch/integrate that target before pushing/PR; sentinel
+  changes do not alter extraction, so the verified DB content remains valid.
+  Other sessions are analyzing mother/template suppression read-only; do not
+  start another full rebuild for this task.

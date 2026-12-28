@@ -13,7 +13,8 @@
   non-colon components are included, while header-only and bracket-artifact
   serializations remain skipped. All 3 `-éh₂` sections have one resolved edge
   to `ine-pro/-h₂` (`parent_id='collective nouns'`). Full DB rebuilt:
-  11,071,367 entries / 4,433,594 edges; 57 tests and webapp checks pass.
+  11,071,367 entries / 4,479,678 edges after the final integrated rebuild;
+  66 tests and webapp checks pass.
 
 ## 1. (Done 2026-12-28) Add the missing `-éh₂ → *-h₂` etymology link (ety/etymon arg-2 component shape)
 
@@ -66,17 +67,21 @@ into bogus word nodes (2,525 templates in `logs/arg2_candidates.txt`).
 lists differ (3 vs 4 vs 3 raw edges, different `child_id`s, duplicates). The
 rebuilt full DB contains exactly one deduplicated edge per section, and each
 section's BFS/webapp ancestry resolves to 2 nodes / 1 edge. The lite regression
-build added exactly those 3 edges and removed none; 57 unit tests pass.
+build added exactly those 3 edges and removed none; 66 unit tests pass in the
+final integrated state.
 Directly relevant to the parked etymology-entry conflation proposal — see
 `etymology-entry-conflation.md` (compare edge *sets*, ignoring `child_id` and
 duplicates).
 
-**Lite/example caveat (left to user).** The tracked lite dump and committed
-examples were not regenerated. Their old closure predates this fix, so full-vs-
-lite ancestry now differs for mother (new `-trom` path) and brother (new
-`-éh₂ → -h₂` paths); father and sister remain byte-identical. Regenerating
-those artifacts is a separate decision, especially since examples were already
-stale before this change.
+**Lite/example sync (done 2026-12-28).** Full `data.jsonl` builds now
+automatically regenerate the lite dump, lite DB, and examples under the current
+project root (`--no-sync-lite` opts out; limited runs are dry-runs). The sync
+builds in a temporary directory and verifies dump coverage, full-depth
+main/lite ancestry graphs, and byte-identical examples before publishing.
+Latest verified state: main DB 11,071,367 entries / 4,479,678 edges; lite dump
+80 lines; lite DB 80 entries / 177 edges; 53 closure nodes. All four trigger
+graphs and example files match the main DB exactly; 66 tests and Mermaid
+validation pass.
 
 ## 2. (Parked) Dangling parent references
 
