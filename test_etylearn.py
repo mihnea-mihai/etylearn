@@ -4,6 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
 import etylearn
 import make_lite
@@ -640,6 +641,123 @@ class ExampleWriteTests(unittest.TestCase):
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
+
+
+class RebuildSentinelTests(unittest.TestCase):
+    """cmd_build marks the db with a sentinel file while rebuilding."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tempdir.name, 'etym.db')
+        self.sentinel = etylearn.rebuild_sentinel_path(self.db)
+        self.dump = os.path.join(os.path.dirname(__file__), 'input',
+                                 'data.lite.jsonl')
+        self.args = SimpleNamespace(dump=self.dump, db=self.db, limit=0)
+
+    def tearDown(self):
+        self.tempdir.cleanup()
+
+    def test_sentinel_helpers_roundtrip(self):
+        self.assertFalse(os.path.exists(self.sentinel))
+        etylearn.mark_rebuild_started(self.sentinel)
+        self.assertTrue(os.path.exists(self.sentinel))
+        with open(self.sentinel, encoding='utf-8') as f:
+            content = f.read()
+        self.assertIn('pid=', content)
+        etylearn.mark_rebuild_finished(self.sentinel)
+        self.assertFalse(os.path.exists(self.sentinel))
+        etylearn.mark_rebuild_finished(self.sentinel)  # idempotent
+
+    def test_sentinel_present_during_build_removed_after(self):
+        seen = []
+
+        def fake_build(args):
+            seen.append(os.path.exists(self.sentinel))
+
+        with mock.patch.object(etylearn, '_build_database',
+                               side_effect=fake_build):
+            etylearn.cmd_build(self.args)
+        self.assertEqual(seen, [True])
+        self.assertFalse(os.path.exists(self.sentinel))
+
+    def test_sentinel_removed_when_build_fails(self):
+        with mock.patch.object(etylearn, '_build_database',
+                               side_effect=RuntimeError('boom')):
+            with self.assertRaises(RuntimeError):
+                etylearn.cmd_build(self.args)
+        self.assertFalse(os.path.exists(self.sentinel))
+
+    def test_real_build_leaves_no_sentinel(self):
+        etylearn.cmd_build(self.args)
+        self.assertTrue(os.path.exists(self.db))
+        self.assertFalse(os.path.exists(self.sentinel))
+
+
+class WebAppRebuildWarningTests(unittest.TestCase):
+    """webapp exposes rebuild status via /api/status and ancestry responses."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tempdir.name, 'etym.db')
+        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        etylearn.cmd_build(SimpleNamespace(dump=dump, db=self.db, limit=0))
+        self.old_db_path = webapp.DB_PATH
+        webapp.DB_PATH = self.db
+        self.sentinel = etylearn.rebuild_sentinel_path(self.db)
+
+    def tearDown(self):
+        webapp.DB_PATH = self.old_db_path
+        self.tempdir.cleanup()
+
+    def test_no_sentinel_means_no_rebuild(self):
+        self.assertIsNone(webapp.rebuild_status())
+
+    def test_sentinel_contents_are_reported(self):
+        etylearn.mark_rebuild_started(self.sentinel)
+        status = webapp.rebuild_status()
+        self.assertIsNotNone(status)
+        self.assertIn('pid=', status['since'])
+
+    def test_page_has_banner_and_status_polling(self):
+        self.assertIn('id="rebuild"', webapp.PAGE)
+        self.assertIn('/api/status', webapp.PAGE)
+
+    def test_http_endpoints_report_rebuild_state(self):
+        import json
+        import threading
+        import urllib.request
+
+        server = webapp.ThreadingHTTPServer(('127.0.0.1', 0), webapp.Handler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        def get(path):
+            url = 'http://127.0.0.1:' + str(port) + path
+            with urllib.request.urlopen(url, timeout=10) as res:
+                return res.status, json.loads(res.read().decode('utf-8'))
+
+        try:
+            status, data = get('/api/status')
+            self.assertEqual(status, 200)
+            self.assertIsNone(data['rebuilding'])
+
+            etylearn.mark_rebuild_started(self.sentinel)
+            _status, data = get('/api/status')
+            self.assertIsNotNone(data['rebuilding'])
+            self.assertIn('pid=', data['rebuilding']['since'])
+
+            _status, data = get('/api/ancestry?word=modren&lang=enm')
+            self.assertIn('mmd', data)
+            self.assertIsNotNone(data['rebuilding'])
+
+            etylearn.mark_rebuild_finished(self.sentinel)
+            _status, data = get('/api/status')
+            self.assertIsNone(data['rebuilding'])
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=10)
 
 
 if __name__ == '__main__':
