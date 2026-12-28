@@ -23,6 +23,13 @@ words' ancestry graphs exactly:
 To cover more words, add (word, lang) pairs to TRIGGERS below and re-run;
 the lite dump then covers the union of all their ascendant closures.
 
+Examples: after a successful full scan, one Mermaid ancestry file per
+trigger is written to --examples-dir (default: examples/), generated from
+the source DB with the same query defaults as `etylearn.py ancestry`.
+Stale .mmd files in that folder are removed, so it only ever contains
+examples for the words that make up the lite dump.  The lite DB built from
+the resulting dump reproduces these examples byte-identically.
+
 NOTE: --db must be an index built from the same dump passed via --dump
 (the default input/etym.db is). Every closure node is a valid entries row;
 the script cross-checks that every one is found while scanning the dump and
@@ -47,6 +54,9 @@ import etylearn
 # the lite dump; it will cover the union of their ascendant closures.
 TRIGGERS = [
     ('mother', 'en'),
+    ('father', 'en'),
+    ('brother', 'en'),
+    ('sister', 'en'),
 ]
 
 # Fields kept in the lite dump; everything else is stripped.  These are
@@ -58,6 +68,7 @@ KEEP_FIELDS = ('word', 'lang', 'lang_code', 'pos', 'etymology_templates')
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')
 DEFAULT_OUT = os.path.join('input', 'data.lite.jsonl')
+DEFAULT_EXAMPLES_DIR = 'examples'
 
 
 def compute_closure(conn, triggers, max_depth, max_nodes, log):
@@ -129,6 +140,62 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
     return n_lines, n_kept, seen
 
 
+# --- examples -----------------------------------------------------------------
+
+# Same query defaults as `etylearn.py ancestry` (depth 40, max-nodes 400,
+# transitive reduction on, no relation exclusions).
+EXAMPLE_DEPTH = 40
+EXAMPLE_MAX_NODES = 400
+
+
+def sanitize_filename(s):
+    """Make a trigger word safe for use in a file name."""
+    return re.sub(r'[\\/:*?"<>|\s]+', '_', s).strip('._') or '_'
+
+
+def write_examples(conn, triggers, out_dir, log):
+    """Write one Mermaid ancestry example per trigger into out_dir.
+
+    Uses the same query path and defaults as `etylearn.py ancestry`, against
+    the given (source) DB connection; the lite DB built from the resulting
+    dump reproduces these byte-identically.  .mmd files in out_dir that do
+    not correspond to a current trigger are removed, so the folder only
+    contains examples for the words that make up the lite dump.
+    Returns the list of written file names.
+    """
+    langs = etylearn.load_langs(conn)
+    os.makedirs(out_dir, exist_ok=True)
+    expected = set()
+    written = []
+    for word, lang_arg in triggers:
+        code = etylearn.resolve_lang(conn, langs, lang_arg)
+        w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word.strip())
+        fname = '%s_%s.mmd' % (sanitize_filename(word), code)
+        expected.add(fname)
+        path = os.path.join(out_dir, fname)
+        entry_word = etylearn.resolve_entry_word(conn, code, w)
+        if entry_word is None:
+            log.warning('example %r (%s): not in entries table; skipped',
+                        word, code)
+            if os.path.exists(path):
+                os.remove(path)
+            continue
+        order, edges = etylearn.bfs_ancestry(conn, (code, entry_word),
+                                             EXAMPLE_DEPTH, EXAMPLE_MAX_NODES)
+        if edges:
+            edges = etylearn.transitive_reduction(order, edges)
+        mmd = etylearn.emit_mermaid((code, entry_word), order, edges, langs)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(mmd + '\n')
+        written.append(fname)
+        log.info('example %s: %d nodes, %d edges', fname, len(order), len(edges))
+    for fname in sorted(os.listdir(out_dir)):
+        if fname.endswith('.mmd') and fname not in expected:
+            os.remove(os.path.join(out_dir, fname))
+            log.info('removed stale example %s', fname)
+    return written
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -142,6 +209,9 @@ def main():
                     help='max nodes per trigger closure (default 100000)')
     ap.add_argument('--limit', type=int, default=0,
                     help='stop after N dump lines (for testing)')
+    ap.add_argument('--examples-dir', default=DEFAULT_EXAMPLES_DIR,
+                    help='folder for per-trigger Mermaid examples '
+                         '(default: examples; pass "" to disable)')
     args = ap.parse_args()
 
     for stream in (sys.stdout, sys.stderr):  # log lines may contain non-ASCII
@@ -181,6 +251,14 @@ def main():
     else:
         log.info('coverage OK: all %d closure nodes with dump lines found',
                  len(nodes))
+    if args.examples_dir and not args.limit and not missing:
+        conn2 = etylearn.open_db(args.db)
+        try:
+            written = write_examples(conn2, TRIGGERS, args.examples_dir, log)
+        finally:
+            conn2.close()
+        print('examples: %d file(s) written to %s'
+              % (len(written), args.examples_dir))
     log.info('done in %.1fs', dt)
 
     print(f'closure : {len(nodes)} valid entry nodes')

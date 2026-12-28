@@ -1,0 +1,16 @@
+flowchart BT
+    n0["father<br/>English"]
+    n1["fader<br/>Middle English"]
+    n2["*peh₂-<br/>Proto-Indo-European"]
+    n3["fæder<br/>Old English"]
+    n4["*fadēr<br/>Proto-Germanic"]
+    n5["*fader<br/>Proto-West Germanic"]
+    n6["*ph₂tḗr<br/>Proto-Indo-European"]
+    n0 -->|inherited| n1
+    n1 -->|inherited| n3
+    n3 -->|inherited| n5
+    n4 -->|inherited| n6
+    n5 -->|inherited| n4
+    n6 -->|affix| n2
+    classDef recon stroke-dasharray:4 3;
+    class n2,n4,n5,n6 recon;

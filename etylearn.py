@@ -42,6 +42,29 @@ SHAPE_B = {
     'com': 'compound', 'compound': 'compound',
     'blend': 'blend', 'clipping': 'clipping',
 }
+# Shape C: etymology-tree templates {ety, etymon}.
+#   args: {1: entry lang, 2: ':rel' (colon-prefixed, may carry <..> annotations),
+#          3: 'lang:word' or bare 'word' (then same lang as the entry)}.
+# Only the FIRST link (args 2+3) is extracted: the direct parent edge.
+# Deeper tree groups (args 4+) are redundant with the parent entries' own
+# template lines, which query-time recursion already follows (star-style).
+# Not parsed (v1): bare-arg2 {{etymon|lang|word}} form (no colon rel),
+# nl/id-only templates, unknown relation tokens.
+ETY_TEMPLATES = {'ety', 'etymon'}
+ETY_REL_MAP = {
+    'inh': 'inherited', 'der': 'derived', 'bor': 'borrowed',
+    'lbor': 'learned borrowing', 'slbor': 'semi-learned borrowing',
+    'ubor': 'borrowed', 'uder': 'derived',
+    'cal': 'calque', 'calque': 'calque', 'pcal': 'partial calque',
+    'root': 'root',
+    'af': 'affix', 'afeq': 'affix', 'aff': 'affix',
+    'surf': 'surface analysis',
+    'com': 'compound', 'compound': 'compound',
+    'blend': 'blend', 'clipping': 'clipping', 'clip': 'clipping',
+    'bf': 'back-formation',
+    'from': 'derived', 'denominal': 'derived', 'deverbal': 'derived',
+    'univ': 'derived',
+}
 
 ANNOT_RE = re.compile(r'<[^>]*>')
 STRIP_DIACRITICS_LANGS = frozenset({'ang'})
@@ -128,6 +151,24 @@ def extract_edges(obj):
             plang = args.get('1')
             words = numeric_args(args, 2)
             rel = SHAPE_B[name]
+        elif name in ETY_TEMPLATES:
+            # first tree link only: arg 2 = ':rel', arg 3 = 'lang:word' or
+            # bare word (same lang as the entry)
+            rel_arg = clean_term(args.get('2'))
+            if not rel_arg or not rel_arg.startswith(':'):
+                continue  # nl/id-only or bare-arg2 etymon form: not parsed
+            rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
+            if not rel:
+                continue  # unknown relation token
+            ref = clean_term(args.get('3'))
+            if not ref:
+                continue
+            if ':' in ref:
+                plang, _, w0 = ref.partition(':')
+                words = [w0]
+            else:
+                plang = entry_lang  # bare word: same language as the entry
+                words = [ref]
         else:
             continue
         plang = clean_term(plang)

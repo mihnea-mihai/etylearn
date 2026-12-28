@@ -89,5 +89,138 @@ class AncestryQueryTests(unittest.TestCase):
         })
 
 
+class EtyExtractionTests(unittest.TestCase):
+    """Shape C: ety/etymon etymology-tree templates (first link only)."""
+
+    def extract(self, templates, word='father', lang='en'):
+        obj = {'word': word, 'lang_code': lang, 'etymology_templates': templates}
+        return etylearn.extract_edges(obj)
+
+    def test_etymon_inh_lang_word(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', 'id': 'male parent', '2': ':inh',
+            '3': 'enm:fader<id:father>', 'tree': '1', 'text': '++'}}])
+        self.assertEqual(edges, [('en', 'father', 'enm', 'fader', 'inherited', None)])
+
+    def test_ety_borrowed_lang_word(self):
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'pt', '2': ':ubor', '3': 'la:thesaurus', 'text': '+', 'tree': '1'}}],
+            word='thesaurus', lang='pt')
+        self.assertEqual(edges, [('pt', 'thesaurus', 'la', 'thesaurus', 'borrowed', None)])
+
+    def test_ety_bare_word_same_lang(self):
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'en', 'id': 'pry', '2': ':bf', '3': 'crowbar'}}],
+            word='crow', lang='en')
+        self.assertEqual(edges, [('en', 'crow', 'en', 'crowbar', 'back-formation', None)])
+
+    def test_ety_annotated_rel_and_ref(self):
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'en', '2': ':af<surf>', '3': 'enm:dixionare<id:dictionary>',
+            '4': ':afeq', '5': 'diction', '6': '-ary', 'tree': '1'}}],
+            word='dictionary')
+        # only the first link (args 2+3); deeper tree groups not parsed (v1)
+        self.assertEqual(edges, [('en', 'dictionary', 'enm', 'dixionare', 'affix', None)])
+
+    def test_ety_star_word_normalized(self):
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'enm', '2': ':inh', '3': 'ine-pro:*ph₂tḗr'}}],
+            word='fader', lang='enm')
+        self.assertEqual(edges, [('enm', 'fader', 'ine-pro', 'ph₂tḗr', 'inherited', None)])
+
+    def test_ety_unknown_rel_skipped(self):
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'en', '2': ':nom', '3': 'enm:foo'}}])
+        self.assertEqual(edges, [])
+
+    def test_ety_nl_only_skipped(self):
+        edges = self.extract([{'name': 'ety', 'args': {'1': 'pt', 'nl': '1'}}],
+            word='livre', lang='pt')
+        self.assertEqual(edges, [])
+
+    def test_etymon_bare_arg2_skipped(self):
+        # {{etymon|la|decem}} form (no colon rel) is not parsed (v1)
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'la', '2': 'decem<id:ten>'}}], word='December', lang='la')
+        self.assertEqual(edges, [])
+
+    def test_ety_missing_ref_skipped(self):
+        edges = self.extract([{'name': 'ety', 'args': {'1': 'en', '2': ':inh'}}])
+        self.assertEqual(edges, [])
+
+    def test_ety_self_loop_skipped(self):
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'en', '2': ':inh', '3': 'en:father'}}])
+        self.assertEqual(edges, [])
+
+    def test_ety_empty_lang_skipped(self):
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'en', '2': ':inh', '3': ':father'}}])
+        self.assertEqual(edges, [])
+
+    def test_existing_shapes_unaffected(self):
+        edges = self.extract([
+            {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'fader'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'non-', '3': 'sense'}},
+            {'name': 'cog', 'args': {'1': 'de', '2': 'Schwester'}},
+        ], word='nonsense')
+        self.assertEqual(edges, [
+            ('en', 'nonsense', 'enm', 'fader', 'inherited', None),
+            ('en', 'nonsense', 'en', 'non-', 'affix', None),
+            ('en', 'nonsense', 'en', 'sense', 'affix', None),
+        ])
+
+
+class ExampleWriteTests(unittest.TestCase):
+    """make_lite.write_examples: per-trigger Mermaid files + stale cleanup."""
+
+    def setUp(self):
+        self.conn = sqlite3.connect(':memory:')
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        self.conn.executemany(
+            'INSERT INTO langs VALUES (?, ?)',
+            [('enm', 'Middle English'), ('ang', 'Old English')])
+        self.conn.execute('CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT)')
+        self.conn.executemany(
+            'INSERT INTO entries VALUES (?, ?, ?)',
+            [('enm', 'moder', 'noun'), ('ang', 'modor', 'noun')])
+        self.conn.execute(
+            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
+            'parent_lang TEXT, parent_word TEXT, rel TEXT)')
+        self.conn.execute(
+            'INSERT INTO edges VALUES (?, ?, ?, ?, ?)',
+            ('enm', 'moder', 'ang', 'modor', 'inherited'))
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_write_examples_and_stale_removal(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            stale = os.path.join(d, 'stale_en.mmd')
+            with open(stale, 'w', encoding='utf-8') as f:
+                f.write('flowchart BT\n')
+            written = make_lite.write_examples(
+                self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
+            self.assertEqual(written, ['moder_enm.mmd'])
+            self.assertFalse(os.path.exists(stale))
+            with open(os.path.join(d, 'moder_enm.mmd'), encoding='utf-8') as f:
+                content = f.read()
+            self.assertTrue(content.startswith('flowchart BT'))
+            self.assertIn('moder', content)
+            self.assertIn('modor', content)
+
+    def test_write_examples_skips_unknown_word(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            written = make_lite.write_examples(
+                self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
+            self.assertEqual(written, [])
+            self.assertEqual(os.listdir(d), [])
+
+
 if __name__ == '__main__':
     unittest.main()

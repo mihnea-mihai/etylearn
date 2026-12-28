@@ -1,0 +1,84 @@
+flowchart BT
+    n0["mother<br/>English"]
+    n1["modor<br/>Old English"]
+    n2["motherfucker<br/>English"]
+    n3["moder<br/>Middle English"]
+    n4["modren<br/>Middle English"]
+    n5["*muþraz<br/>Proto-Germanic"]
+    n6["*mōdēr<br/>Proto-Germanic"]
+    n7["*mōder<br/>Proto-West Germanic"]
+    n8["*méh₂tēr<br/>Proto-Indo-European"]
+    n9["fucker<br/>English"]
+    n10["-en<br/>Middle English"]
+    n11["*múHtrom<br/>Proto-Indo-European"]
+    n12["*-tḗr<br/>Proto-Indo-European"]
+    n13["fuck<br/>English"]
+    n14["-an<br/>Old English"]
+    n15["-en<br/>Old English"]
+    n16["-on<br/>Old English"]
+    n17["*-īnaz<br/>Proto-Germanic"]
+    n18["*-ᛁᚾᚨᛉ<br/>Proto-Norse"]
+    n19["*-īn<br/>Proto-West Germanic"]
+    n20["-inn<br/>Old Norse"]
+    n21["fuccian<br/>Old English"]
+    n22["fukken<br/>Middle English"]
+    n23["*fukkōną<br/>Proto-Germanic"]
+    n24["*pewǵ-<br/>Proto-Indo-European"]
+    n25["*-aną<br/>Proto-Germanic"]
+    n26["*-anē<br/>Proto-Germanic"]
+    n27["*-janą<br/>Proto-Germanic"]
+    n28["*-an<br/>Proto-West Germanic"]
+    n29["*-anaz<br/>Proto-Germanic"]
+    n30["*-inī<br/>Proto-Germanic"]
+    n31["*-īniz<br/>Proto-Germanic"]
+    n32["*-ini<br/>Proto-West Germanic"]
+    n33["*-iHnos<br/>Proto-Indo-European"]
+    n34["*-ō<br/>Proto-Indo-European"]
+    n35["*-yeti<br/>Proto-Indo-European"]
+    n36["*-yéti<br/>Proto-Indo-European"]
+    n37["*-éh₁ti<br/>Proto-Indo-European"]
+    n38["*-éyeti<br/>Proto-Indo-European"]
+    n0 -->|clipping| n2
+    n0 -->|inherited| n4
+    n0 -->|derived| n5
+    n1 -->|inherited| n7
+    n2 -->|compound| n9
+    n2 -->|affix/compound| n0
+    n3 -->|inherited| n1
+    n4 -->|affix| n10
+    n4 -->|affix| n3
+    n5 -->|inherited| n11
+    n6 -->|inherited| n8
+    n7 -->|inherited| n6
+    n8 -->|affix| n12
+    n9 -->|affix| n13
+    n10 -->|inherited| n14
+    n10 -->|inherited| n15
+    n10 -->|inherited| n16
+    n10 -->|borrowed| n20
+    n13 -->|inherited| n22
+    n14 -->|inherited| n26
+    n14 -->|inherited| n27
+    n14 -->|inherited| n28
+    n15 -->|inherited| n29
+    n15 -->|inherited| n31
+    n15 -->|inherited| n28
+    n15 -->|inherited| n32
+    n15 -->|inherited| n19
+    n17 -->|inherited| n33
+    n18 -->|inherited| n29
+    n19 -->|inherited| n17
+    n20 -->|inherited| n17
+    n20 -->|inherited| n18
+    n21 -->|derived/inherited| n23
+    n22 -->|derived/inherited| n21
+    n23 -->|inherited| n24
+    n27 -->|inherited| n36
+    n27 -->|derived| n37
+    n27 -->|inherited| n38
+    n28 -->|inherited| n25
+    n29 -->|derived| n34
+    n32 -->|inherited| n30
+    n38 -->|derived| n35
+    classDef recon stroke-dasharray:4 3;
+    class n5,n6,n7,n8,n11,n12,n17,n18,n19,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32,n33,n34,n35,n36,n37,n38 recon;

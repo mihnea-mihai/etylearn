@@ -1,0 +1,22 @@
+flowchart BT
+    n0["brother<br/>English"]
+    n1["broþor<br/>Old English"]
+    n2["brother<br/>Middle English"]
+    n3["*brōþēr<br/>Proto-Germanic"]
+    n4["*brōþer<br/>Proto-West Germanic"]
+    n5["*bʰréh₂tēr<br/>Proto-Indo-European"]
+    n6["*-éh₂<br/>Proto-Indo-European"]
+    n7["*bʰer-<br/>Proto-Indo-European"]
+    n8["*h₂eh₁ter-<br/>Proto-Indo-European"]
+    n9["*h₂eh₁-<br/>Proto-Indo-European"]
+    n0 -->|inherited| n2
+    n1 -->|inherited| n4
+    n2 -->|inherited| n1
+    n3 -->|inherited| n5
+    n4 -->|inherited| n3
+    n5 -->|affix| n6
+    n5 -->|affix| n7
+    n5 -->|affix| n8
+    n8 -->|affix| n9
+    classDef recon stroke-dasharray:4 3;
+    class n3,n4,n5,n6,n7,n8,n9 recon;
