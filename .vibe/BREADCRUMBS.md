@@ -859,3 +859,73 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Final state pushed to origin/main (was 71d9c9e, fast-forward).
   90/90 unit tests pass on the final tree. Session archived per the
   user's updated AGENTS.md conclude rule.
+
+## DUMP SCHEMA SESSION (2026-12-28 ~23:20, in progress)
+
+- User asked for a JSON schema of the dump; chose FULL RAW kaikki.org dump
+  (input/data.jsonl), not the trimmed KEEP_FIELDS shape.
+- Deliverable: dump.schema.json (repo root, draft 2020-12). oneOf:
+  wordEntry (99.55% of lines) / redirectEntry (title+redirect+pos
+  "hard-redirect", 0.45%). 17 $defs. additionalProperties:false everywhere
+  except template args maps (open string->string).
+- Pipeline scripts (repo root): profile_dump_structure.py (full-dump
+  profiler: exact top-level key stats on all 11,121,531 lines + deep
+  recursive walk on every 20th line -> logs/dump_profile.json),
+  summarize_dump_profile.py (-> logs/dump_profile_summary.txt),
+  check_schema_coverage.py (profile vs schema key/type cross-check),
+  validate_dump_schema.py (jsonschema validation, sample stride 100
+  offset 7 = disjoint from profile sample, plus ALL special records),
+  find_special_records.py (redirect/nopos/alt_of record shapes).
+- Key empirical findings baked into the schema:
+  - 2 record shapes; word/title disjoint and cover all lines.
+  - pos missing on exactly 2 lines (Thesaurus: pages "nonsense"/mpt,
+    "bicha"/pt) -> pos NOT in wordEntry.required.
+  - descendants is a RECURSIVE tree {lang, lang_code, word?, raw_tags?,
+    roman?, tags?, sense?, ruby?, descendants?} (newer than wiktextract
+    README's {depth, templates, text} description).
+  - 'english' and 'translation' appear as duplicate fields everywhere.
+  - translations items carry BOTH code and lang_code.
+  - link/ruby pairs and bold_*_offsets pairs are always exactly length 2.
+  - top-level fields NOT in README: hyphenations (objects with parts),
+    hyphenation (strings), redirects, anagrams, abbreviations, proverbs,
+    instances, troponyms, etymology_examples, literal_meaning, source,
+    info_templates, form_of, alt_of (14 lines), wikipedia (list).
+  - NO top-level topics/wikidata in this dump; NO sense-level translations.
+- Field descriptions sourced from wiktextract README (copy at
+  logs/wiktextract_README.md, format section lines 636-810) + profile.
+- Cleanup before commit: delete scan_dump_structure.py (superseded first
+  draft) and logs/dump_profile.json (1.6MB, regenerable; summary kept).
+  Previous sessions committed logs/ artifacts, so keeping summary +
+  special_records.txt + wiktextract_README.md matches convention.
+- NOTE: input/data.lite.jsonl lines will NOT validate against this schema
+  (trimmed KEEP_FIELDS shape, no senses) - schema describes the RAW dump.
+
+### Schema validation round 1 + fix (2026-12-28 ~23:30)
+
+- Round 1 validation (160,847 records: 1% sample stride 100 offset 7 +
+  ALL 50,149 special records): 483 failures (0.30%), ALL oneOf, ALL the
+  same pattern: word records carrying original_title (Reconstruction:
+  pages). 483 ~= expected original_title count in a 1% sample (~488 of
+  48,750 total) -> single systematic gap, not random noise.
+- Bounded scan (first 5M lines): original_title appears ONLY on word
+  records (5,147 records, 430 keysets, all standard word fields +
+  original_title), never on title records in that range.
+- Fix: original_title added to wordEntry.properties (kept in
+  redirectEntry too, harmless). pos already optional (Thesaurus pages).
+- validate_dump_schema.py now logs ONE compact line per failure (all
+  failures, not just first 25) for pattern analysis.
+- Round 2 validation running; expect ~0 failures.
+
+### Schema FINAL (2026-12-28 ~23:35)
+
+- Round 2 validation: 160,847 records (1% independent sample + all 50,149
+  special records), 0 FAILURES. Schema also passes Draft 2020-12
+  meta-schema check (jsonschema check_schema). Coverage checker: every
+  profiled key/type covered.
+- Final shape: 17 $defs, wordEntry 41 props (incl. original_title), sense
+  29 props. pos optional (2 Thesaurus lines lack it).
+- Committed (not pushed, per AGENTS.md): dump.schema.json + 5 pipeline
+  scripts + logs/{dump_profile_summary.txt, special_records.txt,
+  wiktextract_README.md} + this breadcrumbs file. Deleted before commit:
+  scan_dump_structure.py (superseded), logs/dump_profile.json (1.6MB,
+  regenerable via profile_dump_structure.py), empty failures file.

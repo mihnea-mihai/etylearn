@@ -1,0 +1,473 @@
+=== redirect record #665 ===
+{
+ "title": "grain of salt",
+ "redirect": "with a grain of salt",
+ "pos": "hard-redirect"
+}
+
+=== redirect record #2081 ===
+{
+ "title": "きれいな",
+ "redirect": "きれい",
+ "pos": "hard-redirect"
+}
+
+=== redirect record #5261 ===
+{
+ "title": "act like a bull in a china shop",
+ "redirect": "like a bull in a china shop",
+ "pos": "hard-redirect"
+}
+
+=== alt_of record #570372 ===
+{
+ "senses": [
+  {
+   "examples": [
+    {
+     "text": "Gaə̌ bó fá'.",
+     "bold_text_offsets": [
+      [
+       5,
+       7
+      ]
+     ],
+     "translation": "I am working.",
+     "english": "I am working.",
+     "bold_translation_offsets": [
+      [
+       2,
+       4
+      ]
+     ],
+     "type": "example"
+    },
+    {
+     "text": "Ě bó di.",
+     "bold_text_offsets": [
+      [
+       2,
+       4
+      ]
+     ],
+     "translation": "He/she is sleeping.",
+     "english": "He/she is sleeping.",
+     "type": "example"
+    }
+   ],
+   "links": [
+    [
+     "Progressive aspect",
+     "w:Progressive aspect"
+    ]
+   ],
+   "synonyms": [
+    {
+     "word": "bə́ pə́"
+    },
+    {
+     "word": "wə́"
+    },
+    {
+     "word": "sí"
+    }
+   ],
+   "glosses": [
+    "Marker of the Progressive aspect (with a focus on effort)."
+   ],
+   "categories": [
+    "Ghomala' contractions",
+    "Ghomala' entries with incorrect language header",
+    "Ghomala' lemmas",
+    "Ghomala' particles",
+    "Ghomala' terms with usage examples",
+    "Pages with 8 entries",
+    "Pages with entries"
+   ],
+   "tags": [
+    "abbreviation",
+    "alt-of",
+    "contraction"
+   ]
+  }
+ ],
+ "pos": "particle",
+ "head_templates": [
+  {
+   "name": "head",
+   "args": {
+    "1": "bbj",
+    "2": "particle"
+   },
+   "expansion": "bó"
+  }
+ ],
+ "alt_of": [
+  {
+   "word": "bə́ + wə́"
+  }
+ ],
+ "related": [
+  {
+   "word": "bə́"
+  },
+  {
+   "word": "pə́"
+  },
+  {
+   "word": "sí"
+  },
+  {
+   "word": "wə́"
+  }
+ ],
+ "word": "bó",
+ "lang": "Ghomala'",
+ "lang_code": "bbj"
+}
+
+=== alt_of record #799091 ===
+{
+ "senses": [
+  {
+   "links": [
+    [
+     "mú'",
+     "mú'#Ghomala'"
+    ]
+   ],
+   "glosses": [
+    "plural of mú'"
+   ],
+   "tags": [
+    "alt-of",
+    "alternative",
+    "form-of",
+    "plural"
+   ],
+   "form_of": [
+    {
+     "word": "mú'"
+    }
+   ],
+   "categories": [
+    "Ghomala' articles",
+    "Ghomala' entries with incorrect language header",
+    "Ghomala' lemmas",
+    "Pages with 6 entries",
+    "Pages with entries"
+   ]
+  }
+ ],
+ "pos": "article",
+ "head_templates": [
+  {
+   "name": "head",
+   "args": {
+    "1": "bbj",
+    "2": "article"
+   },
+   "expansion": "shá"
+  }
+ ],
+ "alt_of": [
+  {
+   "word": "shə́"
+  }
+ ],
+ "word": "shá",
+ "lang": "Ghomala'",
+ "lang_code": "bbj"
+}
+
+... progress 2000000, found {'redirect': 3, 'nopos': 0, 'alt_of': 2}
+... progress 4000000, found {'redirect': 3, 'nopos': 0, 'alt_of': 2}
+... progress 6000000, found {'redirect': 3, 'nopos': 0, 'alt_of': 2}
+... progress 8000000, found {'redirect': 3, 'nopos': 0, 'alt_of': 2}
+... progress 10000000, found {'redirect': 3, 'nopos': 0, 'alt_of': 2}
+=== nopos record #11121207 ===
+{
+ "word": "nonsense",
+ "lang": "Mian",
+ "lang_code": "mpt",
+ "senses": [
+  {
+   "antonyms": [
+    {
+     "word": "nonnonsense",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "plain English",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "sense",
+     "source": "Thesaurus:nonsense"
+    }
+   ],
+   "hypernyms": [
+    {
+     "word": "statement",
+     "source": "Thesaurus:nonsense"
+    }
+   ],
+   "hyponyms": [
+    {
+     "word": "amphigory",
+     "source": "Thesaurus:nonsense"
+    }
+   ],
+   "related": [
+    {
+     "word": "code",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "fustian",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "jargon",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "malaprop",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "malapropism",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "patter",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "absurd",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "bullshit",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "chatter",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "foolish",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "false",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "utter",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "sheer",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "complete",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "absolute",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "pure",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "downright",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "perfect",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "silly",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "stupid",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "superstitious",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "romantic",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "childish",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "Appendix:Roget MICRA thesaurus/Class IV § 497. Absurdity",
+     "source": "Thesaurus:nonsense"
+    },
+    {
+     "word": "Appendix:Roget MICRA thesaurus/Class IV § 517. Unmeaningness",
+     "source": "Thesaurus:nonsense"
+    }
+   ],
+   "tags": [
+    "no-gloss"
+   ]
+  }
+ ],
+ "source": "thesaurus"
+}
+
+=== nopos record #11121495 ===
+{
+ "word": "bicha",
+ "lang": "Portuguese",
+ "lang_code": "pt",
+ "senses": [
+  {
+   "synonyms": [
+    {
+     "word": "abichanado",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "adamado",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "amaricado",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "baitola",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Brazil"
+     ]
+    },
+    {
+     "word": "bicha",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "boiola",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Brazil"
+     ]
+    },
+    {
+     "word": "boneca",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "frango",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Northeast-Brazil"
+     ]
+    },
+    {
+     "word": "gay",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "invertido",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "dated"
+     ]
+    },
+    {
+     "word": "larilas",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Portugal"
+     ]
+    },
+    {
+     "word": "marica",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "maricas",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Portugal"
+     ]
+    },
+    {
+     "word": "mariconço",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Portugal"
+     ]
+    },
+    {
+     "word": "mona",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Brazil",
+      "regional"
+     ]
+    },
+    {
+     "word": "puto",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "regional"
+     ]
+    },
+    {
+     "word": "paneleiro",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Portugal"
+     ]
+    },
+    {
+     "word": "panisgas",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "traveco",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "travesti",
+     "source": "Thesaurus:bicha"
+    },
+    {
+     "word": "veado",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Brazil"
+     ]
+    },
+    {
+     "word": "viado",
+     "source": "Thesaurus:bicha",
+     "tags": [
+      "Brazil"
+     ]
+    }
+   ],
+   "tags": [
+    "no-gloss"
+   ]
+  }
+ ],
+ "source": "thesaurus"
+}
+
+done at record 11121531, found {'redirect': 3, 'nopos': 2, 'alt_of': 2}
