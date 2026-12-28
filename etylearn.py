@@ -4,6 +4,8 @@ kaikki.org Wiktionary JSONL dump (input/data.jsonl).
 
 Subcommands:
   build     Stream the dump once and build a SQLite graph index (input/etym.db).
+            Full data.jsonl builds also sync the lite dump, lite DB, and examples
+            (disable with --no-sync-lite).
   ancestry  Print ancestry using valid dump entries only, as Mermaid text.
   info      Show what the dump knows about a word (pos, parents, children).
 
@@ -49,12 +51,16 @@ SHAPE_B = {
 # Shape C: etymology-tree templates {ety, etymon}.
 #   args: {1: entry lang, 2: ':rel' (colon-prefixed, may carry <..> annotations),
 #          3: 'lang:word' or bare 'word' (then same lang as the entry)}.
-# Only the FIRST link (args 2+3) is extracted: the direct parent edge.
-# Deeper tree groups (args 4+) are redundant with the parent entries' own
-# template lines, which query-time recursion already follows (star-style).
-# Not parsed (v1): bare-arg2 {{etymon|lang|word}} form (no colon rel),
-# nl/id-only templates, unknown relation tokens.
+# A bare arg 2 is itself the first component; Wiktionary treats an etymon
+# without an explicit derivation keyword as derived. Components continue
+# through consecutive non-colon args, stopping at the next tree group.
+# Deeper tree groups are redundant with the parent entries' own template
+# lines, which query-time recursion already follows (star-style).
+# Not parsed: nl/id-only templates, unknown relation tokens, and malformed
+# nested/list tree serializations that leave bracket artifacts after cleaning.
 ETY_TEMPLATES = {'ety', 'etymon'}
+ETY_DEFAULT_REL = 'derived'
+ETY_COMPONENT_ARTIFACT_RE = re.compile(r'[\[\]{}<>]')
 ETY_REL_MAP = {
     'inh': 'inherited', 'der': 'derived', 'bor': 'borrowed',
     'lbor': 'learned borrowing', 'slbor': 'semi-learned borrowing',
@@ -210,9 +216,16 @@ def numeric_arg_items(args, start):
     return out
 
 
-def extract_entry_ids(obj):
-    """Return the distinct etymology IDs declared by one dump entry."""
-    ids = []
+def main_entry_id(obj):
+    """Return the entry's single main etymology ID.
+
+    The id of the first ety/etymon template with a non-empty 'id' arg; ''
+    when the entry declares none. Verified against the full dump
+    (2026-12-28, 230 multi-ID lines): identical to the id of the
+    x2-duplicated own-section template on all 222 lines where that signal
+    exists, and deterministic for the 8 multi-ID lines without one.
+    One dump line -> one entries row.
+    """
     for t in obj.get('etymology_templates') or []:
         if not isinstance(t, dict):
             continue
@@ -221,21 +234,27 @@ def extract_entry_ids(obj):
         if name not in ETY_TEMPLATES or not isinstance(args, dict):
             continue
         etym_id = clean_id(args.get('id'))
-        if etym_id and etym_id not in ids:
-            ids.append(etym_id)
-    return ids
+        if etym_id:
+            return etym_id
+    return ''
 
 
 def extract_entry(obj):
-    """Return (entry IDs, ID-aware edges) for one dump entry."""
+    """Return (entry IDs, ID-aware edges) for one dump entry.
+
+    entry IDs is [main_id] ([] when the entry declares no etymology ID) and
+    every edge carries child_id = main_id, so all of a line's edges are found
+    through its single entries row.
+    """
     entry_lang = (obj.get('lang_code') or '').strip()
     entry_word = clean_term(obj.get('word') or '')
     if not entry_lang or not entry_word:
         return [], []
     entry_word, _ = norm_node_word(entry_word)
     templates = obj.get('etymology_templates') or []
-    entry_ids = extract_entry_ids(obj)
-    default_id = entry_ids[0] if len(entry_ids) == 1 else ''
+    main_id = main_entry_id(obj)
+    entry_ids = [main_id] if main_id else []
+    default_id = main_id
     edges = []
     for t in templates:
         if not isinstance(t, dict):
@@ -263,25 +282,40 @@ def extract_entry(obj):
                      for key, value in numeric_arg_items(args, 2)]
             rel = SHAPE_B[name]
         elif name in ETY_TEMPLATES:
-            child_id = clean_id(args.get('id')) or default_id
             rel_arg = clean_term(args.get('2'))
-            if not rel_arg or not rel_arg.startswith(':'):
+            if not rel_arg:
+                # Header-only markers have no parent information. Kaikki
+                # numbers positional args contiguously, so args 3+ cannot
+                # rescue a missing arg 2.
                 continue
-            rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
-            if not rel:
-                continue
+            bare_component = not rel_arg.startswith(':')
+            if bare_component:
+                # With no derivation keyword, Wiktionary's etymon template
+                # treats the component as derived. Arg 2 is the first parent,
+                # not a relation marker.
+                rel = ETY_DEFAULT_REL
+                component_start = 2
+            else:
+                rel = ETY_REL_MAP.get(rel_arg[1:].strip().lower())
+                if not rel:
+                    continue
+                component_start = 3
             gloss = args.get('t') or args.get('t1') or None
-            # Extract all consecutive non-colon components from args 3+.
-            # A colon-prefixed arg starts a new (deeper) tree group — stop there.
-            # Multi-component relations (:af, :com, ...) list all components
-            # as consecutive args; single-parent relations (:inh, :bor, ...)
-            # have only args 3 before the next ':rel' marker.
+            # Extract all consecutive non-colon components. A colon-prefixed
+            # arg starts a new (deeper) tree group — stop there. In the bare
+            # form, start at arg 2 instead of arg 3. Keep origin/main's
+            # component-position tracking for affix/base role assignment.
             components = []
-            for key, raw_ref in numeric_arg_items(args, 3):
+            for key, raw_ref in numeric_arg_items(args, component_start):
                 ref = clean_term(raw_ref)
                 if not ref:
                     continue
                 if ref.startswith(':'):
+                    break
+                if bare_component and ETY_COMPONENT_ARTIFACT_RE.search(ref):
+                    # Nested <ety:...> trees and Python-like list/template
+                    # serializations are not reliable word references. Do not
+                    # turn their leftover brackets into graph nodes.
                     break
                 parent_id = referenced_id(raw_ref, args)
                 if ':' in ref:
@@ -300,7 +334,8 @@ def extract_entry(obj):
                     continue
                 if plang == entry_lang and pw == entry_word:
                     continue
-                components.append((plang, pw, parent_id, raw_ref, int(key) - 3))
+                components.append((plang, pw, parent_id, raw_ref,
+                                   int(key) - component_start))
             relation_words = [(raw_ref, parent_id, position)
                               for _plang, _pw, parent_id, raw_ref, position
                               in components]
@@ -332,10 +367,13 @@ def extract_entry(obj):
 
 
 def entry_storage_ids(entry_ids, edges):
+    """Return the single storage ID for one dump line ('' when none).
+
+    A dump line never creates more than one entries row. `edges` is unused;
+    kept for call-signature compatibility.
+    """
     ids = list(entry_ids)
-    if (not ids or any(edge[2] == '' for edge in edges)) and '' not in ids:
-        ids.append('')
-    return ids
+    return [ids[0]] if ids else ['']
 
 
 def extract_edges(obj):
@@ -347,6 +385,23 @@ def extract_edges(obj):
 
 
 # --- build --------------------------------------------------------------------
+
+def should_sync_lite(args):
+    """Return whether a build should refresh the derived lite artifacts.
+
+    Full ``data.jsonl`` builds opt in by default. Lite dumps/DBs, limited
+    runs, and an explicit ``sync_lite=False`` opt out. Output paths are relative
+    to the current working directory, so run the build from the project root.
+    """
+    if not getattr(args, 'sync_lite', True) or getattr(args, 'limit', 0):
+        return False
+    dump_name = os.path.basename(
+        os.path.normpath(os.fspath(args.dump))).lower()
+    db_name = os.path.basename(
+        os.path.normpath(os.fspath(args.db))).lower()
+    return (dump_name == 'data.jsonl'
+            and db_name not in (':memory:', 'etym.lite.db'))
+
 
 def rebuild_sentinel_path(db_path):
     """Return the sentinel file path marking an in-progress build of db_path.
@@ -496,6 +551,17 @@ def _build_database(args):
         log.info('table %s: %d rows', table, c)
     conn.close()
     log.info('build done: %d lines in %.1fs -> %s', n_lines, time.time() - t0, args.db)
+    if should_sync_lite(args):
+        log.info('main build complete; synchronizing lite dump, lite DB, and examples')
+        from make_lite import sync_lite
+        try:
+            stats = sync_lite(db_path=args.db, dump_path=args.dump, log=log)
+        except Exception:
+            log.exception('lite sync failed after main build %s', args.db)
+            raise
+        log.info('lite sync complete: published=%s nodes=%d examples=%d',
+                 stats.get('published'), stats.get('nodes', 0),
+                 stats.get('examples', 0))
 
 
 # --- query helpers ------------------------------------------------------------
@@ -818,7 +884,11 @@ def main():
     pb.add_argument('--dump', default=DEFAULT_DUMP)
     pb.add_argument('--db', default=DEFAULT_DB)
     pb.add_argument('--limit', type=int, default=0,
-                    help='stop after N lines (for testing)')
+                    help='stop after N lines (for testing; disables lite sync)')
+    pb.add_argument('--no-sync-lite', dest='sync_lite', action='store_false',
+                    default=True,
+                    help='do not regenerate the lite dump, lite DB, and examples '
+                         'after a full data.jsonl build')
     pb.set_defaults(func=cmd_build)
 
     pa = sub.add_parser(

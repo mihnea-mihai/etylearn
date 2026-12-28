@@ -314,6 +314,151 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   template parsing; meh₂tēr still only → -tḗr per accepted limitation).
   check_mmd.py OK on both; 36 unit tests pass.
 
+## List entries for a reconstruction page (2026-12-28, this session)
+
+- New script `list_reconstruction_entries.py` (repo root): streams the full dump
+  with a byte prefilter on `"word": "<word>"`, keeps lines matching
+  lang_code+word, writes raw lines + a summary, logs to `logs/etylearn.log`.
+  Usage: `python list_reconstruction_entries.py --dump D:/etylearn/input/data.jsonl
+  --lang ine-pro --word=-éh₂` — NOTE: pass the word as `--word=-éh₂` or rely on
+  the defaults; a quoted separate arg starting with `-` breaks argparse when the
+  command is launched through the process shell.
+- Reconstruction:Proto-Indo-European/-éh₂ has exactly 3 dump entries (verified by
+  full scan of D:/etylearn/input/data.jsonl, 11,121,531 lines; all share
+  original_title "Reconstruction:Proto-Indo-European/-éh₂", pos=suffix,
+  etymology_text "From *-h₂"):
+  1. head `*-éh₂ n` — "Creates collective nouns and mass nouns..." (DB etym_id
+     `collective nouns`); has a `derived` list (7 items incl. Proto-Anatolian
+     -aššaš, Proto-Italic *-āsios, Proto-Slavic -ьja).
+  2. head `*(o)-éh₂ f` — "Creates action nouns and abstract nouns", o-grade
+     (etym_id `o-grade`); `descendants`: gem-pro *-ō, grk-pro *-ā́ → grc -ᾱ́/-ή,
+     iir-pro *-áH; `related` (8) incl. (ó)-os, -iyā, Skt -यā, Lat -ia.
+  3. head `*(∅)-éh₂ f` — zero-grade (etym_id `zero-grade`), same gloss as 2,
+     no derived/descendants lists; inflects via ine-decl-noun-mf.
+  kaikki duplicates the page's full ety/etymon template pool (ids: collective
+  nouns / o-grade / zero-grade) into each of the 3 section entries.
+  Outputs kept: `logs/eh2_page_entries.jsonl` (raw lines), `logs/eh2_page_entries.txt`.
+- Direct children of node (ine-pro, -éh₂) in etym.db: 32 distinct (lang,word)
+  (grc -η/-α/-ια/κεφαλή, la -am/forda, fr/fro -e, it/ca -a, gem-pro -ō/-ǭ/sagō,
+  sa -आ/-या, hi -आ, ro -ă, kw -edh, sq dritë/shtrungë, cel-pro -yā, grk-pro -ā́,
+  iir-pro mazdʰáH, + 9 ine-pro internal: bʰréh₂tēr, bʰoréh₂, bʰoydʰéh₂, bʰugéh₂,
+  mneh₂-, sokʷh₂ṓy, -eh₂tos, -eh₂yéti, -néh₂). Full transitive closure = 106,884
+  nodes but NOISY (generic suffix hubs, e.g. en -ed has 1310 children; traversal
+  ignores etym_id so homographs merge; e.g. ja フェニキア → grc Φοινίκη →affix
+  grc -η → ine-pro -éh₂) — not a meaningful descendants list.
+- KNOWN GAP (observed, NOT fixed): ETY templates whose arg 2 is a component
+  rather than a ':rel' marker are skipped entirely by `extract_entry` (rel_arg
+  must start with ':'); all 3 -éh₂ entries have ety args 2='*-h₂<id:collective
+  nouns>' → no edge -éh₂ → -h₂ in the DB although every entry says "From *-h₂".
+
+## Conflation feasibility + full DB rebuild (2026-12-28, this session, cont.)
+
+- Full DB REGENERATED with current code (source_id schema) at
+  D:/etylearn/input/etym.db: 11,121,531 lines in 1003.6s → 5,162 langs,
+  11,071,756 entries rows, 4,430,112 edges (old DB had 4,141,565; the new PK
+  keeps per-line edges separate via child_source). Run from cwd D:/etylearn so
+  DB + log land in the main checkout — LOG_PATH/DEFAULT_* are RELATIVE paths,
+  so cwd decides where logs and DB go (this caused a "VS Code log not
+  updating" confusion: two etylearn.log files exist, one per checkout).
+- The etym.db-journal file flickering during build = SQLite rollback journal,
+  one create/delete per batch commit (BATCH=20000 → ~every 1-2s). Normal.
+- TODO.md created. Item 1: ety/etymon arg-2-component gap, measured by
+  full-dump scan (scan_ety_arg2.py → logs/ety_arg2_scan.txt): 8,314 templates /
+  5,447 lines / 4,656 words affected; -éh₂ is the top word (10 templates);
+  top langs la/pl/en/pt/grc. The 423K arg2-MISSING ety templates were sampled
+  and are header-only section markers (no args 3+) → correctly skipped.
+  Item 2 (parked): 26.5% of sampled edges have dangling parent refs and are
+  silently dropped at query time.
+- Conflation feasibility investigated → etymology-entry-conflation.md;
+  scripts measure_conflation.py / count_edgeless_groups.py / variant_nodes.py,
+  raw numbers in logs/conflation_stats.txt. sigA = frozenset of
+  (parent_lang,parent_word,rel) per dump line. Key numbers: 579,144 multi-line
+  (lang,word) groups; literal rule collapses 491,226 to one node, but 379,442
+  (77.2%) are ALL-EDGELESS (empty-sig artifact; 225,476 of them span >1 pos) —
+  genuine identical-non-empty-sig groups = 111,784. Recommended rule (edgeless
+  lines stay separate): 10,933,541 nodes = −1.2% vs webapp rows but +5.2% vs
+  today's (lang,word,etym_id) query nodes, because today's nodes UNION edges
+  across lines sharing an etym_id (correctness-vs-compactness trade-off).
+  parent_id in the sig changes only 1,243 groups; 147,584 non-empty sigs are
+  shared across different words → conflation must be scoped per (lang,word).
+  Sampled edges: 63.7% resolve to a unique parent sig, 9.8% fan out, 26.5%
+  dangling. -éh₂: 3 lines (source_ids 8219363–8219365) → 9 rows, currently 0
+  edges; simulated arg-2 fix gives all 3 the identical sig
+  {(ine-pro,-h₂,rel)} → single node once TODO #1 lands.
+- Perf note: run heavy dump scans SOLO — scan_ety_arg2.py took ~15 min instead
+  of ~3 when run concurrently with measure_conflation.py (both reading D:).
+
+## One main etymology ID per dump line (2026-12-28, this session, cont.)
+
+- Rule (confirmed with user via 2 question rounds): main ID = id of the FIRST
+  ety/etymon template with a non-empty 'id' arg ('' if none); ONE entries row
+  per dump line (entry_storage_ids always returns a single id); ALL of a
+  line's edges get child_id = main ID. Implemented in etylearn.py:
+  main_entry_id() (new), extract_entry(), entry_storage_ids(); the old
+  extract_entry_ids() was removed (superseded). Conflation stays PARKED.
+- Evidence (full-dump scans, scripts + outputs committed): only 230 of 11.1M
+  lines have >1 distinct ety/etymon template id (logs/multi_id_lines.txt;
+  133 of them ine-pro). On all 222 lines with a x2-duplicated template,
+  "first id-bearing template" == "first x2-dup template" (0 disagreements) —
+  the user's own-section rule and the first-template rule coincide; the 8
+  no-dup lines (en/SIM, ine-pro pel-/ḱer-/sep-/yeh₁-, la/-ios, la/mariscus,
+  bnt-pro kʊ̀-) fall back to the first section's id. 63 lines have >1 dup id;
+  first-in-order tiebreak agrees with first-template everywhere.
+  logs/base_template_scan.txt has the broader counts (935,014 lines with
+  ety/etymon templates; 46,207 with a x2-dup but single id).
+- Effect: -éh₂ 9 candidate rows -> 3 (collective nouns / o-grade / zero-grade,
+  one per dump line, distinct webapp labels); wer-/men-/h₃ed-/h₂ep- similarly.
+  Single-ID and no-ID lines unchanged. Verified: 52 unit tests pass; lite DB
+  84 -> 78 rows (= one per line); old vs new code produce byte-identical
+  examples/ output (the committed examples/ drift vs current code is
+  PRE-EXISTING from c1a52c9 affix fixes — father example 7 nodes committed vs
+  8 now; regen left to user/evening session, not done unasked).
+- Parent <id:...> annotations reference section IDs; each section line's main
+  ID is its own section ID, so strict parent matching (user's choice, no
+  lenient fallback) keeps working. Dangling parents (~26.5% of edges) remain
+  TODO #2.
+- Full DB rebuilt with the new code from the worktree cwd with explicit D:
+  paths (DB lands in the main checkout; build log goes to the WORKTREE
+  logs/etylearn.log because LOG_PATH is relative).
+
+## Bare arg-2 ety/etymon components / -éh₂ → -h₂ (2026-12-28, this session)
+
+- User asked to implement TODO #1. Wiktionary's no-derivation-keyword convention
+  resolves the relation question: a bare etymon defaults to DERIVED, for both
+  ety and etymon. Explicit :rel parsing is unchanged.
+- `scan_arg2_candidates.py` + `logs/arg2_candidates.txt` (committed in 58efd81)
+  classified 8,317 bare arg-2 candidates: 5,767 clean simple/multi-component
+  forms, 2,525 nested/list artifact forms, 25 empty-after-cleaning. The parser
+  accepts clean components from arg 2 onward and stops at the next colon marker;
+  bracket artifacts are skipped rather than becoming bogus nodes. Arg2-missing
+  header markers remain skipped.
+- Implementation: `ETY_DEFAULT_REL`, `ETY_COMPONENT_ARTIFACT_RE`, and the
+  `bare_component` / `component_start` branch in `extract_entry()`. Tests cover
+  the exact -éh₂ annotations and IDs, December/decem, multi-component network,
+  colon-group stopping, malformed nested trees, and missing arg 2.
+- Verified before the full build: 57/57 unit tests pass; all 3 saved -éh₂ lines
+  produce the same set signature `(ine-pro, -h₂, collective nouns, derived)`;
+  a temporary lite build differs from the old lite DB by exactly +3 edges and
+  0 removed edges (one per -éh₂ source line).
+- FULL DB REBUILT (no backup): 11,121,531 lines in 1437.9s → 5,162 langs,
+  11,071,367 entries (unchanged), 4,433,594 edges (was 4,430,083; +3,511).
+  Exactly 3 rows now exist for child -éh₂: source_ids 8219363/8219364/8219365,
+  child IDs collective nouns/o-grade/zero-grade, all → ine-pro/-h₂ with
+  parent_id collective nouns and rel derived. Each BFS and webapp ancestry
+  resolves to 2 nodes / 1 edge; webapp candidate labels show the parent instead
+  of “no parsed etymology edges”; CLI info shows the same direct parent.
+- Read-only sister/en regression after the build: 10 nodes / 9 reduced edges,
+  including gmw-pro/swester and gem-pro/swestēr; check_mmd.py OK. Coordination
+  messages sent to the sister-graph and template-impact sessions; no further
+  rebuild started.
+- Local gitignored `input/etym.lite.db` was refreshed after verification:
+  78 entries / 173 edges, including the 3 new -éh₂ edges. Tracked lite input
+  and examples remain untouched.
+- INTERMEDIATE STATE, SUPERSEDED LATER IN THIS SESSION: tracked lite/examples
+  had not yet been regenerated; full vs lite was mother 23/25 vs 22/23 and
+  brother 14/15 vs 13/12, while father/sister matched. The user then requested
+  automatic synchronization; see the final lite-sync section below.
+
 ## Affix base edge roles (2026-12-28, cloud)
 
 - Generic `af`/`aff`/`afeq` now distinguish `affix` from `affix-base` using
@@ -329,6 +474,43 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Verification: 54 unit tests, `check_mmd.py examples/*.md`, `py_compile`, and
   `git diff --check` pass. Full `data.jsonl`/DB is unavailable in this cloud
   session; a local session should rebuild the full DB and verify full-data output.
+
+## Automatic lite sync + final integrated rebuild (2026-12-28, this session)
+
+- User requested that lite DB/examples always follow main-DB regeneration, then
+  commit/push this branch and attempt a GitHub PR merge into origin/main. Local
+  D:/etylearn main and other sessions' uncommitted files are explicitly out of
+  scope. Origin/main was merged at 1762630 (merge commit c698ed5); the ETY
+  conflict resolution preserves both bare-arg2 extraction and affix/base roles,
+  with component positions relative to component_start.
+- `etylearn.should_sync_lite()` opts in full data.jsonl builds by default;
+  data.lite.jsonl, etym.lite.db, limited runs, and sync_lite=False opt out.
+  CLI: `--no-sync-lite`. Output paths are cwd-relative; run from project root.
+- `make_lite.sync_lite()` builds candidates in a temporary directory, checks
+  dump coverage, non-truncated full-depth main/lite raw ancestry graphs, and
+  byte-identical rendered examples before publishing. It builds the candidate
+  lite DB with sync_lite=False to prevent recursion. `python make_lite.py` now
+  performs the whole sync itself; --limit is a non-publishing dry-run.
+- Verification before the real rebuild: 66/66 tests (4 new LiteSyncTests), an
+  actual CLI build in a temporary project root, independent graph/example
+  comparisons, py_compile, check_mmd, and git diff --check all pass.
+- FINAL FULL BUILD with sync enabled (commit 019c709): 11,121,531 lines in
+  907.5s -> main DB 5,162 langs / 11,071,367 entries / 4,479,678 edges.
+  Automatic sync scanned the dump in ~83s: 53 closure nodes, 80 lite-dump lines,
+  lite DB 6 langs / 80 entries / 177 edges. Examples: mother 23n/25e, father
+  8n/7e, brother 14n/15e, sister 10n/9e.
+- Independent post-build verification: raw full-depth graphs are exactly equal
+  between main and lite for all 4 triggers; every published Markdown fence
+  contains the main DB's exact Mermaid graph; all 66 tests and check_mmd pass.
+  The 3 -éh₂ → -h₂ derived edges still resolve 2n/1e per section, and sister
+  retains both gmw-pro/swester and gem-pro/swestēr. No .lite-sync temp dirs remain.
+- Origin/main advanced during the work to 42c566c (adds the rebuild sentinel +
+  sister breadcrumbs) and is integrated before PR. The outer sentinel remains
+  present throughout _build_database + lite sync and is removed in finally;
+  a dedicated integration test proves this. Combined suite: 75/75 tests pass.
+  Sentinel/webapp changes do not alter extraction, so the verified DB content
+  remains valid and no second full rebuild is needed. Other sessions are
+  analyzing mother/template suppression read-only; do not rebuild for this task.
 
 ## Sister graph "missing proto nodes" report (2026-12-28 ~17:36, local session)
 - User report: sister/en graph missing Proto-West Germanic *swester + Proto-Germanic *swestēr.
@@ -399,3 +581,14 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   code) reads the db per request, so a browser refresh already shows the full
   graph; restarting the webapp process additionally enables the new
   rebuild-warning banner (commit 534a492, unpushed).
+
+## Final independent review + reconstruction tail fix (2026-12-28)
+
+- Explore subagent reviewed all nine session commits and recommended KEEP for
+  every one / SQUASH none: distinct investigation, parser, verification, sync,
+  artifact, and origin-integration changes; no implementation was reverted.
+- It found one concrete edge case in list_reconstruction_entries.py: the final
+  unterminated-line path checked lang_code but not word, so a nested word
+  prefilter hit could become a false entry. Fixed with shared entry_matches()
+  for normal + tail paths. Two actual-CLI subprocess tests cover a no-newline
+  nested-word false positive and a genuine exact match. Final suite: 77/77.
