@@ -79,11 +79,44 @@ class AncestryQueryTests(unittest.TestCase):
                 self.assertEqual(
                     etylearn.normalize_query_word(lang, word), expected)
 
+    def test_cyrillic_stress_marks_stripped_letters_preserved(self):
+        # stress acutes removed, but ё/й/ї/ў (base+mark letters) preserved
+        cases = [
+            ('ru', 'мо́й', 'мой'),
+            ('ru', 'ё', 'ё'),
+            ('ru', 'й', 'й'),
+            ('ru', 'геро́й', 'герой'),
+            ('uk', 'ї́', 'ї'),
+            ('uk', 'й', 'й'),
+            ('be', 'ў', 'ў'),
+            ('be', ' Азе́рбайджа́н', ' Азербайджан'),
+            ('bg', 'дои́', 'дои'),
+        ]
+        for lang, word, expected in cases:
+            with self.subTest(lang=lang, word=word):
+                self.assertEqual(
+                    etylearn.normalize_query_word(lang, word), expected)
+
+    def test_greek_keeps_only_tonos(self):
+        cases = [
+            ('άρῐον', 'άριον'),      # breve dropped, tonos kept
+            ('ἀήρ', 'αήρ'),          # smooth breathing dropped
+            ('ᾴ', 'ά'),              # iota subscript dropped, tonos kept
+            ('ᾳ', 'α'),              # iota subscript dropped
+            ('ΐ', 'ί'),              # dialytika dropped, tonos kept
+            ('ϊ', 'ι'),              # dialytika dropped
+            ('αηρ', 'αηρ'),          # no marks: unchanged
+        ]
+        for word, expected in cases:
+            with self.subTest(word=word):
+                self.assertEqual(
+                    etylearn.normalize_query_word('grc', word), expected)
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
-        # unsafe for blind NFD stripping (conflation risk, see scan_diacritic_risk.py)
-        for lang, word in [('ru', 'мо́й'), ('grc', 'āḗr'), ('ar', 'آدَم'),
-                           ('sh', 'Azerbàjdžān'), ('lt', '-aĩp'), ('ro', 'Alexăndru'),
+        # unsafe for any stripping (contrastive letters, see scan_diacritic_risk.py)
+        for lang, word in [('ar', 'آدَم'), ('sh', 'Azerbàjdžān'),
+                           ('lt', '-aĩp'), ('ro', 'Alexăndru'),
                            ('yo', 'Adéjùgbé'), ('sa', '-अय॑ति')]:
             with self.subTest(lang=lang):
                 self.assertEqual(etylearn.normalize_query_word(lang, word), word)

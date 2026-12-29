@@ -130,16 +130,53 @@ TYPE_RE = re.compile(r'<type:\s*([^>]+?)\s*>', re.IGNORECASE)
 SHORTHAND_TYPE_RE = re.compile(
     r'<\s*(prefix|pre|suffix|suf|infix|in|interfix|inter|circumfix|circum|'
     r'non-affix|naf|root)\s*>', re.IGNORECASE)
-# Languages where diacritics are notation (vowel points, length macrons,
-# stress acutes), not distinct letters — verified near-zero conflation of
-# existing entry pairs on the full DB (see scan_diacritic_risk.py).
-# NOT safe for blind NFD stripping: ru (ё/й), ar, sh, lt, ro, yo, sa, grc.
+# Per-language diacritic normalization for ref/entry lookup.
+# STRIP_DIACRITICS_LANGS: remove every combining mark (Mn) — safe where
+# marks are notation (vowel points, length macrons), not distinct letters;
+# verified near-zero conflation of entry pairs (see scan_diacritic_risk.py).
 STRIP_DIACRITICS_LANGS = frozenset({
     'ang', 'la',
     'he', 'arc', 'aii', 'syc',                    # vowel points
     'goh', 'odt', 'osx', 'dum', 'gml', 'ofs', 'enm',  # length macrons
     'ha', 'aa', 'cu',
 })
+# STRIP_MARK_CODEPOINTS: remove only the listed combining marks and compose
+# back (NFC), preserving letters that decompose to base+mark (ru ё/й,
+# uk ї, be ў). Cyrillic stress acutes only: measured 0 conflate pairs.
+STRESS_MARKS = frozenset({0x0301, 0x0300})  # combining acute + grave
+STRIP_MARK_CODEPOINTS = {
+    'ru': STRESS_MARKS, 'uk': STRESS_MARKS,
+    'be': STRESS_MARKS, 'bg': STRESS_MARKS,
+}
+# TONOS_ONLY_LANGS: NFD, keep only the tonos (combining acute U+0301),
+# drop every other mark, compose back (NFC) — the form under which Greek
+# refs fallback-match entries (user spec 2026-12-29).
+TONOS_ONLY_LANGS = frozenset({'grc'})
+TONOS = 0x0301
+# Still unsafe for any stripping (contrastive letters): ar sh lt ro yo sa.
+
+
+def _drop_marks(word, codepoints):
+    """NFD, remove Mn marks (all if codepoints is None, else only those),
+    NFC compose back."""
+    if word.isascii():
+        return word
+    kept = []
+    for c in unicodedata.normalize('NFD', word):
+        if unicodedata.category(c) != 'Mn':
+            kept.append(c)
+        elif codepoints is not None and ord(c) not in codepoints:
+            kept.append(c)
+    return unicodedata.normalize('NFC', ''.join(kept))
+
+
+def _keep_only_marks(word, codepoints):
+    """NFD, keep only the given Mn marks, drop all others, NFC back."""
+    if word.isascii():
+        return word
+    kept = [c for c in unicodedata.normalize('NFD', word)
+            if unicodedata.category(c) != 'Mn' or ord(c) in codepoints]
+    return unicodedata.normalize('NFC', ''.join(kept))
 
 
 def setup_logging():
@@ -175,10 +212,14 @@ def norm_node_word(w):
 
 
 def normalize_query_word(lang, word):
+    if lang in TONOS_ONLY_LANGS:
+        return _keep_only_marks(word, {TONOS})
+    codepoints = STRIP_MARK_CODEPOINTS.get(lang)
+    if codepoints is not None:
+        return _drop_marks(word, codepoints)
     if lang not in STRIP_DIACRITICS_LANGS:
         return word
-    return ''.join(c for c in unicodedata.normalize('NFD', word)
-                   if unicodedata.category(c) != 'Mn')
+    return _drop_marks(word, None)
 
 
 def query_word_variants(lang, word):
