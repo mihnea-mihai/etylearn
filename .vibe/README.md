@@ -73,7 +73,7 @@ graph index + CLI + webapp.
 - **Commit but don't push** mid-session; push on conclude.
 - **Encoding**: local sessions run Windows with rich characters — be mindful.
 - **Large data**: never load full dump into context; write extraction scripts.
-- **Coordinate** with other sessions via `.vibe/BREADCRUMBS.md` before heavy
+- **Coordinate** with other sessions via `.vibe/README.md` before heavy
   dump scans or DB rebuilds (check for running builds first).
 
 ## Current state (2026-12-29, post PR #7 merge)

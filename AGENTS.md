@@ -1,18 +1,19 @@
 # Multithreading
 
 Always check existing recent sessions to know if they exist and what they do.
-
 Wait and/or coordinate if you risk being impacted.
 
 # Git
 
-Commit but do not push your changes immediately after altering files, so other sessions might not be confused.
-
+Commit (but do not push) your changes immediately after altering files, so other sessions might not be confused.
 Whenever I ask to conclude a session, push the changes and archive the session.
+Write descriptive commits, as they will serve as your history and rationale.
+Current project will only reflect current status, not history.
 
 # Vibe overview
 
-Inside any project, use `.vibe/BREADCRUMBS.md` to write whatever is necessary for you (breadcrumbs or project status/overview).
+Inside any project, use `.vibe/README.md` to write whatever is necessary for you
+(project status/overview, rules you infer, minimal recent historic context).
 Use whatever phrasing helps **you** best. That file is meant solely for you so you can use it as you see fit.
 You may also use Mistral-internal terminology, as projects will not be using another type of agent.
 
@@ -50,7 +51,8 @@ On local sessions, `input/data.jsonl` is available.
 On cloud sessions, it is not.
 When called from a cloud session, use `data.lite.jsonl` if enough and if not just
 perform the changes blindly to the best of your ability, without testing on the real data.
-An evening local session will perform the testing.
+A cloud session must add any tasks for a local session to `.vibe/LOCAL.md`.
+A local session handling the tasks should delete them afterwards.
 
 # Large data
 
