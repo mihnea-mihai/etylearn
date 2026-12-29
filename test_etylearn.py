@@ -35,7 +35,8 @@ class AncestryQueryTests(unittest.TestCase):
         self.conn.execute(
             'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
             "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
+            "gloss TEXT)")
         self.conn.executemany(
             'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
             'VALUES (?, ?, ?, ?, ?)',
@@ -201,7 +202,8 @@ class LatinDiacriticsFallbackTests(unittest.TestCase):
         self.conn.execute(
             'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
             "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
+            "gloss TEXT)")
         self.conn.execute(
             'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
             "VALUES ('ro', 'aer', 'la', 'āēr', 'inherited')")
@@ -249,7 +251,8 @@ class GreekBreathingFallbackTests(unittest.TestCase):
         self.conn.execute(
             'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
             "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
+            "gloss TEXT)")
         self.conn.execute(
             'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
             "parent_word, parent_id, rel) VALUES ('la', 'aer', 'air', 'grc', "
@@ -291,8 +294,8 @@ class SourceAwareAncestryTests(unittest.TestCase):
         parents = [etylearn.get_parents(
             self.conn, 'en', 'mother', row['etym_id'], row['source_id'])
             for row in rows]
-        self.assertEqual(parents[1], [('enm', 'modren', '', 'inherited')])
-        self.assertEqual(parents[2], [('en', 'motherfucker', '', 'clipping')])
+        self.assertEqual(parents[1], [('enm', 'modren', '', 'inherited', None)])
+        self.assertEqual(parents[2], [('en', 'motherfucker', '', 'clipping', None)])
         self.assertEqual(parents[3], [])
 
         root = ('en', 'mother', rows[1]['etym_id'], rows[1]['source_id'])
@@ -1052,6 +1055,157 @@ class MermaidGlossTests(unittest.TestCase):
         # dog has empty gloss -> not included; cat doesn't exist -> not included
 
 
+class DisambiguationTests(unittest.TestCase):
+    """gloss_similarity and disambiguate_parent."""
+
+    def test_gloss_similarity_identical(self):
+        self.assertEqual(
+            etylearn.gloss_similarity('to cut, sever', 'to cut, sever'),
+            1.0)
+
+    def test_gloss_similarity_near_identical(self):
+        score = etylearn.gloss_similarity(
+            'to cut, sever', 'to cut, cut off, sever')
+        self.assertGreater(score, 0.5)
+
+    def test_gloss_similarity_no_overlap(self):
+        self.assertEqual(
+            etylearn.gloss_similarity('brother', 'to draw water, scoop up'),
+            0.0)
+
+    def test_gloss_similarity_partial_overlap(self):
+        score = etylearn.gloss_similarity(
+            'the planet Earth', 'earth')
+        self.assertGreater(score, 0.0)
+
+    def test_gloss_similarity_stemming(self):
+        # 'forming' -> 'form', 'creates' -> 'creat' vs 'create' -> 'creat'
+        score = etylearn.gloss_similarity(
+            'Forms agent nouns', 'Forming agent nouns')
+        self.assertGreater(score, 0.5)
+
+    def test_gloss_similarity_stopwords_ignored(self):
+        score = etylearn.gloss_similarity(
+            'the sun', 'sun')
+        self.assertEqual(score, 1.0)
+
+    def test_gloss_similarity_empty(self):
+        self.assertEqual(etylearn.gloss_similarity('', 'hello'), 0.0)
+        self.assertEqual(etylearn.gloss_similarity('hello', ''), 0.0)
+        self.assertEqual(etylearn.gloss_similarity('', ''), 0.0)
+
+    def _make_conn(self, entries):
+        """Create in-memory DB with entries: list of (lang, word, pos, etym_id, gloss)."""
+        conn = sqlite3.connect(':memory:')
+        conn.row_factory = sqlite3.Row
+        conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
+        conn.executemany(
+            'INSERT INTO entries(lang, word, pos, etym_id, gloss) '
+            'VALUES (?, ?, ?, ?, ?)', entries)
+        return conn
+
+    def test_disambiguate_single_candidate(self):
+        conn = self._make_conn([
+            ('ine-pro', 'sek-', 'root', 'cut', 'to cut'),
+        ])
+        candidates = [('ine-pro', 'sek-', 'cut')]
+        result = etylearn.disambiguate_parent(
+            conn, ('ine-pro', 'kh₂eyd-', 'to cut'), None, candidates)
+        conn.close()
+        self.assertEqual(result, candidates)
+
+    def test_disambiguate_etym_id_match(self):
+        conn = self._make_conn([
+            ('ine-pro', 'h₂ewsér', 'adv', 'dawn', 'in the direction of dawn'),
+            ('ine-pro', 'h₂ews-', 'root', 'dawn', 'to become light; to dawn'),
+            ('ine-pro', 'h₂ews-', 'root', 'draw', 'to draw water, scoop up'),
+        ])
+        candidates = [('ine-pro', 'h₂ews-', 'dawn'), ('ine-pro', 'h₂ews-', 'draw')]
+        # Child has etym_id='dawn' which matches first candidate
+        result = etylearn.disambiguate_parent(
+            conn, ('ine-pro', 'h₂ewsér', 'dawn'), None, candidates)
+        conn.close()
+        self.assertEqual(result, [('ine-pro', 'h₂ews-', 'dawn')])
+
+    def test_disambiguate_gloss_similarity_child(self):
+        conn = self._make_conn([
+            ('de', 'Sonne', 'noun', '', 'the Sun'),
+            ('goh', 'sunna', 'noun', '', 'an excuse; justification; law'),
+            ('goh', 'sunna', 'noun', 'Sun', 'sun'),
+        ])
+        candidates = [('goh', 'sunna', ''), ('goh', 'sunna', 'Sun')]
+        result = etylearn.disambiguate_parent(
+            conn, ('de', 'Sonne', ''), None, candidates)
+        conn.close()
+        self.assertEqual(result, [('goh', 'sunna', 'Sun')])
+
+    def test_disambiguate_gloss_similarity_edge(self):
+        conn = self._make_conn([
+            ('la', 'focus', 'noun', '', 'fireplace; hearth; firepan'),
+            ('ine-pro', 'bʰeh₂-', 'root', 'shine', 'to shine, glow light'),
+            ('ine-pro', 'bʰeh₂-', 'root', 'speak', 'to speak; to say'),
+        ])
+        candidates = [('ine-pro', 'bʰeh₂-', 'shine'), ('ine-pro', 'bʰeh₂-', 'speak')]
+        # Child gloss doesn't help, but edge gloss 'to shine' matches 'shine'
+        result = etylearn.disambiguate_parent(
+            conn, ('la', 'focus', ''), 'to shine', candidates)
+        conn.close()
+        self.assertEqual(result, [('ine-pro', 'bʰeh₂-', 'shine')])
+
+    def test_disambiguate_pos_fallback(self):
+        conn = self._make_conn([
+            ('gem-pro', 'sunnô', 'noun', 'Sun', 'the sun'),
+            ('gem-pro', '-ô', 'adv', 'adverb', '-ly. Creates adverbs of manner.'),
+            ('gem-pro', '-ô', 'noun', 'agent', '-er. Forms agent nouns.'),
+        ])
+        candidates = [('gem-pro', '-ô', 'adverb'), ('gem-pro', '-ô', 'agent')]
+        # No gloss overlap; child is noun -> prefer noun candidate
+        result = etylearn.disambiguate_parent(
+            conn, ('gem-pro', 'sunnô', 'Sun'), 'sunny', candidates)
+        conn.close()
+        self.assertEqual(result, [('gem-pro', '-ô', 'agent')])
+
+    def test_disambiguate_deterministic_fallback(self):
+        conn = self._make_conn([
+            ('ine-pro', 'bʰréh₂tēr', 'noun', '', 'brother'),
+            ('ine-pro', '-éh₂', 'suffix', 'collective nouns', 'Creates collective nouns.'),
+            ('ine-pro', '-éh₂', 'suffix', 'o-grade', 'Creates action nouns.'),
+            ('ine-pro', '-éh₂', 'suffix', 'zero-grade', 'Creates action nouns.'),
+        ])
+        candidates = [
+            ('ine-pro', '-éh₂', 'collective nouns'),
+            ('ine-pro', '-éh₂', 'o-grade'),
+            ('ine-pro', '-éh₂', 'zero-grade'),
+        ]
+        # Child gloss 'brother' has no overlap; all candidates are suffix (not noun)
+        # -> deterministic fallback: first by etym_id
+        result = etylearn.disambiguate_parent(
+            conn, ('ine-pro', 'bʰréh₂tēr', ''), 'to carry', candidates)
+        conn.close()
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][2], 'collective nouns')
+
+    def test_bfs_ancestry_disambiguates(self):
+        """End-to-end: BFS should create only one edge for ambiguous parents."""
+        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        with tempfile.TemporaryDirectory() as directory:
+            db = os.path.join(directory, 'etym.db')
+            etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
+            conn = etylearn.open_db(db)
+            try:
+                order, edges = etylearn.bfs_ancestry(
+                    conn, ('ine-pro', 'bʰréh₂tēr'), max_depth=3, max_nodes=400)
+            finally:
+                conn.close()
+        # Count edges from bʰréh₂tēr to -éh₂ variants
+        eh2_edges = [e for e in edges
+                     if e[0][1] == 'bʰréh₂tēr' and 'éh₂' in e[1][1]]
+        self.assertEqual(len(eh2_edges), 1,
+                         f'Expected 1 edge to -éh₂, got {len(eh2_edges)}: {eh2_edges}')
+
+
 class ExampleWriteTests(unittest.TestCase):
     """make_lite.write_examples: Markdown/Mermaid files + stale cleanup."""
 
@@ -1071,7 +1225,8 @@ class ExampleWriteTests(unittest.TestCase):
         self.conn.execute(
             'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
             "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
+            "gloss TEXT)")
         self.conn.execute(
             'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
             'VALUES (?, ?, ?, ?, ?)',

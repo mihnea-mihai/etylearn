@@ -828,11 +828,145 @@ def resolve_entry_nodes(conn, lang, word, etym_id=None, source_id=None):
     return []
 
 
+# --- disambiguation -----------------------------------------------------------
+
+GLOSS_STOPWORDS = frozenset({
+    'a', 'an', 'the', 'of', 'to', 'in', 'on', 'at', 'by', 'for', 'with',
+    'from', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+    'and', 'or', 'but', 'if', 'then', 'than', 'so', 'such',
+    'it', 'its', 'this', 'that', 'these', 'those',
+    'one', 'two', 'also', 'usually', 'often', 'especially',
+    'forming', 'forms', 'form', 'used', 'using', 'use',
+    'derives', 'derive', 'creates', 'create', 'denoting', 'denote',
+    'corresponding', 'correspond', 'refer', 'refers', 'referring',
+})
+
+GLOSS_SUFFIXES = ('ingly', 'edly', 'ing', 'ed', 'es', 'ly', 'er', 'est', 's')
+
+
+def _gloss_tokens(gloss):
+    """Tokenize a gloss into stemmed lowercase content words."""
+    if not gloss:
+        return set()
+    tokens = set()
+    for word in re.findall(r"[a-zA-ZÀ-ÿ]+", gloss.lower()):
+        if word in GLOSS_STOPWORDS or len(word) <= 2:
+            continue
+        for suffix in GLOSS_SUFFIXES:
+            if word.endswith(suffix) and len(word) > len(suffix) + 2:
+                word = word[:-len(suffix)]
+                break
+        if word and word not in GLOSS_STOPWORDS:
+            tokens.add(word)
+    return tokens
+
+
+def gloss_similarity(gloss1, gloss2):
+    """Jaccard similarity between two glosses based on stemmed word overlap."""
+    tokens1 = _gloss_tokens(gloss1)
+    tokens2 = _gloss_tokens(gloss2)
+    if not tokens1 or not tokens2:
+        return 0.0
+    intersection = tokens1 & tokens2
+    union = tokens1 | tokens2
+    return len(intersection) / len(union) if union else 0.0
+
+
+def _fetch_entry_gloss_pos(conn, lang, word, etym_id):
+    """Fetch (gloss, pos) for one entry. Returns ('', '') when not found."""
+    try:
+        row = conn.execute(
+            'SELECT gloss, pos FROM entries WHERE lang = ? AND word = ? '
+            'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
+    except sqlite3.OperationalError:
+        return '', ''
+    if row is None:
+        return '', ''
+    if isinstance(row, sqlite3.Row):
+        return row['gloss'] or '', row['pos'] or ''
+    return row[0] or '', row[1] or ''
+
+
+def disambiguate_parent(conn, child_node, edge_gloss, candidates):
+    """Pick the single best parent candidate from multiple matches.
+
+    Strategy (in order):
+    1. Etym_id match: candidate whose etym_id equals the child's etym_id.
+    2. Gloss similarity: max of child gloss and edge gloss vs candidate gloss.
+    3. POS match: candidate whose POS equals the child's POS.
+    4. Prefer POS=noun.
+    5. First candidate by etym_id (deterministic fallback).
+
+    Returns a list with one (lang, word, etym_id) tuple.
+    """
+    if len(candidates) <= 1:
+        return candidates
+
+    child_lang, child_word, child_id = child_node
+    child_gloss, child_pos = _fetch_entry_gloss_pos(
+        conn, child_lang, child_word, child_id)
+
+    # Step 1: exact etym_id match between child and candidate
+    if child_id:
+        id_matches = [c for c in candidates if c[2] == child_id]
+        if len(id_matches) == 1:
+            return id_matches
+        if id_matches:
+            candidates = id_matches
+
+    # Step 2: gloss similarity (child gloss + edge gloss vs candidate gloss)
+    best_score = 0.0
+    best_candidates = []
+    for cand in candidates:
+        cand_gloss, cand_pos = _fetch_entry_gloss_pos(conn, *cand)
+        score = max(
+            gloss_similarity(child_gloss, cand_gloss),
+            gloss_similarity(edge_gloss, cand_gloss),
+        )
+        if score > best_score:
+            best_score = score
+            best_candidates = [cand]
+        elif score == best_score and score > 0:
+            best_candidates.append(cand)
+    if best_score > 0 and len(best_candidates) == 1:
+        return best_candidates
+    if best_candidates:
+        candidates = best_candidates
+
+    # Step 3: POS match with child
+    if child_pos and len(candidates) > 1:
+        pos_matches = []
+        for cand in candidates:
+            _gloss, cand_pos = _fetch_entry_gloss_pos(conn, *cand)
+            if cand_pos == child_pos:
+                pos_matches.append(cand)
+        if len(pos_matches) == 1:
+            return pos_matches
+        if pos_matches:
+            candidates = pos_matches
+
+    # Step 4: prefer noun
+    if len(candidates) > 1:
+        noun_matches = []
+        for cand in candidates:
+            _gloss, cand_pos = _fetch_entry_gloss_pos(conn, *cand)
+            if cand_pos == 'noun':
+                noun_matches.append(cand)
+        if len(noun_matches) == 1:
+            return noun_matches
+        if noun_matches:
+            candidates = noun_matches
+
+    # Step 5: deterministic fallback — first by etym_id
+    candidates.sort(key=lambda c: c[2])
+    return [candidates[0]]
+
+
 def get_parents(conn, lang, word, etym_id=None, source_id=None):
     for query_word in query_word_variants(lang, word):
-        sql = ('SELECT DISTINCT parent_lang, parent_word, parent_id, rel FROM edges '
-               'WHERE child_lang = ? AND child_word = ?')
         params = [lang, query_word]
+        sql = ('SELECT DISTINCT parent_lang, parent_word, parent_id, rel, gloss '
+               'FROM edges WHERE child_lang = ? AND child_word = ?')
         if etym_id is not None:
             sql += ' AND child_id = ?'
             params.append(etym_id)
@@ -840,9 +974,15 @@ def get_parents(conn, lang, word, etym_id=None, source_id=None):
             sql += ' AND child_source = ?'
             params.append(source_id)
         sql += ' ORDER BY parent_lang, parent_word, parent_id, rel'
-        rows = list(conn.execute(sql, params))
+        try:
+            rows = list(conn.execute(sql, params))
+        except sqlite3.OperationalError:
+            # Old DB without edges.gloss column
+            sql = sql.replace(', gloss ', ' ')
+            rows = list(conn.execute(sql, params))
         if rows:
-            return [(r['parent_lang'], r['parent_word'], r['parent_id'], r['rel'])
+            return [(r['parent_lang'], r['parent_word'], r['parent_id'], r['rel'],
+                     r['gloss'] if 'gloss' in r.keys() else None)
                     for r in rows]
     return []
 
@@ -865,10 +1005,13 @@ def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
             continue
         parents_to_visit = get_parents(
             conn, node[0], node[1], node[2], child_source)
-        for pl, pw, parent_id, rel in parents_to_visit:
+        for pl, pw, parent_id, rel, edge_gloss in parents_to_visit:
             if rel in exclude_rels:
                 continue
             parents = resolve_entry_nodes(conn, pl, pw, parent_id or None)
+            if len(parents) > 1 and not parent_id:
+                parents = disambiguate_parent(
+                    conn, node, edge_gloss, parents)
             for parent in parents:
                 if parent == node:
                     continue
@@ -1110,7 +1253,7 @@ def cmd_info(args):
     print('pos:', ', '.join(poss) if poss else '(not in entries table)')
     parents = get_parents(conn, lang, word)
     print(f'direct parents ({len(parents)}):')
-    for pl, pw, parent_id, rel in parents:
+    for pl, pw, parent_id, rel, _gloss in parents:
         disp = ('*' if is_recon(pl) else '') + pw
         if parent_id:
             disp += f' [id: {parent_id}]'

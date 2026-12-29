@@ -251,7 +251,7 @@ def entry_candidates(conn, lang, word, langs):
             'word': parent_word,
             'etym_id': parent_id,
             'relation': rel,
-        } for parent_lang, parent_word, parent_id, rel in parent_rows]
+        } for parent_lang, parent_word, parent_id, rel, _gloss in parent_rows]
         identity = row['pos'] or 'entry'
         if row['etym_id']:
             identity += f" (etymology ID: {row['etym_id']})"
