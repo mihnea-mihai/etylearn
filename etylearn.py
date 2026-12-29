@@ -1175,21 +1175,41 @@ def format_gloss_for_label(gloss, max_total=50, max_line=25):
     return '<br/>'.join(lines)
 
 
-def fetch_glosses(conn, order):
-    """Return {(lang, word, etym_id): gloss} for nodes in order."""
+def fetch_glosses(conn, order, overrides=None):
+    """Return {(lang, word, etym_id): gloss} for nodes in order.
+
+    overrides: optional {node: gloss} map for nodes whose exact source row
+    is known (e.g. the webapp's selected entry). Several entries rows can
+    share one node's (lang, word, etym_id) — de:Zeit noun vs surname, both
+    etym_id 'time' — and the plain LIMIT 1 lookup then picks an arbitrary
+    row. An override wins instead; an empty override suppresses the gloss
+    rather than falling back to another row's.
+    """
+    overrides = overrides or {}
     glosses = {}
     for lang, word, etym_id in order:
-        row = conn.execute(
-            'SELECT gloss FROM entries WHERE lang = ? AND word = ? '
-            'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
-        if row is not None:
+        node = (lang, word, etym_id)
+        if node in overrides:
+            gloss = overrides[node]
+        else:
+            row = conn.execute(
+                'SELECT gloss FROM entries WHERE lang = ? AND word = ? '
+                'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
+            if row is None:
+                continue
             gloss = row['gloss'] if isinstance(row, sqlite3.Row) else row[0]
-            if gloss:
-                glosses[(lang, word, etym_id)] = gloss
+        if gloss:
+            glosses[node] = gloss
     return glosses
 
 
-def emit_mermaid(root, order, edges, langs, conn=None):
+def emit_mermaid(root, order, edges, langs, conn=None, gloss_overrides=None):
+    """Render the ancestry graph as Mermaid text.
+
+    gloss_overrides: optional {node: gloss} map passed through to
+    fetch_glosses (requires conn); use it when a node's exact source row is
+    known but several rows share its (lang, word, etym_id).
+    """
     idx = {}
     used_ids = set()
     for node in order:
@@ -1206,7 +1226,8 @@ def emit_mermaid(root, order, edges, langs, conn=None):
         used_ids.add(node_id)
         idx[node] = node_id
     word_counts = Counter((node[0], node[1]) for node in order)
-    glosses = fetch_glosses(conn, order) if conn is not None else {}
+    glosses = (fetch_glosses(conn, order, gloss_overrides)
+               if conn is not None else {})
     lines = ['flowchart BT']
     recon_ids = []
     for node in order:

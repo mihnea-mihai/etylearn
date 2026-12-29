@@ -543,6 +543,89 @@ class WebAppDisambiguationTests(unittest.TestCase):
         self.assertIn('modren', mmd)
 
 
+class WebAppRootGlossTests(unittest.TestCase):
+    """Choosing between entries that share (lang, word, etym_id) must show
+    the selected entry's own gloss on the root node (the de:Zeit bug: noun
+    vs surname, both etym_id 'time', both with identical edges)."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tempdir.name, 'etym.db')
+        dump = os.path.join(self.tempdir.name, 'zeit_dump.jsonl')
+        lines = [
+            {'word': 'Zeit', 'lang': 'German', 'lang_code': 'de',
+             'pos': 'noun',
+             'senses': [{'glosses': ['time (as a concept)']}],
+             'etymology_templates': [
+                 {'name': 'etymon',
+                  'args': {'1': 'de', 'id': 'time', '2': ':inh',
+                           '3': 'gmh:zit<id:time>'}}]},
+            {'word': 'Zeit', 'lang': 'German', 'lang_code': 'de',
+             'pos': 'name',
+             'senses': [{'glosses': ['a surname']}],
+             'etymology_templates': [
+                 {'name': 'etymon',
+                  'args': {'1': 'de', 'id': 'time', '2': ':inh',
+                           '3': 'gmh:zit<id:time>'}}]},
+            {'word': 'zit', 'lang': 'Middle High German', 'lang_code': 'gmh',
+             'pos': 'noun',
+             'senses': [{'glosses': ['time']}],
+             'etymology_templates': []},
+        ]
+        with open(dump, 'w', encoding='utf-8') as f:
+            for obj in lines:
+                f.write(json.dumps(obj, ensure_ascii=False) + '\n')
+        etylearn.cmd_build(SimpleNamespace(dump=dump, db=self.db, limit=0))
+        self.old_db_path = webapp.DB_PATH
+        webapp.DB_PATH = self.db
+
+    def tearDown(self):
+        webapp.DB_PATH = self.old_db_path
+        self.tempdir.cleanup()
+
+    def test_shared_etym_id_choice_shows_selected_rows_gloss(self):
+        with self.assertRaises(webapp.AmbiguousEntryError) as raised:
+            webapp.ancestry_data('Zeit', 'de')
+        candidates = raised.exception.candidates
+        self.assertEqual([c['pos'] for c in candidates], ['noun', 'name'])
+        self.assertEqual(candidates[0]['etym_id'], candidates[1]['etym_id'])
+
+        noun = webapp.ancestry_data(
+            'Zeit', 'de', candidates[0]['source_id'], candidates[0]['etym_id'])
+        self.assertIn('time (as a concept)', noun['mmd'])
+        self.assertNotIn('a surname', noun['mmd'])
+
+        name = webapp.ancestry_data(
+            'Zeit', 'de', candidates[1]['source_id'], candidates[1]['etym_id'])
+        self.assertIn('a surname', name['mmd'])
+        self.assertNotIn('time (as a concept)', name['mmd'])
+
+        # The two choices must produce different graphs.
+        self.assertNotEqual(noun['mmd'], name['mmd'])
+
+    def test_selected_row_without_gloss_shows_no_root_gloss(self):
+        # An empty gloss on the selected row must not fall back to another
+        # row's gloss for the shared node.
+        with self.assertRaises(webapp.AmbiguousEntryError) as raised:
+            webapp.ancestry_data('Zeit', 'de')
+        candidates = raised.exception.candidates
+        conn = etylearn.open_db(self.db)
+        try:
+            conn.execute(
+                "UPDATE entries SET gloss = '' WHERE source_id = ?",
+                (candidates[0]['source_id'],))
+            conn.commit()
+        finally:
+            conn.close()
+        data = webapp.ancestry_data(
+            'Zeit', 'de', candidates[0]['source_id'], candidates[0]['etym_id'])
+        root_line = [l for l in data['mmd'].split('\n')
+                     if l.strip().startswith('Zeit_')]
+        self.assertEqual(len(root_line), 1)
+        self.assertNotIn('a surname', root_line[0])
+        self.assertNotIn('time (as a concept)', root_line[0])
+
+
 class WiktionaryUrlTests(unittest.TestCase):
     def setUp(self):
         self.langs = {
@@ -1212,6 +1295,70 @@ class MermaidGlossTests(unittest.TestCase):
         conn.close()
         self.assertEqual(result, {('en', 'sky', ''): 'the sky above'})
         # dog has empty gloss -> not included; cat doesn't exist -> not included
+
+
+class GlossOverrideTests(unittest.TestCase):
+    """fetch_glosses/emit_mermaid gloss overrides: the exact source row's
+    gloss wins when several rows share a node's (lang, word, etym_id)."""
+
+    def _conn_with_shared_node(self):
+        conn = sqlite3.connect(':memory:')
+        conn.row_factory = sqlite3.Row
+        conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
+        # de:Zeit noun vs surname: same (lang, word, etym_id), different rows.
+        conn.execute(
+            "INSERT INTO entries(lang, word, pos, etym_id, gloss) VALUES "
+            "('de', 'Zeit', 'noun', 'time', 'time (as a concept)')")
+        conn.execute(
+            "INSERT INTO entries(lang, word, pos, etym_id, gloss) VALUES "
+            "('de', 'Zeit', 'name', 'time', 'a surname')")
+        return conn
+
+    def test_plain_lookup_picks_one_arbitrary_row(self):
+        conn = self._conn_with_shared_node()
+        result = etylearn.fetch_glosses(conn, [('de', 'Zeit', 'time')])
+        conn.close()
+        # Whichever row wins, the lookup cannot know which entry was meant.
+        self.assertIn(result[('de', 'Zeit', 'time')],
+                      ('time (as a concept)', 'a surname'))
+
+    def test_override_picks_the_selected_rows_gloss(self):
+        conn = self._conn_with_shared_node()
+        node = ('de', 'Zeit', 'time')
+        for gloss in ('time (as a concept)', 'a surname'):
+            result = etylearn.fetch_glosses(conn, [node], {node: gloss})
+            self.assertEqual(result, {node: gloss})
+        conn.close()
+
+    def test_empty_override_suppresses_gloss(self):
+        conn = self._conn_with_shared_node()
+        node = ('de', 'Zeit', 'time')
+        result = etylearn.fetch_glosses(conn, [node], {node: ''})
+        conn.close()
+        self.assertEqual(result, {})
+
+    def test_override_does_not_affect_other_nodes(self):
+        conn = self._conn_with_shared_node()
+        conn.execute(
+            "INSERT INTO entries(lang, word, pos, etym_id, gloss) VALUES "
+            "('gmh', 'zit', 'noun', 'time', 'time')")
+        node = ('de', 'Zeit', 'time')
+        other = ('gmh', 'zit', 'time')
+        result = etylearn.fetch_glosses(conn, [node, other], {node: 'a surname'})
+        conn.close()
+        self.assertEqual(result, {node: 'a surname', other: 'time'})
+
+    def test_emit_mermaid_uses_override_gloss(self):
+        conn = self._conn_with_shared_node()
+        node = ('de', 'Zeit', 'time')
+        langs = {'de': 'German'}
+        mmd = etylearn.emit_mermaid(node, [node], [], langs, conn=conn,
+                                    gloss_overrides={node: 'a surname'})
+        conn.close()
+        self.assertIn('Zeit<br/>German<br/>a surname', mmd)
+        self.assertNotIn('time (as a concept)', mmd)
 
 
 class DisambiguationTests(unittest.TestCase):

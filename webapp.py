@@ -272,7 +272,7 @@ def entry_candidates(conn, lang, word, langs):
                 'database schema is too old for disambiguation; '
                 'run "python etylearn.py build" again')
     rows = list(conn.execute(
-        'SELECT source_id, pos, etym_id FROM entries '
+        'SELECT source_id, pos, etym_id, gloss FROM entries '
         'WHERE lang = ? AND word = ? ORDER BY source_id, etym_id', (lang, word)))
     candidates = []
     for index, row in enumerate(rows, 1):
@@ -303,6 +303,7 @@ def entry_candidates(conn, lang, word, langs):
             'source_id': row['source_id'],
             'pos': row['pos'],
             'etym_id': row['etym_id'],
+            'gloss': row['gloss'] or '',
             'parents': parents,
             'label': f'{index}. {identity} — {detail}',
         })
@@ -359,6 +360,11 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             selected = matches[0]
         root = (code, entry_word, selected['etym_id'], selected['source_id'])
         order, edges = etylearn.bfs_ancestry(conn, root, 40, 400)
+        # The root node's gloss must come from the selected row: several
+        # rows can share its (lang, word, etym_id) (de:Zeit noun vs surname,
+        # both etym_id 'time'), and the plain lookup picks an arbitrary one.
+        # order[0] is the single source-filtered root node.
+        gloss_overrides = {order[0]: selected['gloss']} if order else None
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
             warning = None
@@ -385,7 +391,9 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs, conn=conn),
+            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs,
+                                         conn=conn,
+                                         gloss_overrides=gloss_overrides),
             'warning': warning,
             'entry': entry,
             'entry_line_no': entry_line_no,
