@@ -76,29 +76,27 @@ graph index + CLI + webapp.
 - **Coordinate** with other sessions via `.vibe/BREADCRUMBS.md` before heavy
   dump scans or DB rebuilds (check for running builds first).
 
-## Current state (2026-12-29)
-- 111 tests passing.
+## Current state (2026-12-29, post PR #7 merge)
+- 143 tests passing (was 111; +32 new: FullGlossTests, MermaidGlossTests,
+  DisambiguationTests).
 - Full DB: 5,162 langs / 11,071,367 entries / 4,479,678 edges.
-- Lite: 35 triggers, 287 lines, 225 closure nodes, 17 langs.
-- 144 tests passing (was 111; +8 FullGlossTests, +11 MermaidGlossTests,
-  +14 DisambiguationTests).
-- **Query-time disambiguation** (same branch): when a parent reference matches
-  multiple entries (empty parent_id), disambiguate_parent() picks one candidate.
+  **Needs local rebuild** to pick up the new `entries.gloss` column.
+- Lite: 35 triggers, 287 lines, 225 closure nodes, 17 langs. Lite DB rebuilt
+  with gloss column (286/287 entries have glosses, 115 numbered).
+- **entries.gloss column** (merged): extract_full_gloss() concatenates
+  senses[].glosses[] — single gloss as-is, multiple numbered "1. ...; 2. ...".
+- **Gloss in Mermaid labels** (merged): format_gloss_for_label() truncates
+  to 50 chars at word boundary + ellipsis, word-wraps at 25 chars/line with
+  <br/>. emit_mermaid() takes optional conn param; fetch_glosses() batches
+  lookups. All call sites pass conn.
+- **Query-time disambiguation** (merged): disambiguate_parent() picks one
+  candidate when a parent reference matches multiple entries (empty parent_id).
   Strategy: etym_id match → gloss similarity (Jaccard + stemming + stopwords,
   child+edge gloss vs candidate) → POS match → prefer noun → first by etym_id.
-  get_parents() returns 5-tuple (now includes edge gloss). On lite data: 13
+  get_parents() returns 5-tuple (includes edge gloss). On lite data: 13
   ambiguous cases, 8 resolved by similarity, 5 by fallback. Brother: 3→1 edges.
-- **entries.gloss column added** (this session, branch vibe/add-entry-gloss-8600bf,
-  committed not pushed): extract_full_gloss() concatenates senses[].glosses[] —
-  single gloss as-is, multiple numbered "1. ...; 2. ...". Lite DB rebuilt:
-  286/287 entries have glosses, 115 numbered. Full etym.db needs a local
-  session rebuild to pick up the column.
-- **Gloss in Mermaid node labels** (same branch): format_gloss_for_label()
-  truncates to 50 chars at word boundary + ellipsis, word-wraps at 25 chars/line
-  with <br/>. emit_mermaid() takes optional conn param; fetch_glosses() handles
-  old DBs without gloss column gracefully. All call sites pass conn.
-- Last session: moved one-off scripts to `scratchpad/`; compressed this
-  file from 1326 → 88 lines (current status only, no history archive).
+- **No stale-DB fallbacks**: defensive code for old DBs without gloss column
+  was removed per user request — DBs will be rebuilt.
 
 ## History
 See git log for details. This file is periodically compressed to current
