@@ -20,14 +20,19 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "soră",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "sister"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Probably from the older form sor, inherited from Latin soror (nominative) via loss of /-r/ and then adjustment of the final vowel to the more typically feminine -ă (or less likely through a Vulgar Latin form *sora). The plural reflects Latin sorōres. The original form sor could occasionally be found in western Transylvania in some expressions like sor cu frate.",
   "etymology_templates": [
     {
       "name": "dercat",
@@ -36,7 +41,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": "itc-pro",
         "3": "ine-pro",
         "inh": "2"
-      }
+      },
+      "expansion": ""
     },
     {
       "name": "yesno",
@@ -44,13 +50,15 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "1",
         "2": "i",
         "3": "I"
-      }
+      },
+      "expansion": "i"
     },
     {
       "name": "glossary",
       "args": {
         "1": "inherited"
-      }
+      },
+      "expansion": "inherited"
     },
     {
       "name": "inh",
@@ -71,7 +79,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "g3": "",
         "nocat": "",
         "sort": ""
-      }
+      },
+      "expansion": "Latin soror"
     },
     {
       "name": "inh+",
@@ -80,7 +89,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": "la",
         "3": "soror",
         "nocap": "1"
-      }
+      },
+      "expansion": "inherited from Latin soror"
     },
     {
       "name": "inh",
@@ -88,7 +98,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "la-vul",
         "3": "-"
-      }
+      },
+      "expansion": "Vulgar Latin"
     },
     {
       "name": "m+",
@@ -96,8 +107,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "la",
         "2": "soror",
         "3": "sorōres"
-      }
+      },
+      "expansion": "Latin sorōres"
     }
-  ]
+  ],
+  "word": "soră",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

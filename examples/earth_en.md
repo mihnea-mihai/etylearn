@@ -82,15 +82,25 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "earth",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "Alternative letter-case form of Earth (“the third planet of the Solar System, upon which humans live”)."
+        ],
+        "alt_of": [
+          {
+            "word": "Earth"
+          }
+        ]
+      }
+    ],
     "pos": "name",
+    "etymology_text": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth\nFrom Middle English erthe, from Old English eorþe, from Proto-West Germanic *erþu, from Proto-Germanic *erþō (“dirt, ground, earth”), from Proto-Indo-European *h₁érteh₂ (“earth”).\nCognates\nCognate with Scots erd, yerd, yird, yirth (“earth, loam, mould, soil; ground”), Yola eard, eart, eord, eorth, erth (“earth”), North Frisian eerd, eerde, iarde, Iart, iir, jard, örd, Öört (“earth; world”), Saterland Frisian Idde, Äid, Äide (“earth; soil; ground”), West Frisian ierde (“earth; soil; ground”), Alemannic German Ëërde (“earth”), Bavarian Erd, Erdn (“world; soil; ground”), Central Franconian Ääd (“earth”), Cimbrian èerda (“earth”), Dutch aard, aarde (“earth”), German Erde (“earth; soil; ground; world”), German Low German Eer (“earth”), Limburgish eerd (“earth”), Luxembourgish Äerd (“earth; soil”), Vilamovian Ād (“earth”), Yiddish ערד (erd, “earth; soil”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish jord (“earth”), Faroese jørð (“earth”), Icelandic jörð (“earth”), Norn yurn (“the earth”), Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa, “earth”); also Latin ōra (“border, edge, rim”), Breton erv (“ridge between furrows”), Welsh erw (“acre”), Ancient Greek ἔραζε (éraze, “to the ground”), Lithuanian erdvė (“expanse, space”), Albanian varr, vorr (“grave”), Tocharian B āre (“dust, loose earth”), Sanskrit उर्वरा (urvarā, “fertile soil, field yielding crops”), Hittite 𒅕𒄩𒀸 (er-ḫa-aš /⁠erḫaš⁠/, “border, boundary, line”).\nProbably unrelated, but of unknown etymology, is Old Armenian երկիր (erkir, “earth”). Likewise, the phonologically similar Proto-Semitic *ʔarṣ́- – whence Arabic أَرْض (ʔarḍ), Hebrew אֶרֶץ (ʾereṣ) – is probably unrelated.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -99,7 +109,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:erthe<id:earth>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"id\" : \"earth\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₁er-\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*erþō\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*erþu\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"eorþe\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"erthe\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"earth\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"earth\">"
       },
       {
         "name": "inh",
@@ -107,7 +118,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "erthe"
-        }
+        },
+        "expansion": "Middle English erthe"
       },
       {
         "name": "inh",
@@ -115,7 +127,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "eorþe"
-        }
+        },
+        "expansion": "Old English eorþe"
       },
       {
         "name": "inh",
@@ -123,7 +136,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*erþu"
-        }
+        },
+        "expansion": "Proto-West Germanic *erþu"
       },
       {
         "name": "inh",
@@ -133,7 +147,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "*erþō",
           "4": "",
           "5": "dirt, ground, earth"
-        }
+        },
+        "expansion": "Proto-Germanic *erþō (“dirt, ground, earth”)"
       },
       {
         "name": "inh",
@@ -144,42 +159,48 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "4": "*h₁érteh₂",
           "5": "earth",
           "id": "earth"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁érteh₂ (“earth”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "erd"
-        }
+        },
+        "expansion": "Scots erd"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "eard"
-        }
+        },
+        "expansion": "Yola eard"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "eerd"
-        }
+        },
+        "expansion": "North Frisian eerd"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Idde"
-        }
+        },
+        "expansion": "Saterland Frisian Idde"
       },
       {
         "name": "cog",
@@ -187,7 +208,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "ierde",
           "t": "earth; soil; ground"
-        }
+        },
+        "expansion": "West Frisian ierde (“earth; soil; ground”)"
       },
       {
         "name": "cog",
@@ -195,14 +217,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gsw",
           "2": "Ëërde",
           "t": "earth"
-        }
+        },
+        "expansion": "Alemannic German Ëërde (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Erd"
-        }
+        },
+        "expansion": "Bavarian Erd"
       },
       {
         "name": "cog",
@@ -210,7 +234,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Ääd",
           "t": "earth"
-        }
+        },
+        "expansion": "Central Franconian Ääd (“earth”)"
       },
       {
         "name": "cog",
@@ -218,14 +243,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cim",
           "2": "èerda",
           "t": "earth"
-        }
+        },
+        "expansion": "Cimbrian èerda (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "aard"
-        }
+        },
+        "expansion": "Dutch aard"
       },
       {
         "name": "cog",
@@ -233,7 +260,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Erde",
           "t": "earth; soil; ground; world"
-        }
+        },
+        "expansion": "German Erde (“earth; soil; ground; world”)"
       },
       {
         "name": "cog",
@@ -241,7 +269,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Eer",
           "t": "earth"
-        }
+        },
+        "expansion": "German Low German Eer (“earth”)"
       },
       {
         "name": "cog",
@@ -249,7 +278,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "li",
           "2": "eerd",
           "t": "earth"
-        }
+        },
+        "expansion": "Limburgish eerd (“earth”)"
       },
       {
         "name": "cog",
@@ -257,7 +287,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Äerd",
           "t": "earth; soil"
-        }
+        },
+        "expansion": "Luxembourgish Äerd (“earth; soil”)"
       },
       {
         "name": "cog",
@@ -265,7 +296,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "Ād",
           "t": "earth"
-        }
+        },
+        "expansion": "Vilamovian Ād (“earth”)"
       },
       {
         "name": "cog",
@@ -273,7 +305,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "ערד",
           "t": "earth; soil"
-        }
+        },
+        "expansion": "Yiddish ערד (erd, “earth; soil”)"
       },
       {
         "name": "cog",
@@ -281,7 +314,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "jord",
           "t": "earth"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish jord (“earth”)"
       },
       {
         "name": "cog",
@@ -289,7 +323,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo",
           "2": "jørð",
           "t": "earth"
-        }
+        },
+        "expansion": "Faroese jørð (“earth”)"
       },
       {
         "name": "cog",
@@ -297,7 +332,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "jörð",
           "t": "earth"
-        }
+        },
+        "expansion": "Icelandic jörð (“earth”)"
       },
       {
         "name": "cog",
@@ -305,7 +341,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nrn",
           "2": "yurn",
           "t": "the earth"
-        }
+        },
+        "expansion": "Norn yurn (“the earth”)"
       },
       {
         "name": "cog",
@@ -313,7 +350,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌰𐌹𐍂𐌸𐌰",
           "t": "earth"
-        }
+        },
+        "expansion": "Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa, “earth”)"
       },
       {
         "name": "cog",
@@ -321,7 +359,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "ōra",
           "t": "border, edge, rim"
-        }
+        },
+        "expansion": "Latin ōra (“border, edge, rim”)"
       },
       {
         "name": "cog",
@@ -329,7 +368,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "br",
           "2": "erv",
           "t": "ridge between furrows"
-        }
+        },
+        "expansion": "Breton erv (“ridge between furrows”)"
       },
       {
         "name": "cog",
@@ -337,7 +377,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cy",
           "2": "erw",
           "t": "acre"
-        }
+        },
+        "expansion": "Welsh erw (“acre”)"
       },
       {
         "name": "cog",
@@ -345,7 +386,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "ἔραζε",
           "t": "to the ground"
-        }
+        },
+        "expansion": "Ancient Greek ἔραζε (éraze, “to the ground”)"
       },
       {
         "name": "cog",
@@ -353,14 +395,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "erdvė",
           "t": "expanse, space"
-        }
+        },
+        "expansion": "Lithuanian erdvė (“expanse, space”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sq",
           "2": "varr"
-        }
+        },
+        "expansion": "Albanian varr"
       },
       {
         "name": "cog",
@@ -368,7 +412,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "āre",
           "t": "dust, loose earth"
-        }
+        },
+        "expansion": "Tocharian B āre (“dust, loose earth”)"
       },
       {
         "name": "cog",
@@ -376,7 +421,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "उर्वरा",
           "t": "fertile soil, field yielding crops"
-        }
+        },
+        "expansion": "Sanskrit उर्वरा (urvarā, “fertile soil, field yielding crops”)"
       },
       {
         "name": "cog",
@@ -386,7 +432,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "tr": "er-ḫa-aš",
           "ts": "erḫaš",
           "t": "border, boundary, line"
-        }
+        },
+        "expansion": "Hittite 𒅕𒄩𒀸 (er-ḫa-aš /⁠erḫaš⁠/, “border, boundary, line”)"
       },
       {
         "name": "noncog",
@@ -394,21 +441,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xcl",
           "2": "երկիր",
           "t": "earth"
-        }
+        },
+        "expansion": "Old Armenian երկիր (erkir, “earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sem-pro",
           "2": "*ʔarṣ́-"
-        }
+        },
+        "expansion": "Proto-Semitic *ʔarṣ́-"
       },
       {
         "name": "noncog",
         "args": {
           "1": "ar",
           "2": "أَرْض"
-        }
+        },
+        "expansion": "Arabic أَرْض (ʔarḍ)"
       },
       {
         "name": "noncog",
@@ -416,7 +466,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "he",
           "2": "אֶרֶץ",
           "tr": "ʾereṣ"
-        }
+        },
+        "expansion": "Hebrew אֶרֶץ (ʾereṣ)"
       },
       {
         "name": "etymon",
@@ -425,15 +476,84 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:erthe<id:earth>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth"
       }
-    ]
-  },
-  {
+    ],
     "word": "earth",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Soil."
+        ]
+      },
+      {
+        "glosses": [
+          "Any general rock-based material."
+        ]
+      },
+      {
+        "glosses": [
+          "The ground, land (as opposed to the sky or sea)."
+        ]
+      },
+      {
+        "glosses": [
+          "A connection electrically to the earth ((US) ground); on equipment: a terminal connected in that manner."
+        ]
+      },
+      {
+        "glosses": [
+          "The lair or den (as a hole in the ground, or a system of tunnels) of an animal, such as a badger."
+        ]
+      },
+      {
+        "glosses": [
+          "A region of the planet; a land or country."
+        ]
+      },
+      {
+        "glosses": [
+          "Worldly things, as against spiritual ones."
+        ]
+      },
+      {
+        "glosses": [
+          "The world of our current life (as opposed to heaven or an afterlife)."
+        ]
+      },
+      {
+        "glosses": [
+          "The people on the globe."
+        ]
+      },
+      {
+        "glosses": [
+          "Any planet similar to the Earth (our earth): an exoplanet viewed as another earth, or a potential one."
+        ]
+      },
+      {
+        "glosses": [
+          "The human body."
+        ]
+      },
+      {
+        "glosses": [
+          "The aforementioned soil- or rock-based material, considered one of the four or five classical elements."
+        ]
+      },
+      {
+        "glosses": [
+          "Any of certain substances now known to be oxides of metal, which were distinguished by being infusible, and by insolubility in water."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth\nFrom Middle English erthe, from Old English eorþe, from Proto-West Germanic *erþu, from Proto-Germanic *erþō (“dirt, ground, earth”), from Proto-Indo-European *h₁érteh₂ (“earth”).\nCognates\nCognate with Scots erd, yerd, yird, yirth (“earth, loam, mould, soil; ground”), Yola eard, eart, eord, eorth, erth (“earth”), North Frisian eerd, eerde, iarde, Iart, iir, jard, örd, Öört (“earth; world”), Saterland Frisian Idde, Äid, Äide (“earth; soil; ground”), West Frisian ierde (“earth; soil; ground”), Alemannic German Ëërde (“earth”), Bavarian Erd, Erdn (“world; soil; ground”), Central Franconian Ääd (“earth”), Cimbrian èerda (“earth”), Dutch aard, aarde (“earth”), German Erde (“earth; soil; ground; world”), German Low German Eer (“earth”), Limburgish eerd (“earth”), Luxembourgish Äerd (“earth; soil”), Vilamovian Ād (“earth”), Yiddish ערד (erd, “earth; soil”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish jord (“earth”), Faroese jørð (“earth”), Icelandic jörð (“earth”), Norn yurn (“the earth”), Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa, “earth”); also Latin ōra (“border, edge, rim”), Breton erv (“ridge between furrows”), Welsh erw (“acre”), Ancient Greek ἔραζε (éraze, “to the ground”), Lithuanian erdvė (“expanse, space”), Albanian varr, vorr (“grave”), Tocharian B āre (“dust, loose earth”), Sanskrit उर्वरा (urvarā, “fertile soil, field yielding crops”), Hittite 𒅕𒄩𒀸 (er-ḫa-aš /⁠erḫaš⁠/, “border, boundary, line”).\nProbably unrelated, but of unknown etymology, is Old Armenian երկիր (erkir, “earth”). Likewise, the phonologically similar Proto-Semitic *ʔarṣ́- – whence Arabic أَرْض (ʔarḍ), Hebrew אֶרֶץ (ʾereṣ) – is probably unrelated.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -442,7 +562,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:erthe<id:earth>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"id\" : \"earth\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₁er-\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*erþō\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*erþu\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"eorþe\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"erthe\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"earth\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"earth\">"
       },
       {
         "name": "inh",
@@ -450,7 +571,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "erthe"
-        }
+        },
+        "expansion": "Middle English erthe"
       },
       {
         "name": "inh",
@@ -458,7 +580,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "eorþe"
-        }
+        },
+        "expansion": "Old English eorþe"
       },
       {
         "name": "inh",
@@ -466,7 +589,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*erþu"
-        }
+        },
+        "expansion": "Proto-West Germanic *erþu"
       },
       {
         "name": "inh",
@@ -476,7 +600,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "*erþō",
           "4": "",
           "5": "dirt, ground, earth"
-        }
+        },
+        "expansion": "Proto-Germanic *erþō (“dirt, ground, earth”)"
       },
       {
         "name": "inh",
@@ -487,42 +612,48 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "4": "*h₁érteh₂",
           "5": "earth",
           "id": "earth"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁érteh₂ (“earth”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "erd"
-        }
+        },
+        "expansion": "Scots erd"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "eard"
-        }
+        },
+        "expansion": "Yola eard"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "eerd"
-        }
+        },
+        "expansion": "North Frisian eerd"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Idde"
-        }
+        },
+        "expansion": "Saterland Frisian Idde"
       },
       {
         "name": "cog",
@@ -530,7 +661,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "ierde",
           "t": "earth; soil; ground"
-        }
+        },
+        "expansion": "West Frisian ierde (“earth; soil; ground”)"
       },
       {
         "name": "cog",
@@ -538,14 +670,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gsw",
           "2": "Ëërde",
           "t": "earth"
-        }
+        },
+        "expansion": "Alemannic German Ëërde (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Erd"
-        }
+        },
+        "expansion": "Bavarian Erd"
       },
       {
         "name": "cog",
@@ -553,7 +687,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Ääd",
           "t": "earth"
-        }
+        },
+        "expansion": "Central Franconian Ääd (“earth”)"
       },
       {
         "name": "cog",
@@ -561,14 +696,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cim",
           "2": "èerda",
           "t": "earth"
-        }
+        },
+        "expansion": "Cimbrian èerda (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "aard"
-        }
+        },
+        "expansion": "Dutch aard"
       },
       {
         "name": "cog",
@@ -576,7 +713,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Erde",
           "t": "earth; soil; ground; world"
-        }
+        },
+        "expansion": "German Erde (“earth; soil; ground; world”)"
       },
       {
         "name": "cog",
@@ -584,7 +722,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Eer",
           "t": "earth"
-        }
+        },
+        "expansion": "German Low German Eer (“earth”)"
       },
       {
         "name": "cog",
@@ -592,7 +731,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "li",
           "2": "eerd",
           "t": "earth"
-        }
+        },
+        "expansion": "Limburgish eerd (“earth”)"
       },
       {
         "name": "cog",
@@ -600,7 +740,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Äerd",
           "t": "earth; soil"
-        }
+        },
+        "expansion": "Luxembourgish Äerd (“earth; soil”)"
       },
       {
         "name": "cog",
@@ -608,7 +749,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "Ād",
           "t": "earth"
-        }
+        },
+        "expansion": "Vilamovian Ād (“earth”)"
       },
       {
         "name": "cog",
@@ -616,7 +758,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "ערד",
           "t": "earth; soil"
-        }
+        },
+        "expansion": "Yiddish ערד (erd, “earth; soil”)"
       },
       {
         "name": "cog",
@@ -624,7 +767,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "jord",
           "t": "earth"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish jord (“earth”)"
       },
       {
         "name": "cog",
@@ -632,7 +776,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo",
           "2": "jørð",
           "t": "earth"
-        }
+        },
+        "expansion": "Faroese jørð (“earth”)"
       },
       {
         "name": "cog",
@@ -640,7 +785,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "jörð",
           "t": "earth"
-        }
+        },
+        "expansion": "Icelandic jörð (“earth”)"
       },
       {
         "name": "cog",
@@ -648,7 +794,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nrn",
           "2": "yurn",
           "t": "the earth"
-        }
+        },
+        "expansion": "Norn yurn (“the earth”)"
       },
       {
         "name": "cog",
@@ -656,7 +803,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌰𐌹𐍂𐌸𐌰",
           "t": "earth"
-        }
+        },
+        "expansion": "Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa, “earth”)"
       },
       {
         "name": "cog",
@@ -664,7 +812,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "ōra",
           "t": "border, edge, rim"
-        }
+        },
+        "expansion": "Latin ōra (“border, edge, rim”)"
       },
       {
         "name": "cog",
@@ -672,7 +821,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "br",
           "2": "erv",
           "t": "ridge between furrows"
-        }
+        },
+        "expansion": "Breton erv (“ridge between furrows”)"
       },
       {
         "name": "cog",
@@ -680,7 +830,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cy",
           "2": "erw",
           "t": "acre"
-        }
+        },
+        "expansion": "Welsh erw (“acre”)"
       },
       {
         "name": "cog",
@@ -688,7 +839,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "ἔραζε",
           "t": "to the ground"
-        }
+        },
+        "expansion": "Ancient Greek ἔραζε (éraze, “to the ground”)"
       },
       {
         "name": "cog",
@@ -696,14 +848,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "erdvė",
           "t": "expanse, space"
-        }
+        },
+        "expansion": "Lithuanian erdvė (“expanse, space”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sq",
           "2": "varr"
-        }
+        },
+        "expansion": "Albanian varr"
       },
       {
         "name": "cog",
@@ -711,7 +865,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "āre",
           "t": "dust, loose earth"
-        }
+        },
+        "expansion": "Tocharian B āre (“dust, loose earth”)"
       },
       {
         "name": "cog",
@@ -719,7 +874,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "उर्वरा",
           "t": "fertile soil, field yielding crops"
-        }
+        },
+        "expansion": "Sanskrit उर्वरा (urvarā, “fertile soil, field yielding crops”)"
       },
       {
         "name": "cog",
@@ -729,7 +885,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "tr": "er-ḫa-aš",
           "ts": "erḫaš",
           "t": "border, boundary, line"
-        }
+        },
+        "expansion": "Hittite 𒅕𒄩𒀸 (er-ḫa-aš /⁠erḫaš⁠/, “border, boundary, line”)"
       },
       {
         "name": "noncog",
@@ -737,21 +894,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xcl",
           "2": "երկիր",
           "t": "earth"
-        }
+        },
+        "expansion": "Old Armenian երկիր (erkir, “earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sem-pro",
           "2": "*ʔarṣ́-"
-        }
+        },
+        "expansion": "Proto-Semitic *ʔarṣ́-"
       },
       {
         "name": "noncog",
         "args": {
           "1": "ar",
           "2": "أَرْض"
-        }
+        },
+        "expansion": "Arabic أَرْض (ʔarḍ)"
       },
       {
         "name": "noncog",
@@ -759,7 +919,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "he",
           "2": "אֶרֶץ",
           "tr": "ʾereṣ"
-        }
+        },
+        "expansion": "Hebrew אֶרֶץ (ʾereṣ)"
       },
       {
         "name": "etymon",
@@ -768,15 +929,39 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:erthe<id:earth>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth"
       }
-    ]
-  },
-  {
+    ],
     "word": "earth",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To connect electrically to the earth."
+        ]
+      },
+      {
+        "glosses": [
+          "To bury."
+        ]
+      },
+      {
+        "glosses": [
+          "To hide, or cause to hide, in the earth; to chase into a burrow or den."
+        ]
+      },
+      {
+        "glosses": [
+          "To burrow."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_text": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth\nFrom Middle English erthe, from Old English eorþe, from Proto-West Germanic *erþu, from Proto-Germanic *erþō (“dirt, ground, earth”), from Proto-Indo-European *h₁érteh₂ (“earth”).\nCognates\nCognate with Scots erd, yerd, yird, yirth (“earth, loam, mould, soil; ground”), Yola eard, eart, eord, eorth, erth (“earth”), North Frisian eerd, eerde, iarde, Iart, iir, jard, örd, Öört (“earth; world”), Saterland Frisian Idde, Äid, Äide (“earth; soil; ground”), West Frisian ierde (“earth; soil; ground”), Alemannic German Ëërde (“earth”), Bavarian Erd, Erdn (“world; soil; ground”), Central Franconian Ääd (“earth”), Cimbrian èerda (“earth”), Dutch aard, aarde (“earth”), German Erde (“earth; soil; ground; world”), German Low German Eer (“earth”), Limburgish eerd (“earth”), Luxembourgish Äerd (“earth; soil”), Vilamovian Ād (“earth”), Yiddish ערד (erd, “earth; soil”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish jord (“earth”), Faroese jørð (“earth”), Icelandic jörð (“earth”), Norn yurn (“the earth”), Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa, “earth”); also Latin ōra (“border, edge, rim”), Breton erv (“ridge between furrows”), Welsh erw (“acre”), Ancient Greek ἔραζε (éraze, “to the ground”), Lithuanian erdvė (“expanse, space”), Albanian varr, vorr (“grave”), Tocharian B āre (“dust, loose earth”), Sanskrit उर्वरा (urvarā, “fertile soil, field yielding crops”), Hittite 𒅕𒄩𒀸 (er-ḫa-aš /⁠erḫaš⁠/, “border, boundary, line”).\nProbably unrelated, but of unknown etymology, is Old Armenian երկիր (erkir, “earth”). Likewise, the phonologically similar Proto-Semitic *ʔarṣ́- – whence Arabic أَرْض (ʔarḍ), Hebrew אֶרֶץ (ʾereṣ) – is probably unrelated.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -785,7 +970,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:erthe<id:earth>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"id\" : \"earth\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₁er-\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*erþō\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*erþu\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"eorþe\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"erthe\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"earth\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"earth\">"
       },
       {
         "name": "inh",
@@ -793,7 +979,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "erthe"
-        }
+        },
+        "expansion": "Middle English erthe"
       },
       {
         "name": "inh",
@@ -801,7 +988,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "eorþe"
-        }
+        },
+        "expansion": "Old English eorþe"
       },
       {
         "name": "inh",
@@ -809,7 +997,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*erþu"
-        }
+        },
+        "expansion": "Proto-West Germanic *erþu"
       },
       {
         "name": "inh",
@@ -819,7 +1008,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "*erþō",
           "4": "",
           "5": "dirt, ground, earth"
-        }
+        },
+        "expansion": "Proto-Germanic *erþō (“dirt, ground, earth”)"
       },
       {
         "name": "inh",
@@ -830,42 +1020,48 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "4": "*h₁érteh₂",
           "5": "earth",
           "id": "earth"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁érteh₂ (“earth”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "erd"
-        }
+        },
+        "expansion": "Scots erd"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "eard"
-        }
+        },
+        "expansion": "Yola eard"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "eerd"
-        }
+        },
+        "expansion": "North Frisian eerd"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Idde"
-        }
+        },
+        "expansion": "Saterland Frisian Idde"
       },
       {
         "name": "cog",
@@ -873,7 +1069,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "ierde",
           "t": "earth; soil; ground"
-        }
+        },
+        "expansion": "West Frisian ierde (“earth; soil; ground”)"
       },
       {
         "name": "cog",
@@ -881,14 +1078,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gsw",
           "2": "Ëërde",
           "t": "earth"
-        }
+        },
+        "expansion": "Alemannic German Ëërde (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Erd"
-        }
+        },
+        "expansion": "Bavarian Erd"
       },
       {
         "name": "cog",
@@ -896,7 +1095,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Ääd",
           "t": "earth"
-        }
+        },
+        "expansion": "Central Franconian Ääd (“earth”)"
       },
       {
         "name": "cog",
@@ -904,14 +1104,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cim",
           "2": "èerda",
           "t": "earth"
-        }
+        },
+        "expansion": "Cimbrian èerda (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "aard"
-        }
+        },
+        "expansion": "Dutch aard"
       },
       {
         "name": "cog",
@@ -919,7 +1121,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Erde",
           "t": "earth; soil; ground; world"
-        }
+        },
+        "expansion": "German Erde (“earth; soil; ground; world”)"
       },
       {
         "name": "cog",
@@ -927,7 +1130,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Eer",
           "t": "earth"
-        }
+        },
+        "expansion": "German Low German Eer (“earth”)"
       },
       {
         "name": "cog",
@@ -935,7 +1139,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "li",
           "2": "eerd",
           "t": "earth"
-        }
+        },
+        "expansion": "Limburgish eerd (“earth”)"
       },
       {
         "name": "cog",
@@ -943,7 +1148,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Äerd",
           "t": "earth; soil"
-        }
+        },
+        "expansion": "Luxembourgish Äerd (“earth; soil”)"
       },
       {
         "name": "cog",
@@ -951,7 +1157,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "Ād",
           "t": "earth"
-        }
+        },
+        "expansion": "Vilamovian Ād (“earth”)"
       },
       {
         "name": "cog",
@@ -959,7 +1166,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "ערד",
           "t": "earth; soil"
-        }
+        },
+        "expansion": "Yiddish ערד (erd, “earth; soil”)"
       },
       {
         "name": "cog",
@@ -967,7 +1175,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "jord",
           "t": "earth"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish jord (“earth”)"
       },
       {
         "name": "cog",
@@ -975,7 +1184,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo",
           "2": "jørð",
           "t": "earth"
-        }
+        },
+        "expansion": "Faroese jørð (“earth”)"
       },
       {
         "name": "cog",
@@ -983,7 +1193,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "jörð",
           "t": "earth"
-        }
+        },
+        "expansion": "Icelandic jörð (“earth”)"
       },
       {
         "name": "cog",
@@ -991,7 +1202,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nrn",
           "2": "yurn",
           "t": "the earth"
-        }
+        },
+        "expansion": "Norn yurn (“the earth”)"
       },
       {
         "name": "cog",
@@ -999,7 +1211,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌰𐌹𐍂𐌸𐌰",
           "t": "earth"
-        }
+        },
+        "expansion": "Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa, “earth”)"
       },
       {
         "name": "cog",
@@ -1007,7 +1220,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "ōra",
           "t": "border, edge, rim"
-        }
+        },
+        "expansion": "Latin ōra (“border, edge, rim”)"
       },
       {
         "name": "cog",
@@ -1015,7 +1229,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "br",
           "2": "erv",
           "t": "ridge between furrows"
-        }
+        },
+        "expansion": "Breton erv (“ridge between furrows”)"
       },
       {
         "name": "cog",
@@ -1023,7 +1238,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cy",
           "2": "erw",
           "t": "acre"
-        }
+        },
+        "expansion": "Welsh erw (“acre”)"
       },
       {
         "name": "cog",
@@ -1031,7 +1247,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "ἔραζε",
           "t": "to the ground"
-        }
+        },
+        "expansion": "Ancient Greek ἔραζε (éraze, “to the ground”)"
       },
       {
         "name": "cog",
@@ -1039,14 +1256,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "erdvė",
           "t": "expanse, space"
-        }
+        },
+        "expansion": "Lithuanian erdvė (“expanse, space”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sq",
           "2": "varr"
-        }
+        },
+        "expansion": "Albanian varr"
       },
       {
         "name": "cog",
@@ -1054,7 +1273,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "āre",
           "t": "dust, loose earth"
-        }
+        },
+        "expansion": "Tocharian B āre (“dust, loose earth”)"
       },
       {
         "name": "cog",
@@ -1062,7 +1282,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "उर्वरा",
           "t": "fertile soil, field yielding crops"
-        }
+        },
+        "expansion": "Sanskrit उर्वरा (urvarā, “fertile soil, field yielding crops”)"
       },
       {
         "name": "cog",
@@ -1072,7 +1293,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "tr": "er-ḫa-aš",
           "ts": "erḫaš",
           "t": "border, boundary, line"
-        }
+        },
+        "expansion": "Hittite 𒅕𒄩𒀸 (er-ḫa-aš /⁠erḫaš⁠/, “border, boundary, line”)"
       },
       {
         "name": "noncog",
@@ -1080,21 +1302,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xcl",
           "2": "երկիր",
           "t": "earth"
-        }
+        },
+        "expansion": "Old Armenian երկիր (erkir, “earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sem-pro",
           "2": "*ʔarṣ́-"
-        }
+        },
+        "expansion": "Proto-Semitic *ʔarṣ́-"
       },
       {
         "name": "noncog",
         "args": {
           "1": "ar",
           "2": "أَرْض"
-        }
+        },
+        "expansion": "Arabic أَرْض (ʔarḍ)"
       },
       {
         "name": "noncog",
@@ -1102,7 +1327,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "he",
           "2": "אֶרֶץ",
           "tr": "ʾereṣ"
-        }
+        },
+        "expansion": "Hebrew אֶרֶץ (ʾereṣ)"
       },
       {
         "name": "etymon",
@@ -1111,9 +1337,13 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:erthe<id:earth>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₁er-der.\nProto-Germanic *erþō\nProto-West Germanic *erþu\nOld English eorþe\nMiddle English erthe\nEnglish earth"
       }
-    ]
+    ],
+    "word": "earth",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

@@ -40,14 +40,34 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Himmel",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "sky"
+      ]
+    },
+    {
+      "glosses": [
+        "heaven"
+      ]
+    },
+    {
+      "glosses": [
+        "canopy"
+      ]
+    },
+    {
+      "glosses": [
+        "headliner (interior fabric covering the roof of a vehicle)"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "From Middle High German himel, from Old High German himil, from Proto-West Germanic *himil.",
   "etymology_templates": [
     {
       "name": "inh",
@@ -55,7 +75,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmh",
         "3": "himel"
-      }
+      },
+      "expansion": "Middle High German himel"
     },
     {
       "name": "inh",
@@ -63,7 +84,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "himil"
-      }
+      },
+      "expansion": "Old High German himil"
     },
     {
       "name": "inh",
@@ -71,8 +93,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmw-pro",
         "3": "*himil"
-      }
+      },
+      "expansion": "Proto-West Germanic *himil"
     }
-  ]
+  ],
+  "word": "Himmel",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

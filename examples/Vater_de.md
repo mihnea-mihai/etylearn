@@ -40,14 +40,19 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Vater",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "father"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld High German fater\nMiddle High German vater\nGerman Vater\nFrom Middle High German vater, from Old High German fater, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr. Germanic cognates include Dutch vader, Low German Vader, English father, Danish fader, Gothic 𐍆𐌰𐌳𐌰𐍂 (fadar).",
   "etymology_templates": [
     {
       "name": "ety",
@@ -56,7 +61,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": ":inh",
         "3": "gmh:vater",
         "tree": "1"
-      }
+      },
+      "expansion": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld High German fater\nMiddle High German vater\nGerman Vater\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*fadēr\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*fader\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old High German\", \"term\" : \"fater\", \"status\" : \"ok\", \"lang\" : \"goh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle High German\", \"term\" : \"vater\", \"status\" : \"ok\", \"lang\" : \"gmh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"German\", \"term\" : \"Vater\", \"status\" : \"ok\", \"lang\" : \"de\" }\" data-lang=\"de\" data-title=\"Vater\">"
     },
     {
       "name": "inh",
@@ -64,7 +70,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmh",
         "3": "vater"
-      }
+      },
+      "expansion": "Middle High German vater"
     },
     {
       "name": "inh",
@@ -72,7 +79,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "fater"
-      }
+      },
+      "expansion": "Old High German fater"
     },
     {
       "name": "inh",
@@ -80,7 +88,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmw-pro",
         "3": "*fader"
-      }
+      },
+      "expansion": "Proto-West Germanic *fader"
     },
     {
       "name": "inh",
@@ -88,7 +97,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gem-pro",
         "3": "*fadēr"
-      }
+      },
+      "expansion": "Proto-Germanic *fadēr"
     },
     {
       "name": "inh",
@@ -96,42 +106,48 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "ine-pro",
         "3": "*ph₂tḗr"
-      }
+      },
+      "expansion": "Proto-Indo-European *ph₂tḗr"
     },
     {
       "name": "cog",
       "args": {
         "1": "nl",
         "2": "vader"
-      }
+      },
+      "expansion": "Dutch vader"
     },
     {
       "name": "cog",
       "args": {
         "1": "nds",
         "2": "Vader"
-      }
+      },
+      "expansion": "Low German Vader"
     },
     {
       "name": "cog",
       "args": {
         "1": "en",
         "2": "father"
-      }
+      },
+      "expansion": "English father"
     },
     {
       "name": "cog",
       "args": {
         "1": "da",
         "2": "fader"
-      }
+      },
+      "expansion": "Danish fader"
     },
     {
       "name": "cog",
       "args": {
         "1": "got",
         "2": "𐍆𐌰𐌳𐌰𐍂"
-      }
+      },
+      "expansion": "Gothic 𐍆𐌰𐌳𐌰𐍂 (fadar)"
     },
     {
       "name": "ety",
@@ -140,8 +156,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": ":inh",
         "3": "gmh:vater",
         "tree": "1"
-      }
+      },
+      "expansion": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld High German fater\nMiddle High German vater\nGerman Vater"
     }
-  ]
+  ],
+  "word": "Vater",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

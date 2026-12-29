@@ -34,14 +34,34 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Schwester",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "sister"
+      ]
+    },
+    {
+      "glosses": [
+        "nurse; by extension used to refer to any medical staff that is not a doctor (usually, but not necessarily, confined to female staff)"
+      ]
+    },
+    {
+      "glosses": [
+        "nurse; used as a title of address for nurses"
+      ]
+    },
+    {
+      "glosses": [
+        "sister; nun; used particularly, but not only, as a title of address"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "From Middle High German swëster, from Old High German swëster, from Proto-Germanic *swestēr.\nCompare Low German swester, Dutch zuster, English sister, Danish søster, Swedish syster.",
   "etymology_templates": [
     {
       "name": "ety",
@@ -49,7 +69,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": ":inh",
         "3": "gmh:swëster<ety:inh<goh:swëster>>"
-      }
+      },
+      "expansion": "[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"children\" : [ { \"terms\" : [ { \"alt\" : \"*su-h₁ésh₂-ōr\", \"is_uncertain\" : true, \"lang_name\" : \"Proto-Indo-European\", \"status\" : \"inline\", \"children\" : [ { \"terms\" : [ { \"id\" : \"self\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swé\", \"lang\" : \"ine-pro\" }, { \"id\" : \"blood\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₁ésh₂r̥\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"keyword\" : \"from\" }, { \"terms\" : [ { \"is_duplicate\" : true, \"children\" : [ ], \"id\" : \"self\", \"status\" : { \"1\" : \"ine-pro\", \"id\" : \"self\", \"pos\" : \"word\" }, \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swé\", \"lang\" : \"ine-pro\" }, { \"children\" : [ ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*-sōr\", \"status\" : \"missing\", \"lang\" : \"ine-pro\" } ], \"is_uncertain\" : true, \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swésōr\", \"status\" : \"ok\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*swestēr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*swester\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old High German\", \"term\" : \"swëster\", \"status\" : \"ok\", \"lang\" : \"goh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle High German\", \"term\" : \"swëster\", \"status\" : \"inline\", \"lang\" : \"gmh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"German\", \"term\" : \"Schwester\", \"status\" : \"ok\", \"lang\" : \"de\" }\" data-lang=\"de\" data-title=\"Schwester\">"
     },
     {
       "name": "inh",
@@ -57,7 +78,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmh",
         "3": "swëster"
-      }
+      },
+      "expansion": "Middle High German swëster"
     },
     {
       "name": "inh",
@@ -65,7 +87,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "swëster"
-      }
+      },
+      "expansion": "Old High German swëster"
     },
     {
       "name": "inh",
@@ -73,42 +96,48 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gem-pro",
         "3": "*swestēr"
-      }
+      },
+      "expansion": "Proto-Germanic *swestēr"
     },
     {
       "name": "cog",
       "args": {
         "1": "nds",
         "2": "swester"
-      }
+      },
+      "expansion": "Low German swester"
     },
     {
       "name": "cog",
       "args": {
         "1": "nl",
         "2": "zuster"
-      }
+      },
+      "expansion": "Dutch zuster"
     },
     {
       "name": "cog",
       "args": {
         "1": "en",
         "2": "sister"
-      }
+      },
+      "expansion": "English sister"
     },
     {
       "name": "cog",
       "args": {
         "1": "da",
         "2": "søster"
-      }
+      },
+      "expansion": "Danish søster"
     },
     {
       "name": "cog",
       "args": {
         "1": "sv",
         "2": "syster"
-      }
+      },
+      "expansion": "Swedish syster"
     },
     {
       "name": "ety",
@@ -116,8 +145,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": ":inh",
         "3": "gmh:swëster<ety:inh<goh:swëster>>"
-      }
+      },
+      "expansion": ""
     }
-  ]
+  ],
+  "word": "Schwester",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

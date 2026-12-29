@@ -22,14 +22,19 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "soare",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "sun"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Inherited from Latin sōl, sōlem, ultimately from Proto-Indo-European *sóh₂wl̥.",
   "etymology_templates": [
     {
       "name": "yesno",
@@ -37,13 +42,15 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "",
         "2": "i",
         "3": "I"
-      }
+      },
+      "expansion": "I"
     },
     {
       "name": "glossary",
       "args": {
         "1": "Inherited"
-      }
+      },
+      "expansion": "Inherited"
     },
     {
       "name": "inh",
@@ -64,7 +71,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "g3": "",
         "nocat": "",
         "sort": ""
-      }
+      },
+      "expansion": "Latin sōl"
     },
     {
       "name": "inh+",
@@ -72,7 +80,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "la",
         "3": "sōl"
-      }
+      },
+      "expansion": "Inherited from Latin sōl"
     },
     {
       "name": "inh",
@@ -80,8 +89,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "ine-pro",
         "3": "*sóh₂wl̥"
-      }
+      },
+      "expansion": "Proto-Indo-European *sóh₂wl̥"
     }
-  ]
+  ],
+  "word": "soare",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

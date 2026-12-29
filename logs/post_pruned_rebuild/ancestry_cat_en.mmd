@@ -1,0 +1,28 @@
+flowchart BT
+    cat_en["cat<br/>English<br/>id: (none)"]
+    cat_en_feline["cat<br/>English<br/>id: feline"]
+    catt_ang["catt<br/>Old English"]
+    cat_enm["cat<br/>Middle English"]
+    kattuz_gem_pro_cat["*kattuz<br/>Proto-Germanic"]
+    kattu_gmw_pro["*kattu<br/>Proto-West Germanic"]
+    catta_la["catta<br/>Latin"]
+    cattus_la["cattus<br/>Latin"]
+    k_w_urj_pro["*käďwä<br/>Proto-Uralic"]
+    cat_en_feline -->|inherited| cat_enm
+    cat_en_feline -->|derived| catta_la
+    catt_ang -->|inherited| kattu_gmw_pro
+    cat_enm -->|inherited| catt_ang
+    kattuz_gem_pro_cat -->|borrowed| cattus_la
+    kattuz_gem_pro_cat -->|derived| k_w_urj_pro
+    kattu_gmw_pro -->|inherited| kattuz_gem_pro_cat
+    click cat_en "https://en.wiktionary.org/wiki/cat"
+    click cat_en_feline "https://en.wiktionary.org/wiki/cat"
+    click catt_ang "https://en.wiktionary.org/wiki/catt"
+    click cat_enm "https://en.wiktionary.org/wiki/cat"
+    click kattuz_gem_pro_cat "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/kattuz"
+    click kattu_gmw_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/kattu"
+    click catta_la "https://en.wiktionary.org/wiki/catta"
+    click cattus_la "https://en.wiktionary.org/wiki/cattus"
+    click k_w_urj_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Uralic/k%C3%A4%C4%8Fw%C3%A4"
+    classDef recon stroke-dasharray:4 3;
+    class kattuz_gem_pro_cat,kattu_gmw_pro,k_w_urj_pro recon;

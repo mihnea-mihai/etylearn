@@ -25,14 +25,24 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Luft",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "air, atmosphere"
+      ]
+    },
+    {
+      "glosses": [
+        "breeze, zephyr, breath"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "From Middle High German luft m or f, from Old High German luft, from Proto-West Germanic *luftu, from Proto-Germanic *luftuz.\nCompare Dutch lucht, Low German Lucht, Old English lyft, Danish luft, Swedish luft, Icelandic loft. The word was originally masculine in Upper German. The feminine is Central German, reinforced by Middle Low German luft, lucht f.",
   "etymology_templates": [
     {
       "name": "etymon",
@@ -41,7 +51,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": ":inh",
         "3": "gmh:luft<id:air>",
         "id": "air"
-      }
+      },
+      "expansion": "[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"German\", \"term\" : \"Luft\", \"lang\" : \"de\" }\" data-id=\"air\" data-lang=\"de\" data-title=\"Luft\" id=\"German:_air\">"
     },
     {
       "name": "inh",
@@ -51,7 +62,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "3": "luft",
         "g": "m",
         "g2": "f"
-      }
+      },
+      "expansion": "Middle High German luft m or f"
     },
     {
       "name": "inh",
@@ -59,7 +71,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "luft"
-      }
+      },
+      "expansion": "Old High German luft"
     },
     {
       "name": "inh",
@@ -67,7 +80,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmw-pro",
         "3": "*luftu"
-      }
+      },
+      "expansion": "Proto-West Germanic *luftu"
     },
     {
       "name": "inh",
@@ -75,49 +89,56 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gem-pro",
         "3": "*luftuz"
-      }
+      },
+      "expansion": "Proto-Germanic *luftuz"
     },
     {
       "name": "cog",
       "args": {
         "1": "nl",
         "2": "lucht"
-      }
+      },
+      "expansion": "Dutch lucht"
     },
     {
       "name": "cog",
       "args": {
         "1": "nds",
         "2": "Lucht"
-      }
+      },
+      "expansion": "Low German Lucht"
     },
     {
       "name": "cog",
       "args": {
         "1": "ang",
         "2": "lyft"
-      }
+      },
+      "expansion": "Old English lyft"
     },
     {
       "name": "cog",
       "args": {
         "1": "da",
         "2": "luft"
-      }
+      },
+      "expansion": "Danish luft"
     },
     {
       "name": "cog",
       "args": {
         "1": "sv",
         "2": "luft"
-      }
+      },
+      "expansion": "Swedish luft"
     },
     {
       "name": "cog",
       "args": {
         "1": "is",
         "2": "loft"
-      }
+      },
+      "expansion": "Icelandic loft"
     },
     {
       "name": "der",
@@ -125,7 +146,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gml",
         "3": "luft"
-      }
+      },
+      "expansion": "Middle Low German luft"
     },
     {
       "name": "etymon",
@@ -134,8 +156,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": ":inh",
         "3": "gmh:luft<id:air>",
         "id": "air"
-      }
+      },
+      "expansion": ""
     }
-  ]
+  ],
+  "word": "Luft",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

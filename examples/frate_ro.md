@@ -51,14 +51,24 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "frate",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "brother"
+      ]
+    },
+    {
+      "glosses": [
+        "dude"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Inherited from Late Latin fratre (810-814 AD or earlier), from Latin frāter, either directly from the nominative form or through a Vulgar Latin derivative of the accusative frātrem (with loss of second -r from a form *fratre), from Proto-Italic *frātēr, ultimately from Proto-Indo-European *bʰréh₂tēr. Compare Aromanian frati. Doublet of brat and bărat.",
   "etymology_templates": [
     {
       "name": "yesno",
@@ -66,13 +76,15 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "",
         "2": "i",
         "3": "I"
-      }
+      },
+      "expansion": "I"
     },
     {
       "name": "glossary",
       "args": {
         "1": "Inherited"
-      }
+      },
+      "expansion": "Inherited"
     },
     {
       "name": "inh",
@@ -93,7 +105,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "g3": "",
         "nocat": "",
         "sort": ""
-      }
+      },
+      "expansion": "Late Latin fratre"
     },
     {
       "name": "inh+",
@@ -101,7 +114,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "la-lat",
         "3": "fratre"
-      }
+      },
+      "expansion": "Inherited from Late Latin fratre"
     },
     {
       "name": "inh",
@@ -109,7 +123,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "la",
         "3": "frāter"
-      }
+      },
+      "expansion": "Latin frāter"
     },
     {
       "name": "inh",
@@ -117,7 +132,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "itc-pro",
         "3": "*frātēr"
-      }
+      },
+      "expansion": "Proto-Italic *frātēr"
     },
     {
       "name": "inh",
@@ -125,14 +141,16 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "ine-pro",
         "3": "*bʰréh₂tēr"
-      }
+      },
+      "expansion": "Proto-Indo-European *bʰréh₂tēr"
     },
     {
       "name": "cog",
       "args": {
         "1": "rup",
         "2": "frati"
-      }
+      },
+      "expansion": "Aromanian frati"
     },
     {
       "name": "doublet",
@@ -140,8 +158,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "brat",
         "3": "bărat"
-      }
+      },
+      "expansion": "Doublet of brat and bărat"
     }
-  ]
+  ],
+  "word": "frate",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

@@ -17,14 +17,24 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "pământ",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "earth, ground"
+      ]
+    },
+    {
+      "glosses": [
+        "land"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Inherited from Latin pavīmentum (“floor composed of small stones beaten down”), possibly through attested Vulgar Latin paumentum. Compare Italian pavimento, Aromanian pimintu, Istro-Romanian pemint, Logudorese Sardinian pamentu (“floor”), pomentu, Friulian palment. Doublet of paviment.",
   "etymology_templates": [
     {
       "name": "yesno",
@@ -32,13 +42,15 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "",
         "2": "i",
         "3": "I"
-      }
+      },
+      "expansion": "I"
     },
     {
       "name": "glossary",
       "args": {
         "1": "Inherited"
-      }
+      },
+      "expansion": "Inherited"
     },
     {
       "name": "inh",
@@ -59,7 +71,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "g3": "",
         "nocat": "",
         "sort": ""
-      }
+      },
+      "expansion": "Latin pavīmentum (“floor composed of small stones beaten down”)"
     },
     {
       "name": "inh+",
@@ -69,7 +82,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "3": "pavīmentum",
         "4": "",
         "5": "floor composed of small stones beaten down"
-      }
+      },
+      "expansion": "Inherited from Latin pavīmentum (“floor composed of small stones beaten down”)"
     },
     {
       "name": "inh",
@@ -78,28 +92,32 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": "la-vul",
         "3": "",
         "4": "paumentum"
-      }
+      },
+      "expansion": "Vulgar Latin paumentum"
     },
     {
       "name": "cog",
       "args": {
         "1": "it",
         "2": "pavimento"
-      }
+      },
+      "expansion": "Italian pavimento"
     },
     {
       "name": "cog",
       "args": {
         "1": "rup",
         "2": "pimintu"
-      }
+      },
+      "expansion": "Aromanian pimintu"
     },
     {
       "name": "cog",
       "args": {
         "1": "ruo",
         "2": "pemint"
-      }
+      },
+      "expansion": "Istro-Romanian pemint"
     },
     {
       "name": "cog",
@@ -108,22 +126,28 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": "pamentu",
         "3": "",
         "4": "floor"
-      }
+      },
+      "expansion": "Sardinian pamentu (“floor”)"
     },
     {
       "name": "cog",
       "args": {
         "1": "fur",
         "2": "palment"
-      }
+      },
+      "expansion": "Friulian palment"
     },
     {
       "name": "doublet",
       "args": {
         "1": "ro",
         "2": "paviment"
-      }
+      },
+      "expansion": "Doublet of paviment"
     }
-  ]
+  ],
+  "word": "pământ",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

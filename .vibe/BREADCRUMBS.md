@@ -1121,3 +1121,74 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   practice; breadcrumbs commits kept standalone per past pattern.
 - Conclude step: committed this note, pushed main -> origin/main
   (fast-forward), archiving session per conclude rule.
+
+## Pruned-JSON ancestry page + build-from-pruned (2026-12-29, this session)
+
+- User request: original JSON visible on the ancestry page. After one
+  question round the decisions were: show the PRUNED json (from
+  input/data.pruned.jsonl), NOT the full raw line (26.6 GB would not fit
+  on disk anyway: 23 GB free); pipeline flow full -> pruned (remove
+  fields) -> trimmed (keep few entries); build defaults to the pruned
+  dump; examples/*.md show the pruned JSON; the old KEEP_FIELDS-trimmed
+  JSON store is dropped (derivable on demand via etylearn.trim_entry).
+- Implementation (commit 07071e2, code checkpoint):
+  - etylearn.py: DEFAULT_DUMP = input/data.pruned.jsonl; build streams
+    the dump in BINARY mode recording each line's byte offset; new
+    entry_source(source_id, line_no, byte_offset) table replaces
+    entry_json (no JSON text stored); meta gains dump_path (abspath) +
+    dump_size (staleness guard); new fetch_dump_line(conn, source_id)
+    = one seek + readline (~0.1 ms measured) returning
+    {line_no, text, dump} or {error}; missing dump raises SystemExit
+    BEFORE the old db is removed; should_sync_lite re-gated to
+    data.pruned.jsonl (full-dump builds no longer auto-sync; lite lines
+    must stay pruned-shaped); trim_entry/KEEP_FIELDS kept as the
+    derived trimmed view.
+  - webapp.py: /ancestry shows a collapsible <details id="entry-json">
+    with the pretty-printed pruned JSON (2,000,000-char display cap;
+    max pruned line measured 968,908 bytes) next to the collapsible
+    Mermaid source; summary names the dump file + line number; a note
+    is shown when the line is unavailable (old db / dump missing /
+    size changed).
+  - make_lite.py: DEFAULT_DUMP = pruned; scan_dump copies closure lines
+    BYTE-IDENTICALLY (binary mode; the old text-mode write plus
+    core.autocrlf=true had produced a CRLF working copy); lite dump =
+    few entries kept, pruned shape (this is what makes examples
+    reproducible from committed artifacts in cloud); examples embed the
+    root entries' pruned JSON fetched via the stored offsets (prose
+    names no file/line numbers so main-vs-lite byte-equality holds);
+    sync_lite repoints the lite DB meta dump_path at the PUBLISHED lite
+    dump path AFTER example generation (bug found by tests: repointing
+    before generation made every lite fetch fail because out_path does
+    not exist until publish); sync_lite rejects data.jsonl sources.
+  - .gitattributes NEW: input/data.lite.jsonl text eol=lf - this
+    machine has core.autocrlf=true which would rewrite the working copy
+    to CRLF on checkout and invalidate byte offsets.
+- FULL REBUILD DONE (no backup, per rule): python etylearn.py build from
+  D:/etylearn, exit 0, ~4.5 min total incl. lite sync. input/etym.db
+  2.5 GB -> 1.07 GB. Counts IDENTICAL to pre-rebuild snapshot
+  (logs/pre_pruned_rebuild/counts.txt): 5,162 langs / 11,071,367
+  entries / 4,479,678 edges / 11,071,367 entry_source rows; meta
+  lines=11,121,531.
+- VERIFIED: (1) ancestry+info outputs for 11 words (mother/father/
+  brother/sister/free/dictionary/cat/January/window en, modren enm,
+  Wasser de) BYTE-IDENTICAL old-db vs new-db (logs/post_pruned_rebuild/
+  vs pre_pruned_rebuild); (2) logs/verify_fetch.py: 302 sampled
+  source_ids fetched via offsets vs an independent full binary scan of
+  data.pruned.jsonl - 0 mismatches over all 11,121,531 lines;
+  (3) 96 unit tests pass against the REGENERATED lite dump;
+  (4) check_mmd.py OK on all 35 examples; all 35 mermaid blocks
+  byte-identical to the previously committed examples (only JSON
+  sections changed to pruned shape); (5) webapp smoke against the real
+  rebuilt DB: ancestry_data mother/en 9 ms incl. BFS, fetch 0.1 ms,
+  entry has pruned shape (senses/etymology_text kept), HTTP 200 with
+  both collapsibles, unknown word 400; (6) lite sync published 225
+  closure nodes / 35 examples; new data.lite.jsonl 568,333 bytes /
+  287 lines / LF (was 415,017 CRLF working copy).
+- Caveats: cloud sessions must keep passing --dump input/data.lite.jsonl
+  (bare build now defaults to data.pruned.jsonl, absent in cloud; fails
+  with a clear SystemExit before touching any db). DBs built before
+  entry_source existed still serve graphs but show a note instead of
+  the JSON. logs/verify_fetch.py kept as a reusable offset verifier.
+- Commits: 07071e2 (code + tests + pre-rebuild snapshot), then this
+  note + regenerated examples/ + input/data.lite.jsonl + .gitattributes
+  + logs/verify_fetch.py + logs/post_pruned_rebuild/. NOT pushed.

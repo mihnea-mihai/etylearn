@@ -60,28 +60,70 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "brother",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "Son of the same parents as another person."
+        ]
+      },
+      {
+        "glosses": [
+          "A male having at least one parent in common with another person (see half-brother, stepbrother)."
+        ]
+      },
+      {
+        "glosses": [
+          "A male fellow member of a religious community, church, trades union etc."
+        ]
+      },
+      {
+        "glosses": [
+          "A form of address to a man."
+        ]
+      },
+      {
+        "glosses": [
+          "A fellow black man."
+        ]
+      },
+      {
+        "glosses": [
+          "Somebody, usually male, connected by a common cause, situation, or affection."
+        ]
+      },
+      {
+        "glosses": [
+          "Someone who is a peer, whether male or female."
+        ]
+      },
+      {
+        "glosses": [
+          "Someone who is a kinsman or shares the same patriarch."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "PIE word\n *bʰréh₂tēr\nEtymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother\nInherited from Middle English brother, broþer, from Old English brōþor, brōðer, from Proto-West Germanic *brōþer, from Proto-Germanic *brōþēr (“brother”), from Proto-Indo-European *bʰréh₂tēr (“brother”). Doublet of bhai, bru, frater, friar, pal, and vai.\nCognates\nCognate with Scots breeder, bridder, brither, broder, brother, bruther (“brother”), Yola brover, brower (“brother”), North Frisian brouder, bruler, Bröđer (“brother”), Saterland Frisian Brour, Brúur (“brother”), West Frisian broer (“brother”), Alemannic German briöder, bruder, brueder, bröder, Brüeder, Brüädär (“brother”), Bavarian pruadar, prueder, pruider (“brother”), Central Franconian Broder (“brother”), Cimbrian pruadar, pruudar (“brother”), Dutch broeder, broer (“brother”), German Bruder (“brother”), German Low German Broor (“brother”), Limburgish broor, Broër (“brother”), Luxembourgish Brudder (“brother; monk”), Mòcheno pruader (“brother”), Vilamovian brüder (“brother”), Yiddish ברודער (bruder, “brother”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish broder, bror (“brother”), Elfdalian bruoðer (“brother”), Faroese and Icelandic bróðir (“brother”), Crimean Gothic bruder (“brother”), Gothic 𐌱𐍂𐍉𐌸𐌰𐍂 (brōþar, “brother”); also Breton breur (“brother”), Cornish broder (“brother”), Irish bráthair (“brother”), Manx braar (“brother; friar, monk”), Scottish Gaelic bràthair (“brother”), Welsh brawd (“brother”), Latin frāter (“brother; sibling”), Ancient Greek βρά (brá, “brother”), φρᾱ́τηρ (phrā́tēr, “brother, citizen, clansman, kinsman”), Phrygian βρατερε (bratere, “brother”), Lydian 𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳 (prafršiš, “brother”), Latgalian bruoļs (“brother”), Latvian brālis (“brother”), Lithuanian brólis (“brother”), Old Prussian brāti, brote (“brother”), Belarusian, Bulgarian, Macedonian, Russian, and Ukrainian брат (brat, “brother”), Czech bratr (“brother”), Polish, Slovak, and Slovene brat (“brother”), Serbo-Croatian бра̏т, brȁt (“brother; buddy, mate”), Armenian ապեր (aper), ախպար (axpar), ախպեր (axper), եղբայր (eġbayr, “brother; buddy”), Baluchi برات (barát, “brother”), Central Kurdish and Southern Kurdish برا (bra, “brother”), Northern Kurdish bira (“as a brother”), Ossetian ӕрвад (ærvad), ӕрвадӕ (ærvadæ, “brother”), Pashto ورور (wror, “brother”), Persian برادر (barādar, birādar / barâdar), برار (birār / berâr), وردار (vardâr, “brother; comrade; dude”), Ashkun břa (“younger brother”), Kamkata-viri břo (“brother”), Tregami brā (“brother”), Waigali brā, břā (“brother”), Tocharian A pracar (“brother”), Tocharian B procer (“brother”), Sanskrit भ्रातृ (bhrātṛ, “brother; friend”).",
     "etymology_templates": [
       {
         "name": "dercat",
         "args": {
           "1": "en",
           "2": "ine-pro"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "langname",
         "args": {
           "1": "ine-pro"
-        }
+        },
+        "expansion": "Proto-Indo-European"
       },
       {
         "name": "word",
@@ -90,14 +132,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine",
           "3": "bʰréh₂tēr",
           "id": ""
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "PIE word",
         "args": {
           "1": "en",
           "2": "bʰréh₂tēr"
-        }
+        },
+        "expansion": "PIE word\n *bʰréh₂tēr"
       },
       {
         "name": "etymon",
@@ -107,7 +151,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:brother<id:male sibling>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*brōþēr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*brōþer\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"brōþor\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"brother\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"brother\", \"lang\" : \"en\" }\" data-id=\"male sibling\" data-lang=\"en\" data-title=\"brother\" id=\"English:_male_sibling\">"
       },
       {
         "name": "yesno",
@@ -115,13 +160,15 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "",
           "2": "i",
           "3": "I"
-        }
+        },
+        "expansion": "I"
       },
       {
         "name": "glossary",
         "args": {
           "1": "Inherited"
-        }
+        },
+        "expansion": "Inherited"
       },
       {
         "name": "inh",
@@ -142,7 +189,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "g3": "",
           "nocat": "",
           "sort": ""
-        }
+        },
+        "expansion": "Middle English brother"
       },
       {
         "name": "inh+",
@@ -150,7 +198,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "brother"
-        }
+        },
+        "expansion": "Inherited from Middle English brother"
       },
       {
         "name": "inh",
@@ -158,7 +207,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "brōþor"
-        }
+        },
+        "expansion": "Old English brōþor"
       },
       {
         "name": "inh",
@@ -166,7 +216,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*brōþer"
-        }
+        },
+        "expansion": "Proto-West Germanic *brōþer"
       },
       {
         "name": "inh",
@@ -175,7 +226,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*brōþēr",
           "t": "brother"
-        }
+        },
+        "expansion": "Proto-Germanic *brōþēr (“brother”)"
       },
       {
         "name": "inh",
@@ -184,7 +236,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*bʰréh₂tēr",
           "t": "brother"
-        }
+        },
+        "expansion": "Proto-Indo-European *bʰréh₂tēr (“brother”)"
       },
       {
         "name": "dbt",
@@ -196,42 +249,48 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "5": "friar",
           "6": "pal",
           "7": "vai"
-        }
+        },
+        "expansion": "Doublet of bhai, bru, frater, friar, pal, and vai"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "breeder"
-        }
+        },
+        "expansion": "Scots breeder"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "brover"
-        }
+        },
+        "expansion": "Yola brover"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "brouder"
-        }
+        },
+        "expansion": "North Frisian brouder"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Brour"
-        }
+        },
+        "expansion": "Saterland Frisian Brour"
       },
       {
         "name": "cog",
@@ -239,21 +298,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "broer",
           "t": "brother"
-        }
+        },
+        "expansion": "West Frisian broer (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "briöder"
-        }
+        },
+        "expansion": "Alemannic German briöder"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "pruadar"
-        }
+        },
+        "expansion": "Bavarian pruadar"
       },
       {
         "name": "cog",
@@ -261,21 +323,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Broder",
           "t": "brother"
-        }
+        },
+        "expansion": "Central Franconian Broder (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "pruadar"
-        }
+        },
+        "expansion": "Cimbrian pruadar"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "broeder"
-        }
+        },
+        "expansion": "Dutch broeder"
       },
       {
         "name": "cog",
@@ -283,7 +348,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Bruder",
           "t": "brother"
-        }
+        },
+        "expansion": "German Bruder (“brother”)"
       },
       {
         "name": "cog",
@@ -291,14 +357,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Broor",
           "t": "brother"
-        }
+        },
+        "expansion": "German Low German Broor (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "broor"
-        }
+        },
+        "expansion": "Limburgish broor"
       },
       {
         "name": "cog",
@@ -306,7 +374,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Brudder",
           "t": "brother; monk"
-        }
+        },
+        "expansion": "Luxembourgish Brudder (“brother; monk”)"
       },
       {
         "name": "cog",
@@ -314,7 +383,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "pruader",
           "t": "brother"
-        }
+        },
+        "expansion": "Mòcheno pruader (“brother”)"
       },
       {
         "name": "cog",
@@ -322,7 +392,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "brüder",
           "t": "brother"
-        }
+        },
+        "expansion": "Vilamovian brüder (“brother”)"
       },
       {
         "name": "cog",
@@ -330,14 +401,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "ברודער",
           "t": "brother"
-        }
+        },
+        "expansion": "Yiddish ברודער (bruder, “brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "da,nb,nn,sv",
           "2": "broder"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish broder"
       },
       {
         "name": "cog",
@@ -345,7 +418,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ovd",
           "2": "bruoðer",
           "t": "brother"
-        }
+        },
+        "expansion": "Elfdalian bruoðer (“brother”)"
       },
       {
         "name": "cog",
@@ -353,7 +427,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo,is",
           "2": "bróðir",
           "t": "brother"
-        }
+        },
+        "expansion": "Faroese and Icelandic bróðir (“brother”)"
       },
       {
         "name": "cog",
@@ -361,7 +436,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "bruder",
           "t": "brother"
-        }
+        },
+        "expansion": "Crimean Gothic bruder (“brother”)"
       },
       {
         "name": "cog",
@@ -369,7 +445,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌱𐍂𐍉𐌸𐌰𐍂",
           "t": "brother"
-        }
+        },
+        "expansion": "Gothic 𐌱𐍂𐍉𐌸𐌰𐍂 (brōþar, “brother”)"
       },
       {
         "name": "cog",
@@ -377,7 +454,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "br",
           "2": "breur",
           "t": "brother"
-        }
+        },
+        "expansion": "Breton breur (“brother”)"
       },
       {
         "name": "cog",
@@ -385,7 +463,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw",
           "2": "broder",
           "t": "brother"
-        }
+        },
+        "expansion": "Cornish broder (“brother”)"
       },
       {
         "name": "cog",
@@ -393,7 +472,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "bráthair",
           "t": "brother"
-        }
+        },
+        "expansion": "Irish bráthair (“brother”)"
       },
       {
         "name": "cog",
@@ -401,7 +481,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "braar",
           "t": "brother; friar, monk"
-        }
+        },
+        "expansion": "Manx braar (“brother; friar, monk”)"
       },
       {
         "name": "cog",
@@ -409,7 +490,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "bràthair",
           "t": "brother"
-        }
+        },
+        "expansion": "Scottish Gaelic bràthair (“brother”)"
       },
       {
         "name": "cog",
@@ -417,7 +499,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cy",
           "2": "brawd",
           "t": "brother"
-        }
+        },
+        "expansion": "Welsh brawd (“brother”)"
       },
       {
         "name": "cog",
@@ -425,7 +508,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "frāter",
           "t": "brother; sibling"
-        }
+        },
+        "expansion": "Latin frāter (“brother; sibling”)"
       },
       {
         "name": "cog",
@@ -433,7 +517,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "βρά",
           "t": "brother"
-        }
+        },
+        "expansion": "Ancient Greek βρά (brá, “brother”)"
       },
       {
         "name": "cog",
@@ -441,7 +526,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xpg",
           "2": "βρατερε",
           "t": "brother"
-        }
+        },
+        "expansion": "Phrygian βρατερε (bratere, “brother”)"
       },
       {
         "name": "cog",
@@ -449,7 +535,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xld",
           "2": "𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳",
           "t": "brother"
-        }
+        },
+        "expansion": "Lydian 𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳 (prafršiš, “brother”)"
       },
       {
         "name": "cog",
@@ -457,7 +544,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ltg",
           "2": "bruoļs",
           "t": "brother"
-        }
+        },
+        "expansion": "Latgalian bruoļs (“brother”)"
       },
       {
         "name": "cog",
@@ -465,7 +553,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lv",
           "2": "brālis",
           "t": "brother"
-        }
+        },
+        "expansion": "Latvian brālis (“brother”)"
       },
       {
         "name": "cog",
@@ -473,14 +562,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "brólis",
           "t": "brother"
-        }
+        },
+        "expansion": "Lithuanian brólis (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "prg",
           "2": "brāti"
-        }
+        },
+        "expansion": "Old Prussian brāti"
       },
       {
         "name": "cog",
@@ -488,7 +579,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be,bg,mk,ru,uk",
           "2": "брат",
           "t": "brother"
-        }
+        },
+        "expansion": "Belarusian, Bulgarian, Macedonian, Russian, and Ukrainian брат (brat, “brother”)"
       },
       {
         "name": "cog",
@@ -496,7 +588,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "bratr",
           "t": "brother"
-        }
+        },
+        "expansion": "Czech bratr (“brother”)"
       },
       {
         "name": "cog",
@@ -504,21 +597,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl,sk,sl",
           "2": "brat",
           "t": "brother"
-        }
+        },
+        "expansion": "Polish, Slovak, and Slovene brat (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "бра̏т"
-        }
+        },
+        "expansion": "Serbo-Croatian бра̏т"
       },
       {
         "name": "cog",
         "args": {
           "1": "hy",
           "2": "ապեր"
-        }
+        },
+        "expansion": "Armenian ապեր (aper)"
       },
       {
         "name": "cog",
@@ -527,7 +623,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "برات",
           "tr": "barát",
           "t": "brother"
-        }
+        },
+        "expansion": "Baluchi برات (barát, “brother”)"
       },
       {
         "name": "cog",
@@ -535,7 +632,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb,sdh",
           "2": "برا",
           "t": "brother"
-        }
+        },
+        "expansion": "Central Kurdish and Southern Kurdish برا (bra, “brother”)"
       },
       {
         "name": "cog",
@@ -543,14 +641,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kmr",
           "2": "bira",
           "t": "as a brother"
-        }
+        },
+        "expansion": "Northern Kurdish bira (“as a brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "os",
           "2": "ӕрвад"
-        }
+        },
+        "expansion": "Ossetian ӕрвад (ærvad)"
       },
       {
         "name": "cog",
@@ -559,7 +659,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ورور",
           "tr": "wror",
           "t": "brother"
-        }
+        },
+        "expansion": "Pashto ورور (wror, “brother”)"
       },
       {
         "name": "cog",
@@ -567,7 +668,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "برادر",
           "tr": "barādar, birādar / barâdar"
-        }
+        },
+        "expansion": "Persian برادر (barādar, birādar / barâdar)"
       },
       {
         "name": "cog",
@@ -575,7 +677,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ask",
           "2": "břa",
           "t": "younger brother"
-        }
+        },
+        "expansion": "Ashkun břa (“younger brother”)"
       },
       {
         "name": "cog",
@@ -583,7 +686,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bsh",
           "2": "břo",
           "t": "brother"
-        }
+        },
+        "expansion": "Kamkata-viri břo (“brother”)"
       },
       {
         "name": "cog",
@@ -591,14 +695,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "trm",
           "2": "brā",
           "t": "brother"
-        }
+        },
+        "expansion": "Tregami brā (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wbk",
           "2": "brā"
-        }
+        },
+        "expansion": "Waigali brā"
       },
       {
         "name": "cog",
@@ -606,7 +712,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xto",
           "2": "pracar",
           "t": "brother"
-        }
+        },
+        "expansion": "Tocharian A pracar (“brother”)"
       },
       {
         "name": "cog",
@@ -614,7 +721,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "procer",
           "t": "brother"
-        }
+        },
+        "expansion": "Tocharian B procer (“brother”)"
       },
       {
         "name": "cog",
@@ -622,7 +730,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "भ्रातृ",
           "t": "brother; friend"
-        }
+        },
+        "expansion": "Sanskrit भ्रातृ (bhrātṛ, “brother; friend”)"
       },
       {
         "name": "etymon",
@@ -632,28 +741,39 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:brother<id:male sibling>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother"
       }
-    ]
-  },
-  {
+    ],
     "word": "brother",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To treat as a brother."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_text": "PIE word\n *bʰréh₂tēr\nEtymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother\nInherited from Middle English brother, broþer, from Old English brōþor, brōðer, from Proto-West Germanic *brōþer, from Proto-Germanic *brōþēr (“brother”), from Proto-Indo-European *bʰréh₂tēr (“brother”). Doublet of bhai, bru, frater, friar, pal, and vai.\nCognates\nCognate with Scots breeder, bridder, brither, broder, brother, bruther (“brother”), Yola brover, brower (“brother”), North Frisian brouder, bruler, Bröđer (“brother”), Saterland Frisian Brour, Brúur (“brother”), West Frisian broer (“brother”), Alemannic German briöder, bruder, brueder, bröder, Brüeder, Brüädär (“brother”), Bavarian pruadar, prueder, pruider (“brother”), Central Franconian Broder (“brother”), Cimbrian pruadar, pruudar (“brother”), Dutch broeder, broer (“brother”), German Bruder (“brother”), German Low German Broor (“brother”), Limburgish broor, Broër (“brother”), Luxembourgish Brudder (“brother; monk”), Mòcheno pruader (“brother”), Vilamovian brüder (“brother”), Yiddish ברודער (bruder, “brother”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish broder, bror (“brother”), Elfdalian bruoðer (“brother”), Faroese and Icelandic bróðir (“brother”), Crimean Gothic bruder (“brother”), Gothic 𐌱𐍂𐍉𐌸𐌰𐍂 (brōþar, “brother”); also Breton breur (“brother”), Cornish broder (“brother”), Irish bráthair (“brother”), Manx braar (“brother; friar, monk”), Scottish Gaelic bràthair (“brother”), Welsh brawd (“brother”), Latin frāter (“brother; sibling”), Ancient Greek βρά (brá, “brother”), φρᾱ́τηρ (phrā́tēr, “brother, citizen, clansman, kinsman”), Phrygian βρατερε (bratere, “brother”), Lydian 𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳 (prafršiš, “brother”), Latgalian bruoļs (“brother”), Latvian brālis (“brother”), Lithuanian brólis (“brother”), Old Prussian brāti, brote (“brother”), Belarusian, Bulgarian, Macedonian, Russian, and Ukrainian брат (brat, “brother”), Czech bratr (“brother”), Polish, Slovak, and Slovene brat (“brother”), Serbo-Croatian бра̏т, brȁt (“brother; buddy, mate”), Armenian ապեր (aper), ախպար (axpar), ախպեր (axper), եղբայր (eġbayr, “brother; buddy”), Baluchi برات (barát, “brother”), Central Kurdish and Southern Kurdish برا (bra, “brother”), Northern Kurdish bira (“as a brother”), Ossetian ӕрвад (ærvad), ӕрвадӕ (ærvadæ, “brother”), Pashto ورور (wror, “brother”), Persian برادر (barādar, birādar / barâdar), برار (birār / berâr), وردار (vardâr, “brother; comrade; dude”), Ashkun břa (“younger brother”), Kamkata-viri břo (“brother”), Tregami brā (“brother”), Waigali brā, břā (“brother”), Tocharian A pracar (“brother”), Tocharian B procer (“brother”), Sanskrit भ्रातृ (bhrātṛ, “brother; friend”).",
     "etymology_templates": [
       {
         "name": "dercat",
         "args": {
           "1": "en",
           "2": "ine-pro"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "langname",
         "args": {
           "1": "ine-pro"
-        }
+        },
+        "expansion": "Proto-Indo-European"
       },
       {
         "name": "word",
@@ -662,14 +782,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine",
           "3": "bʰréh₂tēr",
           "id": ""
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "PIE word",
         "args": {
           "1": "en",
           "2": "bʰréh₂tēr"
-        }
+        },
+        "expansion": "PIE word\n *bʰréh₂tēr"
       },
       {
         "name": "etymon",
@@ -679,7 +801,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:brother<id:male sibling>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*brōþēr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*brōþer\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"brōþor\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"brother\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"brother\", \"lang\" : \"en\" }\" data-id=\"male sibling\" data-lang=\"en\" data-title=\"brother\" id=\"English:_male_sibling\">"
       },
       {
         "name": "yesno",
@@ -687,13 +810,15 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "",
           "2": "i",
           "3": "I"
-        }
+        },
+        "expansion": "I"
       },
       {
         "name": "glossary",
         "args": {
           "1": "Inherited"
-        }
+        },
+        "expansion": "Inherited"
       },
       {
         "name": "inh",
@@ -714,7 +839,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "g3": "",
           "nocat": "",
           "sort": ""
-        }
+        },
+        "expansion": "Middle English brother"
       },
       {
         "name": "inh+",
@@ -722,7 +848,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "brother"
-        }
+        },
+        "expansion": "Inherited from Middle English brother"
       },
       {
         "name": "inh",
@@ -730,7 +857,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "brōþor"
-        }
+        },
+        "expansion": "Old English brōþor"
       },
       {
         "name": "inh",
@@ -738,7 +866,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*brōþer"
-        }
+        },
+        "expansion": "Proto-West Germanic *brōþer"
       },
       {
         "name": "inh",
@@ -747,7 +876,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*brōþēr",
           "t": "brother"
-        }
+        },
+        "expansion": "Proto-Germanic *brōþēr (“brother”)"
       },
       {
         "name": "inh",
@@ -756,7 +886,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*bʰréh₂tēr",
           "t": "brother"
-        }
+        },
+        "expansion": "Proto-Indo-European *bʰréh₂tēr (“brother”)"
       },
       {
         "name": "dbt",
@@ -768,42 +899,48 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "5": "friar",
           "6": "pal",
           "7": "vai"
-        }
+        },
+        "expansion": "Doublet of bhai, bru, frater, friar, pal, and vai"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "breeder"
-        }
+        },
+        "expansion": "Scots breeder"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "brover"
-        }
+        },
+        "expansion": "Yola brover"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "brouder"
-        }
+        },
+        "expansion": "North Frisian brouder"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Brour"
-        }
+        },
+        "expansion": "Saterland Frisian Brour"
       },
       {
         "name": "cog",
@@ -811,21 +948,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "broer",
           "t": "brother"
-        }
+        },
+        "expansion": "West Frisian broer (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "briöder"
-        }
+        },
+        "expansion": "Alemannic German briöder"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "pruadar"
-        }
+        },
+        "expansion": "Bavarian pruadar"
       },
       {
         "name": "cog",
@@ -833,21 +973,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Broder",
           "t": "brother"
-        }
+        },
+        "expansion": "Central Franconian Broder (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "pruadar"
-        }
+        },
+        "expansion": "Cimbrian pruadar"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "broeder"
-        }
+        },
+        "expansion": "Dutch broeder"
       },
       {
         "name": "cog",
@@ -855,7 +998,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Bruder",
           "t": "brother"
-        }
+        },
+        "expansion": "German Bruder (“brother”)"
       },
       {
         "name": "cog",
@@ -863,14 +1007,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Broor",
           "t": "brother"
-        }
+        },
+        "expansion": "German Low German Broor (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "broor"
-        }
+        },
+        "expansion": "Limburgish broor"
       },
       {
         "name": "cog",
@@ -878,7 +1024,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Brudder",
           "t": "brother; monk"
-        }
+        },
+        "expansion": "Luxembourgish Brudder (“brother; monk”)"
       },
       {
         "name": "cog",
@@ -886,7 +1033,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "pruader",
           "t": "brother"
-        }
+        },
+        "expansion": "Mòcheno pruader (“brother”)"
       },
       {
         "name": "cog",
@@ -894,7 +1042,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "brüder",
           "t": "brother"
-        }
+        },
+        "expansion": "Vilamovian brüder (“brother”)"
       },
       {
         "name": "cog",
@@ -902,14 +1051,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "ברודער",
           "t": "brother"
-        }
+        },
+        "expansion": "Yiddish ברודער (bruder, “brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "da,nb,nn,sv",
           "2": "broder"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish broder"
       },
       {
         "name": "cog",
@@ -917,7 +1068,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ovd",
           "2": "bruoðer",
           "t": "brother"
-        }
+        },
+        "expansion": "Elfdalian bruoðer (“brother”)"
       },
       {
         "name": "cog",
@@ -925,7 +1077,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo,is",
           "2": "bróðir",
           "t": "brother"
-        }
+        },
+        "expansion": "Faroese and Icelandic bróðir (“brother”)"
       },
       {
         "name": "cog",
@@ -933,7 +1086,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "bruder",
           "t": "brother"
-        }
+        },
+        "expansion": "Crimean Gothic bruder (“brother”)"
       },
       {
         "name": "cog",
@@ -941,7 +1095,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌱𐍂𐍉𐌸𐌰𐍂",
           "t": "brother"
-        }
+        },
+        "expansion": "Gothic 𐌱𐍂𐍉𐌸𐌰𐍂 (brōþar, “brother”)"
       },
       {
         "name": "cog",
@@ -949,7 +1104,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "br",
           "2": "breur",
           "t": "brother"
-        }
+        },
+        "expansion": "Breton breur (“brother”)"
       },
       {
         "name": "cog",
@@ -957,7 +1113,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw",
           "2": "broder",
           "t": "brother"
-        }
+        },
+        "expansion": "Cornish broder (“brother”)"
       },
       {
         "name": "cog",
@@ -965,7 +1122,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "bráthair",
           "t": "brother"
-        }
+        },
+        "expansion": "Irish bráthair (“brother”)"
       },
       {
         "name": "cog",
@@ -973,7 +1131,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "braar",
           "t": "brother; friar, monk"
-        }
+        },
+        "expansion": "Manx braar (“brother; friar, monk”)"
       },
       {
         "name": "cog",
@@ -981,7 +1140,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "bràthair",
           "t": "brother"
-        }
+        },
+        "expansion": "Scottish Gaelic bràthair (“brother”)"
       },
       {
         "name": "cog",
@@ -989,7 +1149,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cy",
           "2": "brawd",
           "t": "brother"
-        }
+        },
+        "expansion": "Welsh brawd (“brother”)"
       },
       {
         "name": "cog",
@@ -997,7 +1158,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "frāter",
           "t": "brother; sibling"
-        }
+        },
+        "expansion": "Latin frāter (“brother; sibling”)"
       },
       {
         "name": "cog",
@@ -1005,7 +1167,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "βρά",
           "t": "brother"
-        }
+        },
+        "expansion": "Ancient Greek βρά (brá, “brother”)"
       },
       {
         "name": "cog",
@@ -1013,7 +1176,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xpg",
           "2": "βρατερε",
           "t": "brother"
-        }
+        },
+        "expansion": "Phrygian βρατερε (bratere, “brother”)"
       },
       {
         "name": "cog",
@@ -1021,7 +1185,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xld",
           "2": "𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳",
           "t": "brother"
-        }
+        },
+        "expansion": "Lydian 𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳 (prafršiš, “brother”)"
       },
       {
         "name": "cog",
@@ -1029,7 +1194,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ltg",
           "2": "bruoļs",
           "t": "brother"
-        }
+        },
+        "expansion": "Latgalian bruoļs (“brother”)"
       },
       {
         "name": "cog",
@@ -1037,7 +1203,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lv",
           "2": "brālis",
           "t": "brother"
-        }
+        },
+        "expansion": "Latvian brālis (“brother”)"
       },
       {
         "name": "cog",
@@ -1045,14 +1212,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "brólis",
           "t": "brother"
-        }
+        },
+        "expansion": "Lithuanian brólis (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "prg",
           "2": "brāti"
-        }
+        },
+        "expansion": "Old Prussian brāti"
       },
       {
         "name": "cog",
@@ -1060,7 +1229,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be,bg,mk,ru,uk",
           "2": "брат",
           "t": "brother"
-        }
+        },
+        "expansion": "Belarusian, Bulgarian, Macedonian, Russian, and Ukrainian брат (brat, “brother”)"
       },
       {
         "name": "cog",
@@ -1068,7 +1238,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "bratr",
           "t": "brother"
-        }
+        },
+        "expansion": "Czech bratr (“brother”)"
       },
       {
         "name": "cog",
@@ -1076,21 +1247,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl,sk,sl",
           "2": "brat",
           "t": "brother"
-        }
+        },
+        "expansion": "Polish, Slovak, and Slovene brat (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "бра̏т"
-        }
+        },
+        "expansion": "Serbo-Croatian бра̏т"
       },
       {
         "name": "cog",
         "args": {
           "1": "hy",
           "2": "ապեր"
-        }
+        },
+        "expansion": "Armenian ապեր (aper)"
       },
       {
         "name": "cog",
@@ -1099,7 +1273,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "برات",
           "tr": "barát",
           "t": "brother"
-        }
+        },
+        "expansion": "Baluchi برات (barát, “brother”)"
       },
       {
         "name": "cog",
@@ -1107,7 +1282,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb,sdh",
           "2": "برا",
           "t": "brother"
-        }
+        },
+        "expansion": "Central Kurdish and Southern Kurdish برا (bra, “brother”)"
       },
       {
         "name": "cog",
@@ -1115,14 +1291,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kmr",
           "2": "bira",
           "t": "as a brother"
-        }
+        },
+        "expansion": "Northern Kurdish bira (“as a brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "os",
           "2": "ӕрвад"
-        }
+        },
+        "expansion": "Ossetian ӕрвад (ærvad)"
       },
       {
         "name": "cog",
@@ -1131,7 +1309,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ورور",
           "tr": "wror",
           "t": "brother"
-        }
+        },
+        "expansion": "Pashto ورور (wror, “brother”)"
       },
       {
         "name": "cog",
@@ -1139,7 +1318,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "برادر",
           "tr": "barādar, birādar / barâdar"
-        }
+        },
+        "expansion": "Persian برادر (barādar, birādar / barâdar)"
       },
       {
         "name": "cog",
@@ -1147,7 +1327,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ask",
           "2": "břa",
           "t": "younger brother"
-        }
+        },
+        "expansion": "Ashkun břa (“younger brother”)"
       },
       {
         "name": "cog",
@@ -1155,7 +1336,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bsh",
           "2": "břo",
           "t": "brother"
-        }
+        },
+        "expansion": "Kamkata-viri břo (“brother”)"
       },
       {
         "name": "cog",
@@ -1163,14 +1345,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "trm",
           "2": "brā",
           "t": "brother"
-        }
+        },
+        "expansion": "Tregami brā (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wbk",
           "2": "brā"
-        }
+        },
+        "expansion": "Waigali brā"
       },
       {
         "name": "cog",
@@ -1178,7 +1362,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xto",
           "2": "pracar",
           "t": "brother"
-        }
+        },
+        "expansion": "Tocharian A pracar (“brother”)"
       },
       {
         "name": "cog",
@@ -1186,7 +1371,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "procer",
           "t": "brother"
-        }
+        },
+        "expansion": "Tocharian B procer (“brother”)"
       },
       {
         "name": "cog",
@@ -1194,7 +1380,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "भ्रातृ",
           "t": "brother; friend"
-        }
+        },
+        "expansion": "Sanskrit भ्रातृ (bhrātṛ, “brother; friend”)"
       },
       {
         "name": "etymon",
@@ -1204,28 +1391,39 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:brother<id:male sibling>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother"
       }
-    ]
-  },
-  {
+    ],
     "word": "brother",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Expressing exasperation."
+        ]
+      }
+    ],
     "pos": "intj",
+    "etymology_text": "PIE word\n *bʰréh₂tēr\nEtymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother\nInherited from Middle English brother, broþer, from Old English brōþor, brōðer, from Proto-West Germanic *brōþer, from Proto-Germanic *brōþēr (“brother”), from Proto-Indo-European *bʰréh₂tēr (“brother”). Doublet of bhai, bru, frater, friar, pal, and vai.\nCognates\nCognate with Scots breeder, bridder, brither, broder, brother, bruther (“brother”), Yola brover, brower (“brother”), North Frisian brouder, bruler, Bröđer (“brother”), Saterland Frisian Brour, Brúur (“brother”), West Frisian broer (“brother”), Alemannic German briöder, bruder, brueder, bröder, Brüeder, Brüädär (“brother”), Bavarian pruadar, prueder, pruider (“brother”), Central Franconian Broder (“brother”), Cimbrian pruadar, pruudar (“brother”), Dutch broeder, broer (“brother”), German Bruder (“brother”), German Low German Broor (“brother”), Limburgish broor, Broër (“brother”), Luxembourgish Brudder (“brother; monk”), Mòcheno pruader (“brother”), Vilamovian brüder (“brother”), Yiddish ברודער (bruder, “brother”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish broder, bror (“brother”), Elfdalian bruoðer (“brother”), Faroese and Icelandic bróðir (“brother”), Crimean Gothic bruder (“brother”), Gothic 𐌱𐍂𐍉𐌸𐌰𐍂 (brōþar, “brother”); also Breton breur (“brother”), Cornish broder (“brother”), Irish bráthair (“brother”), Manx braar (“brother; friar, monk”), Scottish Gaelic bràthair (“brother”), Welsh brawd (“brother”), Latin frāter (“brother; sibling”), Ancient Greek βρά (brá, “brother”), φρᾱ́τηρ (phrā́tēr, “brother, citizen, clansman, kinsman”), Phrygian βρατερε (bratere, “brother”), Lydian 𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳 (prafršiš, “brother”), Latgalian bruoļs (“brother”), Latvian brālis (“brother”), Lithuanian brólis (“brother”), Old Prussian brāti, brote (“brother”), Belarusian, Bulgarian, Macedonian, Russian, and Ukrainian брат (brat, “brother”), Czech bratr (“brother”), Polish, Slovak, and Slovene brat (“brother”), Serbo-Croatian бра̏т, brȁt (“brother; buddy, mate”), Armenian ապեր (aper), ախպար (axpar), ախպեր (axper), եղբայր (eġbayr, “brother; buddy”), Baluchi برات (barát, “brother”), Central Kurdish and Southern Kurdish برا (bra, “brother”), Northern Kurdish bira (“as a brother”), Ossetian ӕрвад (ærvad), ӕрвадӕ (ærvadæ, “brother”), Pashto ورور (wror, “brother”), Persian برادر (barādar, birādar / barâdar), برار (birār / berâr), وردار (vardâr, “brother; comrade; dude”), Ashkun břa (“younger brother”), Kamkata-viri břo (“brother”), Tregami brā (“brother”), Waigali brā, břā (“brother”), Tocharian A pracar (“brother”), Tocharian B procer (“brother”), Sanskrit भ्रातृ (bhrātṛ, “brother; friend”).",
     "etymology_templates": [
       {
         "name": "dercat",
         "args": {
           "1": "en",
           "2": "ine-pro"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "langname",
         "args": {
           "1": "ine-pro"
-        }
+        },
+        "expansion": "Proto-Indo-European"
       },
       {
         "name": "word",
@@ -1234,14 +1432,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine",
           "3": "bʰréh₂tēr",
           "id": ""
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "PIE word",
         "args": {
           "1": "en",
           "2": "bʰréh₂tēr"
-        }
+        },
+        "expansion": "PIE word\n *bʰréh₂tēr"
       },
       {
         "name": "etymon",
@@ -1251,7 +1451,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:brother<id:male sibling>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*brōþēr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*brōþer\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"brōþor\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"brother\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"brother\", \"lang\" : \"en\" }\" data-id=\"male sibling\" data-lang=\"en\" data-title=\"brother\" id=\"English:_male_sibling\">"
       },
       {
         "name": "yesno",
@@ -1259,13 +1460,15 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "",
           "2": "i",
           "3": "I"
-        }
+        },
+        "expansion": "I"
       },
       {
         "name": "glossary",
         "args": {
           "1": "Inherited"
-        }
+        },
+        "expansion": "Inherited"
       },
       {
         "name": "inh",
@@ -1286,7 +1489,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "g3": "",
           "nocat": "",
           "sort": ""
-        }
+        },
+        "expansion": "Middle English brother"
       },
       {
         "name": "inh+",
@@ -1294,7 +1498,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "brother"
-        }
+        },
+        "expansion": "Inherited from Middle English brother"
       },
       {
         "name": "inh",
@@ -1302,7 +1507,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "brōþor"
-        }
+        },
+        "expansion": "Old English brōþor"
       },
       {
         "name": "inh",
@@ -1310,7 +1516,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*brōþer"
-        }
+        },
+        "expansion": "Proto-West Germanic *brōþer"
       },
       {
         "name": "inh",
@@ -1319,7 +1526,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*brōþēr",
           "t": "brother"
-        }
+        },
+        "expansion": "Proto-Germanic *brōþēr (“brother”)"
       },
       {
         "name": "inh",
@@ -1328,7 +1536,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*bʰréh₂tēr",
           "t": "brother"
-        }
+        },
+        "expansion": "Proto-Indo-European *bʰréh₂tēr (“brother”)"
       },
       {
         "name": "dbt",
@@ -1340,42 +1549,48 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "5": "friar",
           "6": "pal",
           "7": "vai"
-        }
+        },
+        "expansion": "Doublet of bhai, bru, frater, friar, pal, and vai"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "breeder"
-        }
+        },
+        "expansion": "Scots breeder"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "brover"
-        }
+        },
+        "expansion": "Yola brover"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "brouder"
-        }
+        },
+        "expansion": "North Frisian brouder"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Brour"
-        }
+        },
+        "expansion": "Saterland Frisian Brour"
       },
       {
         "name": "cog",
@@ -1383,21 +1598,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "broer",
           "t": "brother"
-        }
+        },
+        "expansion": "West Frisian broer (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "briöder"
-        }
+        },
+        "expansion": "Alemannic German briöder"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "pruadar"
-        }
+        },
+        "expansion": "Bavarian pruadar"
       },
       {
         "name": "cog",
@@ -1405,21 +1623,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Broder",
           "t": "brother"
-        }
+        },
+        "expansion": "Central Franconian Broder (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "pruadar"
-        }
+        },
+        "expansion": "Cimbrian pruadar"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "broeder"
-        }
+        },
+        "expansion": "Dutch broeder"
       },
       {
         "name": "cog",
@@ -1427,7 +1648,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Bruder",
           "t": "brother"
-        }
+        },
+        "expansion": "German Bruder (“brother”)"
       },
       {
         "name": "cog",
@@ -1435,14 +1657,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Broor",
           "t": "brother"
-        }
+        },
+        "expansion": "German Low German Broor (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "broor"
-        }
+        },
+        "expansion": "Limburgish broor"
       },
       {
         "name": "cog",
@@ -1450,7 +1674,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Brudder",
           "t": "brother; monk"
-        }
+        },
+        "expansion": "Luxembourgish Brudder (“brother; monk”)"
       },
       {
         "name": "cog",
@@ -1458,7 +1683,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "pruader",
           "t": "brother"
-        }
+        },
+        "expansion": "Mòcheno pruader (“brother”)"
       },
       {
         "name": "cog",
@@ -1466,7 +1692,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "brüder",
           "t": "brother"
-        }
+        },
+        "expansion": "Vilamovian brüder (“brother”)"
       },
       {
         "name": "cog",
@@ -1474,14 +1701,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "ברודער",
           "t": "brother"
-        }
+        },
+        "expansion": "Yiddish ברודער (bruder, “brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "da,nb,nn,sv",
           "2": "broder"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish broder"
       },
       {
         "name": "cog",
@@ -1489,7 +1718,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ovd",
           "2": "bruoðer",
           "t": "brother"
-        }
+        },
+        "expansion": "Elfdalian bruoðer (“brother”)"
       },
       {
         "name": "cog",
@@ -1497,7 +1727,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo,is",
           "2": "bróðir",
           "t": "brother"
-        }
+        },
+        "expansion": "Faroese and Icelandic bróðir (“brother”)"
       },
       {
         "name": "cog",
@@ -1505,7 +1736,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "bruder",
           "t": "brother"
-        }
+        },
+        "expansion": "Crimean Gothic bruder (“brother”)"
       },
       {
         "name": "cog",
@@ -1513,7 +1745,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌱𐍂𐍉𐌸𐌰𐍂",
           "t": "brother"
-        }
+        },
+        "expansion": "Gothic 𐌱𐍂𐍉𐌸𐌰𐍂 (brōþar, “brother”)"
       },
       {
         "name": "cog",
@@ -1521,7 +1754,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "br",
           "2": "breur",
           "t": "brother"
-        }
+        },
+        "expansion": "Breton breur (“brother”)"
       },
       {
         "name": "cog",
@@ -1529,7 +1763,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw",
           "2": "broder",
           "t": "brother"
-        }
+        },
+        "expansion": "Cornish broder (“brother”)"
       },
       {
         "name": "cog",
@@ -1537,7 +1772,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "bráthair",
           "t": "brother"
-        }
+        },
+        "expansion": "Irish bráthair (“brother”)"
       },
       {
         "name": "cog",
@@ -1545,7 +1781,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "braar",
           "t": "brother; friar, monk"
-        }
+        },
+        "expansion": "Manx braar (“brother; friar, monk”)"
       },
       {
         "name": "cog",
@@ -1553,7 +1790,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "bràthair",
           "t": "brother"
-        }
+        },
+        "expansion": "Scottish Gaelic bràthair (“brother”)"
       },
       {
         "name": "cog",
@@ -1561,7 +1799,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cy",
           "2": "brawd",
           "t": "brother"
-        }
+        },
+        "expansion": "Welsh brawd (“brother”)"
       },
       {
         "name": "cog",
@@ -1569,7 +1808,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "frāter",
           "t": "brother; sibling"
-        }
+        },
+        "expansion": "Latin frāter (“brother; sibling”)"
       },
       {
         "name": "cog",
@@ -1577,7 +1817,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "βρά",
           "t": "brother"
-        }
+        },
+        "expansion": "Ancient Greek βρά (brá, “brother”)"
       },
       {
         "name": "cog",
@@ -1585,7 +1826,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xpg",
           "2": "βρατερε",
           "t": "brother"
-        }
+        },
+        "expansion": "Phrygian βρατερε (bratere, “brother”)"
       },
       {
         "name": "cog",
@@ -1593,7 +1835,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xld",
           "2": "𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳",
           "t": "brother"
-        }
+        },
+        "expansion": "Lydian 𐤡𐤭𐤠𐤱𐤭𐤳𐤦𐤳 (prafršiš, “brother”)"
       },
       {
         "name": "cog",
@@ -1601,7 +1844,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ltg",
           "2": "bruoļs",
           "t": "brother"
-        }
+        },
+        "expansion": "Latgalian bruoļs (“brother”)"
       },
       {
         "name": "cog",
@@ -1609,7 +1853,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lv",
           "2": "brālis",
           "t": "brother"
-        }
+        },
+        "expansion": "Latvian brālis (“brother”)"
       },
       {
         "name": "cog",
@@ -1617,14 +1862,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "brólis",
           "t": "brother"
-        }
+        },
+        "expansion": "Lithuanian brólis (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "prg",
           "2": "brāti"
-        }
+        },
+        "expansion": "Old Prussian brāti"
       },
       {
         "name": "cog",
@@ -1632,7 +1879,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be,bg,mk,ru,uk",
           "2": "брат",
           "t": "brother"
-        }
+        },
+        "expansion": "Belarusian, Bulgarian, Macedonian, Russian, and Ukrainian брат (brat, “brother”)"
       },
       {
         "name": "cog",
@@ -1640,7 +1888,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "bratr",
           "t": "brother"
-        }
+        },
+        "expansion": "Czech bratr (“brother”)"
       },
       {
         "name": "cog",
@@ -1648,21 +1897,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl,sk,sl",
           "2": "brat",
           "t": "brother"
-        }
+        },
+        "expansion": "Polish, Slovak, and Slovene brat (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "бра̏т"
-        }
+        },
+        "expansion": "Serbo-Croatian бра̏т"
       },
       {
         "name": "cog",
         "args": {
           "1": "hy",
           "2": "ապեր"
-        }
+        },
+        "expansion": "Armenian ապեր (aper)"
       },
       {
         "name": "cog",
@@ -1671,7 +1923,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "برات",
           "tr": "barát",
           "t": "brother"
-        }
+        },
+        "expansion": "Baluchi برات (barát, “brother”)"
       },
       {
         "name": "cog",
@@ -1679,7 +1932,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb,sdh",
           "2": "برا",
           "t": "brother"
-        }
+        },
+        "expansion": "Central Kurdish and Southern Kurdish برا (bra, “brother”)"
       },
       {
         "name": "cog",
@@ -1687,14 +1941,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kmr",
           "2": "bira",
           "t": "as a brother"
-        }
+        },
+        "expansion": "Northern Kurdish bira (“as a brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "os",
           "2": "ӕрвад"
-        }
+        },
+        "expansion": "Ossetian ӕрвад (ærvad)"
       },
       {
         "name": "cog",
@@ -1703,7 +1959,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ورور",
           "tr": "wror",
           "t": "brother"
-        }
+        },
+        "expansion": "Pashto ورور (wror, “brother”)"
       },
       {
         "name": "cog",
@@ -1711,7 +1968,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "برادر",
           "tr": "barādar, birādar / barâdar"
-        }
+        },
+        "expansion": "Persian برادر (barādar, birādar / barâdar)"
       },
       {
         "name": "cog",
@@ -1719,7 +1977,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ask",
           "2": "břa",
           "t": "younger brother"
-        }
+        },
+        "expansion": "Ashkun břa (“younger brother”)"
       },
       {
         "name": "cog",
@@ -1727,7 +1986,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bsh",
           "2": "břo",
           "t": "brother"
-        }
+        },
+        "expansion": "Kamkata-viri břo (“brother”)"
       },
       {
         "name": "cog",
@@ -1735,14 +1995,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "trm",
           "2": "brā",
           "t": "brother"
-        }
+        },
+        "expansion": "Tregami brā (“brother”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wbk",
           "2": "brā"
-        }
+        },
+        "expansion": "Waigali brā"
       },
       {
         "name": "cog",
@@ -1750,7 +2012,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xto",
           "2": "pracar",
           "t": "brother"
-        }
+        },
+        "expansion": "Tocharian A pracar (“brother”)"
       },
       {
         "name": "cog",
@@ -1758,7 +2021,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "procer",
           "t": "brother"
-        }
+        },
+        "expansion": "Tocharian B procer (“brother”)"
       },
       {
         "name": "cog",
@@ -1766,7 +2030,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "भ्रातृ",
           "t": "brother; friend"
-        }
+        },
+        "expansion": "Sanskrit भ्रातृ (bhrātṛ, “brother; friend”)"
       },
       {
         "name": "etymon",
@@ -1776,9 +2041,13 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:brother<id:male sibling>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *bʰréh₂tēr\nProto-Germanic *brōþēr\nProto-West Germanic *brōþer\nOld English brōþor\nMiddle English brother\nEnglish brother"
       }
-    ]
+    ],
+    "word": "brother",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

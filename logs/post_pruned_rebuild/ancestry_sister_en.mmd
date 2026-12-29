@@ -1,0 +1,32 @@
+flowchart BT
+    sister_en["sister<br/>English"]
+    sistren_enm["sistren<br/>Middle English"]
+    suster_enm["suster<br/>Middle English"]
+    sweostor_ang["sweostor<br/>Old English"]
+    swest_r_gem_pro["*swestēr<br/>Proto-Germanic"]
+    swester_gmw_pro["*swester<br/>Proto-West Germanic"]
+    sw_s_r_ine_pro_sister["*swésōr<br/>Proto-Indo-European"]
+    s_r_ine_pro["*-sōr<br/>Proto-Indo-European"]
+    h_sh_r_ine_pro_blood["*h₁ésh₂r̥<br/>Proto-Indo-European"]
+    sw_ine_pro_self["*swé<br/>Proto-Indo-European"]
+    sister_en -->|inherited| sistren_enm
+    sister_en -->|inherited| suster_enm
+    suster_enm -->|inherited| sweostor_ang
+    sweostor_ang -->|inherited| swester_gmw_pro
+    swest_r_gem_pro -->|derived/inherited| sw_s_r_ine_pro_sister
+    swester_gmw_pro -->|inherited| swest_r_gem_pro
+    sw_s_r_ine_pro_sister -->|affix| s_r_ine_pro
+    sw_s_r_ine_pro_sister -->|affix-base| h_sh_r_ine_pro_blood
+    sw_s_r_ine_pro_sister -->|affix-base| sw_ine_pro_self
+    click sister_en "https://en.wiktionary.org/wiki/sister"
+    click sistren_enm "https://en.wiktionary.org/wiki/sistren"
+    click suster_enm "https://en.wiktionary.org/wiki/suster"
+    click sweostor_ang "https://en.wiktionary.org/wiki/sweostor"
+    click swest_r_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/swest%C4%93r"
+    click swester_gmw_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/swester"
+    click sw_s_r_ine_pro_sister "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sw%C3%A9s%C5%8Dr"
+    click s_r_ine_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-s%C5%8Dr"
+    click h_sh_r_ine_pro_blood "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9sh%E2%82%82r%CC%A5"
+    click sw_ine_pro_self "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sw%C3%A9"
+    classDef recon stroke-dasharray:4 3;
+    class swest_r_gem_pro,swester_gmw_pro,sw_s_r_ine_pro_sister,s_r_ine_pro,h_sh_r_ine_pro_blood,sw_ine_pro_self recon;

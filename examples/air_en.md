@@ -40,15 +40,112 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "air",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "The substance constituting Earth's atmosphere: a gaseous mixture of nitrogen, oxygen, and various trace gases."
+        ]
+      },
+      {
+        "glosses": [
+          "The substance constituting Earth's atmosphere: a gaseous mixture of nitrogen, oxygen, and various trace gases.",
+          "The substance of the atmosphere seen as an agency of freshness."
+        ]
+      },
+      {
+        "glosses": [
+          "The substance constituting Earth's atmosphere: a gaseous mixture of nitrogen, oxygen, and various trace gases.",
+          "One of the four elements of the ancient Greeks and Romans."
+        ]
+      },
+      {
+        "glosses": [
+          "The substance constituting Earth's atmosphere: a gaseous mixture of nitrogen, oxygen, and various trace gases.",
+          "The surrounding ambience or mood; see also in the air."
+        ]
+      },
+      {
+        "glosses": [
+          "The substance constituting Earth's atmosphere: a gaseous mixture of nitrogen, oxygen, and various trace gases.",
+          "A local environment or atmosphere, in the context of its effects on behavior, health, weather, etc."
+        ]
+      },
+      {
+        "glosses": [
+          "The apparently open space above the ground which this substance fills, (historical) formerly thought to be limited by the firmament but (meteorology) now considered to be surrounded by the near-vacuum of outer space."
+        ]
+      },
+      {
+        "glosses": [
+          "The substance of the atmosphere on a planet other than Earth."
+        ]
+      },
+      {
+        "glosses": [
+          "A breeze; a gentle wind."
+        ]
+      },
+      {
+        "glosses": [
+          "A feeling or sense."
+        ]
+      },
+      {
+        "glosses": [
+          "A feeling or sense.",
+          "A sense of poise, graciousness, or quality."
+        ]
+      },
+      {
+        "glosses": [
+          "A feeling or sense.",
+          "Pretension; snobbishness; pretence that one is better than others."
+        ]
+      },
+      {
+        "glosses": [
+          "A melody or song, especially a solo; an aria."
+        ]
+      },
+      {
+        "glosses": [
+          "Nothing; absence of anything."
+        ]
+      },
+      {
+        "glosses": [
+          "An air conditioning system."
+        ]
+      },
+      {
+        "glosses": [
+          "Any specific gas."
+        ]
+      },
+      {
+        "glosses": [
+          "The state of being briefly airborne during a jump."
+        ]
+      },
+      {
+        "glosses": [
+          "A television or radio signal; (by extension) media broadcasts in general."
+        ]
+      },
+      {
+        "glosses": [
+          "Publicity."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nOld French airbor.\nMiddle English aire\nEnglish air\nFrom Middle English aire, from Old French air, from Latin āēr, from Ancient Greek ἀήρ (aḗr). Displaced native Old English lyft. More at lift, loft.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -57,7 +154,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:aire",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nOld French airbor.\nMiddle English aire\nEnglish air\n[Appendix:Glossary#loanword|Borrowed]] from\", \"terms\" : [ { \"children\" : [ { \"terms\" : [ { \"children\" : [ { \"keyword_abbrev\" : \"bor.\", \"keyword_label\" : \"Borrowed from\", \"terms\" : [ { \"id\" : \"mist, air\", \"children\" : [ { \"terms\" : [ { \"id\" : \"morning mist\", \"children\" : [ { \"terms\" : [ { \"id\" : \"dawn\", \"children\" : [ { \"terms\" : [ { \"id\" : \"dawn\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₂ews-\", \"lang\" : \"ine-pro\" }, { \"children\" : [ ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*-r\", \"status\" : \"ok\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₂ewsér\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"inline\", \"lang_name\" : \"Proto-Hellenic\", \"term\" : \"*auhḗr\", \"lang\" : \"grk-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Ancient Greek\", \"term\" : \"ᾱ̓ήρ\", \"gloss\" : \"air\", \"lang\" : \"grc\" } ], \"keyword\" : \"bor\" } ], \"lang_name\" : \"Latin\", \"term\" : \"āēr\", \"status\" : \"ok\", \"lang\" : \"la\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old French\", \"term\" : \"air\", \"status\" : \"ok\", \"lang\" : \"fro\" } ], \"keyword\" : \"bor\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"aire\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"air\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"air\">"
       },
       {
         "name": "root",
@@ -66,7 +164,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*h₂ews-",
           "id": "dawn"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "inh",
@@ -74,7 +173,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "aire"
-        }
+        },
+        "expansion": "Middle English aire"
       },
       {
         "name": "der",
@@ -82,7 +182,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "fro",
           "3": "air"
-        }
+        },
+        "expansion": "Old French air"
       },
       {
         "name": "der",
@@ -90,7 +191,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "la",
           "3": "āēr"
-        }
+        },
+        "expansion": "Latin āēr"
       },
       {
         "name": "der",
@@ -98,14 +200,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "grc",
           "3": "ἀήρ"
-        }
+        },
+        "expansion": "Ancient Greek ἀήρ (aḗr)"
       },
       {
         "name": "ncog",
         "args": {
           "1": "ang",
           "2": "lyft"
-        }
+        },
+        "expansion": "Old English lyft"
       },
       {
         "name": "etymon",
@@ -114,15 +218,50 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:aire",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nOld French airbor.\nMiddle English aire\nEnglish air"
       }
-    ]
-  },
-  {
+    ],
     "word": "air",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To bring (something) into contact with the air, so as to freshen or dry it."
+        ]
+      },
+      {
+        "glosses": [
+          "To let fresh air into (a room or a building), to ventilate."
+        ]
+      },
+      {
+        "glosses": [
+          "To make public (an opinion, concern, issue, secret, differences, etc); to present to public view (and sometimes discussion)."
+        ]
+      },
+      {
+        "glosses": [
+          "To broadcast (a television show etc.)."
+        ]
+      },
+      {
+        "glosses": [
+          "To be broadcast."
+        ]
+      },
+      {
+        "glosses": [
+          "To ignore (a person)."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nOld French airbor.\nMiddle English aire\nEnglish air\nFrom Middle English aire, from Old French air, from Latin āēr, from Ancient Greek ἀήρ (aḗr). Displaced native Old English lyft. More at lift, loft.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -131,7 +270,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:aire",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nOld French airbor.\nMiddle English aire\nEnglish air\n[Appendix:Glossary#loanword|Borrowed]] from\", \"terms\" : [ { \"children\" : [ { \"terms\" : [ { \"children\" : [ { \"keyword_abbrev\" : \"bor.\", \"keyword_label\" : \"Borrowed from\", \"terms\" : [ { \"id\" : \"mist, air\", \"children\" : [ { \"terms\" : [ { \"id\" : \"morning mist\", \"children\" : [ { \"terms\" : [ { \"id\" : \"dawn\", \"children\" : [ { \"terms\" : [ { \"id\" : \"dawn\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₂ews-\", \"lang\" : \"ine-pro\" }, { \"children\" : [ ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*-r\", \"status\" : \"ok\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₂ewsér\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"inline\", \"lang_name\" : \"Proto-Hellenic\", \"term\" : \"*auhḗr\", \"lang\" : \"grk-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Ancient Greek\", \"term\" : \"ᾱ̓ήρ\", \"gloss\" : \"air\", \"lang\" : \"grc\" } ], \"keyword\" : \"bor\" } ], \"lang_name\" : \"Latin\", \"term\" : \"āēr\", \"status\" : \"ok\", \"lang\" : \"la\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old French\", \"term\" : \"air\", \"status\" : \"ok\", \"lang\" : \"fro\" } ], \"keyword\" : \"bor\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"aire\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"air\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"air\">"
       },
       {
         "name": "root",
@@ -140,7 +280,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*h₂ews-",
           "id": "dawn"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "inh",
@@ -148,7 +289,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "aire"
-        }
+        },
+        "expansion": "Middle English aire"
       },
       {
         "name": "der",
@@ -156,7 +298,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "fro",
           "3": "air"
-        }
+        },
+        "expansion": "Old French air"
       },
       {
         "name": "der",
@@ -164,7 +307,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "la",
           "3": "āēr"
-        }
+        },
+        "expansion": "Latin āēr"
       },
       {
         "name": "der",
@@ -172,14 +316,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "grc",
           "3": "ἀήρ"
-        }
+        },
+        "expansion": "Ancient Greek ἀήρ (aḗr)"
       },
       {
         "name": "ncog",
         "args": {
           "1": "ang",
           "2": "lyft"
-        }
+        },
+        "expansion": "Old English lyft"
       },
       {
         "name": "etymon",
@@ -188,15 +334,32 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:aire",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nOld French airbor.\nMiddle English aire\nEnglish air"
       }
-    ]
-  },
-  {
+    ],
     "word": "air",
     "lang": "English",
-    "lang_code": "en",
-    "pos": "verb"
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Pronunciation spelling of are."
+        ],
+        "alt_of": [
+          {
+            "word": "are"
+          }
+        ]
+      }
+    ],
+    "pos": "verb",
+    "etymology_number": "2",
+    "word": "air",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

@@ -40,15 +40,65 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 2 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "father",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "A male parent, especially of a human; a male who parents a child (which he has sired, adopted, fostered, etc.)."
+        ]
+      },
+      {
+        "glosses": [
+          "A male ancestor more remote than a parent; a progenitor; especially, a first ancestor."
+        ]
+      },
+      {
+        "glosses": [
+          "A term of respectful address for an elderly man."
+        ]
+      },
+      {
+        "glosses": [
+          "A term of respectful address for a priest."
+        ]
+      },
+      {
+        "glosses": [
+          "A person who plays the role of a father in some way."
+        ]
+      },
+      {
+        "glosses": [
+          "A pioneering figure in a particular field."
+        ]
+      },
+      {
+        "glosses": [
+          "Something that is the greatest or most significant of its kind."
+        ]
+      },
+      {
+        "glosses": [
+          "Something inanimate that begets."
+        ]
+      },
+      {
+        "glosses": [
+          "A member of a church council."
+        ]
+      },
+      {
+        "glosses": [
+          "The archived older version of a file that immediately precedes the current version, and was itself derived from the grandfather."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld English fæder\nMiddle English fader\nEnglish father\nInherited from Middle English fader, from Old English fæder, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr, possibly from *peh₂- + *-tḗr. Doublet of ayr, faeder, athair, padre, pater, and père.",
     "etymology_templates": [
       {
         "name": "root",
@@ -56,7 +106,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*peh₂-"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "etymon",
@@ -67,7 +118,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:fader<id:father>",
           "tree": "1",
           "text": "++"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld English fæder\nMiddle English fader\nEnglish father\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*fadēr\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*fader\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"fæder\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"fader\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"father\", \"lang\" : \"en\" }\" data-id=\"male parent\" data-lang=\"en\" data-title=\"father\" id=\"English:_male_parent\">\nInherited from Middle English fader, from Old English fæder, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr, possibly from *peh₂- + *-tḗr."
       },
       {
         "name": "doublet",
@@ -79,7 +131,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "5": "padre",
           "6": "pater",
           "7": "père"
-        }
+        },
+        "expansion": "Doublet of ayr, faeder, athair, padre, pater, and père"
       },
       {
         "name": "etymon",
@@ -90,15 +143,44 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:fader<id:father>",
           "tree": "1",
           "text": "++"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld English fæder\nMiddle English fader\nEnglish father\nInherited from Middle English fader, from Old English fæder, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr, possibly from *peh₂- + *-tḗr."
       }
-    ]
+    ],
+    "word": "father",
+    "lang": "English",
+    "lang_code": "en"
   },
   {
-    "word": "father",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "To be a father to; to sire."
+        ]
+      },
+      {
+        "glosses": [
+          "To give rise to."
+        ]
+      },
+      {
+        "glosses": [
+          "To act as a father; to support and nurture."
+        ]
+      },
+      {
+        "glosses": [
+          "To provide with a father."
+        ]
+      },
+      {
+        "glosses": [
+          "To adopt as one's own."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_text": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld English fæder\nMiddle English fader\nEnglish father\nInherited from Middle English fader, from Old English fæder, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr, possibly from *peh₂- + *-tḗr. Doublet of ayr, faeder, athair, padre, pater, and père.",
     "etymology_templates": [
       {
         "name": "root",
@@ -106,7 +188,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*peh₂-"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "etymon",
@@ -117,7 +200,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:fader<id:father>",
           "tree": "1",
           "text": "++"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld English fæder\nMiddle English fader\nEnglish father\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*fadēr\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*fader\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"fæder\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"fader\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"father\", \"lang\" : \"en\" }\" data-id=\"male parent\" data-lang=\"en\" data-title=\"father\" id=\"English:_male_parent\">\nInherited from Middle English fader, from Old English fæder, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr, possibly from *peh₂- + *-tḗr."
       },
       {
         "name": "doublet",
@@ -129,7 +213,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "5": "padre",
           "6": "pater",
           "7": "père"
-        }
+        },
+        "expansion": "Doublet of ayr, faeder, athair, padre, pater, and père"
       },
       {
         "name": "etymon",
@@ -140,9 +225,13 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:fader<id:father>",
           "tree": "1",
           "text": "++"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *peh₂-?\nProto-Indo-European *-tḗr\nProto-Indo-European *ph₂tḗr\nProto-Germanic *fadēr\nProto-West Germanic *fader\nOld English fæder\nMiddle English fader\nEnglish father\nInherited from Middle English fader, from Old English fæder, from Proto-West Germanic *fader, from Proto-Germanic *fadēr, from Proto-Indo-European *ph₂tḗr, possibly from *peh₂- + *-tḗr."
       }
-    ]
+    ],
+    "word": "father",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

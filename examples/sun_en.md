@@ -65,28 +65,36 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 5 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "sun",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "The star that is closest to the Earth."
+        ]
+      }
+    ],
     "pos": "name",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun\nFrom Middle English soen, son, sone, sonne, sun, sune, sunna, sunne, sunnæ, synne, zonne, zunne, from Old English sunna, sunne, sunnu (“sun”), from Proto-West Germanic *sunnā, from Proto-Germanic *sunnǭ (“sun”), from heteroclitic inanimate Proto-Indo-European *sh₂wen-, oblique of Proto-Indo-European *sóh₂wl̥ (“sun”).\nCognates\nCognate with Scots sun (“sun”), Yola zin (“sun”), North Frisian san, Sen (“sun”), Saterland Frisian Sunne (“sun”), West Frisian sinne (“sun”), Alemannic German ŝchunna, ŝchunnà, sònnò, sunna, sunnu, Sunnä (“sun”), Bavarian Sun, suna, sune, Sunn, sunne (“sun”), Cimbrian sonde, sunn, zunna (“sun”), Dutch zon, zonne (“sun”), German Sonne (“sun”), Limburgish Ṣon, Sonn, zón (“sun”), Low German Sünn, Sünne (“sun”), Luxembourgish Sonn (“sun”), Mòcheno sunn (“sun”), Vilamovian zun, zunn (“sun”), West Flemish zunne (“sun”), Yiddish זון (zun, “sun”), Icelandic sunna (“sun”), Crimean Gothic sune (“sun”), Gothic 𐍃𐌿𐌽𐌽𐍉 (sunnō, “the Sun”); outside of Germanic, Cornish howl (“sun”), Irish súil (“eye; expectation, hope”), Manx sooill (“eye”), Scottish Gaelic sùil (“eye; vision; glance, look; expectation, hope”), Welsh haul, huan (“sun”), Latin sōl (“sun”), Greek ήλιος (ílios, “sun”), Albanian diell (“sun”), Latgalian and Latvian saule (“sun”), Lithuanian saulė (“sun”), Belarusian со́нца (sónca, “sun”), Bulgarian слъ́нце (slắnce, “sun”), Czech slunce (“sun”), Macedonian солнце (solnce), сонце (sonce, “sun”), Polish słońce (“sun”), Russian со́лнце (sólnce, “sun”), Serbo-Croatian су̑нце, sȗnce (“sun”), Slovak slnce (“sun”), Slovene sonce (“sun”), Ukrainian со́нце (sónce, “sun”), Avestan 𐬵𐬎𐬎𐬀𐬭𐬆 (huuar^ə, “sun”), Central Kurdish خۆر (xor, “sun”), Gurani وەر (wer, “sun; front”), Ossetian хор (xor), хур (xur, “sun”), Persian هور (hur), خور (xor / xwar, “sun”), Shughni хӣр (xīr, “sun”), Yaghnobi хур (xur, “sun”), Tocharian B swāñco (“beam, ray, sunbeam”), Hindi सूर्य (sūrya), Sanskrit स्वर् (svar, “sun”). Related to sol, Sol, Surya, and Helios. More at solar.",
     "etymology_templates": [
       {
         "name": "dercat",
         "args": {
           "1": "en",
           "2": "ine-pro"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "langname",
         "args": {
           "1": "ine-pro"
-        }
+        },
+        "expansion": "Proto-Indo-European"
       },
       {
         "name": "word",
@@ -94,7 +102,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine",
           "3": "sóh₂wl̥"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "etymon",
@@ -103,7 +112,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:sonne",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"id\" : \"Sun\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*sóh₂wl̥\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"From\", \"keyword\" : \"from\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunnǭ\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*sunnā\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"sunne\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"sonne\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"sun\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"sun\">"
       },
       {
         "name": "inh",
@@ -111,7 +121,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "soen"
-        }
+        },
+        "expansion": "Middle English soen"
       },
       {
         "name": "inh",
@@ -119,7 +130,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "sunna"
-        }
+        },
+        "expansion": "Old English sunna"
       },
       {
         "name": "inh",
@@ -127,7 +139,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*sunnā"
-        }
+        },
+        "expansion": "Proto-West Germanic *sunnā"
       },
       {
         "name": "inh",
@@ -136,7 +149,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*sunnǭ",
           "t": "sun"
-        }
+        },
+        "expansion": "Proto-Germanic *sunnǭ (“sun”)"
       },
       {
         "name": "inh",
@@ -145,7 +159,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "",
           "4": "*sh₂wen-"
-        }
+        },
+        "expansion": "Proto-Indo-European *sh₂wen-"
       },
       {
         "name": "der",
@@ -154,14 +169,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*sóh₂wl̥",
           "t": "sun"
-        }
+        },
+        "expansion": "Proto-Indo-European *sóh₂wl̥ (“sun”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -169,7 +186,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sco",
           "2": "sun",
           "t": "sun"
-        }
+        },
+        "expansion": "Scots sun (“sun”)"
       },
       {
         "name": "cog",
@@ -177,14 +195,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yol",
           "2": "zin",
           "t": "sun"
-        }
+        },
+        "expansion": "Yola zin (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "san"
-        }
+        },
+        "expansion": "North Frisian san"
       },
       {
         "name": "cog",
@@ -192,7 +212,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Sunne",
           "t": "sun"
-        }
+        },
+        "expansion": "Saterland Frisian Sunne (“sun”)"
       },
       {
         "name": "cog",
@@ -200,35 +221,40 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "sinne",
           "t": "sun"
-        }
+        },
+        "expansion": "West Frisian sinne (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "ŝchunna"
-        }
+        },
+        "expansion": "Alemannic German ŝchunna"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Sun"
-        }
+        },
+        "expansion": "Bavarian Sun"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "sonde"
-        }
+        },
+        "expansion": "Cimbrian sonde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "zon"
-        }
+        },
+        "expansion": "Dutch zon"
       },
       {
         "name": "cog",
@@ -236,21 +262,24 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Sonne",
           "t": "sun"
-        }
+        },
+        "expansion": "German Sonne (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "Ṣon"
-        }
+        },
+        "expansion": "Limburgish Ṣon"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds",
           "2": "Sünn"
-        }
+        },
+        "expansion": "Low German Sünn"
       },
       {
         "name": "cog",
@@ -258,7 +287,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Sonn",
           "t": "sun"
-        }
+        },
+        "expansion": "Luxembourgish Sonn (“sun”)"
       },
       {
         "name": "cog",
@@ -266,14 +296,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "sunn",
           "t": "sun"
-        }
+        },
+        "expansion": "Mòcheno sunn (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wym",
           "2": "zun"
-        }
+        },
+        "expansion": "Vilamovian zun"
       },
       {
         "name": "cog",
@@ -281,7 +313,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "zunne",
           "t": "sun"
-        }
+        },
+        "expansion": "West Flemish zunne (“sun”)"
       },
       {
         "name": "cog",
@@ -289,7 +322,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "זון",
           "t": "sun"
-        }
+        },
+        "expansion": "Yiddish זון (zun, “sun”)"
       },
       {
         "name": "cog",
@@ -297,7 +331,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "sunna",
           "t": "sun"
-        }
+        },
+        "expansion": "Icelandic sunna (“sun”)"
       },
       {
         "name": "cog",
@@ -305,7 +340,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "sune",
           "t": "sun"
-        }
+        },
+        "expansion": "Crimean Gothic sune (“sun”)"
       },
       {
         "name": "cog",
@@ -313,7 +349,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐍃𐌿𐌽𐌽𐍉",
           "t": "the Sun"
-        }
+        },
+        "expansion": "Gothic 𐍃𐌿𐌽𐌽𐍉 (sunnō, “the Sun”)"
       },
       {
         "name": "cog",
@@ -321,7 +358,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw",
           "2": "howl",
           "t": "sun"
-        }
+        },
+        "expansion": "Cornish howl (“sun”)"
       },
       {
         "name": "cog",
@@ -329,7 +367,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "súil",
           "t": "eye; expectation, hope"
-        }
+        },
+        "expansion": "Irish súil (“eye; expectation, hope”)"
       },
       {
         "name": "cog",
@@ -337,7 +376,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "sooill",
           "t": "eye"
-        }
+        },
+        "expansion": "Manx sooill (“eye”)"
       },
       {
         "name": "cog",
@@ -345,14 +385,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "sùil",
           "t": "eye; vision; glance, look; expectation, hope"
-        }
+        },
+        "expansion": "Scottish Gaelic sùil (“eye; vision; glance, look; expectation, hope”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cy",
           "2": "haul"
-        }
+        },
+        "expansion": "Welsh haul"
       },
       {
         "name": "cog",
@@ -360,7 +402,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "sōl",
           "t": "sun"
-        }
+        },
+        "expansion": "Latin sōl (“sun”)"
       },
       {
         "name": "cog",
@@ -368,7 +411,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "ήλιος",
           "t": "sun"
-        }
+        },
+        "expansion": "Greek ήλιος (ílios, “sun”)"
       },
       {
         "name": "cog",
@@ -376,7 +420,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "diell",
           "t": "sun"
-        }
+        },
+        "expansion": "Albanian diell (“sun”)"
       },
       {
         "name": "cog",
@@ -384,7 +429,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ltg,lv",
           "2": "saule",
           "t": "sun"
-        }
+        },
+        "expansion": "Latgalian and Latvian saule (“sun”)"
       },
       {
         "name": "cog",
@@ -392,7 +438,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "saulė",
           "t": "sun"
-        }
+        },
+        "expansion": "Lithuanian saulė (“sun”)"
       },
       {
         "name": "cog",
@@ -400,7 +447,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be",
           "2": "со́нца",
           "t": "sun"
-        }
+        },
+        "expansion": "Belarusian со́нца (sónca, “sun”)"
       },
       {
         "name": "cog",
@@ -408,7 +456,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg",
           "2": "слъ́нце",
           "t": "sun"
-        }
+        },
+        "expansion": "Bulgarian слъ́нце (slắnce, “sun”)"
       },
       {
         "name": "cog",
@@ -416,14 +465,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "slunce",
           "t": "sun"
-        }
+        },
+        "expansion": "Czech slunce (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "mk",
           "2": "солнце"
-        }
+        },
+        "expansion": "Macedonian солнце (solnce)"
       },
       {
         "name": "cog",
@@ -431,7 +482,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl",
           "2": "słońce",
           "t": "sun"
-        }
+        },
+        "expansion": "Polish słońce (“sun”)"
       },
       {
         "name": "cog",
@@ -439,14 +491,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ru",
           "2": "со́лнце",
           "t": "sun"
-        }
+        },
+        "expansion": "Russian со́лнце (sólnce, “sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "су̑нце"
-        }
+        },
+        "expansion": "Serbo-Croatian су̑нце"
       },
       {
         "name": "cog",
@@ -454,7 +508,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sk",
           "2": "slnce",
           "t": "sun"
-        }
+        },
+        "expansion": "Slovak slnce (“sun”)"
       },
       {
         "name": "cog",
@@ -462,7 +517,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sl",
           "2": "sonce",
           "t": "sun"
-        }
+        },
+        "expansion": "Slovene sonce (“sun”)"
       },
       {
         "name": "cog",
@@ -470,7 +526,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "uk",
           "2": "со́нце",
           "t": "sun"
-        }
+        },
+        "expansion": "Ukrainian со́нце (sónce, “sun”)"
       },
       {
         "name": "cog",
@@ -478,7 +535,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ae",
           "2": "𐬵𐬎𐬎𐬀𐬭𐬆",
           "t": "sun"
-        }
+        },
+        "expansion": "Avestan 𐬵𐬎𐬎𐬀𐬭𐬆 (huuar^ə, “sun”)"
       },
       {
         "name": "cog",
@@ -486,7 +544,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb",
           "2": "خۆر",
           "t": "sun"
-        }
+        },
+        "expansion": "Central Kurdish خۆر (xor, “sun”)"
       },
       {
         "name": "cog",
@@ -494,14 +553,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hac",
           "2": "وەر",
           "t": "sun; front"
-        }
+        },
+        "expansion": "Gurani وەر (wer, “sun; front”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "os",
           "2": "хор"
-        }
+        },
+        "expansion": "Ossetian хор (xor)"
       },
       {
         "name": "cog",
@@ -509,7 +570,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "هور",
           "tr": "hur"
-        }
+        },
+        "expansion": "Persian هور (hur)"
       },
       {
         "name": "cog",
@@ -517,7 +579,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sgh",
           "2": "хӣр",
           "t": "sun"
-        }
+        },
+        "expansion": "Shughni хӣр (xīr, “sun”)"
       },
       {
         "name": "cog",
@@ -525,7 +588,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yai",
           "2": "хур",
           "t": "sun"
-        }
+        },
+        "expansion": "Yaghnobi хур (xur, “sun”)"
       },
       {
         "name": "cog",
@@ -533,14 +597,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "swāñco",
           "t": "beam, ray, sunbeam"
-        }
+        },
+        "expansion": "Tocharian B swāñco (“beam, ray, sunbeam”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "hi",
           "2": "सूर्य"
-        }
+        },
+        "expansion": "Hindi सूर्य (sūrya)"
       },
       {
         "name": "cog",
@@ -548,7 +614,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "स्वर्",
           "t": "sun"
-        }
+        },
+        "expansion": "Sanskrit स्वर् (svar, “sun”)"
       },
       {
         "name": "doublet",
@@ -560,7 +627,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "4": "Surya",
           "5": "Helios",
           "notext": "1"
-        }
+        },
+        "expansion": "sol, Sol, Surya, and Helios"
       },
       {
         "name": "etymon",
@@ -569,28 +637,75 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:sonne",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun"
       }
-    ]
-  },
-  {
+    ],
     "word": "sun",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "A star, especially when seen as the centre of any single solar system."
+        ]
+      },
+      {
+        "glosses": [
+          "The light and heat which are received from the Sun; sunshine or sunlight."
+        ]
+      },
+      {
+        "glosses": [
+          "Something like the sun in brightness or splendor."
+        ]
+      },
+      {
+        "glosses": [
+          "Sunrise or sunset."
+        ]
+      },
+      {
+        "glosses": [
+          "A revolution of the Earth around the Sun; a year."
+        ]
+      },
+      {
+        "glosses": [
+          "A transversing of the sky by the Sun; a day."
+        ]
+      },
+      {
+        "glosses": [
+          "The nineteenth trump/major arcana card of the tarot."
+        ]
+      },
+      {
+        "glosses": [
+          "The thirty-first Lenormand card."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun\nFrom Middle English soen, son, sone, sonne, sun, sune, sunna, sunne, sunnæ, synne, zonne, zunne, from Old English sunna, sunne, sunnu (“sun”), from Proto-West Germanic *sunnā, from Proto-Germanic *sunnǭ (“sun”), from heteroclitic inanimate Proto-Indo-European *sh₂wen-, oblique of Proto-Indo-European *sóh₂wl̥ (“sun”).\nCognates\nCognate with Scots sun (“sun”), Yola zin (“sun”), North Frisian san, Sen (“sun”), Saterland Frisian Sunne (“sun”), West Frisian sinne (“sun”), Alemannic German ŝchunna, ŝchunnà, sònnò, sunna, sunnu, Sunnä (“sun”), Bavarian Sun, suna, sune, Sunn, sunne (“sun”), Cimbrian sonde, sunn, zunna (“sun”), Dutch zon, zonne (“sun”), German Sonne (“sun”), Limburgish Ṣon, Sonn, zón (“sun”), Low German Sünn, Sünne (“sun”), Luxembourgish Sonn (“sun”), Mòcheno sunn (“sun”), Vilamovian zun, zunn (“sun”), West Flemish zunne (“sun”), Yiddish זון (zun, “sun”), Icelandic sunna (“sun”), Crimean Gothic sune (“sun”), Gothic 𐍃𐌿𐌽𐌽𐍉 (sunnō, “the Sun”); outside of Germanic, Cornish howl (“sun”), Irish súil (“eye; expectation, hope”), Manx sooill (“eye”), Scottish Gaelic sùil (“eye; vision; glance, look; expectation, hope”), Welsh haul, huan (“sun”), Latin sōl (“sun”), Greek ήλιος (ílios, “sun”), Albanian diell (“sun”), Latgalian and Latvian saule (“sun”), Lithuanian saulė (“sun”), Belarusian со́нца (sónca, “sun”), Bulgarian слъ́нце (slắnce, “sun”), Czech slunce (“sun”), Macedonian солнце (solnce), сонце (sonce, “sun”), Polish słońce (“sun”), Russian со́лнце (sólnce, “sun”), Serbo-Croatian су̑нце, sȗnce (“sun”), Slovak slnce (“sun”), Slovene sonce (“sun”), Ukrainian со́нце (sónce, “sun”), Avestan 𐬵𐬎𐬎𐬀𐬭𐬆 (huuar^ə, “sun”), Central Kurdish خۆر (xor, “sun”), Gurani وەر (wer, “sun; front”), Ossetian хор (xor), хур (xur, “sun”), Persian هور (hur), خور (xor / xwar, “sun”), Shughni хӣр (xīr, “sun”), Yaghnobi хур (xur, “sun”), Tocharian B swāñco (“beam, ray, sunbeam”), Hindi सूर्य (sūrya), Sanskrit स्वर् (svar, “sun”). Related to sol, Sol, Surya, and Helios. More at solar.",
     "etymology_templates": [
       {
         "name": "dercat",
         "args": {
           "1": "en",
           "2": "ine-pro"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "langname",
         "args": {
           "1": "ine-pro"
-        }
+        },
+        "expansion": "Proto-Indo-European"
       },
       {
         "name": "word",
@@ -598,7 +713,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine",
           "3": "sóh₂wl̥"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "etymon",
@@ -607,7 +723,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:sonne",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"id\" : \"Sun\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*sóh₂wl̥\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"From\", \"keyword\" : \"from\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunnǭ\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*sunnā\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"sunne\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"sonne\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"sun\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"sun\">"
       },
       {
         "name": "inh",
@@ -615,7 +732,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "soen"
-        }
+        },
+        "expansion": "Middle English soen"
       },
       {
         "name": "inh",
@@ -623,7 +741,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "sunna"
-        }
+        },
+        "expansion": "Old English sunna"
       },
       {
         "name": "inh",
@@ -631,7 +750,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*sunnā"
-        }
+        },
+        "expansion": "Proto-West Germanic *sunnā"
       },
       {
         "name": "inh",
@@ -640,7 +760,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*sunnǭ",
           "t": "sun"
-        }
+        },
+        "expansion": "Proto-Germanic *sunnǭ (“sun”)"
       },
       {
         "name": "inh",
@@ -649,7 +770,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "",
           "4": "*sh₂wen-"
-        }
+        },
+        "expansion": "Proto-Indo-European *sh₂wen-"
       },
       {
         "name": "der",
@@ -658,14 +780,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*sóh₂wl̥",
           "t": "sun"
-        }
+        },
+        "expansion": "Proto-Indo-European *sóh₂wl̥ (“sun”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -673,7 +797,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sco",
           "2": "sun",
           "t": "sun"
-        }
+        },
+        "expansion": "Scots sun (“sun”)"
       },
       {
         "name": "cog",
@@ -681,14 +806,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yol",
           "2": "zin",
           "t": "sun"
-        }
+        },
+        "expansion": "Yola zin (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "san"
-        }
+        },
+        "expansion": "North Frisian san"
       },
       {
         "name": "cog",
@@ -696,7 +823,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Sunne",
           "t": "sun"
-        }
+        },
+        "expansion": "Saterland Frisian Sunne (“sun”)"
       },
       {
         "name": "cog",
@@ -704,35 +832,40 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "sinne",
           "t": "sun"
-        }
+        },
+        "expansion": "West Frisian sinne (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "ŝchunna"
-        }
+        },
+        "expansion": "Alemannic German ŝchunna"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Sun"
-        }
+        },
+        "expansion": "Bavarian Sun"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "sonde"
-        }
+        },
+        "expansion": "Cimbrian sonde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "zon"
-        }
+        },
+        "expansion": "Dutch zon"
       },
       {
         "name": "cog",
@@ -740,21 +873,24 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Sonne",
           "t": "sun"
-        }
+        },
+        "expansion": "German Sonne (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "Ṣon"
-        }
+        },
+        "expansion": "Limburgish Ṣon"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds",
           "2": "Sünn"
-        }
+        },
+        "expansion": "Low German Sünn"
       },
       {
         "name": "cog",
@@ -762,7 +898,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Sonn",
           "t": "sun"
-        }
+        },
+        "expansion": "Luxembourgish Sonn (“sun”)"
       },
       {
         "name": "cog",
@@ -770,14 +907,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "sunn",
           "t": "sun"
-        }
+        },
+        "expansion": "Mòcheno sunn (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wym",
           "2": "zun"
-        }
+        },
+        "expansion": "Vilamovian zun"
       },
       {
         "name": "cog",
@@ -785,7 +924,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "zunne",
           "t": "sun"
-        }
+        },
+        "expansion": "West Flemish zunne (“sun”)"
       },
       {
         "name": "cog",
@@ -793,7 +933,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "זון",
           "t": "sun"
-        }
+        },
+        "expansion": "Yiddish זון (zun, “sun”)"
       },
       {
         "name": "cog",
@@ -801,7 +942,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "sunna",
           "t": "sun"
-        }
+        },
+        "expansion": "Icelandic sunna (“sun”)"
       },
       {
         "name": "cog",
@@ -809,7 +951,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "sune",
           "t": "sun"
-        }
+        },
+        "expansion": "Crimean Gothic sune (“sun”)"
       },
       {
         "name": "cog",
@@ -817,7 +960,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐍃𐌿𐌽𐌽𐍉",
           "t": "the Sun"
-        }
+        },
+        "expansion": "Gothic 𐍃𐌿𐌽𐌽𐍉 (sunnō, “the Sun”)"
       },
       {
         "name": "cog",
@@ -825,7 +969,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw",
           "2": "howl",
           "t": "sun"
-        }
+        },
+        "expansion": "Cornish howl (“sun”)"
       },
       {
         "name": "cog",
@@ -833,7 +978,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "súil",
           "t": "eye; expectation, hope"
-        }
+        },
+        "expansion": "Irish súil (“eye; expectation, hope”)"
       },
       {
         "name": "cog",
@@ -841,7 +987,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "sooill",
           "t": "eye"
-        }
+        },
+        "expansion": "Manx sooill (“eye”)"
       },
       {
         "name": "cog",
@@ -849,14 +996,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "sùil",
           "t": "eye; vision; glance, look; expectation, hope"
-        }
+        },
+        "expansion": "Scottish Gaelic sùil (“eye; vision; glance, look; expectation, hope”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cy",
           "2": "haul"
-        }
+        },
+        "expansion": "Welsh haul"
       },
       {
         "name": "cog",
@@ -864,7 +1013,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "sōl",
           "t": "sun"
-        }
+        },
+        "expansion": "Latin sōl (“sun”)"
       },
       {
         "name": "cog",
@@ -872,7 +1022,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "ήλιος",
           "t": "sun"
-        }
+        },
+        "expansion": "Greek ήλιος (ílios, “sun”)"
       },
       {
         "name": "cog",
@@ -880,7 +1031,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "diell",
           "t": "sun"
-        }
+        },
+        "expansion": "Albanian diell (“sun”)"
       },
       {
         "name": "cog",
@@ -888,7 +1040,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ltg,lv",
           "2": "saule",
           "t": "sun"
-        }
+        },
+        "expansion": "Latgalian and Latvian saule (“sun”)"
       },
       {
         "name": "cog",
@@ -896,7 +1049,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "saulė",
           "t": "sun"
-        }
+        },
+        "expansion": "Lithuanian saulė (“sun”)"
       },
       {
         "name": "cog",
@@ -904,7 +1058,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be",
           "2": "со́нца",
           "t": "sun"
-        }
+        },
+        "expansion": "Belarusian со́нца (sónca, “sun”)"
       },
       {
         "name": "cog",
@@ -912,7 +1067,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg",
           "2": "слъ́нце",
           "t": "sun"
-        }
+        },
+        "expansion": "Bulgarian слъ́нце (slắnce, “sun”)"
       },
       {
         "name": "cog",
@@ -920,14 +1076,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "slunce",
           "t": "sun"
-        }
+        },
+        "expansion": "Czech slunce (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "mk",
           "2": "солнце"
-        }
+        },
+        "expansion": "Macedonian солнце (solnce)"
       },
       {
         "name": "cog",
@@ -935,7 +1093,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl",
           "2": "słońce",
           "t": "sun"
-        }
+        },
+        "expansion": "Polish słońce (“sun”)"
       },
       {
         "name": "cog",
@@ -943,14 +1102,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ru",
           "2": "со́лнце",
           "t": "sun"
-        }
+        },
+        "expansion": "Russian со́лнце (sólnce, “sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "су̑нце"
-        }
+        },
+        "expansion": "Serbo-Croatian су̑нце"
       },
       {
         "name": "cog",
@@ -958,7 +1119,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sk",
           "2": "slnce",
           "t": "sun"
-        }
+        },
+        "expansion": "Slovak slnce (“sun”)"
       },
       {
         "name": "cog",
@@ -966,7 +1128,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sl",
           "2": "sonce",
           "t": "sun"
-        }
+        },
+        "expansion": "Slovene sonce (“sun”)"
       },
       {
         "name": "cog",
@@ -974,7 +1137,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "uk",
           "2": "со́нце",
           "t": "sun"
-        }
+        },
+        "expansion": "Ukrainian со́нце (sónce, “sun”)"
       },
       {
         "name": "cog",
@@ -982,7 +1146,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ae",
           "2": "𐬵𐬎𐬎𐬀𐬭𐬆",
           "t": "sun"
-        }
+        },
+        "expansion": "Avestan 𐬵𐬎𐬎𐬀𐬭𐬆 (huuar^ə, “sun”)"
       },
       {
         "name": "cog",
@@ -990,7 +1155,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb",
           "2": "خۆر",
           "t": "sun"
-        }
+        },
+        "expansion": "Central Kurdish خۆر (xor, “sun”)"
       },
       {
         "name": "cog",
@@ -998,14 +1164,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hac",
           "2": "وەر",
           "t": "sun; front"
-        }
+        },
+        "expansion": "Gurani وەر (wer, “sun; front”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "os",
           "2": "хор"
-        }
+        },
+        "expansion": "Ossetian хор (xor)"
       },
       {
         "name": "cog",
@@ -1013,7 +1181,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "هور",
           "tr": "hur"
-        }
+        },
+        "expansion": "Persian هور (hur)"
       },
       {
         "name": "cog",
@@ -1021,7 +1190,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sgh",
           "2": "хӣр",
           "t": "sun"
-        }
+        },
+        "expansion": "Shughni хӣр (xīr, “sun”)"
       },
       {
         "name": "cog",
@@ -1029,7 +1199,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yai",
           "2": "хур",
           "t": "sun"
-        }
+        },
+        "expansion": "Yaghnobi хур (xur, “sun”)"
       },
       {
         "name": "cog",
@@ -1037,14 +1208,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "swāñco",
           "t": "beam, ray, sunbeam"
-        }
+        },
+        "expansion": "Tocharian B swāñco (“beam, ray, sunbeam”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "hi",
           "2": "सूर्य"
-        }
+        },
+        "expansion": "Hindi सूर्य (sūrya)"
       },
       {
         "name": "cog",
@@ -1052,7 +1225,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "स्वर्",
           "t": "sun"
-        }
+        },
+        "expansion": "Sanskrit स्वर् (svar, “sun”)"
       },
       {
         "name": "doublet",
@@ -1064,7 +1238,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "4": "Surya",
           "5": "Helios",
           "notext": "1"
-        }
+        },
+        "expansion": "sol, Sol, Surya, and Helios"
       },
       {
         "name": "etymon",
@@ -1073,28 +1248,55 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:sonne",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun"
       }
-    ]
-  },
-  {
+    ],
     "word": "sun",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To expose to the heat and radiation of the sun."
+        ]
+      },
+      {
+        "glosses": [
+          "To warm or dry in the sunshine."
+        ]
+      },
+      {
+        "glosses": [
+          "To be exposed to the sun."
+        ]
+      },
+      {
+        "glosses": [
+          "To expose the eyes to the sun as part of the Bates method."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun\nFrom Middle English soen, son, sone, sonne, sun, sune, sunna, sunne, sunnæ, synne, zonne, zunne, from Old English sunna, sunne, sunnu (“sun”), from Proto-West Germanic *sunnā, from Proto-Germanic *sunnǭ (“sun”), from heteroclitic inanimate Proto-Indo-European *sh₂wen-, oblique of Proto-Indo-European *sóh₂wl̥ (“sun”).\nCognates\nCognate with Scots sun (“sun”), Yola zin (“sun”), North Frisian san, Sen (“sun”), Saterland Frisian Sunne (“sun”), West Frisian sinne (“sun”), Alemannic German ŝchunna, ŝchunnà, sònnò, sunna, sunnu, Sunnä (“sun”), Bavarian Sun, suna, sune, Sunn, sunne (“sun”), Cimbrian sonde, sunn, zunna (“sun”), Dutch zon, zonne (“sun”), German Sonne (“sun”), Limburgish Ṣon, Sonn, zón (“sun”), Low German Sünn, Sünne (“sun”), Luxembourgish Sonn (“sun”), Mòcheno sunn (“sun”), Vilamovian zun, zunn (“sun”), West Flemish zunne (“sun”), Yiddish זון (zun, “sun”), Icelandic sunna (“sun”), Crimean Gothic sune (“sun”), Gothic 𐍃𐌿𐌽𐌽𐍉 (sunnō, “the Sun”); outside of Germanic, Cornish howl (“sun”), Irish súil (“eye; expectation, hope”), Manx sooill (“eye”), Scottish Gaelic sùil (“eye; vision; glance, look; expectation, hope”), Welsh haul, huan (“sun”), Latin sōl (“sun”), Greek ήλιος (ílios, “sun”), Albanian diell (“sun”), Latgalian and Latvian saule (“sun”), Lithuanian saulė (“sun”), Belarusian со́нца (sónca, “sun”), Bulgarian слъ́нце (slắnce, “sun”), Czech slunce (“sun”), Macedonian солнце (solnce), сонце (sonce, “sun”), Polish słońce (“sun”), Russian со́лнце (sólnce, “sun”), Serbo-Croatian су̑нце, sȗnce (“sun”), Slovak slnce (“sun”), Slovene sonce (“sun”), Ukrainian со́нце (sónce, “sun”), Avestan 𐬵𐬎𐬎𐬀𐬭𐬆 (huuar^ə, “sun”), Central Kurdish خۆر (xor, “sun”), Gurani وەر (wer, “sun; front”), Ossetian хор (xor), хур (xur, “sun”), Persian هور (hur), خور (xor / xwar, “sun”), Shughni хӣр (xīr, “sun”), Yaghnobi хур (xur, “sun”), Tocharian B swāñco (“beam, ray, sunbeam”), Hindi सूर्य (sūrya), Sanskrit स्वर् (svar, “sun”). Related to sol, Sol, Surya, and Helios. More at solar.",
     "etymology_templates": [
       {
         "name": "dercat",
         "args": {
           "1": "en",
           "2": "ine-pro"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "langname",
         "args": {
           "1": "ine-pro"
-        }
+        },
+        "expansion": "Proto-Indo-European"
       },
       {
         "name": "word",
@@ -1102,7 +1304,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine",
           "3": "sóh₂wl̥"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "etymon",
@@ -1111,7 +1314,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:sonne",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"id\" : \"Sun\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*sóh₂wl̥\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"From\", \"keyword\" : \"from\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunnǭ\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*sunnā\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"sunne\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"sonne\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"sun\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"sun\">"
       },
       {
         "name": "inh",
@@ -1119,7 +1323,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "soen"
-        }
+        },
+        "expansion": "Middle English soen"
       },
       {
         "name": "inh",
@@ -1127,7 +1332,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "sunna"
-        }
+        },
+        "expansion": "Old English sunna"
       },
       {
         "name": "inh",
@@ -1135,7 +1341,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*sunnā"
-        }
+        },
+        "expansion": "Proto-West Germanic *sunnā"
       },
       {
         "name": "inh",
@@ -1144,7 +1351,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*sunnǭ",
           "t": "sun"
-        }
+        },
+        "expansion": "Proto-Germanic *sunnǭ (“sun”)"
       },
       {
         "name": "inh",
@@ -1153,7 +1361,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "",
           "4": "*sh₂wen-"
-        }
+        },
+        "expansion": "Proto-Indo-European *sh₂wen-"
       },
       {
         "name": "der",
@@ -1162,14 +1371,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*sóh₂wl̥",
           "t": "sun"
-        }
+        },
+        "expansion": "Proto-Indo-European *sóh₂wl̥ (“sun”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -1177,7 +1388,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sco",
           "2": "sun",
           "t": "sun"
-        }
+        },
+        "expansion": "Scots sun (“sun”)"
       },
       {
         "name": "cog",
@@ -1185,14 +1397,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yol",
           "2": "zin",
           "t": "sun"
-        }
+        },
+        "expansion": "Yola zin (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "san"
-        }
+        },
+        "expansion": "North Frisian san"
       },
       {
         "name": "cog",
@@ -1200,7 +1414,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Sunne",
           "t": "sun"
-        }
+        },
+        "expansion": "Saterland Frisian Sunne (“sun”)"
       },
       {
         "name": "cog",
@@ -1208,35 +1423,40 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "sinne",
           "t": "sun"
-        }
+        },
+        "expansion": "West Frisian sinne (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "ŝchunna"
-        }
+        },
+        "expansion": "Alemannic German ŝchunna"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Sun"
-        }
+        },
+        "expansion": "Bavarian Sun"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "sonde"
-        }
+        },
+        "expansion": "Cimbrian sonde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "zon"
-        }
+        },
+        "expansion": "Dutch zon"
       },
       {
         "name": "cog",
@@ -1244,21 +1464,24 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Sonne",
           "t": "sun"
-        }
+        },
+        "expansion": "German Sonne (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "Ṣon"
-        }
+        },
+        "expansion": "Limburgish Ṣon"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds",
           "2": "Sünn"
-        }
+        },
+        "expansion": "Low German Sünn"
       },
       {
         "name": "cog",
@@ -1266,7 +1489,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Sonn",
           "t": "sun"
-        }
+        },
+        "expansion": "Luxembourgish Sonn (“sun”)"
       },
       {
         "name": "cog",
@@ -1274,14 +1498,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "sunn",
           "t": "sun"
-        }
+        },
+        "expansion": "Mòcheno sunn (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wym",
           "2": "zun"
-        }
+        },
+        "expansion": "Vilamovian zun"
       },
       {
         "name": "cog",
@@ -1289,7 +1515,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "zunne",
           "t": "sun"
-        }
+        },
+        "expansion": "West Flemish zunne (“sun”)"
       },
       {
         "name": "cog",
@@ -1297,7 +1524,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "זון",
           "t": "sun"
-        }
+        },
+        "expansion": "Yiddish זון (zun, “sun”)"
       },
       {
         "name": "cog",
@@ -1305,7 +1533,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "sunna",
           "t": "sun"
-        }
+        },
+        "expansion": "Icelandic sunna (“sun”)"
       },
       {
         "name": "cog",
@@ -1313,7 +1542,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "sune",
           "t": "sun"
-        }
+        },
+        "expansion": "Crimean Gothic sune (“sun”)"
       },
       {
         "name": "cog",
@@ -1321,7 +1551,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐍃𐌿𐌽𐌽𐍉",
           "t": "the Sun"
-        }
+        },
+        "expansion": "Gothic 𐍃𐌿𐌽𐌽𐍉 (sunnō, “the Sun”)"
       },
       {
         "name": "cog",
@@ -1329,7 +1560,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw",
           "2": "howl",
           "t": "sun"
-        }
+        },
+        "expansion": "Cornish howl (“sun”)"
       },
       {
         "name": "cog",
@@ -1337,7 +1569,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "súil",
           "t": "eye; expectation, hope"
-        }
+        },
+        "expansion": "Irish súil (“eye; expectation, hope”)"
       },
       {
         "name": "cog",
@@ -1345,7 +1578,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "sooill",
           "t": "eye"
-        }
+        },
+        "expansion": "Manx sooill (“eye”)"
       },
       {
         "name": "cog",
@@ -1353,14 +1587,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "sùil",
           "t": "eye; vision; glance, look; expectation, hope"
-        }
+        },
+        "expansion": "Scottish Gaelic sùil (“eye; vision; glance, look; expectation, hope”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cy",
           "2": "haul"
-        }
+        },
+        "expansion": "Welsh haul"
       },
       {
         "name": "cog",
@@ -1368,7 +1604,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "sōl",
           "t": "sun"
-        }
+        },
+        "expansion": "Latin sōl (“sun”)"
       },
       {
         "name": "cog",
@@ -1376,7 +1613,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "ήλιος",
           "t": "sun"
-        }
+        },
+        "expansion": "Greek ήλιος (ílios, “sun”)"
       },
       {
         "name": "cog",
@@ -1384,7 +1622,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "diell",
           "t": "sun"
-        }
+        },
+        "expansion": "Albanian diell (“sun”)"
       },
       {
         "name": "cog",
@@ -1392,7 +1631,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ltg,lv",
           "2": "saule",
           "t": "sun"
-        }
+        },
+        "expansion": "Latgalian and Latvian saule (“sun”)"
       },
       {
         "name": "cog",
@@ -1400,7 +1640,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "saulė",
           "t": "sun"
-        }
+        },
+        "expansion": "Lithuanian saulė (“sun”)"
       },
       {
         "name": "cog",
@@ -1408,7 +1649,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be",
           "2": "со́нца",
           "t": "sun"
-        }
+        },
+        "expansion": "Belarusian со́нца (sónca, “sun”)"
       },
       {
         "name": "cog",
@@ -1416,7 +1658,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg",
           "2": "слъ́нце",
           "t": "sun"
-        }
+        },
+        "expansion": "Bulgarian слъ́нце (slắnce, “sun”)"
       },
       {
         "name": "cog",
@@ -1424,14 +1667,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "slunce",
           "t": "sun"
-        }
+        },
+        "expansion": "Czech slunce (“sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "mk",
           "2": "солнце"
-        }
+        },
+        "expansion": "Macedonian солнце (solnce)"
       },
       {
         "name": "cog",
@@ -1439,7 +1684,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl",
           "2": "słońce",
           "t": "sun"
-        }
+        },
+        "expansion": "Polish słońce (“sun”)"
       },
       {
         "name": "cog",
@@ -1447,14 +1693,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ru",
           "2": "со́лнце",
           "t": "sun"
-        }
+        },
+        "expansion": "Russian со́лнце (sólnce, “sun”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "су̑нце"
-        }
+        },
+        "expansion": "Serbo-Croatian су̑нце"
       },
       {
         "name": "cog",
@@ -1462,7 +1710,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sk",
           "2": "slnce",
           "t": "sun"
-        }
+        },
+        "expansion": "Slovak slnce (“sun”)"
       },
       {
         "name": "cog",
@@ -1470,7 +1719,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sl",
           "2": "sonce",
           "t": "sun"
-        }
+        },
+        "expansion": "Slovene sonce (“sun”)"
       },
       {
         "name": "cog",
@@ -1478,7 +1728,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "uk",
           "2": "со́нце",
           "t": "sun"
-        }
+        },
+        "expansion": "Ukrainian со́нце (sónce, “sun”)"
       },
       {
         "name": "cog",
@@ -1486,7 +1737,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ae",
           "2": "𐬵𐬎𐬎𐬀𐬭𐬆",
           "t": "sun"
-        }
+        },
+        "expansion": "Avestan 𐬵𐬎𐬎𐬀𐬭𐬆 (huuar^ə, “sun”)"
       },
       {
         "name": "cog",
@@ -1494,7 +1746,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb",
           "2": "خۆر",
           "t": "sun"
-        }
+        },
+        "expansion": "Central Kurdish خۆر (xor, “sun”)"
       },
       {
         "name": "cog",
@@ -1502,14 +1755,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hac",
           "2": "وەر",
           "t": "sun; front"
-        }
+        },
+        "expansion": "Gurani وەر (wer, “sun; front”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "os",
           "2": "хор"
-        }
+        },
+        "expansion": "Ossetian хор (xor)"
       },
       {
         "name": "cog",
@@ -1517,7 +1772,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "هور",
           "tr": "hur"
-        }
+        },
+        "expansion": "Persian هور (hur)"
       },
       {
         "name": "cog",
@@ -1525,7 +1781,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sgh",
           "2": "хӣр",
           "t": "sun"
-        }
+        },
+        "expansion": "Shughni хӣр (xīr, “sun”)"
       },
       {
         "name": "cog",
@@ -1533,7 +1790,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yai",
           "2": "хур",
           "t": "sun"
-        }
+        },
+        "expansion": "Yaghnobi хур (xur, “sun”)"
       },
       {
         "name": "cog",
@@ -1541,14 +1799,16 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "swāñco",
           "t": "beam, ray, sunbeam"
-        }
+        },
+        "expansion": "Tocharian B swāñco (“beam, ray, sunbeam”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "hi",
           "2": "सूर्य"
-        }
+        },
+        "expansion": "Hindi सूर्य (sūrya)"
       },
       {
         "name": "cog",
@@ -1556,7 +1816,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "स्वर्",
           "t": "sun"
-        }
+        },
+        "expansion": "Sanskrit स्वर् (svar, “sun”)"
       },
       {
         "name": "doublet",
@@ -1568,7 +1829,8 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "4": "Surya",
           "5": "Helios",
           "notext": "1"
-        }
+        },
+        "expansion": "sol, Sol, Surya, and Helios"
       },
       {
         "name": "etymon",
@@ -1577,15 +1839,25 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:sonne",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *sóh₂wl̥der.\nProto-Germanic *sunnô\nProto-Germanic *sunnǭ\nProto-West Germanic *sunnā\nOld English sunne\nMiddle English sonne\nEnglish sun"
       }
-    ]
-  },
-  {
+    ],
     "word": "sun",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "A traditional Japanese unit of length, approximately 30.3 millimetres (1.193 inches)."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "2",
+    "etymology_text": "From Japanese 寸 (sun). Doublet of cun.",
     "etymology_templates": [
       {
         "name": "der",
@@ -1594,22 +1866,40 @@ Trimmed dump JSON of the 5 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ja",
           "3": "寸",
           "tr": "sun"
-        }
+        },
+        "expansion": "Japanese 寸 (sun)"
       },
       {
         "name": "doublet",
         "args": {
           "1": "en",
           "2": "cun"
-        }
+        },
+        "expansion": "Doublet of cun"
       }
-    ]
-  },
-  {
+    ],
     "word": "sun",
     "lang": "English",
-    "lang_code": "en",
-    "pos": "noun"
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Alternative form of sunn (“the plant”)."
+        ],
+        "alt_of": [
+          {
+            "word": "sunn"
+          }
+        ]
+      }
+    ],
+    "pos": "noun",
+    "etymology_number": "3",
+    "word": "sun",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

@@ -25,14 +25,19 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "tată",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "father"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Inherited from Latin tata, ultimately from Proto-Indo-European *tatás. Compare Aromanian tatã, Dalmatian tuota (“father”), Neapolitan tata (“father”); cf. also Albanian tatë. It was possibly reinforced by the similar South Slavic term (e.g. Serbo-Croatian tata (“dad”)).",
   "etymology_templates": [
     {
       "name": "yesno",
@@ -40,13 +45,15 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "",
         "2": "i",
         "3": "I"
-      }
+      },
+      "expansion": "I"
     },
     {
       "name": "glossary",
       "args": {
         "1": "Inherited"
-      }
+      },
+      "expansion": "Inherited"
     },
     {
       "name": "inh",
@@ -67,7 +74,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "g3": "",
         "nocat": "",
         "sort": ""
-      }
+      },
+      "expansion": "Latin tata"
     },
     {
       "name": "inh+",
@@ -75,7 +83,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "la",
         "3": "tata"
-      }
+      },
+      "expansion": "Inherited from Latin tata"
     },
     {
       "name": "inh",
@@ -83,14 +92,16 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "ine-pro",
         "3": "*tatás"
-      }
+      },
+      "expansion": "Proto-Indo-European *tatás"
     },
     {
       "name": "cog",
       "args": {
         "1": "rup",
         "2": "tatã"
-      }
+      },
+      "expansion": "Aromanian tatã"
     },
     {
       "name": "cog",
@@ -99,7 +110,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": "tuota",
         "3": "",
         "4": "father"
-      }
+      },
+      "expansion": "Dalmatian tuota (“father”)"
     },
     {
       "name": "cog",
@@ -108,8 +120,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": "tata",
         "3": "",
         "4": "father"
-      }
+      },
+      "expansion": "Neapolitan tata (“father”)"
     }
-  ]
+  ],
+  "word": "tată",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

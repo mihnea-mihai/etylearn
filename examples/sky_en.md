@@ -31,15 +31,56 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "sky",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "The atmosphere above a given point, especially as visible from the surface of the Earth as the place where the sun, moon, stars, and clouds are seen."
+        ]
+      },
+      {
+        "glosses": [
+          "With a descriptive word: the part of the sky which can be seen from a specific place or at a specific time; its climate, condition, etc."
+        ]
+      },
+      {
+        "glosses": [
+          "Usually preceded by the: the abode of God or the gods, angels, the souls of deceased people, etc.; heaven; also, powers emanating from heaven."
+        ]
+      },
+      {
+        "glosses": [
+          "Ellipsis of sky blue."
+        ],
+        "alt_of": [
+          {
+            "word": "sky blue"
+          }
+        ]
+      },
+      {
+        "glosses": [
+          "The set of all lightlike lines (or directions) passing through a given point in space-time."
+        ]
+      },
+      {
+        "glosses": [
+          "In an art gallery: the upper rows of pictures that cannot easily be seen; also, the place where such pictures are hung."
+        ]
+      },
+      {
+        "glosses": [
+          "A cloud."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "The noun is derived from Middle English sky (“sky; cloud; mist”), also spelled ski, skie, [and other forms], from Old Norse ský (“cloud”), from Proto-Germanic *skiwją (“cloud; sky”), from *skiwô (“cloud; cloud cover, haze; sky”) (whence Old English sċēo (“cloud”) and Middle English skew (“air; sky; (rare) cloud”)), from Proto-Indo-European *(s)kewH- (“to cover; to conceal, hide”).\nPartly displaced Old English heofon, which survives in the reflex heaven, still sometimes used in the sense of sky, but usually in high or poetic register.\nThe verb is derived from the noun.\nCognates\nThe English word is cognate with Old English scēo (“cloud”), Old Saxon scio, skio, skeo (“light cloud cover”), Danish, Swedish and Norwegian Bokmål sky (“cloud”), Old Irish ceo (“mist, fog”), Irish ceo (“mist, fog”). It is also related to Old English scūa (“shadow, darkness”), Latin obscūrus (“dark, shadowy”), Sanskrit स्कुनाति (skunāti, “he covers”). See also hide, hose, house, hut, shoe.",
     "etymology_templates": [
       {
         "name": "root",
@@ -47,13 +88,15 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*(s)kewH-"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "glossary",
         "args": {
           "1": "noun"
-        }
+        },
+        "expansion": "noun"
       },
       {
         "name": "inh",
@@ -62,14 +105,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "enm",
           "3": "sky",
           "t": "sky; cloud; mist"
-        }
+        },
+        "expansion": "Middle English sky (“sky; cloud; mist”)"
       },
       {
         "name": "nb...",
         "args": {
           "1": "schi, schie, schye, sci, scki, scky, scy, skei, skiʒe, skiȝe, sky, skye, (Early Middle English) skige",
           "otherforms": "1"
-        }
+        },
+        "expansion": "[and other forms]"
       },
       {
         "name": "der",
@@ -78,7 +123,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "non",
           "3": "ský",
           "t": "cloud"
-        }
+        },
+        "expansion": "Old Norse ský (“cloud”)"
       },
       {
         "name": "der",
@@ -87,7 +133,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*skiwją",
           "t": "cloud; sky"
-        }
+        },
+        "expansion": "Proto-Germanic *skiwją (“cloud; sky”)"
       },
       {
         "name": "cog",
@@ -95,7 +142,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ang",
           "2": "sċēo",
           "t": "cloud"
-        }
+        },
+        "expansion": "Old English sċēo (“cloud”)"
       },
       {
         "name": "cog",
@@ -103,7 +151,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "enm",
           "2": "skew",
           "t": "air; sky; (rare) cloud"
-        }
+        },
+        "expansion": "Middle English skew (“air; sky; (rare) cloud”)"
       },
       {
         "name": "der",
@@ -112,33 +161,38 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*(s)kewH-",
           "t": "to cover; to conceal, hide"
-        }
+        },
+        "expansion": "Proto-Indo-European *(s)kewH- (“to cover; to conceal, hide”)"
       },
       {
         "name": "sup",
         "args": {
           "1": "1"
-        }
+        },
+        "expansion": "¹"
       },
       {
         "name": "ncog",
         "args": {
           "1": "ang",
           "2": "heofon"
-        }
+        },
+        "expansion": "Old English heofon"
       },
       {
         "name": "glossary",
         "args": {
           "1": "verb"
-        }
+        },
+        "expansion": "verb"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -146,28 +200,32 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ang",
           "2": "scēo",
           "t": "cloud"
-        }
+        },
+        "expansion": "Old English scēo (“cloud”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "osx",
           "2": "scio"
-        }
+        },
+        "expansion": "Old Saxon scio"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "-"
-        }
+        },
+        "expansion": "Danish"
       },
       {
         "name": "cog",
         "args": {
           "1": "sv",
           "2": "-"
-        }
+        },
+        "expansion": "Swedish"
       },
       {
         "name": "cog",
@@ -175,7 +233,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nb",
           "2": "sky",
           "t": "cloud"
-        }
+        },
+        "expansion": "Norwegian Bokmål sky (“cloud”)"
       },
       {
         "name": "cog",
@@ -183,7 +242,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sga",
           "2": "ceo",
           "t": "mist, fog"
-        }
+        },
+        "expansion": "Old Irish ceo (“mist, fog”)"
       },
       {
         "name": "cog",
@@ -191,7 +251,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "ceo",
           "t": "mist, fog"
-        }
+        },
+        "expansion": "Irish ceo (“mist, fog”)"
       },
       {
         "name": "cog",
@@ -199,7 +260,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ang",
           "2": "scūa",
           "t": "shadow, darkness"
-        }
+        },
+        "expansion": "Old English scūa (“shadow, darkness”)"
       },
       {
         "name": "cog",
@@ -207,7 +269,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "obscūrus",
           "t": "dark, shadowy"
-        }
+        },
+        "expansion": "Latin obscūrus (“dark, shadowy”)"
       },
       {
         "name": "cog",
@@ -215,15 +278,70 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "स्कुनाति",
           "t": "he covers"
-        }
+        },
+        "expansion": "Sanskrit स्कुनाति (skunāti, “he covers”)"
       }
-    ]
-  },
-  {
+    ],
     "word": "sky",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To drink (a beverage) from a container without one's lips touching the container."
+        ]
+      },
+      {
+        "glosses": [
+          "To hang (a picture on exhibition) near the top of a wall, where it cannot easily be seen; (by extension) to put (something) in an undesirable place."
+        ]
+      },
+      {
+        "glosses": [
+          "To toss (something) upwards; specifically, to flip (a coin)."
+        ]
+      },
+      {
+        "glosses": [
+          "To clear (a high jump bar, hurdle, etc.) by a large margin."
+        ]
+      },
+      {
+        "glosses": [
+          "To hit, kick, or throw (a ball) extremely high."
+        ]
+      },
+      {
+        "glosses": [
+          "To miss a goal by kicking the ball over the crossbar."
+        ]
+      },
+      {
+        "glosses": [
+          "To raise (the price of an item on auction, or the level of the bids generally) by bidding high."
+        ]
+      },
+      {
+        "glosses": [
+          "To move quickly, as if by flying; to fly; also, to escape, to flee (especially by airplane)."
+        ]
+      },
+      {
+        "glosses": [
+          "To hit, kick, or throw a ball extremely high."
+        ]
+      },
+      {
+        "glosses": [
+          "To raise an oar too high above the water."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "1",
+    "etymology_text": "The noun is derived from Middle English sky (“sky; cloud; mist”), also spelled ski, skie, [and other forms], from Old Norse ský (“cloud”), from Proto-Germanic *skiwją (“cloud; sky”), from *skiwô (“cloud; cloud cover, haze; sky”) (whence Old English sċēo (“cloud”) and Middle English skew (“air; sky; (rare) cloud”)), from Proto-Indo-European *(s)kewH- (“to cover; to conceal, hide”).\nPartly displaced Old English heofon, which survives in the reflex heaven, still sometimes used in the sense of sky, but usually in high or poetic register.\nThe verb is derived from the noun.\nCognates\nThe English word is cognate with Old English scēo (“cloud”), Old Saxon scio, skio, skeo (“light cloud cover”), Danish, Swedish and Norwegian Bokmål sky (“cloud”), Old Irish ceo (“mist, fog”), Irish ceo (“mist, fog”). It is also related to Old English scūa (“shadow, darkness”), Latin obscūrus (“dark, shadowy”), Sanskrit स्कुनाति (skunāti, “he covers”). See also hide, hose, house, hut, shoe.",
     "etymology_templates": [
       {
         "name": "root",
@@ -231,13 +349,15 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*(s)kewH-"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "glossary",
         "args": {
           "1": "noun"
-        }
+        },
+        "expansion": "noun"
       },
       {
         "name": "inh",
@@ -246,14 +366,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "enm",
           "3": "sky",
           "t": "sky; cloud; mist"
-        }
+        },
+        "expansion": "Middle English sky (“sky; cloud; mist”)"
       },
       {
         "name": "nb...",
         "args": {
           "1": "schi, schie, schye, sci, scki, scky, scy, skei, skiʒe, skiȝe, sky, skye, (Early Middle English) skige",
           "otherforms": "1"
-        }
+        },
+        "expansion": "[and other forms]"
       },
       {
         "name": "der",
@@ -262,7 +384,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "non",
           "3": "ský",
           "t": "cloud"
-        }
+        },
+        "expansion": "Old Norse ský (“cloud”)"
       },
       {
         "name": "der",
@@ -271,7 +394,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*skiwją",
           "t": "cloud; sky"
-        }
+        },
+        "expansion": "Proto-Germanic *skiwją (“cloud; sky”)"
       },
       {
         "name": "cog",
@@ -279,7 +403,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ang",
           "2": "sċēo",
           "t": "cloud"
-        }
+        },
+        "expansion": "Old English sċēo (“cloud”)"
       },
       {
         "name": "cog",
@@ -287,7 +412,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "enm",
           "2": "skew",
           "t": "air; sky; (rare) cloud"
-        }
+        },
+        "expansion": "Middle English skew (“air; sky; (rare) cloud”)"
       },
       {
         "name": "der",
@@ -296,33 +422,38 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*(s)kewH-",
           "t": "to cover; to conceal, hide"
-        }
+        },
+        "expansion": "Proto-Indo-European *(s)kewH- (“to cover; to conceal, hide”)"
       },
       {
         "name": "sup",
         "args": {
           "1": "1"
-        }
+        },
+        "expansion": "¹"
       },
       {
         "name": "ncog",
         "args": {
           "1": "ang",
           "2": "heofon"
-        }
+        },
+        "expansion": "Old English heofon"
       },
       {
         "name": "glossary",
         "args": {
           "1": "verb"
-        }
+        },
+        "expansion": "verb"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -330,28 +461,32 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ang",
           "2": "scēo",
           "t": "cloud"
-        }
+        },
+        "expansion": "Old English scēo (“cloud”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "osx",
           "2": "scio"
-        }
+        },
+        "expansion": "Old Saxon scio"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "-"
-        }
+        },
+        "expansion": "Danish"
       },
       {
         "name": "cog",
         "args": {
           "1": "sv",
           "2": "-"
-        }
+        },
+        "expansion": "Swedish"
       },
       {
         "name": "cog",
@@ -359,7 +494,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nb",
           "2": "sky",
           "t": "cloud"
-        }
+        },
+        "expansion": "Norwegian Bokmål sky (“cloud”)"
       },
       {
         "name": "cog",
@@ -367,7 +503,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sga",
           "2": "ceo",
           "t": "mist, fog"
-        }
+        },
+        "expansion": "Old Irish ceo (“mist, fog”)"
       },
       {
         "name": "cog",
@@ -375,7 +512,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "ceo",
           "t": "mist, fog"
-        }
+        },
+        "expansion": "Irish ceo (“mist, fog”)"
       },
       {
         "name": "cog",
@@ -383,7 +521,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ang",
           "2": "scūa",
           "t": "shadow, darkness"
-        }
+        },
+        "expansion": "Old English scūa (“shadow, darkness”)"
       },
       {
         "name": "cog",
@@ -391,7 +530,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "obscūrus",
           "t": "dark, shadowy"
-        }
+        },
+        "expansion": "Latin obscūrus (“dark, shadowy”)"
       },
       {
         "name": "cog",
@@ -399,15 +539,28 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sa",
           "2": "स्कुनाति",
           "t": "he covers"
-        }
+        },
+        "expansion": "Sanskrit स्कुनाति (skunāti, “he covers”)"
       }
-    ]
-  },
-  {
+    ],
     "word": "sky",
     "lang": "English",
-    "lang_code": "en",
-    "pos": "noun"
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "A disagreeable person; an enemy."
+        ]
+      }
+    ],
+    "pos": "noun",
+    "etymology_number": "2",
+    "etymology_text": "From Volsci (“a tribe who opposed the Romans”).",
+    "word": "sky",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

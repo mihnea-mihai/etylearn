@@ -88,15 +88,101 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 4 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "mother",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "A female parent, especially of a human; a female who parents a child (which she has given birth to, adopted, fostered, etc)."
+        ]
+      },
+      {
+        "glosses": [
+          "A pregnant female; mother-to-be; a female who gestates a baby."
+        ]
+      },
+      {
+        "glosses": [
+          "A female who donates a fertilized egg or donates a body cell which has resulted in a clone."
+        ]
+      },
+      {
+        "glosses": [
+          "A female ancestor."
+        ]
+      },
+      {
+        "glosses": [
+          "A source or origin."
+        ]
+      },
+      {
+        "glosses": [
+          "Something that is the greatest or most significant of its kind. (See mother of all.)"
+        ]
+      },
+      {
+        "glosses": [
+          "A title of respect for one's mother-in-law."
+        ]
+      },
+      {
+        "glosses": [
+          "A term of address for one's wife."
+        ]
+      },
+      {
+        "glosses": [
+          "Any elderly woman, especially within a particular community."
+        ]
+      },
+      {
+        "glosses": [
+          "Any person or entity which performs mothering."
+        ]
+      },
+      {
+        "glosses": [
+          "Dregs, lees; a stringy, mucilaginous or film- or membrane-like substance (consisting of a culture of acetobacters) which develops in fermenting alcoholic liquids (such as wine, or cider), and turns the alcohol into acetic acid with the help of oxygen from the air."
+        ]
+      },
+      {
+        "glosses": [
+          "A locomotive which provides electrical power for a slug."
+        ]
+      },
+      {
+        "glosses": [
+          "The principal piece of an astrolabe, into which the others are fixed."
+        ]
+      },
+      {
+        "glosses": [
+          "The female superior or head of a religious house; an abbess, etc."
+        ]
+      },
+      {
+        "glosses": [
+          "Hysterical passion; hysteria; the uterus."
+        ]
+      },
+      {
+        "glosses": [
+          "A disc produced from the electrotyped master, used in manufacturing phonograph records."
+        ]
+      },
+      {
+        "glosses": [
+          "A person who is admired, respected, or looked up to within a particular fandom or community; see also: serve cunt"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *méh₂tēr\nProto-Germanic *mōdēr\nProto-West Germanic *mōder\nOld English mōdor\nMiddle English moder\nEnglish mother\nFrom Middle English moder, from Old English mōdor, from Proto-West Germanic *mōder, from Proto-Germanic *mōdēr, from Proto-Indo-European *méh₂tēr. Doublet of Madeira, mata, mater, matrix, and matter.\nSome have proposed that the \"dregs\" sense is from Middle Dutch modder (“filth”), from Proto-Germanic *muþraz (“sediment”), but modder is not known in this meaning. On the other hand, words for \"mother\" have developed the secondary sense of \"dregs\" in several Romance and Germanic languages; compare Dutch moer, French mère de vinaigre, German Essigmutter, Italian madre, Medieval Latin māter, and Spanish madre.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -106,7 +192,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:moder<id:mother>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *méh₂tēr\nProto-Germanic *mōdēr\nProto-West Germanic *mōder\nOld English mōdor\nMiddle English moder\nEnglish mother\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*mōdēr\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*mōder\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"mōdor\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"moder\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"mother\", \"lang\" : \"en\" }\" data-id=\"female parent\" data-lang=\"en\" data-title=\"mother\" id=\"English:_female_parent\">"
       },
       {
         "name": "inh",
@@ -114,7 +201,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "moder"
-        }
+        },
+        "expansion": "Middle English moder"
       },
       {
         "name": "inh",
@@ -122,7 +210,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "mōdor"
-        }
+        },
+        "expansion": "Old English mōdor"
       },
       {
         "name": "inh",
@@ -130,7 +219,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*mōder"
-        }
+        },
+        "expansion": "Proto-West Germanic *mōder"
       },
       {
         "name": "inh",
@@ -138,7 +228,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gem-pro",
           "3": "*mōdēr"
-        }
+        },
+        "expansion": "Proto-Germanic *mōdēr"
       },
       {
         "name": "inh",
@@ -146,7 +237,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*méh₂tēr"
-        }
+        },
+        "expansion": "Proto-Indo-European *méh₂tēr"
       },
       {
         "name": "doublet",
@@ -157,7 +249,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "4": "mater",
           "5": "matrix",
           "6": "matter"
-        }
+        },
+        "expansion": "Doublet of Madeira, mata, mater, matrix, and matter"
       },
       {
         "name": "noncog",
@@ -165,7 +258,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "dum",
           "2": "modder",
           "t": "filth"
-        }
+        },
+        "expansion": "Middle Dutch modder (“filth”)"
       },
       {
         "name": "der",
@@ -174,55 +268,63 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*muþraz",
           "t": "sediment"
-        }
+        },
+        "expansion": "Proto-Germanic *muþraz (“sediment”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "moer"
-        }
+        },
+        "expansion": "Dutch moer"
       },
       {
         "name": "cog",
         "args": {
           "1": "fr",
           "2": "mère de vinaigre"
-        }
+        },
+        "expansion": "French mère de vinaigre"
       },
       {
         "name": "cog",
         "args": {
           "1": "de",
           "2": "Essigmutter"
-        }
+        },
+        "expansion": "German Essigmutter"
       },
       {
         "name": "cog",
         "args": {
           "1": "it",
           "2": "madre"
-        }
+        },
+        "expansion": "Italian madre"
       },
       {
         "name": "cog",
         "args": {
           "1": "la-med",
           "2": "māter"
-        }
+        },
+        "expansion": "Medieval Latin māter"
       },
       {
         "name": "cog",
         "args": {
           "1": "es",
           "2": "madre"
-        }
+        },
+        "expansion": "Spanish madre"
       },
       {
         "name": "sup",
         "args": {
           "1": "2"
-        }
+        },
+        "expansion": "²"
       },
       {
         "name": "etymon",
@@ -232,15 +334,40 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:moder<id:mother>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *méh₂tēr\nProto-Germanic *mōdēr\nProto-West Germanic *mōder\nOld English mōdor\nMiddle English moder\nEnglish mother"
       }
-    ]
-  },
-  {
+    ],
     "word": "mother",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To give birth to or produce (as its female parent) a child. (Compare father.)"
+        ]
+      },
+      {
+        "glosses": [
+          "To treat as a mother would be expected to treat her child; to nurture."
+        ]
+      },
+      {
+        "glosses": [
+          "To cause to contain mother (“that substance which develops in fermenting alcohol and turns it into vinegar”)."
+        ]
+      },
+      {
+        "glosses": [
+          "To develop mother."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "2",
+    "etymology_text": "From Middle English modren, from the noun (see above).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -248,39 +375,73 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "modren"
-        }
+        },
+        "expansion": "Middle English modren"
       }
-    ]
-  },
-  {
+    ],
     "word": "mother",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Motherfucker."
+        ]
+      },
+      {
+        "glosses": [
+          "A striking example. (Appears as \"mother of a(n) __\".)"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "3",
+    "etymology_text": "Clipping of motherfucker.",
     "etymology_templates": [
       {
         "name": "clipping",
         "args": {
           "1": "en",
           "2": "motherfucker"
-        }
+        },
+        "expansion": "Clipping of motherfucker"
       }
-    ]
-  },
-  {
+    ],
     "word": "mother",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Alternative form of moth-er."
+        ],
+        "alt_of": [
+          {
+            "word": "moth-er"
+          }
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "4",
+    "etymology_text": "Coined from moth by analogy to mouser.",
     "etymology_templates": [
       {
         "name": "etymid",
         "args": {
           "1": "en",
           "2": "catch moths"
-        }
+        },
+        "expansion": ""
       }
-    ]
+    ],
+    "word": "mother",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

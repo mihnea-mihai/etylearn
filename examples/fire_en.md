@@ -53,15 +53,101 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 4 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "fire",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "A (usually self-sustaining) chemical reaction involving the bonding of oxygen with carbon or other fuel, with the production of heat and the presence of flame or smouldering."
+        ]
+      },
+      {
+        "glosses": [
+          "An instance of this chemical reaction, especially when intentionally created and maintained in a specific location to a useful end (such as a campfire or a hearth fire)."
+        ]
+      },
+      {
+        "glosses": [
+          "The occurrence, often accidental, of fire in a certain place, causing damage and danger."
+        ]
+      },
+      {
+        "glosses": [
+          "The aforementioned chemical reaction of burning, considered one of the Classical elements or basic elements of alchemy."
+        ]
+      },
+      {
+        "glosses": [
+          "A heater or stove used in place of a real fire (such as an electric fire)."
+        ]
+      },
+      {
+        "glosses": [
+          "The elements necessary to start a fire."
+        ]
+      },
+      {
+        "glosses": [
+          "The bullets or other projectiles fired from a gun or other ranged weapon."
+        ]
+      },
+      {
+        "glosses": [
+          "A planned bombardment by artillery or similar weapons, or the capability to deliver such."
+        ]
+      },
+      {
+        "glosses": [
+          "A firearm."
+        ]
+      },
+      {
+        "glosses": [
+          "A barrage, volley."
+        ]
+      },
+      {
+        "glosses": [
+          "An instance of firing one or more rocket engines."
+        ]
+      },
+      {
+        "glosses": [
+          "Strength of passion, whether love or hate."
+        ]
+      },
+      {
+        "glosses": [
+          "Liveliness of imagination or fancy; intellectual and moral enthusiasm."
+        ]
+      },
+      {
+        "glosses": [
+          "Splendour; brilliancy; lustre; hence, a star."
+        ]
+      },
+      {
+        "glosses": [
+          "A severe trial; anything inflaming or provoking."
+        ]
+      },
+      {
+        "glosses": [
+          "Red coloration in a piece of opal."
+        ]
+      },
+      {
+        "glosses": [
+          "The capacity of a gemstone, especially a faceted, cut gemstone, that is transparent to visible light, to disperse white light into its multispectral component parts, resulting in a flash of different colors, the richness and dispersion of which increases the gemstone's value."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *péh₂wr̥\nProto-Germanic *fōr\nProto-West Germanic *fuir\nOld English fȳr\nMiddle English fyr\nEnglish fire\nFrom Middle English fyr, from Old English fȳr (“fire”), from Proto-West Germanic *fuir, from *fuïr, a regularised form of Proto-Germanic *fōr (“fire”), ultimately from Proto-Indo-European *péh₂wr̥.\nCognates\nSee also Scots feier, fyre (“fire”), Yola vier, vire (“fire”), Saterland Frisian Fjuur, Fjúur (“fire”), West Frisian fjoer (“fire”), Alemannic German Füür (“fire”), Bavarian Feia (“fire”), Central Franconian Fauer, Feier, Füür (“fire”), Cimbrian bôar, vaür, vôar (“fire”), Dutch vier, vuur (“fire”), German Feuer (“fire”), German Low German Füer, Füür (“fire”), Luxembourgish Feier (“fire”), Mòcheno vaier (“fire”), Vilamovian faojer (“fire”), West Flemish vier (“fire”), Yiddish פֿײַער (fayer, “fire”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish fyr (“fire”), Icelandic funi (“fire”), Gothic 𐍆𐍉𐌽 (fōn, “fire”). Also, compare Armenian հուր (hur, “fire”), Greek πυρ (pyr, “fire”), Latin pūrgō (“to clean, cleanse, clear, purge, purify”), Umbrian 𐌐𐌉𐌓 (pir, “fire”), Bulgarian фир (fir, “ooze, pickle, soak”), Polish perz (“smoke”), Hittite 𒉺𒄴𒄯 (paḫḫur, “fire”), Luwian 𒉺𒀀𒄷𒌋𒌨 (pāhūr, “fire”), Tocharian A/B por/puwar (“fire”). This was an inanimate noun whose animate counterpart was Proto-Indo-European *h₁n̥gʷnis (see ignite). Cognate to pyre.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -71,7 +157,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:fyr<id:fire>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *péh₂wr̥\nProto-Germanic *fōr\nProto-West Germanic *fuir\nOld English fȳr\nMiddle English fyr\nEnglish fire\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*fōr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*fuir\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"fȳr\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"fyr\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"fire\", \"lang\" : \"en\" }\" data-id=\"noun\" data-lang=\"en\" data-title=\"fire\" id=\"English:_noun\">"
       },
       {
         "name": "inh",
@@ -79,7 +166,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "fyr"
-        }
+        },
+        "expansion": "Middle English fyr"
       },
       {
         "name": "inh",
@@ -88,7 +176,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "fȳr",
           "t": "fire"
-        }
+        },
+        "expansion": "Old English fȳr (“fire”)"
       },
       {
         "name": "inh",
@@ -96,7 +185,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*fuir"
-        }
+        },
+        "expansion": "Proto-West Germanic *fuir"
       },
       {
         "name": "inh",
@@ -105,7 +195,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*fōr",
           "t": "fire"
-        }
+        },
+        "expansion": "Proto-Germanic *fōr (“fire”)"
       },
       {
         "name": "inh",
@@ -113,35 +204,40 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*péh₂wr̥"
-        }
+        },
+        "expansion": "Proto-Indo-European *péh₂wr̥"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "feier"
-        }
+        },
+        "expansion": "Scots feier"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "vier"
-        }
+        },
+        "expansion": "Yola vier"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Fjuur"
-        }
+        },
+        "expansion": "Saterland Frisian Fjuur"
       },
       {
         "name": "cog",
@@ -149,7 +245,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "fjoer",
           "t": "fire"
-        }
+        },
+        "expansion": "West Frisian fjoer (“fire”)"
       },
       {
         "name": "cog",
@@ -157,7 +254,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gsw",
           "2": "Füür",
           "t": "fire"
-        }
+        },
+        "expansion": "Alemannic German Füür (“fire”)"
       },
       {
         "name": "cog",
@@ -165,28 +263,32 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bar",
           "2": "Feia",
           "t": "fire"
-        }
+        },
+        "expansion": "Bavarian Feia (“fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gmw-cfr",
           "2": "Fauer"
-        }
+        },
+        "expansion": "Central Franconian Fauer"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "bôar"
-        }
+        },
+        "expansion": "Cimbrian bôar"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "vier"
-        }
+        },
+        "expansion": "Dutch vier"
       },
       {
         "name": "cog",
@@ -194,14 +296,16 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Feuer",
           "t": "fire"
-        }
+        },
+        "expansion": "German Feuer (“fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds-de",
           "2": "Füer"
-        }
+        },
+        "expansion": "German Low German Füer"
       },
       {
         "name": "cog",
@@ -209,7 +313,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Feier",
           "t": "fire"
-        }
+        },
+        "expansion": "Luxembourgish Feier (“fire”)"
       },
       {
         "name": "cog",
@@ -217,7 +322,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "vaier",
           "t": "fire"
-        }
+        },
+        "expansion": "Mòcheno vaier (“fire”)"
       },
       {
         "name": "cog",
@@ -225,7 +331,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "faojer",
           "t": "fire"
-        }
+        },
+        "expansion": "Vilamovian faojer (“fire”)"
       },
       {
         "name": "cog",
@@ -233,7 +340,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "vier",
           "t": "fire"
-        }
+        },
+        "expansion": "West Flemish vier (“fire”)"
       },
       {
         "name": "cog",
@@ -241,7 +349,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "פֿײַער",
           "t": "fire"
-        }
+        },
+        "expansion": "Yiddish פֿײַער (fayer, “fire”)"
       },
       {
         "name": "cog",
@@ -249,7 +358,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "fyr",
           "t": "fire"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish fyr (“fire”)"
       },
       {
         "name": "cog",
@@ -257,7 +367,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "funi",
           "t": "fire"
-        }
+        },
+        "expansion": "Icelandic funi (“fire”)"
       },
       {
         "name": "cog",
@@ -265,7 +376,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐍆𐍉𐌽",
           "t": "fire"
-        }
+        },
+        "expansion": "Gothic 𐍆𐍉𐌽 (fōn, “fire”)"
       },
       {
         "name": "cog",
@@ -273,7 +385,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hy",
           "2": "հուր",
           "t": "fire"
-        }
+        },
+        "expansion": "Armenian հուր (hur, “fire”)"
       },
       {
         "name": "cog",
@@ -281,7 +394,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "πυρ",
           "t": "fire"
-        }
+        },
+        "expansion": "Greek πυρ (pyr, “fire”)"
       },
       {
         "name": "cog",
@@ -289,7 +403,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "pūrgō",
           "t": "to clean, cleanse, clear, purge, purify"
-        }
+        },
+        "expansion": "Latin pūrgō (“to clean, cleanse, clear, purge, purify”)"
       },
       {
         "name": "cog",
@@ -297,7 +412,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xum",
           "2": "𐌐𐌉𐌓",
           "t": "fire"
-        }
+        },
+        "expansion": "Umbrian 𐌐𐌉𐌓 (pir, “fire”)"
       },
       {
         "name": "cog",
@@ -305,7 +421,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg",
           "2": "фир",
           "t": "ooze, pickle, soak"
-        }
+        },
+        "expansion": "Bulgarian фир (fir, “ooze, pickle, soak”)"
       },
       {
         "name": "cog",
@@ -313,7 +430,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl",
           "2": "perz",
           "t": "smoke"
-        }
+        },
+        "expansion": "Polish perz (“smoke”)"
       },
       {
         "name": "cog",
@@ -322,7 +440,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "𒉺𒄴𒄯",
           "tr": "paḫḫur",
           "t": "fire"
-        }
+        },
+        "expansion": "Hittite 𒉺𒄴𒄯 (paḫḫur, “fire”)"
       },
       {
         "name": "cog",
@@ -331,14 +450,16 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "𒉺𒀀𒄷𒌋𒌨",
           "tr": "pāhūr",
           "t": "fire"
-        }
+        },
+        "expansion": "Luwian 𒉺𒀀𒄷𒌋𒌨 (pāhūr, “fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "ine-pro",
           "2": "*h₁n̥gʷnis"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁n̥gʷnis"
       },
       {
         "name": "etymon",
@@ -348,15 +469,25 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:fyr<id:fire>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *péh₂wr̥\nProto-Germanic *fōr\nProto-West Germanic *fuir\nOld English fȳr\nMiddle English fyr\nEnglish fire"
       }
-    ]
-  },
-  {
+    ],
     "word": "fire",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Amazing; excellent."
+        ]
+      }
+    ],
     "pos": "adj",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *péh₂wr̥\nProto-Germanic *fōr\nProto-West Germanic *fuir\nOld English fȳr\nMiddle English fyr\nEnglish fire\nFrom Middle English fyr, from Old English fȳr (“fire”), from Proto-West Germanic *fuir, from *fuïr, a regularised form of Proto-Germanic *fōr (“fire”), ultimately from Proto-Indo-European *péh₂wr̥.\nCognates\nSee also Scots feier, fyre (“fire”), Yola vier, vire (“fire”), Saterland Frisian Fjuur, Fjúur (“fire”), West Frisian fjoer (“fire”), Alemannic German Füür (“fire”), Bavarian Feia (“fire”), Central Franconian Fauer, Feier, Füür (“fire”), Cimbrian bôar, vaür, vôar (“fire”), Dutch vier, vuur (“fire”), German Feuer (“fire”), German Low German Füer, Füür (“fire”), Luxembourgish Feier (“fire”), Mòcheno vaier (“fire”), Vilamovian faojer (“fire”), West Flemish vier (“fire”), Yiddish פֿײַער (fayer, “fire”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish fyr (“fire”), Icelandic funi (“fire”), Gothic 𐍆𐍉𐌽 (fōn, “fire”). Also, compare Armenian հուր (hur, “fire”), Greek πυρ (pyr, “fire”), Latin pūrgō (“to clean, cleanse, clear, purge, purify”), Umbrian 𐌐𐌉𐌓 (pir, “fire”), Bulgarian фир (fir, “ooze, pickle, soak”), Polish perz (“smoke”), Hittite 𒉺𒄴𒄯 (paḫḫur, “fire”), Luwian 𒉺𒀀𒄷𒌋𒌨 (pāhūr, “fire”), Tocharian A/B por/puwar (“fire”). This was an inanimate noun whose animate counterpart was Proto-Indo-European *h₁n̥gʷnis (see ignite). Cognate to pyre.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -366,7 +497,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:fyr<id:fire>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *péh₂wr̥\nProto-Germanic *fōr\nProto-West Germanic *fuir\nOld English fȳr\nMiddle English fyr\nEnglish fire\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*fōr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*fuir\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"fȳr\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"fyr\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"fire\", \"lang\" : \"en\" }\" data-id=\"noun\" data-lang=\"en\" data-title=\"fire\" id=\"English:_noun\">"
       },
       {
         "name": "inh",
@@ -374,7 +506,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "fyr"
-        }
+        },
+        "expansion": "Middle English fyr"
       },
       {
         "name": "inh",
@@ -383,7 +516,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "fȳr",
           "t": "fire"
-        }
+        },
+        "expansion": "Old English fȳr (“fire”)"
       },
       {
         "name": "inh",
@@ -391,7 +525,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*fuir"
-        }
+        },
+        "expansion": "Proto-West Germanic *fuir"
       },
       {
         "name": "inh",
@@ -400,7 +535,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*fōr",
           "t": "fire"
-        }
+        },
+        "expansion": "Proto-Germanic *fōr (“fire”)"
       },
       {
         "name": "inh",
@@ -408,35 +544,40 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*péh₂wr̥"
-        }
+        },
+        "expansion": "Proto-Indo-European *péh₂wr̥"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "feier"
-        }
+        },
+        "expansion": "Scots feier"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "vier"
-        }
+        },
+        "expansion": "Yola vier"
       },
       {
         "name": "cog",
         "args": {
           "1": "stq",
           "2": "Fjuur"
-        }
+        },
+        "expansion": "Saterland Frisian Fjuur"
       },
       {
         "name": "cog",
@@ -444,7 +585,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "fjoer",
           "t": "fire"
-        }
+        },
+        "expansion": "West Frisian fjoer (“fire”)"
       },
       {
         "name": "cog",
@@ -452,7 +594,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gsw",
           "2": "Füür",
           "t": "fire"
-        }
+        },
+        "expansion": "Alemannic German Füür (“fire”)"
       },
       {
         "name": "cog",
@@ -460,28 +603,32 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bar",
           "2": "Feia",
           "t": "fire"
-        }
+        },
+        "expansion": "Bavarian Feia (“fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gmw-cfr",
           "2": "Fauer"
-        }
+        },
+        "expansion": "Central Franconian Fauer"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "bôar"
-        }
+        },
+        "expansion": "Cimbrian bôar"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "vier"
-        }
+        },
+        "expansion": "Dutch vier"
       },
       {
         "name": "cog",
@@ -489,14 +636,16 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Feuer",
           "t": "fire"
-        }
+        },
+        "expansion": "German Feuer (“fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds-de",
           "2": "Füer"
-        }
+        },
+        "expansion": "German Low German Füer"
       },
       {
         "name": "cog",
@@ -504,7 +653,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Feier",
           "t": "fire"
-        }
+        },
+        "expansion": "Luxembourgish Feier (“fire”)"
       },
       {
         "name": "cog",
@@ -512,7 +662,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "vaier",
           "t": "fire"
-        }
+        },
+        "expansion": "Mòcheno vaier (“fire”)"
       },
       {
         "name": "cog",
@@ -520,7 +671,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "faojer",
           "t": "fire"
-        }
+        },
+        "expansion": "Vilamovian faojer (“fire”)"
       },
       {
         "name": "cog",
@@ -528,7 +680,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "vier",
           "t": "fire"
-        }
+        },
+        "expansion": "West Flemish vier (“fire”)"
       },
       {
         "name": "cog",
@@ -536,7 +689,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "פֿײַער",
           "t": "fire"
-        }
+        },
+        "expansion": "Yiddish פֿײַער (fayer, “fire”)"
       },
       {
         "name": "cog",
@@ -544,7 +698,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "fyr",
           "t": "fire"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish fyr (“fire”)"
       },
       {
         "name": "cog",
@@ -552,7 +707,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "funi",
           "t": "fire"
-        }
+        },
+        "expansion": "Icelandic funi (“fire”)"
       },
       {
         "name": "cog",
@@ -560,7 +716,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐍆𐍉𐌽",
           "t": "fire"
-        }
+        },
+        "expansion": "Gothic 𐍆𐍉𐌽 (fōn, “fire”)"
       },
       {
         "name": "cog",
@@ -568,7 +725,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hy",
           "2": "հուր",
           "t": "fire"
-        }
+        },
+        "expansion": "Armenian հուր (hur, “fire”)"
       },
       {
         "name": "cog",
@@ -576,7 +734,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "πυρ",
           "t": "fire"
-        }
+        },
+        "expansion": "Greek πυρ (pyr, “fire”)"
       },
       {
         "name": "cog",
@@ -584,7 +743,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "pūrgō",
           "t": "to clean, cleanse, clear, purge, purify"
-        }
+        },
+        "expansion": "Latin pūrgō (“to clean, cleanse, clear, purge, purify”)"
       },
       {
         "name": "cog",
@@ -592,7 +752,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xum",
           "2": "𐌐𐌉𐌓",
           "t": "fire"
-        }
+        },
+        "expansion": "Umbrian 𐌐𐌉𐌓 (pir, “fire”)"
       },
       {
         "name": "cog",
@@ -600,7 +761,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg",
           "2": "фир",
           "t": "ooze, pickle, soak"
-        }
+        },
+        "expansion": "Bulgarian фир (fir, “ooze, pickle, soak”)"
       },
       {
         "name": "cog",
@@ -608,7 +770,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl",
           "2": "perz",
           "t": "smoke"
-        }
+        },
+        "expansion": "Polish perz (“smoke”)"
       },
       {
         "name": "cog",
@@ -617,7 +780,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "𒉺𒄴𒄯",
           "tr": "paḫḫur",
           "t": "fire"
-        }
+        },
+        "expansion": "Hittite 𒉺𒄴𒄯 (paḫḫur, “fire”)"
       },
       {
         "name": "cog",
@@ -626,14 +790,16 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "𒉺𒀀𒄷𒌋𒌨",
           "tr": "pāhūr",
           "t": "fire"
-        }
+        },
+        "expansion": "Luwian 𒉺𒀀𒄷𒌋𒌨 (pāhūr, “fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "ine-pro",
           "2": "*h₁n̥gʷnis"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁n̥gʷnis"
       },
       {
         "name": "etymon",
@@ -643,15 +809,140 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:fyr<id:fire>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *péh₂wr̥\nProto-Germanic *fōr\nProto-West Germanic *fuir\nOld English fȳr\nMiddle English fyr\nEnglish fire"
       }
-    ]
-  },
-  {
+    ],
     "word": "fire",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To set (something, often a building) on fire."
+        ]
+      },
+      {
+        "glosses": [
+          "To heat as with fire, but without setting on fire, as ceramic, metal objects, etc."
+        ]
+      },
+      {
+        "glosses": [
+          "To drive away by setting a fire."
+        ]
+      },
+      {
+        "glosses": [
+          "To terminate the employment contract of (an employee), especially for cause (such as misconduct, incompetence, or poor performance)."
+        ]
+      },
+      {
+        "glosses": [
+          "To terminate a contract with a client; to drop a client."
+        ]
+      },
+      {
+        "glosses": [
+          "To shoot (a gun, rocket/missile, or analogous device)."
+        ]
+      },
+      {
+        "glosses": [
+          "To shoot a gun, cannon, or similar weapon."
+        ]
+      },
+      {
+        "glosses": [
+          "To operate a rocket engine to produce thrust."
+        ]
+      },
+      {
+        "glosses": [
+          "To set off an explosive in a mine."
+        ]
+      },
+      {
+        "glosses": [
+          "To shoot; to attempt to score a goal."
+        ]
+      },
+      {
+        "glosses": [
+          "To cause an action potential in a cell."
+        ]
+      },
+      {
+        "glosses": [
+          "To forcibly direct (something)."
+        ]
+      },
+      {
+        "glosses": [
+          "To initiate an event (by means of an event handler)."
+        ]
+      },
+      {
+        "glosses": [
+          "To inflame; to irritate, as the passions."
+        ]
+      },
+      {
+        "glosses": [
+          "To be irritated or inflamed with passion."
+        ]
+      },
+      {
+        "glosses": [
+          "To animate; to give life or spirit to."
+        ]
+      },
+      {
+        "glosses": [
+          "To feed or serve the fire of."
+        ]
+      },
+      {
+        "glosses": [
+          "To light up as if by fire; to illuminate."
+        ]
+      },
+      {
+        "glosses": [
+          "To cauterize (a horse, or a part of its body)."
+        ]
+      },
+      {
+        "glosses": [
+          "To catch fire; to be kindled."
+        ]
+      },
+      {
+        "glosses": [
+          "To work as a fireman, one who keeps the fire under a steam boiler on a steam-powered ship or train."
+        ]
+      },
+      {
+        "glosses": [
+          "To start (an engine)."
+        ]
+      },
+      {
+        "glosses": [
+          "Of a horse: to race ahead with a burst of energy."
+        ]
+      },
+      {
+        "glosses": [
+          "To begin cooking an order."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "2",
+    "etymology_text": "From Middle English firen, fyren, furen, from Old English fȳrian (“to make a fire”), from the noun (see above). Cognate with Old Frisian fioria (“to light a fire”), Saterland Frisian fjuurje (“to fire”), Middle Dutch vûren, vueren, vieren (“to set fire”), Dutch vuren (“to fire, shoot”), Old High German fiuren (“to ignite, set on fire”), German feuern (“to fire”).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -659,7 +950,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "firen"
-        }
+        },
+        "expansion": "Middle English firen"
       },
       {
         "name": "inh",
@@ -668,7 +960,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "fȳrian",
           "t": "to make a fire"
-        }
+        },
+        "expansion": "Old English fȳrian (“to make a fire”)"
       },
       {
         "name": "cog",
@@ -676,7 +969,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ofs",
           "2": "fioria",
           "t": "to light a fire"
-        }
+        },
+        "expansion": "Old Frisian fioria (“to light a fire”)"
       },
       {
         "name": "cog",
@@ -684,14 +978,16 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "fjuurje",
           "t": "to fire"
-        }
+        },
+        "expansion": "Saterland Frisian fjuurje (“to fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "dum",
           "2": "vûren"
-        }
+        },
+        "expansion": "Middle Dutch vûren"
       },
       {
         "name": "cog",
@@ -699,7 +995,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nl",
           "2": "vuren",
           "t": "to fire, shoot"
-        }
+        },
+        "expansion": "Dutch vuren (“to fire, shoot”)"
       },
       {
         "name": "cog",
@@ -707,7 +1004,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "goh",
           "2": "fiuren",
           "t": "to ignite, set on fire"
-        }
+        },
+        "expansion": "Old High German fiuren (“to ignite, set on fire”)"
       },
       {
         "name": "cog",
@@ -715,15 +1013,25 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "feuern",
           "t": "to fire"
-        }
+        },
+        "expansion": "German feuern (“to fire”)"
       }
-    ]
-  },
-  {
+    ],
     "word": "fire",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Command to shoot with firearms."
+        ]
+      }
+    ],
     "pos": "intj",
+    "etymology_number": "2",
+    "etymology_text": "From Middle English firen, fyren, furen, from Old English fȳrian (“to make a fire”), from the noun (see above). Cognate with Old Frisian fioria (“to light a fire”), Saterland Frisian fjuurje (“to fire”), Middle Dutch vûren, vueren, vieren (“to set fire”), Dutch vuren (“to fire, shoot”), Old High German fiuren (“to ignite, set on fire”), German feuern (“to fire”).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -731,7 +1039,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "firen"
-        }
+        },
+        "expansion": "Middle English firen"
       },
       {
         "name": "inh",
@@ -740,7 +1049,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "fȳrian",
           "t": "to make a fire"
-        }
+        },
+        "expansion": "Old English fȳrian (“to make a fire”)"
       },
       {
         "name": "cog",
@@ -748,7 +1058,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ofs",
           "2": "fioria",
           "t": "to light a fire"
-        }
+        },
+        "expansion": "Old Frisian fioria (“to light a fire”)"
       },
       {
         "name": "cog",
@@ -756,14 +1067,16 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "fjuurje",
           "t": "to fire"
-        }
+        },
+        "expansion": "Saterland Frisian fjuurje (“to fire”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "dum",
           "2": "vûren"
-        }
+        },
+        "expansion": "Middle Dutch vûren"
       },
       {
         "name": "cog",
@@ -771,7 +1084,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nl",
           "2": "vuren",
           "t": "to fire, shoot"
-        }
+        },
+        "expansion": "Dutch vuren (“to fire, shoot”)"
       },
       {
         "name": "cog",
@@ -779,7 +1093,8 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "goh",
           "2": "fiuren",
           "t": "to ignite, set on fire"
-        }
+        },
+        "expansion": "Old High German fiuren (“to ignite, set on fire”)"
       },
       {
         "name": "cog",
@@ -787,9 +1102,13 @@ Trimmed dump JSON of the 4 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "feuern",
           "t": "to fire"
-        }
+        },
+        "expansion": "German feuern (“to fire”)"
       }
-    ]
+    ],
+    "word": "fire",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

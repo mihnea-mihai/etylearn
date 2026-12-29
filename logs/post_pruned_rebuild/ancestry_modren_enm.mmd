@@ -1,0 +1,32 @@
+flowchart BT
+    modren_enm["modren<br/>Middle English"]
+    en_enm_noun_plural["-en<br/>Middle English"]
+    moder_enm_mother["moder<br/>Middle English"]
+    an_ang_n_stem["-an<br/>Old English"]
+    modor_ang_mother["modor<br/>Old English"]
+    m_d_r_gem_pro_mother["*mōdēr<br/>Proto-Germanic"]
+    m_der_gmw_pro_mother["*mōder<br/>Proto-West Germanic"]
+    m_h_t_r_ine_pro_mother["*méh₂tēr<br/>Proto-Indo-European"]
+    an_gmw_pro_n_stem["*-an<br/>Proto-West Germanic"]
+    t_r_ine_pro_agent_noun["*-tḗr<br/>Proto-Indo-European"]
+    modren_enm -->|affix| en_enm_noun_plural
+    modren_enm -->|affix-base| moder_enm_mother
+    en_enm_noun_plural -->|inherited| an_ang_n_stem
+    moder_enm_mother -->|inherited| modor_ang_mother
+    an_ang_n_stem -->|inherited| an_gmw_pro_n_stem
+    modor_ang_mother -->|inherited| m_der_gmw_pro_mother
+    m_d_r_gem_pro_mother -->|inherited| m_h_t_r_ine_pro_mother
+    m_der_gmw_pro_mother -->|inherited| m_d_r_gem_pro_mother
+    m_h_t_r_ine_pro_mother -->|affix| t_r_ine_pro_agent_noun
+    click modren_enm "https://en.wiktionary.org/wiki/modren"
+    click en_enm_noun_plural "https://en.wiktionary.org/wiki/-en"
+    click moder_enm_mother "https://en.wiktionary.org/wiki/moder"
+    click an_ang_n_stem "https://en.wiktionary.org/wiki/-an"
+    click modor_ang_mother "https://en.wiktionary.org/wiki/modor"
+    click m_d_r_gem_pro_mother "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/m%C5%8Dd%C4%93r"
+    click m_der_gmw_pro_mother "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/m%C5%8Dder"
+    click m_h_t_r_ine_pro_mother "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%C3%A9h%E2%82%82t%C4%93r"
+    click an_gmw_pro_n_stem "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/-an"
+    click t_r_ine_pro_agent_noun "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-t%E1%B8%97r"
+    classDef recon stroke-dasharray:4 3;
+    class m_d_r_gem_pro_mother,m_der_gmw_pro_mother,m_h_t_r_ine_pro_mother,an_gmw_pro_n_stem,t_r_ine_pro_agent_noun recon;

@@ -37,15 +37,21 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "Mutter",
-    "lang": "German",
-    "lang_code": "de",
+    "senses": [
+      {
+        "glosses": [
+          "mother"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "From Middle High German muoter, from Old High German muoter, from Proto-West Germanic *mōder, from Proto-Germanic *mōdēr, from Proto-Indo-European *méh₂tēr. Compare Dutch moeder, English mother, Danish moder, Swedish moder.",
     "etymology_templates": [
       {
         "name": "inh",
@@ -53,7 +59,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmh",
           "3": "muoter"
-        }
+        },
+        "expansion": "Middle High German muoter"
       },
       {
         "name": "inh",
@@ -61,7 +68,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "goh",
           "3": "muoter"
-        }
+        },
+        "expansion": "Old High German muoter"
       },
       {
         "name": "inh",
@@ -69,7 +77,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmw-pro",
           "3": "*mōder"
-        }
+        },
+        "expansion": "Proto-West Germanic *mōder"
       },
       {
         "name": "inh",
@@ -77,7 +86,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gem-pro",
           "3": "*mōdēr"
-        }
+        },
+        "expansion": "Proto-Germanic *mōdēr"
       },
       {
         "name": "inh",
@@ -85,43 +95,57 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "ine-pro",
           "3": "*méh₂tēr"
-        }
+        },
+        "expansion": "Proto-Indo-European *méh₂tēr"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "moeder"
-        }
+        },
+        "expansion": "Dutch moeder"
       },
       {
         "name": "cog",
         "args": {
           "1": "en",
           "2": "mother"
-        }
+        },
+        "expansion": "English mother"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "moder"
-        }
+        },
+        "expansion": "Danish moder"
       },
       {
         "name": "cog",
         "args": {
           "1": "sv",
           "2": "moder"
-        }
+        },
+        "expansion": "Swedish moder"
       }
-    ]
-  },
-  {
+    ],
     "word": "Mutter",
     "lang": "German",
-    "lang_code": "de",
+    "lang_code": "de"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Mother; Mum; Mom: one's mother"
+        ]
+      }
+    ],
     "pos": "name",
+    "etymology_number": "1",
+    "etymology_text": "From Middle High German muoter, from Old High German muoter, from Proto-West Germanic *mōder, from Proto-Germanic *mōdēr, from Proto-Indo-European *méh₂tēr. Compare Dutch moeder, English mother, Danish moder, Swedish moder.",
     "etymology_templates": [
       {
         "name": "inh",
@@ -129,7 +153,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmh",
           "3": "muoter"
-        }
+        },
+        "expansion": "Middle High German muoter"
       },
       {
         "name": "inh",
@@ -137,7 +162,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "goh",
           "3": "muoter"
-        }
+        },
+        "expansion": "Old High German muoter"
       },
       {
         "name": "inh",
@@ -145,7 +171,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmw-pro",
           "3": "*mōder"
-        }
+        },
+        "expansion": "Proto-West Germanic *mōder"
       },
       {
         "name": "inh",
@@ -153,7 +180,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gem-pro",
           "3": "*mōdēr"
-        }
+        },
+        "expansion": "Proto-Germanic *mōdēr"
       },
       {
         "name": "inh",
@@ -161,52 +189,70 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "ine-pro",
           "3": "*méh₂tēr"
-        }
+        },
+        "expansion": "Proto-Indo-European *méh₂tēr"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "moeder"
-        }
+        },
+        "expansion": "Dutch moeder"
       },
       {
         "name": "cog",
         "args": {
           "1": "en",
           "2": "mother"
-        }
+        },
+        "expansion": "English mother"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "moder"
-        }
+        },
+        "expansion": "Danish moder"
       },
       {
         "name": "cog",
         "args": {
           "1": "sv",
           "2": "moder"
-        }
+        },
+        "expansion": "Swedish moder"
       }
-    ]
-  },
-  {
+    ],
     "word": "Mutter",
     "lang": "German",
-    "lang_code": "de",
+    "lang_code": "de"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "nut (for a bolt)"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "2",
+    "etymology_text": "Originally the same as etymology 1, but secondarily distinguished in the plural; so denoted by a sexual metaphor, which is also found in other languages. Compare for example Dutch moer.",
     "etymology_templates": [
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "moer"
-        }
+        },
+        "expansion": "Dutch moer"
       }
-    ]
+    ],
+    "word": "Mutter",
+    "lang": "German",
+    "lang_code": "de"
   }
 ]
 ```

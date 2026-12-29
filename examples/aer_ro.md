@@ -17,14 +17,19 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "aer",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "air"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nRomanian aer\nInherited from Latin āēr.",
   "etymology_templates": [
     {
       "name": "etymon",
@@ -34,7 +39,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "3": "la:āēr",
         "tree": "1",
         "text": "+"
-      }
+      },
+      "expansion": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nRomanian aer\n[Appendix:Glossary#loanword|Borrowed]] from\", \"terms\" : [ { \"id\" : \"mist, air\", \"children\" : [ { \"terms\" : [ { \"id\" : \"morning mist\", \"children\" : [ { \"terms\" : [ { \"id\" : \"dawn\", \"children\" : [ { \"terms\" : [ { \"id\" : \"dawn\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₂ews-\", \"lang\" : \"ine-pro\" }, { \"children\" : [ ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*-r\", \"status\" : \"ok\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₂ewsér\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"inline\", \"lang_name\" : \"Proto-Hellenic\", \"term\" : \"*auhḗr\", \"lang\" : \"grk-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Ancient Greek\", \"term\" : \"ᾱ̓ήρ\", \"gloss\" : \"air\", \"lang\" : \"grc\" } ], \"keyword\" : \"bor\" } ], \"lang_name\" : \"Latin\", \"term\" : \"āēr\", \"status\" : \"ok\", \"lang\" : \"la\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Romanian\", \"term\" : \"aer\", \"status\" : \"ok\", \"lang\" : \"ro\" }\" data-lang=\"ro\" data-title=\"aer\">\nInherited from Latin āēr."
     },
     {
       "name": "etymon",
@@ -44,8 +50,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "3": "la:āēr",
         "tree": "1",
         "text": "+"
-      }
+      },
+      "expansion": "Etymology tree\nProto-Indo-European *h₂ews-\nProto-Indo-European *-r\nProto-Indo-European *h₂ewsér\nProto-Hellenic *auhḗr\nAncient Greek ᾱ̓ήρ (āḗr)bor.\nLatin āēr\nRomanian aer\nInherited from Latin āēr."
     }
-  ]
+  ],
+  "word": "aer",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

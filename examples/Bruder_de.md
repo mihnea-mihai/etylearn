@@ -60,14 +60,24 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Bruder",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "brother"
+      ]
+    },
+    {
+      "glosses": [
+        "Brother (title of respect)"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "From Middle High German bruoder, from Old High German bruoder, from Proto-West Germanic *brōþer, from Proto-Germanic *brōþēr, from Proto-Indo-European *bʰréh₂tēr. Doublet of Frater.",
   "etymology_templates": [
     {
       "name": "inh",
@@ -75,7 +85,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmh",
         "3": "bruoder"
-      }
+      },
+      "expansion": "Middle High German bruoder"
     },
     {
       "name": "inh",
@@ -83,7 +94,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "bruoder"
-      }
+      },
+      "expansion": "Old High German bruoder"
     },
     {
       "name": "inh",
@@ -91,7 +103,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmw-pro",
         "3": "*brōþer"
-      }
+      },
+      "expansion": "Proto-West Germanic *brōþer"
     },
     {
       "name": "inh",
@@ -99,7 +112,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gem-pro",
         "3": "*brōþēr"
-      }
+      },
+      "expansion": "Proto-Germanic *brōþēr"
     },
     {
       "name": "inh",
@@ -107,15 +121,20 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "ine-pro",
         "3": "*bʰréh₂tēr"
-      }
+      },
+      "expansion": "Proto-Indo-European *bʰréh₂tēr"
     },
     {
       "name": "doublet",
       "args": {
         "1": "de",
         "2": "Frater"
-      }
+      },
+      "expansion": "Doublet of Frater"
     }
-  ]
+  ],
+  "word": "Bruder",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

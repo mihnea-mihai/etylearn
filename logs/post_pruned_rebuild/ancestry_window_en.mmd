@@ -1,0 +1,118 @@
+flowchart BT
+    window_en["window<br/>English"]
+    eye_en["eye<br/>English<br/>id: (none)"]
+    eye_en_see["eye<br/>English<br/>id: see"]
+    wind_en_air["wind<br/>English<br/>id: air"]
+    wind_en_turn_coil["wind<br/>English<br/>id: turn coil"]
+    wyndowe_enm["wyndowe<br/>Middle English"]
+    h_weh_ine_pro_blow["*h₂weh₁-<br/>Proto-Indo-European"]
+    h_ek_ine_pro_see["*h₃ekʷ-<br/>Proto-Indo-European"]
+    vindauga_non["vindauga<br/>Old Norse"]
+    eage_ang["eage<br/>Old English"]
+    eagan_ang["eagan<br/>Old English"]
+    e_enm["e<br/>Middle English"]
+    eye_enm_see["eye<br/>Middle English"]
+    eyen_enm["eyen<br/>Middle English"]
+    aug_gem_pro["*augô<br/>Proto-Germanic"]
+    aug_gmw_pro["*augā<br/>Proto-West Germanic"]
+    wind_ang_air["wind<br/>Old English"]
+    wynd_enm["wynd<br/>Middle English<br/>id: (none)"]
+    wynd_enm_wind["wynd<br/>Middle English<br/>id: wind"]
+    windaz_gem_pro["*windaz<br/>Proto-Germanic"]
+    wind_gmw_pro["*wind<br/>Proto-West Germanic"]
+    windan_ang["windan<br/>Old English"]
+    wynden_enm["wynden<br/>Middle English"]
+    windan_gem_pro["*windaną<br/>Proto-Germanic"]
+    auga_non["auga<br/>Old Norse"]
+    vind_non["vind<br/>Old Norse"]
+    vindr_non["vindr<br/>Old Norse"]
+    h_k_s_ine_pro_eye["*h₃ókʷs<br/>Proto-Indo-European"]
+    h_w_h_n_ts_ine_pro["*h₂wéh₁n̥ts<br/>Proto-Indo-European"]
+    en_enm_infinitival["-en<br/>Middle English"]
+    wend_ine_pro_turn["*wendʰ-<br/>Proto-Indo-European"]
+    node_gmq_pro["*ᚨᚢᚷᚨ<br/>Proto-Norse"]
+    s_ine_pro_acrostatic["*-s<br/>Proto-Indo-European"]
+    h_w_h_ti_ine_pro["*h₂wḗh₁ti<br/>Proto-Indo-European"]
+    an_ang_infinitival["-an<br/>Old English"]
+    ti_ine_pro_verb["*-ti<br/>Proto-Indo-European"]
+    an_gem_pro["*-aną<br/>Proto-Germanic"]
+    window_en -->|compound| eye_en
+    window_en -->|compound| eye_en_see
+    window_en -->|compound| wind_en_air
+    window_en -->|compound| wind_en_turn_coil
+    window_en -->|inherited| wyndowe_enm
+    eye_en_see -->|inherited| e_enm
+    eye_en_see -->|inherited| eye_enm_see
+    eye_en_see -->|inherited| eyen_enm
+    wind_en_air -->|inherited| wynd_enm
+    wind_en_air -->|inherited| wynd_enm_wind
+    wind_en_turn_coil -->|inherited| wynden_enm
+    wyndowe_enm -->|affix-base| vind_non
+    wyndowe_enm -->|borrowed| vindauga_non
+    vindauga_non -->|affix-base/compound| auga_non
+    vindauga_non -->|affix-base/compound| vindr_non
+    eage_ang -->|inherited| aug_gmw_pro
+    eye_enm_see -->|inherited| eage_ang
+    eye_enm_see -->|inherited| h_k_s_ine_pro_eye
+    eyen_enm -->|inherited| eagan_ang
+    aug_gem_pro -->|derived/root| h_ek_ine_pro_see
+    aug_gmw_pro -->|inherited| aug_gem_pro
+    wind_ang_air -->|inherited| wind_gmw_pro
+    wynd_enm_wind -->|inherited| wind_ang_air
+    windaz_gem_pro -->|inherited| h_w_h_n_ts_ine_pro
+    wind_gmw_pro -->|inherited| windaz_gem_pro
+    windan_ang -->|inherited| windan_gem_pro
+    wynden_enm -->|inherited| windan_ang
+    wynden_enm -->|affix| en_enm_infinitival
+    wynden_enm -->|affix-base| wynd_enm
+    wynden_enm -->|affix-base| wynd_enm_wind
+    windan_gem_pro -->|derived| wend_ine_pro_turn
+    auga_non -->|inherited| node_gmq_pro
+    vindr_non -->|inherited| windaz_gem_pro
+    h_k_s_ine_pro_eye -->|affix| s_ine_pro_acrostatic
+    h_k_s_ine_pro_eye -->|suffix-base/affix-base| h_ek_ine_pro_see
+    h_w_h_n_ts_ine_pro -->|derived| h_w_h_ti_ine_pro
+    en_enm_infinitival -->|inherited| an_ang_infinitival
+    node_gmq_pro -->|inherited| aug_gem_pro
+    h_w_h_ti_ine_pro -->|affix| ti_ine_pro_verb
+    h_w_h_ti_ine_pro -->|affix-base| h_weh_ine_pro_blow
+    an_ang_infinitival -->|inherited| an_gem_pro
+    click window_en "https://en.wiktionary.org/wiki/window"
+    click eye_en "https://en.wiktionary.org/wiki/eye"
+    click eye_en_see "https://en.wiktionary.org/wiki/eye"
+    click wind_en_air "https://en.wiktionary.org/wiki/wind"
+    click wind_en_turn_coil "https://en.wiktionary.org/wiki/wind"
+    click wyndowe_enm "https://en.wiktionary.org/wiki/wyndowe"
+    click h_weh_ine_pro_blow "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82weh%E2%82%81-"
+    click h_ek_ine_pro_see "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83ek%CA%B7-"
+    click vindauga_non "https://en.wiktionary.org/wiki/vindauga"
+    click eage_ang "https://en.wiktionary.org/wiki/eage"
+    click eagan_ang "https://en.wiktionary.org/wiki/eagan"
+    click e_enm "https://en.wiktionary.org/wiki/e"
+    click eye_enm_see "https://en.wiktionary.org/wiki/eye"
+    click eyen_enm "https://en.wiktionary.org/wiki/eyen"
+    click aug_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/aug%C3%B4"
+    click aug_gmw_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/aug%C4%81"
+    click wind_ang_air "https://en.wiktionary.org/wiki/wind"
+    click wynd_enm "https://en.wiktionary.org/wiki/wynd"
+    click wynd_enm_wind "https://en.wiktionary.org/wiki/wynd"
+    click windaz_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/windaz"
+    click wind_gmw_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/wind"
+    click windan_ang "https://en.wiktionary.org/wiki/windan"
+    click wynden_enm "https://en.wiktionary.org/wiki/wynden"
+    click windan_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/windan%C4%85"
+    click auga_non "https://en.wiktionary.org/wiki/auga"
+    click vind_non "https://en.wiktionary.org/wiki/vind"
+    click vindr_non "https://en.wiktionary.org/wiki/vindr"
+    click h_k_s_ine_pro_eye "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83%C3%B3k%CA%B7s"
+    click h_w_h_n_ts_ine_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82w%C3%A9h%E2%82%81n%CC%A5ts"
+    click en_enm_infinitival "https://en.wiktionary.org/wiki/-en"
+    click wend_ine_pro_turn "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/wend%CA%B0-"
+    click node_gmq_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Norse/%E1%9A%A8%E1%9A%A2%E1%9A%B7%E1%9A%A8"
+    click s_ine_pro_acrostatic "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-s"
+    click h_w_h_ti_ine_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82w%E1%B8%97h%E2%82%81ti"
+    click an_ang_infinitival "https://en.wiktionary.org/wiki/-an"
+    click ti_ine_pro_verb "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-ti"
+    click an_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-an%C4%85"
+    classDef recon stroke-dasharray:4 3;
+    class h_weh_ine_pro_blow,h_ek_ine_pro_see,aug_gem_pro,aug_gmw_pro,windaz_gem_pro,wind_gmw_pro,windan_gem_pro,h_k_s_ine_pro_eye,h_w_h_n_ts_ine_pro,wend_ine_pro_turn,node_gmq_pro,s_ine_pro_acrostatic,h_w_h_ti_ine_pro,ti_ine_pro_verb,an_gem_pro recon;

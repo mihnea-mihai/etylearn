@@ -37,14 +37,44 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Wasser",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "water (H₂O)"
+      ]
+    },
+    {
+      "glosses": [
+        "water, waters (body of water, especially a river or lake)"
+      ]
+    },
+    {
+      "glosses": [
+        "alcoholic beverage, similar to brandy, made from fermented fruit"
+      ]
+    },
+    {
+      "glosses": [
+        "urine"
+      ]
+    },
+    {
+      "glosses": [
+        "clipping of Mineralwasser/Tafelwasser"
+      ],
+      "alt_of": [
+        {
+          "word": "Mineralwasser/Tafelwasser"
+        }
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Etymology tree\nProto-Indo-European *wed-\nProto-Indo-European *-r̥\nProto-Indo-European *wódr̥\nProto-Germanic *watōr\nProto-West Germanic *watar\nOld High German waȥȥar\nMiddle High German waȥȥer\nGerman Wasser\nFrom Middle High German waȥȥer, from Old High German waȥȥar, from Proto-West Germanic *watar, from Proto-Germanic *watōr, from Proto-Indo-European *wédōr, collective of *wódr̥.\nCompare Low German Water, Dutch water, English water, Danish vand.",
   "etymology_templates": [
     {
       "name": "etymon",
@@ -54,7 +84,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": ":inh",
         "3": "gmh:waȥȥer<id:water>",
         "tree": "1"
-      }
+      },
+      "expansion": "Etymology tree\nProto-Indo-European *wed-\nProto-Indo-European *-r̥\nProto-Indo-European *wódr̥\nProto-Germanic *watōr\nProto-West Germanic *watar\nOld High German waȥȥar\nMiddle High German waȥȥer\nGerman Wasser\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*watōr\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*watar\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old High German\", \"term\" : \"waȥȥar\", \"lang\" : \"goh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle High German\", \"term\" : \"waȥȥer\", \"lang\" : \"gmh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"German\", \"term\" : \"Wasser\", \"lang\" : \"de\" }\" data-id=\"water\" data-lang=\"de\" data-title=\"Wasser\" id=\"German:_water\">"
     },
     {
       "name": "inh",
@@ -62,7 +93,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmh",
         "3": "waȥȥer"
-      }
+      },
+      "expansion": "Middle High German waȥȥer"
     },
     {
       "name": "inh",
@@ -70,7 +102,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "waȥȥar"
-      }
+      },
+      "expansion": "Old High German waȥȥar"
     },
     {
       "name": "inh",
@@ -78,7 +111,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmw-pro",
         "3": "*watar"
-      }
+      },
+      "expansion": "Proto-West Germanic *watar"
     },
     {
       "name": "inh",
@@ -86,7 +120,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gem-pro",
         "3": "*watōr"
-      }
+      },
+      "expansion": "Proto-Germanic *watōr"
     },
     {
       "name": "inh",
@@ -94,35 +129,40 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "ine-pro",
         "3": "*wédōr"
-      }
+      },
+      "expansion": "Proto-Indo-European *wédōr"
     },
     {
       "name": "cog",
       "args": {
         "1": "nds",
         "2": "Water"
-      }
+      },
+      "expansion": "Low German Water"
     },
     {
       "name": "cog",
       "args": {
         "1": "nl",
         "2": "water"
-      }
+      },
+      "expansion": "Dutch water"
     },
     {
       "name": "cog",
       "args": {
         "1": "en",
         "2": "water"
-      }
+      },
+      "expansion": "English water"
     },
     {
       "name": "cog",
       "args": {
         "1": "da",
         "2": "vand"
-      }
+      },
+      "expansion": "Danish vand"
     },
     {
       "name": "etymon",
@@ -132,8 +172,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "2": ":inh",
         "3": "gmh:waȥȥer<id:water>",
         "tree": "1"
-      }
+      },
+      "expansion": "Etymology tree\nProto-Indo-European *wed-\nProto-Indo-European *-r̥\nProto-Indo-European *wódr̥\nProto-Germanic *watōr\nProto-West Germanic *watar\nOld High German waȥȥar\nMiddle High German waȥȥer\nGerman Wasser"
     }
-  ]
+  ],
+  "word": "Wasser",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

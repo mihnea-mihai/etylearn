@@ -23,15 +23,35 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 2 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "mamă",
-    "lang": "Romanian",
-    "lang_code": "ro",
+    "senses": [
+      {
+        "glosses": [
+          "mum, mom, mother"
+        ]
+      },
+      {
+        "glosses": [
+          "A term of address used by a mother for her children; dear"
+        ]
+      },
+      {
+        "glosses": [
+          "A term of address used between family members or close friends"
+        ]
+      },
+      {
+        "glosses": [
+          "A term of respectful address used for an older lady"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "Inherited from Latin mamma. Compare Aromanian mamã, Romansh mamma, mumma, Sardinian mama, mamma.",
     "etymology_templates": [
       {
         "name": "ety",
@@ -41,28 +61,32 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:mamma",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Romanian\", \"term\" : \"mamă\", \"status\" : \"ok\", \"lang\" : \"ro\" }\" data-lang=\"ro\" data-title=\"mamă\">\nInherited from Latin mamma."
       },
       {
         "name": "cog",
         "args": {
           "1": "rup",
           "2": "mamã"
-        }
+        },
+        "expansion": "Aromanian mamã"
       },
       {
         "name": "cog",
         "args": {
           "1": "rm",
           "2": "mamma"
-        }
+        },
+        "expansion": "Romansh mamma"
       },
       {
         "name": "cog",
         "args": {
           "1": "sc",
           "2": "mama"
-        }
+        },
+        "expansion": "Sardinian mama"
       },
       {
         "name": "ety",
@@ -72,15 +96,24 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:mamma",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "Inherited from Latin mamma."
       }
-    ]
+    ],
+    "word": "mamă",
+    "lang": "Romanian",
+    "lang_code": "ro"
   },
   {
-    "word": "mamă",
-    "lang": "Romanian",
-    "lang_code": "ro",
+    "senses": [
+      {
+        "glosses": [
+          "dang, damn, wow (expressing surprise)."
+        ]
+      }
+    ],
     "pos": "intj",
+    "etymology_text": "Inherited from Latin mamma. Compare Aromanian mamã, Romansh mamma, mumma, Sardinian mama, mamma.",
     "etymology_templates": [
       {
         "name": "ety",
@@ -90,28 +123,32 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:mamma",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Romanian\", \"term\" : \"mamă\", \"status\" : \"ok\", \"lang\" : \"ro\" }\" data-lang=\"ro\" data-title=\"mamă\">\nInherited from Latin mamma."
       },
       {
         "name": "cog",
         "args": {
           "1": "rup",
           "2": "mamã"
-        }
+        },
+        "expansion": "Aromanian mamã"
       },
       {
         "name": "cog",
         "args": {
           "1": "rm",
           "2": "mamma"
-        }
+        },
+        "expansion": "Romansh mamma"
       },
       {
         "name": "cog",
         "args": {
           "1": "sc",
           "2": "mama"
-        }
+        },
+        "expansion": "Sardinian mama"
       },
       {
         "name": "ety",
@@ -121,9 +158,13 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:mamma",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "Inherited from Latin mamma."
       }
-    ]
+    ],
+    "word": "mamă",
+    "lang": "Romanian",
+    "lang_code": "ro"
   }
 ]
 ```

@@ -1,0 +1,5 @@
+# Byte offsets recorded in etym.db (entry_source table) point into this
+# file, and make_lite.py copies its lines byte-identically from the pruned
+# dump. Keep working copies LF on every platform (core.autocrlf=true would
+# otherwise rewrite them to CRLF on checkout and invalidate offsets).
+input/data.lite.jsonl text eol=lf

@@ -31,15 +31,35 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 2 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "Erde",
-    "lang": "German",
-    "lang_code": "de",
+    "senses": [
+      {
+        "glosses": [
+          "earth"
+        ]
+      },
+      {
+        "glosses": [
+          "soil"
+        ]
+      },
+      {
+        "glosses": [
+          "the ground"
+        ]
+      },
+      {
+        "glosses": [
+          "a world; a space to live in"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "From Middle High German ërde, from Old High German ërda, from Proto-West Germanic *erþu, from Proto-Germanic *erþō, from Proto-Indo-European *h₁érteh₂ (“earth”). Compare Bavarian Erdn, Alemannic German Erde, Dutch aarde, West Frisian ierde, Low German Eerde, English earth, Danish jord, Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -47,7 +67,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmh",
           "3": "ërde"
-        }
+        },
+        "expansion": "Middle High German ërde"
       },
       {
         "name": "inh",
@@ -55,7 +76,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "goh",
           "3": "ërda"
-        }
+        },
+        "expansion": "Old High German ërda"
       },
       {
         "name": "inh",
@@ -63,7 +85,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmw-pro",
           "3": "*erþu"
-        }
+        },
+        "expansion": "Proto-West Germanic *erþu"
       },
       {
         "name": "inh",
@@ -71,7 +94,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gem-pro",
           "3": "*erþō"
-        }
+        },
+        "expansion": "Proto-Germanic *erþō"
       },
       {
         "name": "inh",
@@ -81,71 +105,88 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "*h₁er-",
           "4": "*h₁érteh₂",
           "5": "earth"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁érteh₂ (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Erdn"
-        }
+        },
+        "expansion": "Bavarian Erdn"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "Erde"
-        }
+        },
+        "expansion": "Alemannic German Erde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "aarde"
-        }
+        },
+        "expansion": "Dutch aarde"
       },
       {
         "name": "cog",
         "args": {
           "1": "fy",
           "2": "ierde"
-        }
+        },
+        "expansion": "West Frisian ierde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds",
           "2": "Eerde"
-        }
+        },
+        "expansion": "Low German Eerde"
       },
       {
         "name": "cog",
         "args": {
           "1": "en",
           "2": "earth"
-        }
+        },
+        "expansion": "English earth"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "jord"
-        }
+        },
+        "expansion": "Danish jord"
       },
       {
         "name": "cog",
         "args": {
           "1": "got",
           "2": "𐌰𐌹𐍂𐌸𐌰"
-        }
+        },
+        "expansion": "Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa)"
       }
-    ]
+    ],
+    "word": "Erde",
+    "lang": "German",
+    "lang_code": "de"
   },
   {
-    "word": "Erde",
-    "lang": "German",
-    "lang_code": "de",
+    "senses": [
+      {
+        "glosses": [
+          "the planet Earth"
+        ]
+      }
+    ],
     "pos": "name",
+    "etymology_text": "From Middle High German ërde, from Old High German ërda, from Proto-West Germanic *erþu, from Proto-Germanic *erþō, from Proto-Indo-European *h₁érteh₂ (“earth”). Compare Bavarian Erdn, Alemannic German Erde, Dutch aarde, West Frisian ierde, Low German Eerde, English earth, Danish jord, Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -153,7 +194,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmh",
           "3": "ërde"
-        }
+        },
+        "expansion": "Middle High German ërde"
       },
       {
         "name": "inh",
@@ -161,7 +203,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "goh",
           "3": "ërda"
-        }
+        },
+        "expansion": "Old High German ërda"
       },
       {
         "name": "inh",
@@ -169,7 +212,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmw-pro",
           "3": "*erþu"
-        }
+        },
+        "expansion": "Proto-West Germanic *erþu"
       },
       {
         "name": "inh",
@@ -177,7 +221,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gem-pro",
           "3": "*erþō"
-        }
+        },
+        "expansion": "Proto-Germanic *erþō"
       },
       {
         "name": "inh",
@@ -187,65 +232,77 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "*h₁er-",
           "4": "*h₁érteh₂",
           "5": "earth"
-        }
+        },
+        "expansion": "Proto-Indo-European *h₁érteh₂ (“earth”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "bar",
           "2": "Erdn"
-        }
+        },
+        "expansion": "Bavarian Erdn"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "Erde"
-        }
+        },
+        "expansion": "Alemannic German Erde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "aarde"
-        }
+        },
+        "expansion": "Dutch aarde"
       },
       {
         "name": "cog",
         "args": {
           "1": "fy",
           "2": "ierde"
-        }
+        },
+        "expansion": "West Frisian ierde"
       },
       {
         "name": "cog",
         "args": {
           "1": "nds",
           "2": "Eerde"
-        }
+        },
+        "expansion": "Low German Eerde"
       },
       {
         "name": "cog",
         "args": {
           "1": "en",
           "2": "earth"
-        }
+        },
+        "expansion": "English earth"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "jord"
-        }
+        },
+        "expansion": "Danish jord"
       },
       {
         "name": "cog",
         "args": {
           "1": "got",
           "2": "𐌰𐌹𐍂𐌸𐌰"
-        }
+        },
+        "expansion": "Gothic 𐌰𐌹𐍂𐌸𐌰 (airþa)"
       }
-    ]
+    ],
+    "word": "Erde",
+    "lang": "German",
+    "lang_code": "de"
   }
 ]
 ```

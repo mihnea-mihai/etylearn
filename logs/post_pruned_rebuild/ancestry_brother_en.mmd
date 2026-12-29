@@ -1,0 +1,46 @@
+flowchart BT
+    brother_en_male_sibling["brother<br/>English"]
+    bro_or_ang["broþor<br/>Old English"]
+    brother_enm_male_sibling["brother<br/>Middle English"]
+    br_r_gem_pro["*brōþēr<br/>Proto-Germanic"]
+    br_er_gmw_pro["*brōþer<br/>Proto-West Germanic"]
+    b_r_h_t_r_ine_pro["*bʰréh₂tēr<br/>Proto-Indo-European"]
+    h_ine_pro_collective_nouns["*-éh₂<br/>Proto-Indo-European<br/>id: collective nouns"]
+    h_ine_pro_o_grade["*-éh₂<br/>Proto-Indo-European<br/>id: o-grade"]
+    h_ine_pro_zero_grade["*-éh₂<br/>Proto-Indo-European<br/>id: zero-grade"]
+    b_er_ine_pro_bear["*bʰer-<br/>Proto-Indo-European"]
+    h_eh_ter_ine_pro_fire["*h₂eh₁ter-<br/>Proto-Indo-European"]
+    h_ine_pro_collective_nouns_1["*-h₂<br/>Proto-Indo-European"]
+    t_r_ine_pro_agent_noun["*-tḗr<br/>Proto-Indo-European"]
+    h_eh_ine_pro_to_be_hot["*h₂eh₁-<br/>Proto-Indo-European"]
+    brother_en_male_sibling -->|inherited| brother_enm_male_sibling
+    bro_or_ang -->|inherited| br_er_gmw_pro
+    brother_enm_male_sibling -->|inherited| bro_or_ang
+    br_r_gem_pro -->|inherited| b_r_h_t_r_ine_pro
+    br_er_gmw_pro -->|inherited| br_r_gem_pro
+    b_r_h_t_r_ine_pro -->|affix| h_ine_pro_collective_nouns
+    b_r_h_t_r_ine_pro -->|affix| h_ine_pro_o_grade
+    b_r_h_t_r_ine_pro -->|affix| h_ine_pro_zero_grade
+    b_r_h_t_r_ine_pro -->|affix-base| b_er_ine_pro_bear
+    b_r_h_t_r_ine_pro -->|affix| h_eh_ter_ine_pro_fire
+    h_ine_pro_collective_nouns -->|derived| h_ine_pro_collective_nouns_1
+    h_ine_pro_o_grade -->|derived| h_ine_pro_collective_nouns_1
+    h_ine_pro_zero_grade -->|derived| h_ine_pro_collective_nouns_1
+    h_eh_ter_ine_pro_fire -->|affix/suffix| t_r_ine_pro_agent_noun
+    h_eh_ter_ine_pro_fire -->|affix-base/suffix-base| h_eh_ine_pro_to_be_hot
+    click brother_en_male_sibling "https://en.wiktionary.org/wiki/brother"
+    click bro_or_ang "https://en.wiktionary.org/wiki/bro%C3%BEor"
+    click brother_enm_male_sibling "https://en.wiktionary.org/wiki/brother"
+    click br_r_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/br%C5%8D%C3%BE%C4%93r"
+    click br_er_gmw_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/br%C5%8D%C3%BEer"
+    click b_r_h_t_r_ine_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0r%C3%A9h%E2%82%82t%C4%93r"
+    click h_ine_pro_collective_nouns "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82"
+    click h_ine_pro_o_grade "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82"
+    click h_ine_pro_zero_grade "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82"
+    click b_er_ine_pro_bear "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0er-"
+    click h_eh_ter_ine_pro_fire "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82eh%E2%82%81ter-"
+    click h_ine_pro_collective_nouns_1 "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-h%E2%82%82"
+    click t_r_ine_pro_agent_noun "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-t%E1%B8%97r"
+    click h_eh_ine_pro_to_be_hot "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82eh%E2%82%81-"
+    classDef recon stroke-dasharray:4 3;
+    class br_r_gem_pro,br_er_gmw_pro,b_r_h_t_r_ine_pro,h_ine_pro_collective_nouns,h_ine_pro_o_grade,h_ine_pro_zero_grade,b_er_ine_pro_bear,h_eh_ter_ine_pro_fire,h_ine_pro_collective_nouns_1,t_r_ine_pro_agent_noun,h_eh_ine_pro_to_be_hot recon;

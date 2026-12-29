@@ -52,15 +52,124 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 2 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "water",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "An inorganic compound (of molecular formula H₂O) found at room temperature and pressure as a clear liquid; it is present naturally as rain, and found in rivers, lakes and seas; its solid form is ice and its gaseous form is steam."
+        ]
+      },
+      {
+        "glosses": [
+          "An inorganic compound (of molecular formula H₂O) found at room temperature and pressure as a clear liquid; it is present naturally as rain, and found in rivers, lakes and seas; its solid form is ice and its gaseous form is steam.",
+          "The liquid form of this substance: liquid H₂O."
+        ]
+      },
+      {
+        "glosses": [
+          "An inorganic compound (of molecular formula H₂O) found at room temperature and pressure as a clear liquid; it is present naturally as rain, and found in rivers, lakes and seas; its solid form is ice and its gaseous form is steam.",
+          "A serving of liquid water."
+        ]
+      },
+      {
+        "glosses": [
+          "The aforementioned liquid, considered one of the Classical elements or basic elements of alchemy."
+        ]
+      },
+      {
+        "glosses": [
+          "Water in a body; an area of open water."
+        ]
+      },
+      {
+        "glosses": [
+          "A body of water, almost always a river, sometimes a lake or reservoir, especially in the names given to such bodies."
+        ]
+      },
+      {
+        "glosses": [
+          "A combination of water and other substance(s).",
+          "Mineral water."
+        ]
+      },
+      {
+        "glosses": [
+          "A combination of water and other substance(s).",
+          "Spa water; hot springs."
+        ]
+      },
+      {
+        "glosses": [
+          "A combination of water and other substance(s).",
+          "A solution in water of a gaseous or readily volatile substance."
+        ]
+      },
+      {
+        "glosses": [
+          "A combination of water and other substance(s).",
+          "A fluid in the body.",
+          "Urine."
+        ]
+      },
+      {
+        "glosses": [
+          "A combination of water and other substance(s).",
+          "A fluid in the body.",
+          "Amniotic fluid or the amniotic sac containing it. (Used only in the plural in the UK but often also in the singular in North America.)"
+        ]
+      },
+      {
+        "glosses": [
+          "A combination of water and other substance(s).",
+          "A fluid in the body.",
+          "A fluid that causes swelling."
+        ]
+      },
+      {
+        "glosses": [
+          "The water supply, as a service or utility."
+        ]
+      },
+      {
+        "glosses": [
+          "A state of affairs; conditions; usually with an adjective indicating an adverse condition."
+        ]
+      },
+      {
+        "glosses": [
+          "A person's intuition."
+        ]
+      },
+      {
+        "glosses": [
+          "Excess valuation of securities."
+        ]
+      },
+      {
+        "glosses": [
+          "Something which dilutes, or has the effect of watering down."
+        ]
+      },
+      {
+        "glosses": [
+          "A particular quality or appearance suggestive of water:",
+          "The limpidity and lustre of a precious stone, especially a diamond."
+        ]
+      },
+      {
+        "glosses": [
+          "A particular quality or appearance suggestive of water:",
+          "A wavy, lustrous pattern or decoration such as is imparted to linen, silk, metals, etc."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *wed-\nProto-Indo-European *-r̥\nProto-Indo-European *wódr̥\nProto-Germanic *watōr\nProto-West Germanic *watar\nOld English wæter\nMiddle English water\nEnglish water\nFrom Middle English water, from Old English wæter (“water”), from Proto-West Germanic *watar, from Proto-Germanic *watōr (“water”), from Proto-Indo-European *wódr̥ (“water”).\nCognates\n* Scots watter (“water”)\n* Yola wadher, waudher (“water”)\n* North Frisian waar, weeder, weeter, woar, woor, wååder, wåår (“water”)\n* Saterland Frisian Woater (“water”)\n* West Frisian wetter (“water”)\n* Cimbrian bassar, bazzar (“water”)\n* Dutch water (“water”)\n* Afrikaans water (“water”)\n* Dutch Low Saxon water, wotter (“water”)\n* German Wasser (“water”)\n* German Low German Water, Woter (“water”)\n* Gottscheerish boßər, bàsser (“water”)\n* Limburgish Waater, water (“water”)\n* Luxembourgish Waasser (“water”)\n* Mòcheno bòsser (“water”)\n* Vilamovian woser (“water”)\n* West Flemish woater (“water”)\n* Yiddish וואַסער (vaser, “water”)\n* Danish vand (“water”)\n* Elfdalian wattn (“water”)\n* Faroese vatn (“water”)\n* Icelandic vatn (“water”)\n* Norwegian Nynorsk vatn (“water”)\n* Norwegian Bokmål vann (“water”)\n* Swedish vatten (“water”)\n* Gothic 𐍅𐌰𐍄𐍉 (watō, “water”)\n* Old Irish coin fodorne (“otters”, literally “water-dogs”)\n* Latin unda (“wave”)\n* Lithuanian vanduõ (“water”)\n* Polish woda (“water”)\n* Russian вода́ (vodá, “water”)\n* Albanian ujë (“water”)\n* Ancient Greek ὕδωρ (húdōr, “water”)\n* Armenian գետ (get, “river”)\n* Sanskrit उदन् (udán, “wave, water”)\n* Hittite 𒉿𒀀𒋻 (wa-a-tar, “water”)",
     "etymology_templates": [
       {
         "name": "root",
@@ -68,7 +177,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ine-pro",
           "3": "*wed-"
-        }
+        },
+        "expansion": ""
       },
       {
         "name": "etymon",
@@ -78,7 +188,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:water<id:liquid>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *wed-\nProto-Indo-European *-r̥\nProto-Indo-European *wódr̥\nProto-Germanic *watōr\nProto-West Germanic *watar\nOld English wæter\nMiddle English water\nEnglish water\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*watōr\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*watar\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"wæter\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"water\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"water\", \"lang\" : \"en\" }\" data-id=\"liquid\" data-lang=\"en\" data-title=\"water\" id=\"English:_liquid\">"
       },
       {
         "name": "inh",
@@ -86,7 +197,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "water"
-        }
+        },
+        "expansion": "Middle English water"
       },
       {
         "name": "inh",
@@ -95,7 +207,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "wæter",
           "t": "water"
-        }
+        },
+        "expansion": "Old English wæter (“water”)"
       },
       {
         "name": "inh",
@@ -103,7 +216,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*watar"
-        }
+        },
+        "expansion": "Proto-West Germanic *watar"
       },
       {
         "name": "inh",
@@ -112,7 +226,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*watōr",
           "t": "water"
-        }
+        },
+        "expansion": "Proto-Germanic *watōr (“water”)"
       },
       {
         "name": "inh",
@@ -121,14 +236,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*wódr̥",
           "t": "water"
-        }
+        },
+        "expansion": "Proto-Indo-European *wódr̥ (“water”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -136,7 +253,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sco",
           "2": "watter",
           "t": "water"
-        }
+        },
+        "expansion": "Scots watter (“water”)"
       },
       {
         "name": "cog",
@@ -144,7 +262,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yol",
           "2": "wadher,waudher",
           "t": "water"
-        }
+        },
+        "expansion": "Yola wadher, waudher (“water”)"
       },
       {
         "name": "cog",
@@ -152,7 +271,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "frr",
           "2": "waar,weeder,weeter,woar,woor,wååder,wåår",
           "t": "water"
-        }
+        },
+        "expansion": "North Frisian waar, weeder, weeter, woar, woor, wååder, wåår (“water”)"
       },
       {
         "name": "cog",
@@ -160,7 +280,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Woater",
           "t": "water"
-        }
+        },
+        "expansion": "Saterland Frisian Woater (“water”)"
       },
       {
         "name": "cog",
@@ -168,7 +289,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "wetter",
           "t": "water"
-        }
+        },
+        "expansion": "West Frisian wetter (“water”)"
       },
       {
         "name": "cog",
@@ -176,7 +298,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cim",
           "2": "bassar,bazzar",
           "t": "water"
-        }
+        },
+        "expansion": "Cimbrian bassar, bazzar (“water”)"
       },
       {
         "name": "cog",
@@ -184,7 +307,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nl",
           "2": "water",
           "t": "water"
-        }
+        },
+        "expansion": "Dutch water (“water”)"
       },
       {
         "name": "cog",
@@ -192,7 +316,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "af",
           "2": "water",
           "t": "water"
-        }
+        },
+        "expansion": "Afrikaans water (“water”)"
       },
       {
         "name": "cog",
@@ -200,7 +325,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-nl",
           "2": "water,wotter",
           "t": "water"
-        }
+        },
+        "expansion": "Dutch Low Saxon water, wotter (“water”)"
       },
       {
         "name": "cog",
@@ -208,7 +334,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Wasser",
           "t": "water"
-        }
+        },
+        "expansion": "German Wasser (“water”)"
       },
       {
         "name": "cog",
@@ -216,7 +343,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "Water,Woter",
           "t": "water"
-        }
+        },
+        "expansion": "German Low German Water, Woter (“water”)"
       },
       {
         "name": "cog",
@@ -224,7 +352,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-gts",
           "2": "boßər,bàsser",
           "t": "water"
-        }
+        },
+        "expansion": "Gottscheerish boßər, bàsser (“water”)"
       },
       {
         "name": "cog",
@@ -232,7 +361,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "li",
           "2": "Waater,water",
           "t": "water"
-        }
+        },
+        "expansion": "Limburgish Waater, water (“water”)"
       },
       {
         "name": "cog",
@@ -240,7 +370,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Waasser",
           "t": "water"
-        }
+        },
+        "expansion": "Luxembourgish Waasser (“water”)"
       },
       {
         "name": "cog",
@@ -248,7 +379,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "bòsser",
           "t": "water"
-        }
+        },
+        "expansion": "Mòcheno bòsser (“water”)"
       },
       {
         "name": "cog",
@@ -256,7 +388,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "wym",
           "2": "woser",
           "t": "water"
-        }
+        },
+        "expansion": "Vilamovian woser (“water”)"
       },
       {
         "name": "cog",
@@ -264,7 +397,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "woater",
           "t": "water"
-        }
+        },
+        "expansion": "West Flemish woater (“water”)"
       },
       {
         "name": "cog",
@@ -272,7 +406,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "וואַסער",
           "t": "water"
-        }
+        },
+        "expansion": "Yiddish וואַסער (vaser, “water”)"
       },
       {
         "name": "cog",
@@ -280,7 +415,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da",
           "2": "vand",
           "t": "water"
-        }
+        },
+        "expansion": "Danish vand (“water”)"
       },
       {
         "name": "cog",
@@ -288,7 +424,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ovd",
           "2": "wattn",
           "t": "water"
-        }
+        },
+        "expansion": "Elfdalian wattn (“water”)"
       },
       {
         "name": "cog",
@@ -296,7 +433,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo",
           "2": "vatn",
           "t": "water"
-        }
+        },
+        "expansion": "Faroese vatn (“water”)"
       },
       {
         "name": "cog",
@@ -304,7 +442,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "vatn",
           "t": "water"
-        }
+        },
+        "expansion": "Icelandic vatn (“water”)"
       },
       {
         "name": "cog",
@@ -312,7 +451,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nn",
           "2": "vatn",
           "t": "water"
-        }
+        },
+        "expansion": "Norwegian Nynorsk vatn (“water”)"
       },
       {
         "name": "cog",
@@ -320,7 +460,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nb",
           "2": "vann",
           "t": "water"
-        }
+        },
+        "expansion": "Norwegian Bokmål vann (“water”)"
       },
       {
         "name": "cog",
@@ -328,7 +469,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sv",
           "2": "vatten",
           "t": "water"
-        }
+        },
+        "expansion": "Swedish vatten (“water”)"
       },
       {
         "name": "cog",
@@ -336,7 +478,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐍅𐌰𐍄𐍉",
           "t": "water"
-        }
+        },
+        "expansion": "Gothic 𐍅𐌰𐍄𐍉 (watō, “water”)"
       },
       {
         "name": "cog",
@@ -346,7 +489,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "",
           "4": "otters",
           "lit": "water-dogs"
-        }
+        },
+        "expansion": "Old Irish coin fodorne (“otters”, literally “water-dogs”)"
       },
       {
         "name": "cog",
@@ -354,7 +498,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "unda",
           "t": "wave"
-        }
+        },
+        "expansion": "Latin unda (“wave”)"
       },
       {
         "name": "cog",
@@ -362,7 +507,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "vanduõ",
           "t": "water"
-        }
+        },
+        "expansion": "Lithuanian vanduõ (“water”)"
       },
       {
         "name": "cog",
@@ -370,7 +516,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "pl",
           "2": "woda",
           "t": "water"
-        }
+        },
+        "expansion": "Polish woda (“water”)"
       },
       {
         "name": "cog",
@@ -378,7 +525,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ru",
           "2": "вода́",
           "t": "water"
-        }
+        },
+        "expansion": "Russian вода́ (vodá, “water”)"
       },
       {
         "name": "cog",
@@ -386,7 +534,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "ujë",
           "t": "water"
-        }
+        },
+        "expansion": "Albanian ujë (“water”)"
       },
       {
         "name": "cog",
@@ -394,7 +543,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "ὕδωρ",
           "t": "water"
-        }
+        },
+        "expansion": "Ancient Greek ὕδωρ (húdōr, “water”)"
       },
       {
         "name": "cog",
@@ -402,7 +552,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hy",
           "2": "գետ",
           "t": "river"
-        }
+        },
+        "expansion": "Armenian գետ (get, “river”)"
       },
       {
         "name": "cog",
@@ -411,7 +562,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "उदन्",
           "tr": "udán",
           "t": "wave, water"
-        }
+        },
+        "expansion": "Sanskrit उदन् (udán, “wave, water”)"
       },
       {
         "name": "cog",
@@ -421,7 +573,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "tr": "wa-a-tar",
           "sc": "Xsux",
           "t": "water"
-        }
+        },
+        "expansion": "Hittite 𒉿𒀀𒋻 (wa-a-tar, “water”)"
       },
       {
         "name": "etymon",
@@ -431,15 +584,93 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:water<id:liquid>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *wed-\nProto-Indo-European *-r̥\nProto-Indo-European *wódr̥\nProto-Germanic *watōr\nProto-West Germanic *watar\nOld English wæter\nMiddle English water\nEnglish water"
       }
-    ]
-  },
-  {
+    ],
     "word": "water",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To wet or supply with water; to moisten; to overflow with water; to irrigate."
+        ]
+      },
+      {
+        "glosses": [
+          "To wet or supply with water; to moisten; to overflow with water; to irrigate.",
+          "To pour water into the soil surrounding (plants)."
+        ]
+      },
+      {
+        "glosses": [
+          "To wet or supply with water; to moisten; to overflow with water; to irrigate.",
+          "To provide (animals) with water for drinking."
+        ]
+      },
+      {
+        "glosses": [
+          "To wet or supply with water; to moisten; to overflow with water; to irrigate.",
+          "To provide water to (someone)."
+        ]
+      },
+      {
+        "glosses": [
+          "To wet or supply with water; to moisten; to overflow with water; to irrigate.",
+          "To urinate onto."
+        ]
+      },
+      {
+        "glosses": [
+          "To fill with or secrete water or similar liquid."
+        ]
+      },
+      {
+        "glosses": [
+          "To get or take in water."
+        ]
+      },
+      {
+        "glosses": [
+          "To get or take in water.",
+          "To gather water."
+        ]
+      },
+      {
+        "glosses": [
+          "To get or take in water.",
+          "To dilute."
+        ]
+      },
+      {
+        "glosses": [
+          "To treat with water."
+        ]
+      },
+      {
+        "glosses": [
+          "To treat with water.",
+          "To extinguish (a fire) with water."
+        ]
+      },
+      {
+        "glosses": [
+          "To treat with water.",
+          "To wet and calender, as cloth, so as to impart to it a lustrous appearance in wavy lines; to diversify with wavelike lines."
+        ]
+      },
+      {
+        "glosses": [
+          "To overvalue (securities), especially through deceptive accounting."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "2",
+    "etymology_text": "From Middle English wateren, from Old English wæterian, from Proto-Germanic *watrōną, *watrijaną, from Proto-Germanic *watōr (“water”), from Proto-Indo-European *wódr̥ (“water”).\nCognates\nCognate with Scots watter (“water”), Saterland Frisian woaterje (“to water”), West Frisian wetterje (“to water”), Dutch wateren (“to water”), German Low German watern (“to water”), German wässern (“to water”), Danish vande (“to water”), Swedish vattna (“to water”), Icelandic vatna (“to water”).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -447,7 +678,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "wateren"
-        }
+        },
+        "expansion": "Middle English wateren"
       },
       {
         "name": "inh",
@@ -455,7 +687,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "ang",
           "3": "wæterian"
-        }
+        },
+        "expansion": "Old English wæterian"
       },
       {
         "name": "inh",
@@ -463,7 +696,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gem-pro",
           "3": "*watrōną"
-        }
+        },
+        "expansion": "Proto-Germanic *watrōną"
       },
       {
         "name": "der",
@@ -472,7 +706,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*watōr",
           "t": "water"
-        }
+        },
+        "expansion": "Proto-Germanic *watōr (“water”)"
       },
       {
         "name": "der",
@@ -481,14 +716,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*wódr̥",
           "t": "water"
-        }
+        },
+        "expansion": "Proto-Indo-European *wódr̥ (“water”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
@@ -497,7 +734,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "watter",
           "3": "",
           "4": "water"
-        }
+        },
+        "expansion": "Scots watter (“water”)"
       },
       {
         "name": "cog",
@@ -505,7 +743,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "woaterje",
           "t": "to water"
-        }
+        },
+        "expansion": "Saterland Frisian woaterje (“to water”)"
       },
       {
         "name": "cog",
@@ -513,7 +752,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "wetterje",
           "t": "to water"
-        }
+        },
+        "expansion": "West Frisian wetterje (“to water”)"
       },
       {
         "name": "cog",
@@ -521,7 +761,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nl",
           "2": "wateren",
           "t": "to water"
-        }
+        },
+        "expansion": "Dutch wateren (“to water”)"
       },
       {
         "name": "cog",
@@ -529,7 +770,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nds-de",
           "2": "watern",
           "t": "to water"
-        }
+        },
+        "expansion": "German Low German watern (“to water”)"
       },
       {
         "name": "cog",
@@ -537,7 +779,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "wässern",
           "t": "to water"
-        }
+        },
+        "expansion": "German wässern (“to water”)"
       },
       {
         "name": "cog",
@@ -545,7 +788,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da",
           "2": "vande",
           "t": "to water"
-        }
+        },
+        "expansion": "Danish vande (“to water”)"
       },
       {
         "name": "cog",
@@ -553,7 +797,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sv",
           "2": "vattna",
           "t": "to water"
-        }
+        },
+        "expansion": "Swedish vattna (“to water”)"
       },
       {
         "name": "cog",
@@ -561,9 +806,13 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "is",
           "2": "vatna",
           "t": "to water"
-        }
+        },
+        "expansion": "Icelandic vatna (“to water”)"
       }
-    ]
+    ],
+    "word": "water",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

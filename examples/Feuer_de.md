@@ -40,14 +40,34 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "Feuer",
-  "lang": "German",
-  "lang_code": "de",
+  "senses": [
+    {
+      "glosses": [
+        "fire (chemical process)"
+      ]
+    },
+    {
+      "glosses": [
+        "fire (instance of something burning)"
+      ]
+    },
+    {
+      "glosses": [
+        "fire; the act of firing"
+      ]
+    },
+    {
+      "glosses": [
+        "a means for lighting a fire, i.e. a lighter or matches"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "From Middle High German viur, from Old High German fiur, from Proto-West Germanic *fuir. Cognate with Dutch vuur, Low German Füer, West Frisian fjoer, English fire, Danish fyr.",
   "etymology_templates": [
     {
       "name": "etymon",
@@ -55,7 +75,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": ":inh",
         "3": "gmh:viur"
-      }
+      },
+      "expansion": "[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*fōr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*fuir\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old High German\", \"term\" : \"fiur\", \"status\" : \"inline\", \"lang\" : \"goh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle High German\", \"term\" : \"viur\", \"status\" : \"ok\", \"lang\" : \"gmh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"German\", \"term\" : \"Feuer\", \"status\" : \"ok\", \"lang\" : \"de\" }\" data-lang=\"de\" data-title=\"Feuer\">"
     },
     {
       "name": "inh",
@@ -63,7 +84,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmh",
         "3": "viur"
-      }
+      },
+      "expansion": "Middle High German viur"
     },
     {
       "name": "inh",
@@ -71,7 +93,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "goh",
         "3": "fiur"
-      }
+      },
+      "expansion": "Old High German fiur"
     },
     {
       "name": "inh",
@@ -79,42 +102,48 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": "gmw-pro",
         "3": "*fuir"
-      }
+      },
+      "expansion": "Proto-West Germanic *fuir"
     },
     {
       "name": "cog",
       "args": {
         "1": "nl",
         "2": "vuur"
-      }
+      },
+      "expansion": "Dutch vuur"
     },
     {
       "name": "cog",
       "args": {
         "1": "nds",
         "2": "Füer"
-      }
+      },
+      "expansion": "Low German Füer"
     },
     {
       "name": "cog",
       "args": {
         "1": "fy",
         "2": "fjoer"
-      }
+      },
+      "expansion": "West Frisian fjoer"
     },
     {
       "name": "cog",
       "args": {
         "1": "en",
         "2": "fire"
-      }
+      },
+      "expansion": "English fire"
     },
     {
       "name": "cog",
       "args": {
         "1": "da",
         "2": "fyr"
-      }
+      },
+      "expansion": "Danish fyr"
     },
     {
       "name": "etymon",
@@ -122,8 +151,12 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "de",
         "2": ":inh",
         "3": "gmh:viur"
-      }
+      },
+      "expansion": ""
     }
-  ]
+  ],
+  "word": "Feuer",
+  "lang": "German",
+  "lang_code": "de"
 }
 ```

@@ -47,15 +47,26 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "cer",
-    "lang": "Romanian",
-    "lang_code": "ro",
+    "senses": [
+      {
+        "glosses": [
+          "sky"
+        ]
+      },
+      {
+        "glosses": [
+          "heaven"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "Etymology tree\nProto-Indo-European *kéh₂ilom\nProto-Italic *kailom?\nLatin caelum\nRomanian cer\nInherited from Latin caelum.",
     "etymology_templates": [
       {
         "name": "ety",
@@ -66,7 +77,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:caelum",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *kéh₂ilom\nProto-Italic *kailom?\nLatin caelum\nRomanian cer\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-Italic\", \"term\" : \"*kailom\", \"status\" : \"ok\", \"lang\" : \"itc-pro\" } ], \"is_uncertain\" : true, \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Latin\", \"term\" : \"caelum\", \"status\" : \"ok\", \"lang\" : \"la\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Romanian\", \"term\" : \"cer\", \"lang\" : \"ro\" }\" data-id=\"sky\" data-lang=\"ro\" data-title=\"cer\" id=\"Romanian:_sky\">\nInherited from Latin caelum."
       },
       {
         "name": "ety",
@@ -77,21 +89,56 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:caelum",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *kéh₂ilom\nProto-Italic *kailom?\nLatin caelum\nRomanian cer\nInherited from Latin caelum."
       }
-    ]
-  },
-  {
+    ],
     "word": "cer",
     "lang": "Romanian",
-    "lang_code": "ro",
-    "pos": "verb"
+    "lang_code": "ro"
   },
   {
+    "senses": [
+      {
+        "form_of": [
+          {
+            "word": "cere"
+          }
+        ],
+        "glosses": [
+          "inflection of cere (“to ask”):",
+          "first-person singular present indicative/subjunctive"
+        ]
+      },
+      {
+        "form_of": [
+          {
+            "word": "cere"
+          }
+        ],
+        "glosses": [
+          "inflection of cere (“to ask”):",
+          "third-person plural present indicative"
+        ]
+      }
+    ],
+    "pos": "verb",
+    "etymology_number": "2",
     "word": "cer",
     "lang": "Romanian",
-    "lang_code": "ro",
+    "lang_code": "ro"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Turkey oak (tree, Quercus cerris)"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "3",
+    "etymology_text": "Inherited from Latin cerrus.",
     "etymology_templates": [
       {
         "name": "ety",
@@ -102,7 +149,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:cerrus",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Romanian\", \"term\" : \"cer\", \"lang\" : \"ro\" }\" data-id=\"Turkey oak\" data-lang=\"ro\" data-title=\"cer\" id=\"Romanian:_Turkey_oak\">\nInherited from Latin cerrus."
       },
       {
         "name": "ety",
@@ -113,9 +161,13 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "la:cerrus",
           "text": "+",
           "tree": "1"
-        }
+        },
+        "expansion": "Inherited from Latin cerrus."
       }
-    ]
+    ],
+    "word": "cer",
+    "lang": "Romanian",
+    "lang_code": "ro"
   }
 ]
 ```

@@ -34,15 +34,20 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 2 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "Mond",
-    "lang": "German",
-    "lang_code": "de",
+    "senses": [
+      {
+        "glosses": [
+          "the Moon; Earth's only natural satellite, and also a luminary"
+        ]
+      }
+    ],
     "pos": "name",
+    "etymology_text": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld High German māno\nMiddle High German māne\nGerman Mond\nFrom Middle High German māne, from Old High German māno, from Proto-West Germanic *mānō. Later forms of the Middle High German word, mānde, had a final dental due to confusion with mānōt (“month”) (modern Monat).\nCognates\nSee also Dutch maan, English moon, Danish måne, Swedish måne, Icelandic máni; also Monat.\nFurther Indo-European cognates: Latin mēnsis (“month”), Ancient Greek μήν (mḗn, “month”), Sanskrit मास (māsa, “moon”), Russian месяц (mesjac, “moon; month”), Lithuanian mėnulis, Persian ماه (mâh, “moon, month”), Tocharian A mañ",
     "etymology_templates": [
       {
         "name": "ety",
@@ -51,7 +56,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "gmh:māne<ety:inh<goh:māno>>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld High German māno\nMiddle High German māne\nGerman Mond\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*mēnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*mānō\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old High German\", \"term\" : \"māno\", \"status\" : \"ok\", \"lang\" : \"goh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle High German\", \"term\" : \"māne\", \"status\" : \"inline\", \"lang\" : \"gmh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"German\", \"term\" : \"Mond\", \"status\" : \"ok\", \"lang\" : \"de\" }\" data-lang=\"de\" data-title=\"Mond\">"
       },
       {
         "name": "inh",
@@ -59,7 +65,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmh",
           "3": "māne"
-        }
+        },
+        "expansion": "Middle High German māne"
       },
       {
         "name": "inh",
@@ -67,7 +74,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "goh",
           "3": "māno"
-        }
+        },
+        "expansion": "Old High German māno"
       },
       {
         "name": "inh",
@@ -75,49 +83,56 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmw-pro",
           "3": "*mānō"
-        }
+        },
+        "expansion": "Proto-West Germanic *mānō"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "maan"
-        }
+        },
+        "expansion": "Dutch maan"
       },
       {
         "name": "cog",
         "args": {
           "1": "en",
           "2": "moon"
-        }
+        },
+        "expansion": "English moon"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "måne"
-        }
+        },
+        "expansion": "Danish måne"
       },
       {
         "name": "cog",
         "args": {
           "1": "sv",
           "2": "måne"
-        }
+        },
+        "expansion": "Swedish måne"
       },
       {
         "name": "cog",
         "args": {
           "1": "is",
           "2": "máni"
-        }
+        },
+        "expansion": "Icelandic máni"
       },
       {
         "name": "cog",
@@ -126,7 +141,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "mēnsis",
           "3": "",
           "4": "month"
-        }
+        },
+        "expansion": "Latin mēnsis (“month”)"
       },
       {
         "name": "cog",
@@ -135,7 +151,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "μήν",
           "3": "",
           "4": "month"
-        }
+        },
+        "expansion": "Ancient Greek μήν (mḗn, “month”)"
       },
       {
         "name": "cog",
@@ -144,7 +161,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "मास",
           "3": "",
           "4": "moon"
-        }
+        },
+        "expansion": "Sanskrit मास (māsa, “moon”)"
       },
       {
         "name": "cog",
@@ -152,14 +170,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ru",
           "2": "месяц",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Russian месяц (mesjac, “moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "lt",
           "2": "mėnulis"
-        }
+        },
+        "expansion": "Lithuanian mėnulis"
       },
       {
         "name": "cog",
@@ -169,14 +189,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "tr": "mâh",
           "3": "",
           "4": "moon, month"
-        }
+        },
+        "expansion": "Persian ماه (mâh, “moon, month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "xto",
           "2": "mañ"
-        }
+        },
+        "expansion": "Tocharian A mañ"
       },
       {
         "name": "ety",
@@ -185,15 +207,34 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "gmh:māne<ety:inh<goh:māno>>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld High German māno\nMiddle High German māne\nGerman Mond"
       }
-    ]
+    ],
+    "word": "Mond",
+    "lang": "German",
+    "lang_code": "de"
   },
   {
-    "word": "Mond",
-    "lang": "German",
-    "lang_code": "de",
+    "senses": [
+      {
+        "glosses": [
+          "moon (a natural satellite that is orbiting its corresponding planet)"
+        ]
+      },
+      {
+        "glosses": [
+          "a month, especially a lunar month"
+        ]
+      },
+      {
+        "glosses": [
+          "moon (often used to describe a crescent)"
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld High German māno\nMiddle High German māne\nGerman Mond\nFrom Middle High German māne, from Old High German māno, from Proto-West Germanic *mānō. Later forms of the Middle High German word, mānde, had a final dental due to confusion with mānōt (“month”) (modern Monat).\nCognates\nSee also Dutch maan, English moon, Danish måne, Swedish måne, Icelandic máni; also Monat.\nFurther Indo-European cognates: Latin mēnsis (“month”), Ancient Greek μήν (mḗn, “month”), Sanskrit मास (māsa, “moon”), Russian месяц (mesjac, “moon; month”), Lithuanian mėnulis, Persian ماه (mâh, “moon, month”), Tocharian A mañ",
     "etymology_templates": [
       {
         "name": "ety",
@@ -202,7 +243,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "gmh:māne<ety:inh<goh:māno>>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld High German māno\nMiddle High German māne\nGerman Mond\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*mēnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*mānō\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old High German\", \"term\" : \"māno\", \"status\" : \"ok\", \"lang\" : \"goh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle High German\", \"term\" : \"māne\", \"status\" : \"inline\", \"lang\" : \"gmh\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"German\", \"term\" : \"Mond\", \"status\" : \"ok\", \"lang\" : \"de\" }\" data-lang=\"de\" data-title=\"Mond\">"
       },
       {
         "name": "inh",
@@ -210,7 +252,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmh",
           "3": "māne"
-        }
+        },
+        "expansion": "Middle High German māne"
       },
       {
         "name": "inh",
@@ -218,7 +261,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "goh",
           "3": "māno"
-        }
+        },
+        "expansion": "Old High German māno"
       },
       {
         "name": "inh",
@@ -226,49 +270,56 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "gmw-pro",
           "3": "*mānō"
-        }
+        },
+        "expansion": "Proto-West Germanic *mānō"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "maan"
-        }
+        },
+        "expansion": "Dutch maan"
       },
       {
         "name": "cog",
         "args": {
           "1": "en",
           "2": "moon"
-        }
+        },
+        "expansion": "English moon"
       },
       {
         "name": "cog",
         "args": {
           "1": "da",
           "2": "måne"
-        }
+        },
+        "expansion": "Danish måne"
       },
       {
         "name": "cog",
         "args": {
           "1": "sv",
           "2": "måne"
-        }
+        },
+        "expansion": "Swedish måne"
       },
       {
         "name": "cog",
         "args": {
           "1": "is",
           "2": "máni"
-        }
+        },
+        "expansion": "Icelandic máni"
       },
       {
         "name": "cog",
@@ -277,7 +328,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "mēnsis",
           "3": "",
           "4": "month"
-        }
+        },
+        "expansion": "Latin mēnsis (“month”)"
       },
       {
         "name": "cog",
@@ -286,7 +338,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "μήν",
           "3": "",
           "4": "month"
-        }
+        },
+        "expansion": "Ancient Greek μήν (mḗn, “month”)"
       },
       {
         "name": "cog",
@@ -295,7 +348,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "मास",
           "3": "",
           "4": "moon"
-        }
+        },
+        "expansion": "Sanskrit मास (māsa, “moon”)"
       },
       {
         "name": "cog",
@@ -303,14 +357,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ru",
           "2": "месяц",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Russian месяц (mesjac, “moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "lt",
           "2": "mėnulis"
-        }
+        },
+        "expansion": "Lithuanian mėnulis"
       },
       {
         "name": "cog",
@@ -320,14 +376,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "tr": "mâh",
           "3": "",
           "4": "moon, month"
-        }
+        },
+        "expansion": "Persian ماه (mâh, “moon, month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "xto",
           "2": "mañ"
-        }
+        },
+        "expansion": "Tocharian A mañ"
       },
       {
         "name": "ety",
@@ -336,9 +394,13 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "gmh:māne<ety:inh<goh:māno>>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld High German māno\nMiddle High German māne\nGerman Mond"
       }
-    ]
+    ],
+    "word": "Mond",
+    "lang": "German",
+    "lang_code": "de"
   }
 ]
 ```

@@ -48,15 +48,56 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "son",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "One's male offspring."
+        ]
+      },
+      {
+        "glosses": [
+          "A male adopted person in relation to his adoptive parents."
+        ]
+      },
+      {
+        "glosses": [
+          "A male person who has such a close relationship with an older or otherwise more authoritative person that he can be regarded as a son of the other person."
+        ]
+      },
+      {
+        "glosses": [
+          "A male person considered to have been significantly shaped by social conflict."
+        ]
+      },
+      {
+        "glosses": [
+          "A person regarded as the product of some place."
+        ]
+      },
+      {
+        "glosses": [
+          "A familiar address to a male person from an older or otherwise more authoritative person."
+        ]
+      },
+      {
+        "glosses": [
+          "An informal address to a friend or person of equal authority."
+        ]
+      },
+      {
+        "glosses": [
+          "The current version of a file, derived from the preceding father file."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "1",
+    "etymology_text": "From Middle English sonn, sone, sun, sune, from Old English sunu (“son”), from Proto-West Germanic *sunu, from Proto-Germanic *sunuz (“son”), from Proto-Indo-European *suHnús (“son”), from Proto-Indo-European *sewH- (“to bear; give birth”).",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -65,7 +106,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "id": "male offspring",
           "2": ":inh",
           "3": "enm:sone<id:son>"
-        }
+        },
+        "expansion": "[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*sunuz\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*sunu\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Old English\", \"term\" : \"sunu\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"sone\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"English\", \"term\" : \"son\", \"lang\" : \"en\" }\" data-id=\"male offspring\" data-lang=\"en\" data-title=\"son\" id=\"English:_male_offspring\">"
       },
       {
         "name": "inh",
@@ -73,7 +115,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "sonn"
-        }
+        },
+        "expansion": "Middle English sonn"
       },
       {
         "name": "inh",
@@ -83,7 +126,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "3": "sunu",
           "4": "",
           "5": "son"
-        }
+        },
+        "expansion": "Old English sunu (“son”)"
       },
       {
         "name": "inh",
@@ -91,7 +135,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*sunu"
-        }
+        },
+        "expansion": "Proto-West Germanic *sunu"
       },
       {
         "name": "inh",
@@ -100,7 +145,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*sunuz",
           "t": "son"
-        }
+        },
+        "expansion": "Proto-Germanic *sunuz (“son”)"
       },
       {
         "name": "inh",
@@ -109,7 +155,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*suHnús",
           "t": "son"
-        }
+        },
+        "expansion": "Proto-Indo-European *suHnús (“son”)"
       },
       {
         "name": "der",
@@ -118,7 +165,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*sewH-",
           "t": "to bear; give birth"
-        }
+        },
+        "expansion": "Proto-Indo-European *sewH- (“to bear; give birth”)"
       },
       {
         "name": "etymon",
@@ -127,15 +175,30 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "id": "male offspring",
           "2": ":inh",
           "3": "enm:sone<id:son>"
-        }
+        },
+        "expansion": ""
       }
-    ]
-  },
-  {
+    ],
     "word": "son",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To produce (i.e. bear, father, beget) a son."
+        ]
+      },
+      {
+        "glosses": [
+          "To address (someone) as \"son\"."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_number": "2",
+    "etymology_text": "From Middle English sonen, sunen, from the noun (see above).",
     "etymology_templates": [
       {
         "name": "inh",
@@ -143,15 +206,25 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "sonen"
-        }
+        },
+        "expansion": "Middle English sonen"
       }
-    ]
-  },
-  {
+    ],
     "word": "son",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Son cubano, a genre of music and dance blending Spanish and African elements that originated in Cuba during the late 19th century."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_number": "3",
+    "etymology_text": "From Spanish son (literally “tone, sound”).",
     "etymology_templates": [
       {
         "name": "bor",
@@ -160,9 +233,13 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "es",
           "3": "son",
           "lit": "tone, sound"
-        }
+        },
+        "expansion": "Spanish son (literally “tone, sound”)"
       }
-    ]
+    ],
+    "word": "son",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

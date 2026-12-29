@@ -25,14 +25,19 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the root entry (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 {
-  "word": "apă",
-  "lang": "Romanian",
-  "lang_code": "ro",
+  "senses": [
+    {
+      "glosses": [
+        "water"
+      ]
+    }
+  ],
   "pos": "noun",
+  "etymology_text": "Inherited from Latin aqua, from Proto-Indo-European *h₂ekʷeh₂. Compare Aromanian apã, Megleno-Romanian apu, Istro-Romanian åpę and Sardinian abba.",
   "etymology_templates": [
     {
       "name": "yesno",
@@ -40,13 +45,15 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "",
         "2": "i",
         "3": "I"
-      }
+      },
+      "expansion": "I"
     },
     {
       "name": "glossary",
       "args": {
         "1": "Inherited"
-      }
+      },
+      "expansion": "Inherited"
     },
     {
       "name": "inh",
@@ -67,7 +74,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "g3": "",
         "nocat": "",
         "sort": ""
-      }
+      },
+      "expansion": "Latin aqua"
     },
     {
       "name": "inh+",
@@ -75,7 +83,8 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "la",
         "3": "aqua"
-      }
+      },
+      "expansion": "Inherited from Latin aqua"
     },
     {
       "name": "inh",
@@ -83,36 +92,44 @@ Trimmed dump JSON of the root entry (KEEP_FIELDS, template expansions dropped), 
         "1": "ro",
         "2": "ine-pro",
         "3": "*h₂ekʷeh₂"
-      }
+      },
+      "expansion": "Proto-Indo-European *h₂ekʷeh₂"
     },
     {
       "name": "cog",
       "args": {
         "1": "rup",
         "2": "apã"
-      }
+      },
+      "expansion": "Aromanian apã"
     },
     {
       "name": "cog",
       "args": {
         "1": "ruq",
         "2": "apu"
-      }
+      },
+      "expansion": "Megleno-Romanian apu"
     },
     {
       "name": "cog",
       "args": {
         "1": "ruo",
         "2": "åpę"
-      }
+      },
+      "expansion": "Istro-Romanian åpę"
     },
     {
       "name": "cog",
       "args": {
         "1": "sc",
         "2": "abba"
-      }
+      },
+      "expansion": "Sardinian abba"
     }
-  ]
+  ],
+  "word": "apă",
+  "lang": "Romanian",
+  "lang_code": "ro"
 }
 ```

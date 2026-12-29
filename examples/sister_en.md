@@ -46,15 +46,75 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 2 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "sister",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "A daughter of the same parents as another person; a female sibling."
+        ]
+      },
+      {
+        "glosses": [
+          "A female member of a religious order; especially one devoted to more active service; (informal) a nun."
+        ]
+      },
+      {
+        "glosses": [
+          "Any butterfly in the genus Adelpha, so named for the resemblance of the dark-colored wings to the black habit traditionally worn by nuns."
+        ]
+      },
+      {
+        "glosses": [
+          "A senior or supervisory nurse, often in a hospital."
+        ]
+      },
+      {
+        "glosses": [
+          "Any woman or girl with whom a bond is felt through the same biological sex, gender or common membership in a community, race, profession, religion, organization, or ism."
+        ]
+      },
+      {
+        "glosses": [
+          "A black woman."
+        ]
+      },
+      {
+        "glosses": [
+          "A form of address to a woman."
+        ]
+      },
+      {
+        "glosses": [
+          "A female fellow member of a religious community, church, trades union etc."
+        ]
+      },
+      {
+        "glosses": [
+          "An entity that has a special or affectionate, non-hierarchical relationship with another."
+        ]
+      },
+      {
+        "glosses": [
+          "A node in a data structure that shares its parent with another node."
+        ]
+      },
+      {
+        "glosses": [
+          "Something in the same class."
+        ]
+      },
+      {
+        "glosses": [
+          "One of two tornados that form in close proximity at the same time or in quick succession."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "Etymology tree\nProto-Indo-European *swé\nProto-Indo-European *h₁ésh₂r̥\nProto-Indo-European *su-h₁ésh₂-ōr?\nProto-Indo-European *swé\nProto-Indo-European *-sōr\n?\nProto-Indo-European *swésōrder.\nProto-Germanic *swestēr\nProto-West Germanic *swester\nOld English sweostor\nMiddle English suster\nEnglish sister\nInherited from Middle English suster, from Old English sweostor, from Proto-West Germanic *swester, from Proto-Germanic *swestēr, from Proto-Indo-European *swésōr.\nDoublet of soror. Cognate with Scots sister, syster (“sister”), West Frisian sus, suster (“sister”), Dutch zuster (“sister”), German Schwester (“sister”), Norwegian Bokmål søster (“sister”), Norwegian Nynorsk and Swedish syster (“sister”), Icelandic systir (“sister”), Gothic 𐍃𐍅𐌹𐍃𐍄𐌰𐍂 (swistar, “sister”), Latin soror (“sister”), Russian сестра́ (sestrá, “sister”), Lithuanian sesuo (“sister”), Albanian vajzë (“girl, maiden”), Sanskrit स्वसृ (svásṛ, “sister”), Persian خواهر (xâhar, “sister”).\nIn standard English, the form with i is due to contamination with Old Norse systir (“sister”).\nThe plural sistren is from Middle English sistren, a variant plural of sister, suster (“sister”); compare brethren.\nThe sense for \"Adelpha-genus butterfly\" is a semantic loan from translingual Adelpha, itself from Ancient Greek ἀδελφή (adelphḗ, “sister”).",
     "etymology_templates": [
       {
         "name": "ety",
@@ -64,28 +124,32 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:suster",
           "tree": "1",
           "text": ":ine-pro"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *swé\nProto-Indo-European *h₁ésh₂r̥\nProto-Indo-European *su-h₁ésh₂-ōr?\nProto-Indo-European *swé\nProto-Indo-European *-sōr\n?\nProto-Indo-European *swésōrder.\nProto-Germanic *swestēr\nProto-West Germanic *swester\nOld English sweostor\nMiddle English suster\nEnglish sister\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"children\" : [ { \"terms\" : [ { \"alt\" : \"*su-h₁ésh₂-ōr\", \"is_uncertain\" : true, \"lang_name\" : \"Proto-Indo-European\", \"status\" : \"inline\", \"children\" : [ { \"terms\" : [ { \"id\" : \"self\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swé\", \"lang\" : \"ine-pro\" }, { \"id\" : \"blood\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₁ésh₂r̥\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"keyword\" : \"from\" }, { \"terms\" : [ { \"is_duplicate\" : true, \"children\" : [ ], \"id\" : \"self\", \"status\" : { \"1\" : \"ine-pro\", \"id\" : \"self\", \"pos\" : \"word\" }, \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swé\", \"lang\" : \"ine-pro\" }, { \"children\" : [ ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*-sōr\", \"status\" : \"missing\", \"lang\" : \"ine-pro\" } ], \"is_uncertain\" : true, \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swésōr\", \"status\" : \"ok\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*swestēr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*swester\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"sweostor\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"suster\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"sister\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"sister\">\nInherited from Middle English suster, from Old English sweostor, from Proto-West Germanic *swester, from Proto-Germanic *swestēr, from Proto-Indo-European *swésōr."
       },
       {
         "name": "doublet",
         "args": {
           "1": "en",
           "2": "soror"
-        }
+        },
+        "expansion": "Doublet of soror"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "sister"
-        }
+        },
+        "expansion": "Scots sister"
       },
       {
         "name": "cog",
         "args": {
           "1": "fy",
           "2": "sus"
-        }
+        },
+        "expansion": "West Frisian sus"
       },
       {
         "name": "cog",
@@ -94,7 +158,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "zuster",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Dutch zuster (“sister”)"
       },
       {
         "name": "cog",
@@ -103,7 +168,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "Schwester",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "German Schwester (“sister”)"
       },
       {
         "name": "cog",
@@ -112,14 +178,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "søster",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Norwegian Bokmål søster (“sister”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nn",
           "2": "-"
-        }
+        },
+        "expansion": "Norwegian Nynorsk"
       },
       {
         "name": "cog",
@@ -128,7 +196,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "syster",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Swedish syster (“sister”)"
       },
       {
         "name": "cog",
@@ -137,7 +206,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "systir",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Icelandic systir (“sister”)"
       },
       {
         "name": "cog",
@@ -146,7 +216,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "𐍃𐍅𐌹𐍃𐍄𐌰𐍂",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Gothic 𐍃𐍅𐌹𐍃𐍄𐌰𐍂 (swistar, “sister”)"
       },
       {
         "name": "cog",
@@ -155,7 +226,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "soror",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Latin soror (“sister”)"
       },
       {
         "name": "cog",
@@ -164,7 +236,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "сестра́",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Russian сестра́ (sestrá, “sister”)"
       },
       {
         "name": "cog",
@@ -173,7 +246,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "sesuo",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Lithuanian sesuo (“sister”)"
       },
       {
         "name": "cog",
@@ -182,7 +256,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "vajzë",
           "3": "",
           "4": "girl, maiden"
-        }
+        },
+        "expansion": "Albanian vajzë (“girl, maiden”)"
       },
       {
         "name": "cog",
@@ -192,7 +267,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "",
           "4": "sister",
           "tr": "svásṛ"
-        }
+        },
+        "expansion": "Sanskrit स्वसृ (svásṛ, “sister”)"
       },
       {
         "name": "cog",
@@ -202,7 +278,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "",
           "4": "sister",
           "tr": "xâhar"
-        }
+        },
+        "expansion": "Persian خواهر (xâhar, “sister”)"
       },
       {
         "name": "cog",
@@ -211,7 +288,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "systir",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Old Norse systir (“sister”)"
       },
       {
         "name": "inh",
@@ -219,14 +297,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "sistren"
-        }
+        },
+        "expansion": "Middle English sistren"
       },
       {
         "name": "taxfmt",
         "args": {
           "1": "Adelpha",
           "2": "genus"
-        }
+        },
+        "expansion": "Adelpha"
       },
       {
         "name": "semantic loan",
@@ -235,7 +315,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "mul",
           "3": "Adelpha"
-        }
+        },
+        "expansion": "semantic loan from translingual Adelpha"
       },
       {
         "name": "cog",
@@ -243,7 +324,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "ἀδελφή",
           "t": "sister"
-        }
+        },
+        "expansion": "Ancient Greek ἀδελφή (adelphḗ, “sister”)"
       },
       {
         "name": "ety",
@@ -253,15 +335,29 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:suster",
           "tree": "1",
           "text": ":ine-pro"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *swé\nProto-Indo-European *h₁ésh₂r̥\nProto-Indo-European *su-h₁ésh₂-ōr?\nProto-Indo-European *swé\nProto-Indo-European *-sōr\n?\nProto-Indo-European *swésōrder.\nProto-Germanic *swestēr\nProto-West Germanic *swester\nOld English sweostor\nMiddle English suster\nEnglish sister\nInherited from Middle English suster, from Old English sweostor, from Proto-West Germanic *swester, from Proto-Germanic *swestēr, from Proto-Indo-European *swésōr."
       }
-    ]
+    ],
+    "word": "sister",
+    "lang": "English",
+    "lang_code": "en"
   },
   {
-    "word": "sister",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "To strengthen (a supporting beam) by fastening a second beam alongside it."
+        ]
+      },
+      {
+        "glosses": [
+          "To be sister to; to resemble closely."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_text": "Etymology tree\nProto-Indo-European *swé\nProto-Indo-European *h₁ésh₂r̥\nProto-Indo-European *su-h₁ésh₂-ōr?\nProto-Indo-European *swé\nProto-Indo-European *-sōr\n?\nProto-Indo-European *swésōrder.\nProto-Germanic *swestēr\nProto-West Germanic *swester\nOld English sweostor\nMiddle English suster\nEnglish sister\nInherited from Middle English suster, from Old English sweostor, from Proto-West Germanic *swester, from Proto-Germanic *swestēr, from Proto-Indo-European *swésōr.\nDoublet of soror. Cognate with Scots sister, syster (“sister”), West Frisian sus, suster (“sister”), Dutch zuster (“sister”), German Schwester (“sister”), Norwegian Bokmål søster (“sister”), Norwegian Nynorsk and Swedish syster (“sister”), Icelandic systir (“sister”), Gothic 𐍃𐍅𐌹𐍃𐍄𐌰𐍂 (swistar, “sister”), Latin soror (“sister”), Russian сестра́ (sestrá, “sister”), Lithuanian sesuo (“sister”), Albanian vajzë (“girl, maiden”), Sanskrit स्वसृ (svásṛ, “sister”), Persian خواهر (xâhar, “sister”).\nIn standard English, the form with i is due to contamination with Old Norse systir (“sister”).\nThe plural sistren is from Middle English sistren, a variant plural of sister, suster (“sister”); compare brethren.\nThe sense for \"Adelpha-genus butterfly\" is a semantic loan from translingual Adelpha, itself from Ancient Greek ἀδελφή (adelphḗ, “sister”).",
     "etymology_templates": [
       {
         "name": "ety",
@@ -271,28 +367,32 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:suster",
           "tree": "1",
           "text": ":ine-pro"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *swé\nProto-Indo-European *h₁ésh₂r̥\nProto-Indo-European *su-h₁ésh₂-ōr?\nProto-Indo-European *swé\nProto-Indo-European *-sōr\n?\nProto-Indo-European *swésōrder.\nProto-Germanic *swestēr\nProto-West Germanic *swester\nOld English sweostor\nMiddle English suster\nEnglish sister\n[Appendix:Glossary#derived_terms|Derived]] from\", \"terms\" : [ { \"children\" : [ { \"terms\" : [ { \"alt\" : \"*su-h₁ésh₂-ōr\", \"is_uncertain\" : true, \"lang_name\" : \"Proto-Indo-European\", \"status\" : \"inline\", \"children\" : [ { \"terms\" : [ { \"id\" : \"self\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swé\", \"lang\" : \"ine-pro\" }, { \"id\" : \"blood\", \"children\" : [ ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*h₁ésh₂r̥\", \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"lang\" : \"ine-pro\" } ], \"keyword_label\" : \"From\", \"keyword\" : \"from\" }, { \"terms\" : [ { \"is_duplicate\" : true, \"children\" : [ ], \"id\" : \"self\", \"status\" : { \"1\" : \"ine-pro\", \"id\" : \"self\", \"pos\" : \"word\" }, \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swé\", \"lang\" : \"ine-pro\" }, { \"children\" : [ ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*-sōr\", \"status\" : \"missing\", \"lang\" : \"ine-pro\" } ], \"is_uncertain\" : true, \"keyword_label\" : \"From\", \"is_group\" : true, \"keyword\" : \"affix\" } ], \"lang_name\" : \"Proto-Indo-European\", \"term\" : \"*swésōr\", \"status\" : \"ok\", \"lang\" : \"ine-pro\" } ], \"keyword\" : \"derived\" } ], \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*swestēr\", \"status\" : \"ok\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*swester\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"sweostor\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Middle English\", \"term\" : \"suster\", \"status\" : \"ok\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"sister\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"sister\">\nInherited from Middle English suster, from Old English sweostor, from Proto-West Germanic *swester, from Proto-Germanic *swestēr, from Proto-Indo-European *swésōr."
       },
       {
         "name": "doublet",
         "args": {
           "1": "en",
           "2": "soror"
-        }
+        },
+        "expansion": "Doublet of soror"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "sister"
-        }
+        },
+        "expansion": "Scots sister"
       },
       {
         "name": "cog",
         "args": {
           "1": "fy",
           "2": "sus"
-        }
+        },
+        "expansion": "West Frisian sus"
       },
       {
         "name": "cog",
@@ -301,7 +401,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "zuster",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Dutch zuster (“sister”)"
       },
       {
         "name": "cog",
@@ -310,7 +411,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "Schwester",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "German Schwester (“sister”)"
       },
       {
         "name": "cog",
@@ -319,14 +421,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "søster",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Norwegian Bokmål søster (“sister”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "nn",
           "2": "-"
-        }
+        },
+        "expansion": "Norwegian Nynorsk"
       },
       {
         "name": "cog",
@@ -335,7 +439,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "syster",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Swedish syster (“sister”)"
       },
       {
         "name": "cog",
@@ -344,7 +449,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "systir",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Icelandic systir (“sister”)"
       },
       {
         "name": "cog",
@@ -353,7 +459,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "𐍃𐍅𐌹𐍃𐍄𐌰𐍂",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Gothic 𐍃𐍅𐌹𐍃𐍄𐌰𐍂 (swistar, “sister”)"
       },
       {
         "name": "cog",
@@ -362,7 +469,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "soror",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Latin soror (“sister”)"
       },
       {
         "name": "cog",
@@ -371,7 +479,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "сестра́",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Russian сестра́ (sestrá, “sister”)"
       },
       {
         "name": "cog",
@@ -380,7 +489,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "sesuo",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Lithuanian sesuo (“sister”)"
       },
       {
         "name": "cog",
@@ -389,7 +499,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "vajzë",
           "3": "",
           "4": "girl, maiden"
-        }
+        },
+        "expansion": "Albanian vajzë (“girl, maiden”)"
       },
       {
         "name": "cog",
@@ -399,7 +510,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "",
           "4": "sister",
           "tr": "svásṛ"
-        }
+        },
+        "expansion": "Sanskrit स्वसृ (svásṛ, “sister”)"
       },
       {
         "name": "cog",
@@ -409,7 +521,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "",
           "4": "sister",
           "tr": "xâhar"
-        }
+        },
+        "expansion": "Persian خواهر (xâhar, “sister”)"
       },
       {
         "name": "cog",
@@ -418,7 +531,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "2": "systir",
           "3": "",
           "4": "sister"
-        }
+        },
+        "expansion": "Old Norse systir (“sister”)"
       },
       {
         "name": "inh",
@@ -426,14 +540,16 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "enm",
           "3": "sistren"
-        }
+        },
+        "expansion": "Middle English sistren"
       },
       {
         "name": "taxfmt",
         "args": {
           "1": "Adelpha",
           "2": "genus"
-        }
+        },
+        "expansion": "Adelpha"
       },
       {
         "name": "semantic loan",
@@ -442,7 +558,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "mul",
           "3": "Adelpha"
-        }
+        },
+        "expansion": "semantic loan from translingual Adelpha"
       },
       {
         "name": "cog",
@@ -450,7 +567,8 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "1": "grc",
           "2": "ἀδελφή",
           "t": "sister"
-        }
+        },
+        "expansion": "Ancient Greek ἀδελφή (adelphḗ, “sister”)"
       },
       {
         "name": "ety",
@@ -460,9 +578,13 @@ Trimmed dump JSON of the 2 root entries (KEEP_FIELDS, template expansions droppe
           "3": "enm:suster",
           "tree": "1",
           "text": ":ine-pro"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *swé\nProto-Indo-European *h₁ésh₂r̥\nProto-Indo-European *su-h₁ésh₂-ōr?\nProto-Indo-European *swé\nProto-Indo-European *-sōr\n?\nProto-Indo-European *swésōrder.\nProto-Germanic *swestēr\nProto-West Germanic *swester\nOld English sweostor\nMiddle English suster\nEnglish sister\nInherited from Middle English suster, from Old English sweostor, from Proto-West Germanic *swester, from Proto-Germanic *swestēr, from Proto-Indo-European *swésōr."
       }
-    ]
+    ],
+    "word": "sister",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```

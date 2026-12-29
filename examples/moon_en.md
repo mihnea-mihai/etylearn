@@ -40,15 +40,25 @@ flowchart BT
 
 ## Root entry JSON
 
-Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions dropped), from the DB's entry_json table - the same per-entry data the webapp's /ancestry page renders.
+Pruned dump JSON of the 3 root entries (fields per specs/dump-lite.schema.jsonc), fetched on demand from the source dump via the DB's stored line numbers + byte offsets - the same per-entry data the webapp's /ancestry page renders (which also shows the source line number).
 
 ```json
 [
   {
-    "word": "moon",
-    "lang": "English",
-    "lang_code": "en",
+    "senses": [
+      {
+        "glosses": [
+          "Alternative letter-case form of Moon (“the Earth's only permanent natural satellite”)."
+        ],
+        "alt_of": [
+          {
+            "word": "Moon"
+          }
+        ]
+      }
+    ],
     "pos": "name",
+    "etymology_text": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon\nFrom Middle English mone, from Old English mōna (“moon”), from Proto-West Germanic *mānō, from Proto-Germanic *mēnô (“moon”), from Proto-Indo-European *mḗh₁n̥s (“moon; month”), probably from *meh₁- (“to measure”).\nCognates\nCognate with Scots muin, mune (“moon”), Yola mona, moone (“moon”), North Frisian moune, muun (“moon”), Saterland Frisian Moune (“moon”), West Frisian moanne (“moon”), Alemannic German Maan, manä, manòd, mànund, meini, moanu, Mond (“moon”), Bavarian mone (“moon”), Central Franconian Mond (“moon”), Cimbrian ma, maano, må (“moon”), Dutch maan, maen (“moon”), German Mond (“moon”), Limburgish maon, maond, moan, mond, Moën, Mǫnt, Mǫe̩nt, Mǫǫnt (“moon”), Luxembourgish Mound (“moon”), Mòcheno mu' (“moon”), Vilamovian mönd, mönt (“moon”), West Flemish moane (“moon”), Yiddish מאָנט (mont, “moon”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish måne (“moon”), Faroese and Icelandic máni (“moon”), Norn måni (“moon”), Crimean Gothic mine (“moon”), Gothic 𐌼𐌴𐌽𐌰 (mēna, “the Moon”); also Cornish and Welsh mis (“month”), Irish mí (“month”), Manx mee (“month”), Scottish Gaelic mìos (“moon; month”), Latin mēnsis (“month”), Umbrian 𐌌𐌄𐌍𐌆𐌍𐌄 (menzne, “Moon”), Greek μήνας (mínas, “month”), Albanian muaj (“month”), Latvian mēnesis (“month”), mēness (“moon”), Lithuanian mėnuo (“moon; month”), Belarusian and Russian ме́сяц (mésjac, “moon; month”), Bulgarian and Macedonian ме́сец (mésec, “moon; month”), Czech měsíc (“moon; month”), Polish miesiąc, mięsiąc, mniesiąc, niesiąc (“moon; month”), Serbo-Croatian ме̏се̄ц, мје̏се̄ц, mȅsēc, mjȅsēc (“moon; month”), Slovak mesiac (“moon; month”), Slovene mesec (“moon; month”), Ukrainian мі́сяць (mísjacʹ, “moon; month”), Armenian ամիս (amis, “month”), Avestan 𐬨𐬃𐬢𐬵 (mā̊ŋh, “month”), 𐬨𐬂𐬢𐬵𐬀 (måŋha, “moon”), Bactrian μαο (mao), μαυο (mauo, “month”), Central Kurdish and Southern Kurdish مانگ (mang, “moon; month”), Northern Kurdish meh (“month”), Ossetian мӕй (mæj, “moon; month”), Pashto مياشت (myâšt, “month”), Persian مه (mah), ماه (māh / mâh, “moon; month”), Tajik моҳ (moh, “moon; month”), Tocharian A mañ (“moon; month”), Tocharian B meñe (“moon; month”), Sanskrit मस् (mas), मास् (mās, “moon; month”). See also month, a related term within Indo-European.\nThe usage of \"moon\" to refer to the act reflected its use as a metaphor for the buttocks since 1743. It was popularised from American student slang in the 1960s.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -57,7 +67,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:mone<id:moon>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*mēnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*mānō\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"mōna\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"mone\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"moon\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"moon\">"
       },
       {
         "name": "inh",
@@ -66,7 +77,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "enm",
           "3": "mone",
           "id": "moon"
-        }
+        },
+        "expansion": "Middle English mone"
       },
       {
         "name": "inh",
@@ -75,7 +87,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "mōna",
           "t": "moon"
-        }
+        },
+        "expansion": "Old English mōna (“moon”)"
       },
       {
         "name": "inh",
@@ -83,7 +96,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*mānō"
-        }
+        },
+        "expansion": "Proto-West Germanic *mānō"
       },
       {
         "name": "inh",
@@ -92,7 +106,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*mēnô",
           "t": "moon"
-        }
+        },
+        "expansion": "Proto-Germanic *mēnô (“moon”)"
       },
       {
         "name": "inh",
@@ -101,35 +116,40 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*mḗh₁n̥s",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Proto-Indo-European *mḗh₁n̥s (“moon; month”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "muin"
-        }
+        },
+        "expansion": "Scots muin"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "mona"
-        }
+        },
+        "expansion": "Yola mona"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "moune"
-        }
+        },
+        "expansion": "North Frisian moune"
       },
       {
         "name": "cog",
@@ -137,7 +157,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Moune",
           "t": "moon"
-        }
+        },
+        "expansion": "Saterland Frisian Moune (“moon”)"
       },
       {
         "name": "cog",
@@ -145,14 +166,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "moanne",
           "t": "moon"
-        }
+        },
+        "expansion": "West Frisian moanne (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "Maan"
-        }
+        },
+        "expansion": "Alemannic German Maan"
       },
       {
         "name": "cog",
@@ -160,7 +183,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bar",
           "2": "mone",
           "t": "moon"
-        }
+        },
+        "expansion": "Bavarian mone (“moon”)"
       },
       {
         "name": "cog",
@@ -168,21 +192,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Mond",
           "t": "moon"
-        }
+        },
+        "expansion": "Central Franconian Mond (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "ma"
-        }
+        },
+        "expansion": "Cimbrian ma"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "maan"
-        }
+        },
+        "expansion": "Dutch maan"
       },
       {
         "name": "cog",
@@ -190,14 +217,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Mond",
           "t": "moon"
-        }
+        },
+        "expansion": "German Mond (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "maon"
-        }
+        },
+        "expansion": "Limburgish maon"
       },
       {
         "name": "cog",
@@ -205,7 +234,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Mound",
           "t": "moon"
-        }
+        },
+        "expansion": "Luxembourgish Mound (“moon”)"
       },
       {
         "name": "cog",
@@ -213,14 +243,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "mu'",
           "t": "moon"
-        }
+        },
+        "expansion": "Mòcheno mu' (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wym",
           "2": "mönd"
-        }
+        },
+        "expansion": "Vilamovian mönd"
       },
       {
         "name": "cog",
@@ -228,7 +260,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "moane",
           "t": "moon"
-        }
+        },
+        "expansion": "West Flemish moane (“moon”)"
       },
       {
         "name": "cog",
@@ -236,7 +269,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "מאָנט",
           "t": "moon"
-        }
+        },
+        "expansion": "Yiddish מאָנט (mont, “moon”)"
       },
       {
         "name": "cog",
@@ -244,7 +278,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "måne",
           "t": "moon"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish måne (“moon”)"
       },
       {
         "name": "cog",
@@ -252,7 +287,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo,is",
           "2": "máni",
           "t": "moon"
-        }
+        },
+        "expansion": "Faroese and Icelandic máni (“moon”)"
       },
       {
         "name": "cog",
@@ -260,7 +296,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nrn",
           "2": "måni",
           "t": "moon"
-        }
+        },
+        "expansion": "Norn måni (“moon”)"
       },
       {
         "name": "cog",
@@ -268,7 +305,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "mine",
           "t": "moon"
-        }
+        },
+        "expansion": "Crimean Gothic mine (“moon”)"
       },
       {
         "name": "cog",
@@ -276,7 +314,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌼𐌴𐌽𐌰",
           "t": "the Moon"
-        }
+        },
+        "expansion": "Gothic 𐌼𐌴𐌽𐌰 (mēna, “the Moon”)"
       },
       {
         "name": "cog",
@@ -284,7 +323,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw,cy",
           "2": "mis",
           "t": "month"
-        }
+        },
+        "expansion": "Cornish and Welsh mis (“month”)"
       },
       {
         "name": "cog",
@@ -292,7 +332,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "mí",
           "t": "month"
-        }
+        },
+        "expansion": "Irish mí (“month”)"
       },
       {
         "name": "cog",
@@ -300,7 +341,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "mee",
           "t": "month"
-        }
+        },
+        "expansion": "Manx mee (“month”)"
       },
       {
         "name": "cog",
@@ -308,7 +350,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "mìos",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Scottish Gaelic mìos (“moon; month”)"
       },
       {
         "name": "cog",
@@ -316,7 +359,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "mēnsis",
           "t": "month"
-        }
+        },
+        "expansion": "Latin mēnsis (“month”)"
       },
       {
         "name": "cog",
@@ -324,7 +368,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xum",
           "2": "𐌌𐌄𐌍𐌆𐌍𐌄",
           "t": "Moon"
-        }
+        },
+        "expansion": "Umbrian 𐌌𐌄𐌍𐌆𐌍𐌄 (menzne, “Moon”)"
       },
       {
         "name": "cog",
@@ -332,7 +377,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "μήνας",
           "t": "month"
-        }
+        },
+        "expansion": "Greek μήνας (mínas, “month”)"
       },
       {
         "name": "cog",
@@ -340,7 +386,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "muaj",
           "t": "month"
-        }
+        },
+        "expansion": "Albanian muaj (“month”)"
       },
       {
         "name": "cog",
@@ -348,7 +395,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lv",
           "2": "mēnesis",
           "t": "month"
-        }
+        },
+        "expansion": "Latvian mēnesis (“month”)"
       },
       {
         "name": "cog",
@@ -356,7 +404,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "mėnuo",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Lithuanian mėnuo (“moon; month”)"
       },
       {
         "name": "cog",
@@ -364,7 +413,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be,ru",
           "2": "ме́сяц",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Belarusian and Russian ме́сяц (mésjac, “moon; month”)"
       },
       {
         "name": "cog",
@@ -372,7 +422,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg,mk",
           "2": "ме́сец",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Bulgarian and Macedonian ме́сец (mésec, “moon; month”)"
       },
       {
         "name": "cog",
@@ -380,21 +431,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "měsíc",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Czech měsíc (“moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "pl",
           "2": "miesiąc"
-        }
+        },
+        "expansion": "Polish miesiąc"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "ме̏се̄ц"
-        }
+        },
+        "expansion": "Serbo-Croatian ме̏се̄ц"
       },
       {
         "name": "cog",
@@ -402,7 +456,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sk",
           "2": "mesiac",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Slovak mesiac (“moon; month”)"
       },
       {
         "name": "cog",
@@ -410,7 +465,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sl",
           "2": "mesec",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Slovene mesec (“moon; month”)"
       },
       {
         "name": "cog",
@@ -418,7 +474,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "uk",
           "2": "мі́сяць",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Ukrainian мі́сяць (mísjacʹ, “moon; month”)"
       },
       {
         "name": "cog",
@@ -426,7 +483,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hy",
           "2": "ամիս",
           "t": "month"
-        }
+        },
+        "expansion": "Armenian ամիս (amis, “month”)"
       },
       {
         "name": "cog",
@@ -434,14 +492,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ae",
           "2": "𐬨𐬃𐬢𐬵",
           "t": "month"
-        }
+        },
+        "expansion": "Avestan 𐬨𐬃𐬢𐬵 (mā̊ŋh, “month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "xbc",
           "2": "μαο"
-        }
+        },
+        "expansion": "Bactrian μαο (mao)"
       },
       {
         "name": "cog",
@@ -449,7 +509,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb,sdh",
           "2": "مانگ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Central Kurdish and Southern Kurdish مانگ (mang, “moon; month”)"
       },
       {
         "name": "cog",
@@ -457,7 +518,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kmr",
           "2": "meh",
           "t": "month"
-        }
+        },
+        "expansion": "Northern Kurdish meh (“month”)"
       },
       {
         "name": "cog",
@@ -465,7 +527,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "os",
           "2": "мӕй",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Ossetian мӕй (mæj, “moon; month”)"
       },
       {
         "name": "cog",
@@ -474,7 +537,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "مياشت",
           "tr": "myâšt",
           "t": "month"
-        }
+        },
+        "expansion": "Pashto مياشت (myâšt, “month”)"
       },
       {
         "name": "cog",
@@ -482,7 +546,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "مه",
           "tr": "mah"
-        }
+        },
+        "expansion": "Persian مه (mah)"
       },
       {
         "name": "cog",
@@ -490,7 +555,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "tg",
           "2": "моҳ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tajik моҳ (moh, “moon; month”)"
       },
       {
         "name": "cog",
@@ -498,7 +564,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xto",
           "2": "mañ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tocharian A mañ (“moon; month”)"
       },
       {
         "name": "cog",
@@ -506,14 +573,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "meñe",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tocharian B meñe (“moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sa",
           "2": "मस्"
-        }
+        },
+        "expansion": "Sanskrit मस् (mas)"
       },
       {
         "name": "etymon",
@@ -522,15 +591,59 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:mone<id:moon>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon"
       }
-    ]
-  },
-  {
+    ],
     "word": "moon",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "Any natural satellite of a planet."
+        ]
+      },
+      {
+        "glosses": [
+          "The light received from the Moon; moonlight."
+        ]
+      },
+      {
+        "glosses": [
+          "A month, particularly a lunar month."
+        ]
+      },
+      {
+        "glosses": [
+          "A representation of the moon, usually as a crescent or as a circle with a face; a crescent-shaped shape, symbol, or object."
+        ]
+      },
+      {
+        "glosses": [
+          "A crescent-like outwork in a fortification."
+        ]
+      },
+      {
+        "glosses": [
+          "The eighteenth trump/major arcana card of the tarot."
+        ]
+      },
+      {
+        "glosses": [
+          "The thirty-second Lenormand card."
+        ]
+      },
+      {
+        "glosses": [
+          "In hearts, the action of taking all the point cards in one hand."
+        ]
+      }
+    ],
     "pos": "noun",
+    "etymology_text": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon\nFrom Middle English mone, from Old English mōna (“moon”), from Proto-West Germanic *mānō, from Proto-Germanic *mēnô (“moon”), from Proto-Indo-European *mḗh₁n̥s (“moon; month”), probably from *meh₁- (“to measure”).\nCognates\nCognate with Scots muin, mune (“moon”), Yola mona, moone (“moon”), North Frisian moune, muun (“moon”), Saterland Frisian Moune (“moon”), West Frisian moanne (“moon”), Alemannic German Maan, manä, manòd, mànund, meini, moanu, Mond (“moon”), Bavarian mone (“moon”), Central Franconian Mond (“moon”), Cimbrian ma, maano, må (“moon”), Dutch maan, maen (“moon”), German Mond (“moon”), Limburgish maon, maond, moan, mond, Moën, Mǫnt, Mǫe̩nt, Mǫǫnt (“moon”), Luxembourgish Mound (“moon”), Mòcheno mu' (“moon”), Vilamovian mönd, mönt (“moon”), West Flemish moane (“moon”), Yiddish מאָנט (mont, “moon”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish måne (“moon”), Faroese and Icelandic máni (“moon”), Norn måni (“moon”), Crimean Gothic mine (“moon”), Gothic 𐌼𐌴𐌽𐌰 (mēna, “the Moon”); also Cornish and Welsh mis (“month”), Irish mí (“month”), Manx mee (“month”), Scottish Gaelic mìos (“moon; month”), Latin mēnsis (“month”), Umbrian 𐌌𐌄𐌍𐌆𐌍𐌄 (menzne, “Moon”), Greek μήνας (mínas, “month”), Albanian muaj (“month”), Latvian mēnesis (“month”), mēness (“moon”), Lithuanian mėnuo (“moon; month”), Belarusian and Russian ме́сяц (mésjac, “moon; month”), Bulgarian and Macedonian ме́сец (mésec, “moon; month”), Czech měsíc (“moon; month”), Polish miesiąc, mięsiąc, mniesiąc, niesiąc (“moon; month”), Serbo-Croatian ме̏се̄ц, мје̏се̄ц, mȅsēc, mjȅsēc (“moon; month”), Slovak mesiac (“moon; month”), Slovene mesec (“moon; month”), Ukrainian мі́сяць (mísjacʹ, “moon; month”), Armenian ամիս (amis, “month”), Avestan 𐬨𐬃𐬢𐬵 (mā̊ŋh, “month”), 𐬨𐬂𐬢𐬵𐬀 (måŋha, “moon”), Bactrian μαο (mao), μαυο (mauo, “month”), Central Kurdish and Southern Kurdish مانگ (mang, “moon; month”), Northern Kurdish meh (“month”), Ossetian мӕй (mæj, “moon; month”), Pashto مياشت (myâšt, “month”), Persian مه (mah), ماه (māh / mâh, “moon; month”), Tajik моҳ (moh, “moon; month”), Tocharian A mañ (“moon; month”), Tocharian B meñe (“moon; month”), Sanskrit मस् (mas), मास् (mās, “moon; month”). See also month, a related term within Indo-European.\nThe usage of \"moon\" to refer to the act reflected its use as a metaphor for the buttocks since 1743. It was popularised from American student slang in the 1960s.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -539,7 +652,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:mone<id:moon>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*mēnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*mānō\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"mōna\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"mone\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"moon\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"moon\">"
       },
       {
         "name": "inh",
@@ -548,7 +662,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "enm",
           "3": "mone",
           "id": "moon"
-        }
+        },
+        "expansion": "Middle English mone"
       },
       {
         "name": "inh",
@@ -557,7 +672,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "mōna",
           "t": "moon"
-        }
+        },
+        "expansion": "Old English mōna (“moon”)"
       },
       {
         "name": "inh",
@@ -565,7 +681,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*mānō"
-        }
+        },
+        "expansion": "Proto-West Germanic *mānō"
       },
       {
         "name": "inh",
@@ -574,7 +691,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*mēnô",
           "t": "moon"
-        }
+        },
+        "expansion": "Proto-Germanic *mēnô (“moon”)"
       },
       {
         "name": "inh",
@@ -583,35 +701,40 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*mḗh₁n̥s",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Proto-Indo-European *mḗh₁n̥s (“moon; month”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "muin"
-        }
+        },
+        "expansion": "Scots muin"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "mona"
-        }
+        },
+        "expansion": "Yola mona"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "moune"
-        }
+        },
+        "expansion": "North Frisian moune"
       },
       {
         "name": "cog",
@@ -619,7 +742,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Moune",
           "t": "moon"
-        }
+        },
+        "expansion": "Saterland Frisian Moune (“moon”)"
       },
       {
         "name": "cog",
@@ -627,14 +751,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "moanne",
           "t": "moon"
-        }
+        },
+        "expansion": "West Frisian moanne (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "Maan"
-        }
+        },
+        "expansion": "Alemannic German Maan"
       },
       {
         "name": "cog",
@@ -642,7 +768,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bar",
           "2": "mone",
           "t": "moon"
-        }
+        },
+        "expansion": "Bavarian mone (“moon”)"
       },
       {
         "name": "cog",
@@ -650,21 +777,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Mond",
           "t": "moon"
-        }
+        },
+        "expansion": "Central Franconian Mond (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "ma"
-        }
+        },
+        "expansion": "Cimbrian ma"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "maan"
-        }
+        },
+        "expansion": "Dutch maan"
       },
       {
         "name": "cog",
@@ -672,14 +802,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Mond",
           "t": "moon"
-        }
+        },
+        "expansion": "German Mond (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "maon"
-        }
+        },
+        "expansion": "Limburgish maon"
       },
       {
         "name": "cog",
@@ -687,7 +819,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Mound",
           "t": "moon"
-        }
+        },
+        "expansion": "Luxembourgish Mound (“moon”)"
       },
       {
         "name": "cog",
@@ -695,14 +828,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "mu'",
           "t": "moon"
-        }
+        },
+        "expansion": "Mòcheno mu' (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wym",
           "2": "mönd"
-        }
+        },
+        "expansion": "Vilamovian mönd"
       },
       {
         "name": "cog",
@@ -710,7 +845,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "moane",
           "t": "moon"
-        }
+        },
+        "expansion": "West Flemish moane (“moon”)"
       },
       {
         "name": "cog",
@@ -718,7 +854,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "מאָנט",
           "t": "moon"
-        }
+        },
+        "expansion": "Yiddish מאָנט (mont, “moon”)"
       },
       {
         "name": "cog",
@@ -726,7 +863,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "måne",
           "t": "moon"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish måne (“moon”)"
       },
       {
         "name": "cog",
@@ -734,7 +872,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo,is",
           "2": "máni",
           "t": "moon"
-        }
+        },
+        "expansion": "Faroese and Icelandic máni (“moon”)"
       },
       {
         "name": "cog",
@@ -742,7 +881,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nrn",
           "2": "måni",
           "t": "moon"
-        }
+        },
+        "expansion": "Norn måni (“moon”)"
       },
       {
         "name": "cog",
@@ -750,7 +890,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "mine",
           "t": "moon"
-        }
+        },
+        "expansion": "Crimean Gothic mine (“moon”)"
       },
       {
         "name": "cog",
@@ -758,7 +899,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌼𐌴𐌽𐌰",
           "t": "the Moon"
-        }
+        },
+        "expansion": "Gothic 𐌼𐌴𐌽𐌰 (mēna, “the Moon”)"
       },
       {
         "name": "cog",
@@ -766,7 +908,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw,cy",
           "2": "mis",
           "t": "month"
-        }
+        },
+        "expansion": "Cornish and Welsh mis (“month”)"
       },
       {
         "name": "cog",
@@ -774,7 +917,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "mí",
           "t": "month"
-        }
+        },
+        "expansion": "Irish mí (“month”)"
       },
       {
         "name": "cog",
@@ -782,7 +926,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "mee",
           "t": "month"
-        }
+        },
+        "expansion": "Manx mee (“month”)"
       },
       {
         "name": "cog",
@@ -790,7 +935,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "mìos",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Scottish Gaelic mìos (“moon; month”)"
       },
       {
         "name": "cog",
@@ -798,7 +944,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "mēnsis",
           "t": "month"
-        }
+        },
+        "expansion": "Latin mēnsis (“month”)"
       },
       {
         "name": "cog",
@@ -806,7 +953,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xum",
           "2": "𐌌𐌄𐌍𐌆𐌍𐌄",
           "t": "Moon"
-        }
+        },
+        "expansion": "Umbrian 𐌌𐌄𐌍𐌆𐌍𐌄 (menzne, “Moon”)"
       },
       {
         "name": "cog",
@@ -814,7 +962,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "μήνας",
           "t": "month"
-        }
+        },
+        "expansion": "Greek μήνας (mínas, “month”)"
       },
       {
         "name": "cog",
@@ -822,7 +971,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "muaj",
           "t": "month"
-        }
+        },
+        "expansion": "Albanian muaj (“month”)"
       },
       {
         "name": "cog",
@@ -830,7 +980,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lv",
           "2": "mēnesis",
           "t": "month"
-        }
+        },
+        "expansion": "Latvian mēnesis (“month”)"
       },
       {
         "name": "cog",
@@ -838,7 +989,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "mėnuo",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Lithuanian mėnuo (“moon; month”)"
       },
       {
         "name": "cog",
@@ -846,7 +998,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be,ru",
           "2": "ме́сяц",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Belarusian and Russian ме́сяц (mésjac, “moon; month”)"
       },
       {
         "name": "cog",
@@ -854,7 +1007,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg,mk",
           "2": "ме́сец",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Bulgarian and Macedonian ме́сец (mésec, “moon; month”)"
       },
       {
         "name": "cog",
@@ -862,21 +1016,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "měsíc",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Czech měsíc (“moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "pl",
           "2": "miesiąc"
-        }
+        },
+        "expansion": "Polish miesiąc"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "ме̏се̄ц"
-        }
+        },
+        "expansion": "Serbo-Croatian ме̏се̄ц"
       },
       {
         "name": "cog",
@@ -884,7 +1041,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sk",
           "2": "mesiac",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Slovak mesiac (“moon; month”)"
       },
       {
         "name": "cog",
@@ -892,7 +1050,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sl",
           "2": "mesec",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Slovene mesec (“moon; month”)"
       },
       {
         "name": "cog",
@@ -900,7 +1059,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "uk",
           "2": "мі́сяць",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Ukrainian мі́сяць (mísjacʹ, “moon; month”)"
       },
       {
         "name": "cog",
@@ -908,7 +1068,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hy",
           "2": "ամիս",
           "t": "month"
-        }
+        },
+        "expansion": "Armenian ամիս (amis, “month”)"
       },
       {
         "name": "cog",
@@ -916,14 +1077,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ae",
           "2": "𐬨𐬃𐬢𐬵",
           "t": "month"
-        }
+        },
+        "expansion": "Avestan 𐬨𐬃𐬢𐬵 (mā̊ŋh, “month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "xbc",
           "2": "μαο"
-        }
+        },
+        "expansion": "Bactrian μαο (mao)"
       },
       {
         "name": "cog",
@@ -931,7 +1094,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb,sdh",
           "2": "مانگ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Central Kurdish and Southern Kurdish مانگ (mang, “moon; month”)"
       },
       {
         "name": "cog",
@@ -939,7 +1103,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kmr",
           "2": "meh",
           "t": "month"
-        }
+        },
+        "expansion": "Northern Kurdish meh (“month”)"
       },
       {
         "name": "cog",
@@ -947,7 +1112,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "os",
           "2": "мӕй",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Ossetian мӕй (mæj, “moon; month”)"
       },
       {
         "name": "cog",
@@ -956,7 +1122,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "مياشت",
           "tr": "myâšt",
           "t": "month"
-        }
+        },
+        "expansion": "Pashto مياشت (myâšt, “month”)"
       },
       {
         "name": "cog",
@@ -964,7 +1131,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "مه",
           "tr": "mah"
-        }
+        },
+        "expansion": "Persian مه (mah)"
       },
       {
         "name": "cog",
@@ -972,7 +1140,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "tg",
           "2": "моҳ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tajik моҳ (moh, “moon; month”)"
       },
       {
         "name": "cog",
@@ -980,7 +1149,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xto",
           "2": "mañ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tocharian A mañ (“moon; month”)"
       },
       {
         "name": "cog",
@@ -988,14 +1158,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "meñe",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tocharian B meñe (“moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sa",
           "2": "मस्"
-        }
+        },
+        "expansion": "Sanskrit मस् (mas)"
       },
       {
         "name": "etymon",
@@ -1004,15 +1176,59 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:mone<id:moon>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon"
       }
-    ]
-  },
-  {
+    ],
     "word": "moon",
     "lang": "English",
-    "lang_code": "en",
+    "lang_code": "en"
+  },
+  {
+    "senses": [
+      {
+        "glosses": [
+          "To display one's buttocks to, typically as a jest, insult, or protest."
+        ]
+      },
+      {
+        "glosses": [
+          "To gaze at lovingly or in adoration."
+        ]
+      },
+      {
+        "glosses": [
+          "To fuss over something adoringly; to be infatuated with someone."
+        ]
+      },
+      {
+        "glosses": [
+          "To spend time idly, absent-mindedly."
+        ]
+      },
+      {
+        "glosses": [
+          "To expose to the rays of the Moon."
+        ]
+      },
+      {
+        "glosses": [
+          "To adorn with moons or crescents."
+        ]
+      },
+      {
+        "glosses": [
+          "To rise in price rapidly or suddenly. (from to the moon)"
+        ]
+      },
+      {
+        "glosses": [
+          "To shoot the moon."
+        ]
+      }
+    ],
     "pos": "verb",
+    "etymology_text": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon\nFrom Middle English mone, from Old English mōna (“moon”), from Proto-West Germanic *mānō, from Proto-Germanic *mēnô (“moon”), from Proto-Indo-European *mḗh₁n̥s (“moon; month”), probably from *meh₁- (“to measure”).\nCognates\nCognate with Scots muin, mune (“moon”), Yola mona, moone (“moon”), North Frisian moune, muun (“moon”), Saterland Frisian Moune (“moon”), West Frisian moanne (“moon”), Alemannic German Maan, manä, manòd, mànund, meini, moanu, Mond (“moon”), Bavarian mone (“moon”), Central Franconian Mond (“moon”), Cimbrian ma, maano, må (“moon”), Dutch maan, maen (“moon”), German Mond (“moon”), Limburgish maon, maond, moan, mond, Moën, Mǫnt, Mǫe̩nt, Mǫǫnt (“moon”), Luxembourgish Mound (“moon”), Mòcheno mu' (“moon”), Vilamovian mönd, mönt (“moon”), West Flemish moane (“moon”), Yiddish מאָנט (mont, “moon”), Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish måne (“moon”), Faroese and Icelandic máni (“moon”), Norn måni (“moon”), Crimean Gothic mine (“moon”), Gothic 𐌼𐌴𐌽𐌰 (mēna, “the Moon”); also Cornish and Welsh mis (“month”), Irish mí (“month”), Manx mee (“month”), Scottish Gaelic mìos (“moon; month”), Latin mēnsis (“month”), Umbrian 𐌌𐌄𐌍𐌆𐌍𐌄 (menzne, “Moon”), Greek μήνας (mínas, “month”), Albanian muaj (“month”), Latvian mēnesis (“month”), mēness (“moon”), Lithuanian mėnuo (“moon; month”), Belarusian and Russian ме́сяц (mésjac, “moon; month”), Bulgarian and Macedonian ме́сец (mésec, “moon; month”), Czech měsíc (“moon; month”), Polish miesiąc, mięsiąc, mniesiąc, niesiąc (“moon; month”), Serbo-Croatian ме̏се̄ц, мје̏се̄ц, mȅsēc, mjȅsēc (“moon; month”), Slovak mesiac (“moon; month”), Slovene mesec (“moon; month”), Ukrainian мі́сяць (mísjacʹ, “moon; month”), Armenian ամիս (amis, “month”), Avestan 𐬨𐬃𐬢𐬵 (mā̊ŋh, “month”), 𐬨𐬂𐬢𐬵𐬀 (måŋha, “moon”), Bactrian μαο (mao), μαυο (mauo, “month”), Central Kurdish and Southern Kurdish مانگ (mang, “moon; month”), Northern Kurdish meh (“month”), Ossetian мӕй (mæj, “moon; month”), Pashto مياشت (myâšt, “month”), Persian مه (mah), ماه (māh / mâh, “moon; month”), Tajik моҳ (moh, “moon; month”), Tocharian A mañ (“moon; month”), Tocharian B meñe (“moon; month”), Sanskrit मस् (mas), मास् (mās, “moon; month”). See also month, a related term within Indo-European.\nThe usage of \"moon\" to refer to the act reflected its use as a metaphor for the buttocks since 1743. It was popularised from American student slang in the 1960s.",
     "etymology_templates": [
       {
         "name": "etymon",
@@ -1021,7 +1237,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:mone<id:moon>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon\n[Appendix:Glossary#inherited|Inherited]] from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Proto-Germanic\", \"term\" : \"*mēnô\", \"lang\" : \"gem-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Proto-West Germanic\", \"term\" : \"*mānō\", \"status\" : \"ok\", \"lang\" : \"gmw-pro\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"Old English\", \"term\" : \"mōna\", \"status\" : \"ok\", \"lang\" : \"ang\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"status\" : \"ok\", \"lang_name\" : \"Middle English\", \"term\" : \"mone\", \"lang\" : \"enm\" } ], \"keyword_label\" : \"Inherited from\", \"keyword\" : \"inherited\" } ], \"lang_name\" : \"English\", \"term\" : \"moon\", \"status\" : \"ok\", \"lang\" : \"en\" }\" data-lang=\"en\" data-title=\"moon\">"
       },
       {
         "name": "inh",
@@ -1030,7 +1247,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "enm",
           "3": "mone",
           "id": "moon"
-        }
+        },
+        "expansion": "Middle English mone"
       },
       {
         "name": "inh",
@@ -1039,7 +1257,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ang",
           "3": "mōna",
           "t": "moon"
-        }
+        },
+        "expansion": "Old English mōna (“moon”)"
       },
       {
         "name": "inh",
@@ -1047,7 +1266,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "en",
           "2": "gmw-pro",
           "3": "*mānō"
-        }
+        },
+        "expansion": "Proto-West Germanic *mānō"
       },
       {
         "name": "inh",
@@ -1056,7 +1276,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "gem-pro",
           "3": "*mēnô",
           "t": "moon"
-        }
+        },
+        "expansion": "Proto-Germanic *mēnô (“moon”)"
       },
       {
         "name": "inh",
@@ -1065,35 +1286,40 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "ine-pro",
           "3": "*mḗh₁n̥s",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Proto-Indo-European *mḗh₁n̥s (“moon; month”)"
       },
       {
         "name": "col-top",
         "args": {
           "1": "2",
           "2": "cog"
-        }
+        },
+        "expansion": "Cognates"
       },
       {
         "name": "cog",
         "args": {
           "1": "sco",
           "2": "muin"
-        }
+        },
+        "expansion": "Scots muin"
       },
       {
         "name": "cog",
         "args": {
           "1": "yol",
           "2": "mona"
-        }
+        },
+        "expansion": "Yola mona"
       },
       {
         "name": "cog",
         "args": {
           "1": "frr",
           "2": "moune"
-        }
+        },
+        "expansion": "North Frisian moune"
       },
       {
         "name": "cog",
@@ -1101,7 +1327,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "stq",
           "2": "Moune",
           "t": "moon"
-        }
+        },
+        "expansion": "Saterland Frisian Moune (“moon”)"
       },
       {
         "name": "cog",
@@ -1109,14 +1336,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fy",
           "2": "moanne",
           "t": "moon"
-        }
+        },
+        "expansion": "West Frisian moanne (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "gsw",
           "2": "Maan"
-        }
+        },
+        "expansion": "Alemannic German Maan"
       },
       {
         "name": "cog",
@@ -1124,7 +1353,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bar",
           "2": "mone",
           "t": "moon"
-        }
+        },
+        "expansion": "Bavarian mone (“moon”)"
       },
       {
         "name": "cog",
@@ -1132,21 +1362,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gmw-cfr",
           "2": "Mond",
           "t": "moon"
-        }
+        },
+        "expansion": "Central Franconian Mond (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "cim",
           "2": "ma"
-        }
+        },
+        "expansion": "Cimbrian ma"
       },
       {
         "name": "cog",
         "args": {
           "1": "nl",
           "2": "maan"
-        }
+        },
+        "expansion": "Dutch maan"
       },
       {
         "name": "cog",
@@ -1154,14 +1387,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "de",
           "2": "Mond",
           "t": "moon"
-        }
+        },
+        "expansion": "German Mond (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "li",
           "2": "maon"
-        }
+        },
+        "expansion": "Limburgish maon"
       },
       {
         "name": "cog",
@@ -1169,7 +1404,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lb",
           "2": "Mound",
           "t": "moon"
-        }
+        },
+        "expansion": "Luxembourgish Mound (“moon”)"
       },
       {
         "name": "cog",
@@ -1177,14 +1413,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "mhn",
           "2": "mu'",
           "t": "moon"
-        }
+        },
+        "expansion": "Mòcheno mu' (“moon”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "wym",
           "2": "mönd"
-        }
+        },
+        "expansion": "Vilamovian mönd"
       },
       {
         "name": "cog",
@@ -1192,7 +1430,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "vls",
           "2": "moane",
           "t": "moon"
-        }
+        },
+        "expansion": "West Flemish moane (“moon”)"
       },
       {
         "name": "cog",
@@ -1200,7 +1439,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "yi",
           "2": "מאָנט",
           "t": "moon"
-        }
+        },
+        "expansion": "Yiddish מאָנט (mont, “moon”)"
       },
       {
         "name": "cog",
@@ -1208,7 +1448,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "da,nb,nn,sv",
           "2": "måne",
           "t": "moon"
-        }
+        },
+        "expansion": "Danish, Norwegian Bokmål, Norwegian Nynorsk, and Swedish måne (“moon”)"
       },
       {
         "name": "cog",
@@ -1216,7 +1457,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fo,is",
           "2": "máni",
           "t": "moon"
-        }
+        },
+        "expansion": "Faroese and Icelandic máni (“moon”)"
       },
       {
         "name": "cog",
@@ -1224,7 +1466,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "nrn",
           "2": "måni",
           "t": "moon"
-        }
+        },
+        "expansion": "Norn måni (“moon”)"
       },
       {
         "name": "cog",
@@ -1232,7 +1475,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gme-cgo",
           "2": "mine",
           "t": "moon"
-        }
+        },
+        "expansion": "Crimean Gothic mine (“moon”)"
       },
       {
         "name": "cog",
@@ -1240,7 +1484,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "got",
           "2": "𐌼𐌴𐌽𐌰",
           "t": "the Moon"
-        }
+        },
+        "expansion": "Gothic 𐌼𐌴𐌽𐌰 (mēna, “the Moon”)"
       },
       {
         "name": "cog",
@@ -1248,7 +1493,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kw,cy",
           "2": "mis",
           "t": "month"
-        }
+        },
+        "expansion": "Cornish and Welsh mis (“month”)"
       },
       {
         "name": "cog",
@@ -1256,7 +1502,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ga",
           "2": "mí",
           "t": "month"
-        }
+        },
+        "expansion": "Irish mí (“month”)"
       },
       {
         "name": "cog",
@@ -1264,7 +1511,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gv",
           "2": "mee",
           "t": "month"
-        }
+        },
+        "expansion": "Manx mee (“month”)"
       },
       {
         "name": "cog",
@@ -1272,7 +1520,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "gd",
           "2": "mìos",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Scottish Gaelic mìos (“moon; month”)"
       },
       {
         "name": "cog",
@@ -1280,7 +1529,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "la",
           "2": "mēnsis",
           "t": "month"
-        }
+        },
+        "expansion": "Latin mēnsis (“month”)"
       },
       {
         "name": "cog",
@@ -1288,7 +1538,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xum",
           "2": "𐌌𐌄𐌍𐌆𐌍𐌄",
           "t": "Moon"
-        }
+        },
+        "expansion": "Umbrian 𐌌𐌄𐌍𐌆𐌍𐌄 (menzne, “Moon”)"
       },
       {
         "name": "cog",
@@ -1296,7 +1547,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "el",
           "2": "μήνας",
           "t": "month"
-        }
+        },
+        "expansion": "Greek μήνας (mínas, “month”)"
       },
       {
         "name": "cog",
@@ -1304,7 +1556,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sq",
           "2": "muaj",
           "t": "month"
-        }
+        },
+        "expansion": "Albanian muaj (“month”)"
       },
       {
         "name": "cog",
@@ -1312,7 +1565,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lv",
           "2": "mēnesis",
           "t": "month"
-        }
+        },
+        "expansion": "Latvian mēnesis (“month”)"
       },
       {
         "name": "cog",
@@ -1320,7 +1574,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "lt",
           "2": "mėnuo",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Lithuanian mėnuo (“moon; month”)"
       },
       {
         "name": "cog",
@@ -1328,7 +1583,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "be,ru",
           "2": "ме́сяц",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Belarusian and Russian ме́сяц (mésjac, “moon; month”)"
       },
       {
         "name": "cog",
@@ -1336,7 +1592,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "bg,mk",
           "2": "ме́сец",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Bulgarian and Macedonian ме́сец (mésec, “moon; month”)"
       },
       {
         "name": "cog",
@@ -1344,21 +1601,24 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "cs",
           "2": "měsíc",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Czech měsíc (“moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "pl",
           "2": "miesiąc"
-        }
+        },
+        "expansion": "Polish miesiąc"
       },
       {
         "name": "cog",
         "args": {
           "1": "sh",
           "2": "ме̏се̄ц"
-        }
+        },
+        "expansion": "Serbo-Croatian ме̏се̄ц"
       },
       {
         "name": "cog",
@@ -1366,7 +1626,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sk",
           "2": "mesiac",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Slovak mesiac (“moon; month”)"
       },
       {
         "name": "cog",
@@ -1374,7 +1635,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "sl",
           "2": "mesec",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Slovene mesec (“moon; month”)"
       },
       {
         "name": "cog",
@@ -1382,7 +1644,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "uk",
           "2": "мі́сяць",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Ukrainian мі́сяць (mísjacʹ, “moon; month”)"
       },
       {
         "name": "cog",
@@ -1390,7 +1653,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "hy",
           "2": "ամիս",
           "t": "month"
-        }
+        },
+        "expansion": "Armenian ամիս (amis, “month”)"
       },
       {
         "name": "cog",
@@ -1398,14 +1662,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ae",
           "2": "𐬨𐬃𐬢𐬵",
           "t": "month"
-        }
+        },
+        "expansion": "Avestan 𐬨𐬃𐬢𐬵 (mā̊ŋh, “month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "xbc",
           "2": "μαο"
-        }
+        },
+        "expansion": "Bactrian μαο (mao)"
       },
       {
         "name": "cog",
@@ -1413,7 +1679,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "ckb,sdh",
           "2": "مانگ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Central Kurdish and Southern Kurdish مانگ (mang, “moon; month”)"
       },
       {
         "name": "cog",
@@ -1421,7 +1688,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "kmr",
           "2": "meh",
           "t": "month"
-        }
+        },
+        "expansion": "Northern Kurdish meh (“month”)"
       },
       {
         "name": "cog",
@@ -1429,7 +1697,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "os",
           "2": "мӕй",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Ossetian мӕй (mæj, “moon; month”)"
       },
       {
         "name": "cog",
@@ -1438,7 +1707,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": "مياشت",
           "tr": "myâšt",
           "t": "month"
-        }
+        },
+        "expansion": "Pashto مياشت (myâšt, “month”)"
       },
       {
         "name": "cog",
@@ -1446,7 +1716,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "fa",
           "2": "مه",
           "tr": "mah"
-        }
+        },
+        "expansion": "Persian مه (mah)"
       },
       {
         "name": "cog",
@@ -1454,7 +1725,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "tg",
           "2": "моҳ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tajik моҳ (moh, “moon; month”)"
       },
       {
         "name": "cog",
@@ -1462,7 +1734,8 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "xto",
           "2": "mañ",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tocharian A mañ (“moon; month”)"
       },
       {
         "name": "cog",
@@ -1470,14 +1743,16 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "1": "txb",
           "2": "meñe",
           "t": "moon; month"
-        }
+        },
+        "expansion": "Tocharian B meñe (“moon; month”)"
       },
       {
         "name": "cog",
         "args": {
           "1": "sa",
           "2": "मस्"
-        }
+        },
+        "expansion": "Sanskrit मस् (mas)"
       },
       {
         "name": "etymon",
@@ -1486,9 +1761,13 @@ Trimmed dump JSON of the 3 root entries (KEEP_FIELDS, template expansions droppe
           "2": ":inh",
           "3": "enm:mone<id:moon>",
           "tree": "1"
-        }
+        },
+        "expansion": "Etymology tree\nProto-Indo-European *med-\nProto-Indo-European *meh₁-?\nProto-Indo-European *mḗh₁n̥s\nProto-Germanic *mēnô\nProto-West Germanic *mānō\nOld English mōna\nMiddle English mone\nEnglish moon"
       }
-    ]
+    ],
+    "word": "moon",
+    "lang": "English",
+    "lang_code": "en"
   }
 ]
 ```
