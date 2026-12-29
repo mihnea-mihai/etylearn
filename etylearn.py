@@ -350,6 +350,11 @@ def extract_entry(obj):
         if name in SHAPE_A_SINGLE:
             plang = args.get('2')
             raw_word = args.get('3')
+            if not raw_word or not raw_word.strip():
+                for _key, value in numeric_arg_items(args, 4):
+                    if value.strip():
+                        raw_word = value
+                        break
             words = [(raw_word, referenced_id(raw_word, args, 'id'), 0)]
             rel = SHAPE_A_SINGLE[name]
         elif name in SHAPE_A_MULTI:

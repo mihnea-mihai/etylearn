@@ -540,6 +540,30 @@ class EtyExtractionTests(unittest.TestCase):
             ('en', 'nonsense', 'en', 'sense', 'affix-base', None),
         ])
 
+    def test_shape_a_single_empty_arg3_falls_back_to_arg4(self):
+        # Wiktionary editors sometimes leave arg 3 blank and put the
+        # parent word in arg 4 (e.g. heteroclitic *sh₂wen- for en:sun)
+        edges = self.extract([{'name': 'inh', 'args': {
+            '1': 'en', '2': 'ine-pro', '3': '', '4': '*sh₂wen-'}}],
+            word='sun', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'sun', 'ine-pro', 'sh₂wen-', 'inherited', None)])
+
+    def test_shape_a_single_empty_arg3_no_fallback_still_skipped(self):
+        # When arg 3 is empty and no higher arg has a word, still no edge
+        edges = self.extract([{'name': 'inh', 'args': {
+            '1': 'en', '2': 'ine-pro', '3': ''}}],
+            word='sun', lang='en')
+        self.assertEqual(edges, [])
+
+    def test_shape_a_single_arg3_present_arg4_ignored(self):
+        # When arg 3 has a word, arg 4 is NOT used as a fallback
+        edges = self.extract([{'name': 'der', 'args': {
+            '1': 'en', '2': 'ine-pro', '3': '*sóh₂wl̥', '4': '*sh₂wen-'}}],
+            word='sun', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'sun', 'ine-pro', 'sóh₂wl̥', 'derived', None)])
+
     def test_ety_af_multi_component_extracts_all(self):
         # {{etymon|ine-pro|:af|*peh₂-|*-tḗr}} — both components are direct parents
         edges = self.extract([{'name': 'etymon', 'args': {
