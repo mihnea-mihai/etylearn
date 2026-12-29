@@ -1,6 +1,7 @@
 # full dump + derived dbs are too big to commit; only the lite dump is kept
-input/*
-!input/.gitkeep
-!input/data.lite.jsonl
+input/data.jsonl
+input/data.pruned.jsonl
+input/etym.db
+input/raw-wiktextract-data.jsonl.gz
 logs/*.log
 __pycache__/
