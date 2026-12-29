@@ -142,6 +142,11 @@ graph index + CLI + webapp.
   arbitrary gloss (conflation-redesign territory, see
   etymology-entry-conflation.md). 163 tests (+7: GlossOverrideTests,
   WebAppRootGlossTests with a synthetic Zeit dump).
+- **Session concluded 2026-12-29 evening**: pushed origin/main — this
+  session's root-gloss fix (b3e3456) + breadcrumbs, together with the
+  previously unpushed parallel-session commits (ff0477b, e6c455e
+  multilingual-roots query tiers; 040e399 dark mode; 6376ccb, fb6933d
+  triggers). Multilingual-roots session notified via queued messages.
 
 ## Rules / reminders / lessons learned
 
