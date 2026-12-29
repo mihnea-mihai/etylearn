@@ -149,10 +149,16 @@ STRIP_MARK_CODEPOINTS = {
     'be': STRESS_MARKS, 'bg': STRESS_MARKS,
 }
 # TONOS_ONLY_LANGS: NFD, keep only the tonos (combining acute U+0301),
-# drop every other mark, compose back (NFC) — the form under which Greek
-# refs fallback-match entries (user spec 2026-12-29).
+# drop every other mark, compose back (NFC) — the primary form under
+# which Greek refs fallback-match entries (user spec 2026-12-29).
+# query_word_variants appends a second fallback that also keeps the
+# breathings, for refs whose entry carries one (e.g. la:aer's parent
+# ᾱ̓ήρ -> entry ἀήρ); measured +1,395 ref pairs, zero regressions.
 TONOS_ONLY_LANGS = frozenset({'grc'})
 TONOS = 0x0301
+PSILI = 0x0313   # smooth breathing
+DASIA = 0x0314   # rough breathing
+BREATHING_MARKS = frozenset({PSILI, DASIA})
 # Still unsafe for any stripping (contrastive letters): ar sh lt ro yo sa.
 
 
@@ -223,8 +229,17 @@ def normalize_query_word(lang, word):
 
 
 def query_word_variants(lang, word):
+    """Ordered lookup forms: exact word, then per-lang normalized fallbacks.
+    First variant with rows wins, so later tiers never reorder earlier ones."""
+    variants = [word]
     normalized = normalize_query_word(lang, word)
-    return (word,) if normalized == word else (word, normalized)
+    if normalized != word:
+        variants.append(normalized)
+    if lang in TONOS_ONLY_LANGS:
+        extra = _keep_only_marks(word, {TONOS} | BREATHING_MARKS)
+        if extra not in variants:
+            variants.append(extra)
+    return tuple(variants)
 
 
 def clean_id(value):

@@ -112,6 +112,16 @@ class AncestryQueryTests(unittest.TestCase):
                 self.assertEqual(
                     etylearn.normalize_query_word('grc', word), expected)
 
+    def test_greek_variants_append_breathing_kept_fallback(self):
+        # aer case: macron dropped, breathing+tonos kept -> exact entry form
+        self.assertEqual(
+            etylearn.query_word_variants('grc', 'ᾱ̓ήρ'),
+            ('ᾱ̓ήρ', 'αήρ', 'ἀήρ'))
+        # tonos-only form still comes first (no reordering of existing tiers)
+        self.assertEqual(
+            etylearn.query_word_variants('grc', 'ὖ ψῑλόν'),
+            ('ὖ ψῑλόν', 'υ ψιλόν', 'ὐ ψιλόν'))
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
         # unsafe for any stripping (contrastive letters, see scan_diacritic_risk.py)
@@ -215,6 +225,50 @@ class LatinDiacriticsFallbackTests(unittest.TestCase):
             "INSERT INTO entries(lang, word, pos) VALUES ('la', 'āēr', 'noun')")
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'la', 'āēr'), 'āēr')
+
+
+class GreekBreathingFallbackTests(unittest.TestCase):
+    """la:aer's borrowed parent ref is grc:ᾱ̓ήρ (macron+breathing+tonos),
+    but the entry is stored as ἀήρ (breathing+tonos). The breathing-kept
+    fallback variant must bridge the two."""
+
+    def setUp(self):
+        self.conn = sqlite3.connect(':memory:')
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        self.conn.executemany(
+            'INSERT INTO langs VALUES (?, ?)',
+            [('la', 'Latin'), ('grc', 'Ancient Greek')])
+        self.conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '')")
+        self.conn.executemany(
+            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
+            [('la', 'aer', 'noun', 'air'),
+             ('grc', 'ἀήρ', 'noun', 'mist, air')])
+        self.conn.execute(
+            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
+            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
+        self.conn.execute(
+            'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
+            "parent_word, parent_id, rel) VALUES ('la', 'aer', 'air', 'grc', "
+            "'ᾱ̓ήρ', 'mist, air', 'borrowed')")
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_resolve_entry_word_finds_breathing_entry(self):
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'grc', 'ᾱ̓ήρ'), 'ἀήρ')
+
+    def test_bfs_reaches_greek_entry_via_breathing_fallback(self):
+        order, edges = etylearn.bfs_ancestry(
+            self.conn, ('la', 'aer'), max_depth=40, max_nodes=400)
+        self.assertIn(('grc', 'ἀήρ', 'mist, air'), order)
+        self.assertIn(
+            (('la', 'aer', 'air'), ('grc', 'ἀήρ', 'mist, air'), 'borrowed'),
+            edges)
 
 
 class SourceAwareAncestryTests(unittest.TestCase):
