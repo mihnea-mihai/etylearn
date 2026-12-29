@@ -12,9 +12,9 @@ graph index + CLI + webapp.
   Fields kept are driven dynamically by `specs/dump-lite.schema.jsonc`.
 - **build**: `data.pruned.jsonl` → `input/etym.db` (~1.07 GB, gitignored).
   `build_db.py` is a thin wrapper over `etylearn.py build`.
-- **lite**: computes ascendant closure of TRIGGERS (35 word/lang pairs),
+- **lite**: computes ascendant closure of TRIGGERS (95 word/lang pairs),
   copies matching lines byte-identically → `input/data.lite.jsonl` (committed,
-  287 lines). Builds `etym.lite.db` + `examples/*.md`. Auto-syncs after full
+  758 lines). Builds `etym.lite.db` + `examples/*.md`. Auto-syncs after full
   builds unless `--no-sync-lite`.
 - **webapp**: `webapp.py` queries `etym.db`, serves ancestry graphs + pruned
   JSON at `/ancestry`. Warns when a DB rebuild is in progress (sentinel file).
@@ -47,7 +47,7 @@ graph index + CLI + webapp.
 - `scratchpad/`: one-off analysis/scan/bench scripts (not part of the flow)
 - `logs/`: log output + `verify_lite.py` / `verify_fetch.py` (reusable verifiers)
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
-- `examples/`: generated Mermaid + pruned JSON examples for 35 trigger words
+- `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
 ## Active concerns / open items
@@ -66,7 +66,7 @@ graph index + CLI + webapp.
 
 ## Conventions & rules (from AGENTS.md)
 - **Never back up** `input/etym.db` or `input/data.jsonl` — regenerate instead.
-- **Cloud sessions**: no `input/data.jsonl`; use `data.lite.jsonl` (287 lines).
+- **Cloud sessions**: no `input/data.jsonl`; use `data.lite.jsonl` (758 lines).
   Full-dump work needs a local session. Test blindly if needed; evening local
   session verifies.
 - **All scripts log** to `logs/etylearn.log` via `logsetup.py`.
@@ -76,13 +76,29 @@ graph index + CLI + webapp.
 - **Coordinate** with other sessions via `.vibe/README.md` before heavy
   dump scans or DB rebuilds (check for running builds first).
 
-## Current state (2026-12-29, post PR #7 merge)
-- 143 tests passing (was 111; +32 new: FullGlossTests, MermaidGlossTests,
-  DisambiguationTests).
-- Full DB: 5,162 langs / 11,071,367 entries / 4,479,678 edges.
-  **Needs local rebuild** to pick up the new `entries.gloss` column.
-- Lite: 35 triggers, 287 lines, 225 closure nodes, 17 langs. Lite DB rebuilt
-  with gloss column (286/287 entries have glosses, 115 numbered).
+## Current state (2026-12-29 evening, post 95-trigger regeneration)
+- 143 tests passing (incl. LiteSyncTests end-to-end over all 95 triggers:
+  main/lite graphs + examples byte-identical).
+- Full DB rebuilt 21:46 local from `data.pruned.jsonl` with current code:
+  5,162 langs / 11,071,367 entries / 4,445,616 edges; `entries.gloss` now
+  populated (10,561,260 entries with gloss). Edge count is -34,062 vs the
+  old 02:08 build (4,479,678) because extraction fixes 999caca (empty-arg3
+  fallback) + 3db29eb (artifact guard) landed after that build; entries
+  identical. Old README numbers were stale, not a regression.
+- Triggers: 95 = original 35 (EN/DE/RO family/elements/sky) + 60 most-used
+  content words (nouns/verbs/adjectives, no function words; user-confirmed
+  list) added 2026-12-29: EN time/people/year/way/day/work/make/go/good/new,
+  DE Zeit/Jahr/Mensch/Tag/Land/machen/gehen/sehen/gut/groß, RO
+  timp/an/om/zi/viață/face/merge/vedea/bun/mare, IS
+  ár/tími/maður/dagur/land/gera/fara/sjá/góður/stór, FR
+  temps/an/jour/homme/vie/faire/aller/voir/bon/grand, ES
+  tiempo/año/día/hombre/vida/hacer/ir/ver/bueno/grande.
+- Lite: 758 lines, 561 closure nodes, 25 langs; lite DB 758 entries /
+  1,524 edges (757 with gloss). Examples: 95 files; only Zeit_de and
+  groß_de have 0 edges (no extractable etymology templates on those entries).
+- `scratchpad/preflight_triggers.py`: checks every TRIGGERS pair resolves
+  (lang code + entries row) against a DB; gloss-free queries so it works on
+  pre-gloss DBs too. All 95 resolved clean before the rebuild.
 - **entries.gloss column** (merged): extract_full_gloss() concatenates
   senses[].glosses[] — single gloss as-is, multiple numbered "1. ...; 2. ...".
 - **Gloss in Mermaid labels** (merged): format_gloss_for_label() truncates
