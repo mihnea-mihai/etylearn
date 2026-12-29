@@ -1266,3 +1266,32 @@ brother/sister (all 'en'); add pairs there to widen coverage.
   query-time only, no rebuild needed). logs/verify_fetch.py remains
   available for offset re-verification after any future dump update.
 - Session archived per the conclude rule.
+
+## SESSION CONCLUDED (2026-12-29 ~08:20)
+
+- Work: (1) input/pipeline.md - clickable Mermaid diagram of the input/
+  pipeline (unzip > prune > build > lite), file nodes link to GitHub URLs,
+  transitions simulated as two edges + a small clickable script node.
+  (2) User-directed refactor, all scripts kept in root: logsetup.py now
+  holds LOG_PATH/setup_logging (etylearn.py re-exports both for backwards
+  compat; make_pruned.py no longer imports etylearn at all); new
+  unzip_dump.py (streaming gunzip, overwrite protection) and build_db.py
+  (thin wrapper over etylearn.cmd_build; `etylearn.py build` unchanged);
+  make_lite.py remains the lite entry point. pipeline.md + this file
+  updated. One entry point per step: unzip_dump.py, make_pruned.py,
+  build_db.py, make_lite.py.
+- Squash review per past practice: 3 session commits (a0174a3 pipeline
+  doc; 04c2b5a logsetup extraction; fad0cef step scripts + docs) - NO
+  add-then-revert pattern, distinct requests, kept separate. No squash.
+- Verification (cloud session, lite data only): 106/106 tests green;
+  py_compile + import smoke on all touched modules; unzip_dump.py
+  byte-identical round-trip + refusal paths; build_db.py real build from
+  data.lite.jsonl (20 entries/80 edges, sentinel cleaned, no sync on
+  limited run); make_pruned.py standalone run OK; etylearn.py build /
+  ancestry / make_lite.py / webapp.py CLIs unchanged; pipeline.md passes
+  structural check + mermaid@10 parse. NOT verified here (needs local
+  session with the full dump): real unzip_dump.py run on the ~26 GiB .gz
+  and a full build_db.py build + lite sync.
+- Push state: fast-forward push of main (3 session commits + this
+  breadcrumbs note); origin/main had not moved at fetch time.
+- Session archived per the conclude rule.
