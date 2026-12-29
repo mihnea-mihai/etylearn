@@ -1298,3 +1298,29 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Push state: fast-forward push of main (3 session commits + this
   breadcrumbs note); origin/main had not moved at fetch time.
 - Session archived per the conclude rule.
+
+## SESSION CONCLUDED (2026-12-29, edge extraction cross-check + 2 fixes)
+
+- Work: full 287-line lite dump cross-check of template args vs DB edges.
+  (1) Build fidelity: extract_entry() output matches DB exactly for all
+  287 lines — pipeline is faithful. (2) Semantic completeness: found and
+  fixed 2 extraction bugs.
+- Fix 1 (commit 999caca): SHAPE_A_SINGLE templates (inh/der/bor/...) with
+  empty arg 3 now fall back to args 4+ for the parent word. Wiktionary
+  editors sometimes leave arg 3 blank (e.g. heteroclitic *sh₂wen- for
+  en:sun). Recovered 12 missing edges in the lite dump. 3 new tests.
+- Fix 2 (commit 3db29eb): ETY_COMPONENT_ARTIFACT_RE guard was gated behind
+  bare_component, so colon-prefixed etymon templates (arg2=':inh') with
+  nested <ety:...> serializations bypassed it and produced edges with
+  orphaned '>' brackets (e.g. itc-pro:akʷā>>). Removed the bare_component
+  condition. Zero artifact edges remain. 2 new tests.
+- 111 tests pass (was 109). Both commits pushed to origin/main.
+- Known remaining issues (NOT fixed, user said "rest ignore"):
+  (a) 7 templates use '-' as parent word placeholder (e.g. ja:寸 -> ltc:-)
+  — relation info lost, possibly intentional. (b) ANNOT_RE '<[^>]*>' is
+  not recursive — nested <> leave orphaned '>' after clean_term; the
+  artifact guard now catches them but a proper recursive strip would be
+  cleaner. (c) Full-dump prevalence of the empty-arg3 pattern unknown —
+  needs a local session scan of data.jsonl.
+- Cloud session: only lite data available (287 lines). Full-dump rebuild
+  and lite sync need a local session with data.pruned.jsonl.
