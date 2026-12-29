@@ -28,7 +28,8 @@ import unicodedata
 from collections import Counter, deque
 from urllib.parse import quote
 
-LOG_PATH = os.path.join('logs', 'etylearn.log')
+from logsetup import LOG_PATH, setup_logging
+
 DEFAULT_DUMP = os.path.join('input', 'data.pruned.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')
 
@@ -183,19 +184,6 @@ def _keep_only_marks(word, codepoints):
     kept = [c for c in unicodedata.normalize('NFD', word)
             if unicodedata.category(c) != 'Mn' or ord(c) in codepoints]
     return unicodedata.normalize('NFC', ''.join(kept))
-
-
-def setup_logging():
-    os.makedirs('logs', exist_ok=True)
-    fmt = logging.Formatter('%(asctime)s %(levelname)s %(message)s')
-    root = logging.getLogger()
-    root.setLevel(logging.INFO)
-    fh = logging.FileHandler(LOG_PATH, encoding='utf-8')
-    fh.setFormatter(fmt)
-    root.addHandler(fh)
-    ch = logging.StreamHandler(sys.stderr)
-    ch.setFormatter(fmt)
-    root.addHandler(ch)
 
 
 def clean_term(s):

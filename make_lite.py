@@ -62,6 +62,7 @@ import time
 from types import SimpleNamespace
 
 import etylearn
+import logsetup
 
 # --- configuration -----------------------------------------------------------
 
@@ -529,7 +530,7 @@ def main():
             stream.reconfigure(encoding='utf-8')
         except Exception:
             pass
-    etylearn.setup_logging()
+    logsetup.setup_logging()
     log = logging.getLogger('make_lite')
     t0 = time.time()
     lite_db_path = args.lite_db or os.path.join(

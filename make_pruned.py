@@ -43,7 +43,7 @@ import re
 import sys
 import time
 
-import etylearn
+import logsetup
 
 DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
 DEFAULT_OUT = os.path.join('input', 'data.pruned.jsonl')
@@ -250,7 +250,7 @@ def main():
             stream.reconfigure(encoding='utf-8')
         except Exception:
             pass
-    etylearn.setup_logging()
+    logsetup.setup_logging()
     log = logging.getLogger('make_pruned')
 
     if os.path.abspath(args.dump) == os.path.abspath(args.out):

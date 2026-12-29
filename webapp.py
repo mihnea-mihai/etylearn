@@ -34,6 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlencode, urlparse
 
 import etylearn
+import logsetup
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'input', 'etym.db')
@@ -448,7 +449,7 @@ def main():
     ap.add_argument('--port', type=int, default=8000)
     args = ap.parse_args()
     os.chdir(BASE_DIR)  # so logs/ resolves like the CLI, per project convention
-    etylearn.setup_logging()
+    logsetup.setup_logging()
     log = logging.getLogger('webapp')
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
     log.info('serving on http://127.0.0.1:%d (db: %s)', args.port, DB_PATH)

@@ -41,6 +41,7 @@ import sys
 import time
 
 import etylearn
+import logsetup
 import make_pruned
 
 DEFAULT_DUMP = os.path.join('input', 'data.pruned.jsonl')
@@ -387,7 +388,7 @@ def main():
             stream.reconfigure(encoding='utf-8')
         except Exception:
             pass
-    etylearn.setup_logging()
+    logsetup.setup_logging()
     log = logging.getLogger('extract_pruned_examples')
 
     skeleton = make_pruned.load_skeleton(args.jsonc, log)
