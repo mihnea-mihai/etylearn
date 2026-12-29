@@ -1236,3 +1236,20 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Concluded with breadcrumbs squash (above), then push origin/main
   (fast-forward; includes 07071e2 + deff661, the idle "Ancestry JSON
   viewer" session's completed pruned-dump build work) and archive.
+
+## Session conclusion (2026-12-29, pruned-JSON ancestry session)
+- Squash review: session commits 07071e2 (code + tests + pre-rebuild
+  snapshot) and deff661 (regenerated lite dump/examples + .gitattributes
+  + verification logs + breadcrumbs) show NO add-then-revert pattern -
+  deff661 regenerated artifacts as part of the same feature, not a
+  revert; kept separate per past practice. No squash.
+- Push state: both commits were already on origin/main when this session
+  resumed - the diacritics session's conclude push (fast-forward to
+  5866413) included them (noted in their conclusion section above).
+  This note is the only new commit; pushed as a fast-forward.
+- Final sanity on the merged tree: 106 tests green (96 mine + 10
+  diacritics), working tree clean, input/etym.db still the 02:08
+  pruned-dump build with entry_source (diacritics changes are
+  query-time only, no rebuild needed). logs/verify_fetch.py remains
+  available for offset re-verification after any future dump update.
+- Session archived per the conclude rule.
