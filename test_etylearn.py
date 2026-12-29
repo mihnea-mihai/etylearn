@@ -857,6 +857,68 @@ class EtymologyIdTests(unittest.TestCase):
             edges)
 
 
+class FullGlossTests(unittest.TestCase):
+    """extract_full_gloss: concatenated senses[].glosses[] with numbering."""
+
+    def test_no_senses_returns_empty(self):
+        self.assertEqual(etylearn.extract_full_gloss({}), '')
+        self.assertEqual(etylearn.extract_full_gloss({'senses': []}), '')
+
+    def test_senses_without_glosses_returns_empty(self):
+        obj = {'senses': [{'form_of': [{'word': 'x'}]}, {}]}
+        self.assertEqual(etylearn.extract_full_gloss(obj), '')
+
+    def test_single_gloss_returned_as_is(self):
+        obj = {'senses': [{'glosses': ['a male parent']}]}
+        self.assertEqual(etylearn.extract_full_gloss(obj), 'a male parent')
+
+    def test_multiple_glosses_in_one_sense_are_numbered(self):
+        obj = {'senses': [{'glosses': ['first meaning', 'second meaning']}]}
+        self.assertEqual(etylearn.extract_full_gloss(obj),
+                         '1. first meaning; 2. second meaning')
+
+    def test_glosses_across_multiple_senses_are_numbered(self):
+        obj = {'senses': [
+            {'glosses': ['a male parent']},
+            {'glosses': ['a father figure', 'a priest']},
+            {'glosses': ['to sire']},
+        ]}
+        self.assertEqual(
+            etylearn.extract_full_gloss(obj),
+            '1. a male parent; 2. a father figure; 3. a priest; 4. to sire')
+
+    def test_empty_and_whitespace_glosses_skipped(self):
+        obj = {'senses': [
+            {'glosses': ['', '  ', 'real gloss']},
+            {'glosses': [None, 42, 'another']},
+        ]}
+        self.assertEqual(etylearn.extract_full_gloss(obj),
+                         '1. real gloss; 2. another')
+
+    def test_non_dict_senses_skipped(self):
+        obj = {'senses': ['not a dict', {'glosses': ['valid']}, None]}
+        self.assertEqual(etylearn.extract_full_gloss(obj), 'valid')
+
+    def test_gloss_column_populated_in_built_db(self):
+        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+        with tempfile.TemporaryDirectory() as directory:
+            db = os.path.join(directory, 'etym.db')
+            etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
+            conn = etylearn.open_db(db)
+            try:
+                rows = list(conn.execute(
+                    "SELECT word, gloss FROM entries WHERE lang = 'en' "
+                    "AND word IN ('sky', 'mother') ORDER BY word, source_id"))
+            finally:
+                conn.close()
+        self.assertTrue(rows)
+        for word, gloss in rows:
+            self.assertTrue(gloss, f'{word} has empty gloss')
+        sky = [g for w, g in rows if w == 'sky']
+        self.assertTrue(any(g.startswith('1. ') for g in sky),
+                        f'sky should have numbered glosses, got: {sky}')
+
+
 class ExampleWriteTests(unittest.TestCase):
     """make_lite.write_examples: Markdown/Mermaid files + stale cleanup."""
 

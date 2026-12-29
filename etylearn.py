@@ -322,6 +322,26 @@ def main_entry_id(obj):
     return ''
 
 
+def extract_full_gloss(obj):
+    """Concatenate all senses[].glosses[] strings into a single string.
+
+    Single gloss: returned as-is. Multiple glosses: numbered "1. ...; 2. ...".
+    Returns '' when the entry has no glosses.
+    """
+    glosses = []
+    for sense in obj.get('senses') or []:
+        if not isinstance(sense, dict):
+            continue
+        for gloss in sense.get('glosses') or []:
+            if isinstance(gloss, str) and gloss.strip():
+                glosses.append(gloss.strip())
+    if not glosses:
+        return ''
+    if len(glosses) == 1:
+        return glosses[0]
+    return '; '.join(f'{i}. {g}' for i, g in enumerate(glosses, 1))
+
+
 def extract_entry(obj):
     """Return (entry IDs, ID-aware edges) for one dump entry.
 
@@ -564,6 +584,7 @@ def _build_database(args):
                              pos TEXT NOT NULL DEFAULT '',
                              etym_id TEXT NOT NULL DEFAULT '',
                              source_id INTEGER NOT NULL,
+                             gloss TEXT NOT NULL DEFAULT '',
                              PRIMARY KEY(lang, word, pos, etym_id, source_id)) WITHOUT ROWID;
         CREATE TABLE edges(child_lang TEXT NOT NULL, child_word TEXT NOT NULL,
                            child_id TEXT NOT NULL DEFAULT '',
@@ -595,8 +616,8 @@ def _build_database(args):
             langs_batch.clear()
         if entries_batch:
             cur.executemany(
-                'INSERT OR IGNORE INTO entries(lang, word, pos, etym_id, source_id) '
-                'VALUES (?, ?, ?, ?, ?)', entries_batch)
+                'INSERT OR IGNORE INTO entries(lang, word, pos, etym_id, source_id, gloss) '
+                'VALUES (?, ?, ?, ?, ?, ?)', entries_batch)
             entries_batch.clear()
         if edges_batch:
             cur.executemany(
@@ -649,12 +670,13 @@ def _build_database(args):
             if lc not in langs_batch:
                 langs_batch[lc] = lang_name
             pos = obj.get('pos') or ''
+            entry_gloss = extract_full_gloss(obj)
             entry_ids, extracted = (extract_entry(obj)
                                     if obj.get('etymology_templates') else ([], []))
             n_entries += 1
             entry_source_batch.append((n_entries, n_lines, offset))
             for etym_id in entry_storage_ids(entry_ids, extracted):
-                entries_batch.append((lc, w_clean, pos, etym_id, n_entries))
+                entries_batch.append((lc, w_clean, pos, etym_id, n_entries, entry_gloss))
             edges_batch.extend(
                 (child_lang, child_word, child_id, n_entries,
                  parent_lang, parent_word, parent_id, rel, gloss)
