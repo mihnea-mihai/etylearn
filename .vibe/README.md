@@ -128,6 +128,20 @@ graph index + CLI + webapp.
   ambiguous cases, 8 resolved by similarity, 5 by fallback. Brother: 3→1 edges.
 - **No stale-DB fallbacks**: defensive code for old DBs without gloss column
   was removed per user request — DBs will be rebuilt.
+- **Root gloss override for shared-node entries** (2026-12-29, commit b3e3456,
+  user-reported Zeit/de bug): when several entries rows share a node's
+  (lang, word, etym_id) — de:Zeit noun vs surname, both etym_id 'time' —
+  fetch_glosses' plain LIMIT 1 picked an arbitrary row (surname won: pos
+  'name' < 'noun' in PK order), so both disambiguation choices showed the
+  surname's gloss. Fix: fetch_glosses/emit_mermaid take optional
+  gloss_overrides {node: gloss}; webapp ancestry_data passes the selected
+  row's gloss for the root node (order[0], the single source-filtered root);
+  empty override suppresses the gloss. Graph STRUCTURE stays identical for
+  Zeit by design (both dump lines declare the same etymon template) — only
+  the gloss distinguishes the choice. Non-root shared nodes still get an
+  arbitrary gloss (conflation-redesign territory, see
+  etymology-entry-conflation.md). 163 tests (+7: GlossOverrideTests,
+  WebAppRootGlossTests with a synthetic Zeit dump).
 
 ## Rules / reminders / lessons learned
 
