@@ -1023,19 +1023,6 @@ class MermaidGlossTests(unittest.TestCase):
             self.assertLessEqual(len(gloss_line), 26,  # 25 + possible ellipsis
                                  f'gloss line too long: {gloss_line!r}')
 
-    def test_fetch_glosses_missing_column_returns_empty(self):
-        conn = sqlite3.connect(':memory:')
-        conn.row_factory = sqlite3.Row
-        conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '')")
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos) VALUES ('en', 'sky', 'noun')")
-        order = [('en', 'sky', '')]
-        result = etylearn.fetch_glosses(conn, order)
-        conn.close()
-        self.assertEqual(result, {})
-
     def test_fetch_glosses_returns_glosses(self):
         conn = sqlite3.connect(':memory:')
         conn.row_factory = sqlite3.Row

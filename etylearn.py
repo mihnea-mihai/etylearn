@@ -874,12 +874,9 @@ def gloss_similarity(gloss1, gloss2):
 
 def _fetch_entry_gloss_pos(conn, lang, word, etym_id):
     """Fetch (gloss, pos) for one entry. Returns ('', '') when not found."""
-    try:
-        row = conn.execute(
-            'SELECT gloss, pos FROM entries WHERE lang = ? AND word = ? '
-            'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
-    except sqlite3.OperationalError:
-        return '', ''
+    row = conn.execute(
+        'SELECT gloss, pos FROM entries WHERE lang = ? AND word = ? '
+        'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
     if row is None:
         return '', ''
     if isinstance(row, sqlite3.Row):
@@ -974,16 +971,10 @@ def get_parents(conn, lang, word, etym_id=None, source_id=None):
             sql += ' AND child_source = ?'
             params.append(source_id)
         sql += ' ORDER BY parent_lang, parent_word, parent_id, rel'
-        try:
-            rows = list(conn.execute(sql, params))
-        except sqlite3.OperationalError:
-            # Old DB without edges.gloss column
-            sql = sql.replace(', gloss ', ' ')
-            rows = list(conn.execute(sql, params))
+        rows = list(conn.execute(sql, params))
         if rows:
             return [(r['parent_lang'], r['parent_word'], r['parent_id'], r['rel'],
-                     r['gloss'] if 'gloss' in r.keys() else None)
-                    for r in rows]
+                     r['gloss']) for r in rows]
     return []
 
 
@@ -1134,22 +1125,16 @@ def format_gloss_for_label(gloss, max_total=50, max_line=25):
 
 
 def fetch_glosses(conn, order):
-    """Return {(lang, word, etym_id): gloss} for nodes in order.
-
-    Returns {} when the entries table has no gloss column (old DB).
-    """
+    """Return {(lang, word, etym_id): gloss} for nodes in order."""
     glosses = {}
-    try:
-        for lang, word, etym_id in order:
-            row = conn.execute(
-                'SELECT gloss FROM entries WHERE lang = ? AND word = ? '
-                'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
-            if row is not None:
-                gloss = row['gloss'] if isinstance(row, sqlite3.Row) else row[0]
-                if gloss:
-                    glosses[(lang, word, etym_id)] = gloss
-    except sqlite3.OperationalError:
-        return {}
+    for lang, word, etym_id in order:
+        row = conn.execute(
+            'SELECT gloss FROM entries WHERE lang = ? AND word = ? '
+            'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
+        if row is not None:
+            gloss = row['gloss'] if isinstance(row, sqlite3.Row) else row[0]
+            if gloss:
+                glosses[(lang, word, etym_id)] = gloss
     return glosses
 
 
