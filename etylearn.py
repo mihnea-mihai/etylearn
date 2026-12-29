@@ -400,7 +400,7 @@ def extract_entry(obj):
                     continue
                 if ref.startswith(':'):
                     break
-                if bare_component and ETY_COMPONENT_ARTIFACT_RE.search(ref):
+                if ETY_COMPONENT_ARTIFACT_RE.search(ref):
                     # Nested <ety:...> trees and Python-like list/template
                     # serializations are not reliable word references. Do not
                     # turn their leftover brackets into graph nodes.

@@ -509,6 +509,23 @@ class EtyExtractionTests(unittest.TestCase):
             word='anterior', lang='la')
         self.assertEqual(edges, [])
 
+    def test_colon_rel_tree_artifact_skipped(self):
+        # Same nested serialization but with colon-prefixed :rel in arg 2.
+        # The artifact guard must apply here too, not just for bare arg 2.
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'la', '2': ':inh',
+            '3': 'itc-pro:*akʷā<ety:inh<ine-pro:*h₂ékʷeh₂<id:water>>>'}}],
+            word='aqua', lang='la')
+        self.assertEqual(edges, [])
+
+    def test_colon_rel_clean_component_still_extracted(self):
+        # Well-formed colon-prefixed etymon still produces edges.
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': ':inh', '3': 'enm:fader<id:father>'}}],
+            word='father', lang='en')
+        self.assertEqual(edges, [
+            ('en', 'father', 'enm', 'fader', 'inherited', None)])
+
     def test_ety_missing_arg2_does_not_use_arg3(self):
         edges = self.extract([{'name': 'etymon', 'args': {
             '1': 'en', '3': 'enm:foo'}}], word='foo', lang='en')
