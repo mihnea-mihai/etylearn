@@ -130,7 +130,7 @@ TYPE_RE = re.compile(r'<type:\s*([^>]+?)\s*>', re.IGNORECASE)
 SHORTHAND_TYPE_RE = re.compile(
     r'<\s*(prefix|pre|suffix|suf|infix|in|interfix|inter|circumfix|circum|'
     r'non-affix|naf|root)\s*>', re.IGNORECASE)
-STRIP_DIACRITICS_LANGS = frozenset({'ang'})
+STRIP_DIACRITICS_LANGS = frozenset({'ang', 'la'})
 
 
 def setup_logging():

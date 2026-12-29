@@ -53,6 +53,10 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertEqual(etylearn.normalize_query_word('ang', 'mōdor'), 'modor')
         self.assertEqual(etylearn.normalize_query_word('ang', 'mo\u0304dor'), 'modor')
 
+    def test_latin_query_strips_diacritics(self):
+        self.assertEqual(etylearn.normalize_query_word('la', 'āēr'), 'aer')
+        self.assertEqual(etylearn.normalize_query_word('la', 'a\u0304e\u0304r'), 'aer')
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
 
@@ -105,6 +109,51 @@ class AncestryQueryTests(unittest.TestCase):
             ('ang', 'modor', ''),
             ('gmw-pro', 'mōder', ''),
         })
+
+
+class LatinDiacriticsFallbackTests(unittest.TestCase):
+    """ro:aer has an inh edge to la:āēr, but the Latin entry is under aer."""
+
+    def setUp(self):
+        self.conn = sqlite3.connect(':memory:')
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        self.conn.executemany(
+            'INSERT INTO langs VALUES (?, ?)',
+            [('ro', 'Romanian'), ('la', 'Latin')])
+        self.conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '')")
+        self.conn.executemany(
+            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
+            [('ro', 'aer', 'noun', ''), ('la', 'aer', 'noun', 'air')])
+        self.conn.execute(
+            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
+            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT)")
+        self.conn.execute(
+            'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
+            "VALUES ('ro', 'aer', 'la', 'āēr', 'inherited')")
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_resolve_entry_word_falls_back_to_stripped(self):
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'la', 'āēr'), 'aer')
+
+    def test_bfs_resolves_inh_link_to_stripped_entry(self):
+        order, edges = etylearn.bfs_ancestry(
+            self.conn, ('ro', 'aer'), max_depth=40, max_nodes=400)
+        self.assertIn(('la', 'aer', 'air'), order)
+        self.assertIn(
+            (('ro', 'aer', ''), ('la', 'aer', 'air'), 'inherited'), edges)
+
+    def test_exact_spelling_still_preferred(self):
+        self.conn.execute(
+            "INSERT INTO entries(lang, word, pos) VALUES ('la', 'āēr', 'noun')")
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'la', 'āēr'), 'āēr')
 
 
 class SourceAwareAncestryTests(unittest.TestCase):
