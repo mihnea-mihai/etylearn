@@ -62,20 +62,50 @@ def rebuild_status():
 
 
 STYLE = """
-body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #000000;
+  --border: #dddddd;
+  --subtle-bg: #f6f6f6;
+  --muted: #666666;
+  --err: #b00000;
+  --warn: #aa6600;
+  --rebuild-bg: #fff3cd;
+  --rebuild-border: #e0c060;
+  --rebuild-fg: #614c00;
+  --link: #0000ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --fg: #e8e8e8;
+    --border: #444444;
+    --subtle-bg: #2a2a2a;
+    --muted: #999999;
+    --err: #ff6b6b;
+    --warn: #ffb74d;
+    --rebuild-bg: #3d3200;
+    --rebuild-border: #8a7520;
+    --rebuild-fg: #ffe08a;
+    --link: #8ab4ff;
+  }
+}
+body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; background: var(--bg); color: var(--fg); }
+a { color: var(--link); }
 #f { display: flex; gap: .5rem; margin-bottom: 1rem; }
-input { padding: .4rem .6rem; font-size: 1rem; }
-button { padding: .4rem 1rem; font-size: 1rem; cursor: pointer; }
-#err { color: #b00; white-space: pre-wrap; margin: .5rem 0; }
-#warn { color: #a60; margin: .5rem 0; }
-#rebuild { display: none; background: #fff3cd; border: 1px solid #e0c060; border-radius: .25rem; padding: .6rem .8rem; margin: .5rem 0; color: #614c00; }
-#graph { overflow: auto; border: 1px solid #ddd; padding: 1rem; min-height: 150px; }
-.choice { display: block; border: 1px solid #ddd; border-radius: .25rem; padding: .7rem; margin: .5rem 0; color: inherit; text-decoration: none; }
-.choice:hover { background: #f6f6f6; }
+input { padding: .4rem .6rem; font-size: 1rem; background: var(--bg); color: var(--fg); border: 1px solid var(--border); }
+button { padding: .4rem 1rem; font-size: 1rem; cursor: pointer; background: var(--subtle-bg); color: var(--fg); border: 1px solid var(--border); }
+#err { color: var(--err); white-space: pre-wrap; margin: .5rem 0; }
+#warn { color: var(--warn); margin: .5rem 0; }
+#rebuild { display: none; background: var(--rebuild-bg); border: 1px solid var(--rebuild-border); border-radius: .25rem; padding: .6rem .8rem; margin: .5rem 0; color: var(--rebuild-fg); }
+#graph { overflow: auto; border: 1px solid var(--border); padding: 1rem; min-height: 150px; }
+.choice { display: block; border: 1px solid var(--border); border-radius: .25rem; padding: .7rem; margin: .5rem 0; color: inherit; text-decoration: none; }
+.choice:hover { background: var(--subtle-bg); }
 details { margin-top: 1rem; }
-pre { background: #f6f6f6; padding: .5rem; overflow: auto; }
-.meta { color: #666; }
-.note { color: #666; }
+pre { background: var(--subtle-bg); padding: .5rem; overflow: auto; }
+.meta { color: var(--muted); }
+.note { color: var(--muted); }
 """
 
 MERMAID_CDN = ('<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/'
@@ -184,7 +214,9 @@ def render_ancestry_page(data, rebuild):
                       data['entry_dump'] + ')' if truncated else '') +
                      '</pre></details>\n')
     parts.append('<script>\n'
-                 "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });\n"
+                 "const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\n"
+                 "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose',\n"
+                 "  theme: dark ? 'dark' : 'default' });\n"
                  'const mmd = ' + _js_string(data['mmd']) + ';\n'
                  "mermaid.render('ancestry-graph', mmd).then(({ svg }) => {\n"
                  "  document.getElementById('graph').innerHTML = svg;\n"
