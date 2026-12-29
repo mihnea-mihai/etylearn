@@ -251,7 +251,7 @@ def entry_candidates(conn, lang, word, langs):
             'word': parent_word,
             'etym_id': parent_id,
             'relation': rel,
-        } for parent_lang, parent_word, parent_id, rel in parent_rows]
+        } for parent_lang, parent_word, parent_id, rel, _gloss in parent_rows]
         identity = row['pos'] or 'entry'
         if row['etym_id']:
             identity += f" (etymology ID: {row['etym_id']})"
@@ -353,7 +353,7 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs),
+            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs, conn=conn),
             'warning': warning,
             'entry': entry,
             'entry_line_no': entry_line_no,

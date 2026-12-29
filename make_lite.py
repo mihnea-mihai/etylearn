@@ -299,7 +299,7 @@ def write_examples(conn, triggers, out_dir, log):
                                              EXAMPLE_DEPTH, EXAMPLE_MAX_NODES)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
-        mmd = etylearn.emit_mermaid((code, entry_word), order, edges, langs)
+        mmd = etylearn.emit_mermaid((code, entry_word), order, edges, langs, conn=conn)
         markdown = (
             f'# Ancestry: {word} ({code})\n\n'
             f'Lite etymology ancestry example for `{word}` (`{code}`).\n\n'

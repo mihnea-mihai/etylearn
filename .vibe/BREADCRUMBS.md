@@ -80,6 +80,23 @@ graph index + CLI + webapp.
 - 111 tests passing.
 - Full DB: 5,162 langs / 11,071,367 entries / 4,479,678 edges.
 - Lite: 35 triggers, 287 lines, 225 closure nodes, 17 langs.
+- 144 tests passing (was 111; +8 FullGlossTests, +11 MermaidGlossTests,
+  +14 DisambiguationTests).
+- **Query-time disambiguation** (same branch): when a parent reference matches
+  multiple entries (empty parent_id), disambiguate_parent() picks one candidate.
+  Strategy: etym_id match → gloss similarity (Jaccard + stemming + stopwords,
+  child+edge gloss vs candidate) → POS match → prefer noun → first by etym_id.
+  get_parents() returns 5-tuple (now includes edge gloss). On lite data: 13
+  ambiguous cases, 8 resolved by similarity, 5 by fallback. Brother: 3→1 edges.
+- **entries.gloss column added** (this session, branch vibe/add-entry-gloss-8600bf,
+  committed not pushed): extract_full_gloss() concatenates senses[].glosses[] —
+  single gloss as-is, multiple numbered "1. ...; 2. ...". Lite DB rebuilt:
+  286/287 entries have glosses, 115 numbered. Full etym.db needs a local
+  session rebuild to pick up the column.
+- **Gloss in Mermaid node labels** (same branch): format_gloss_for_label()
+  truncates to 50 chars at word boundary + ellipsis, word-wraps at 25 chars/line
+  with <br/>. emit_mermaid() takes optional conn param; fetch_glosses() handles
+  old DBs without gloss column gracefully. All call sites pass conn.
 - Last session: moved one-off scripts to `scratchpad/`; compressed this
   file from 1326 → 88 lines (current status only, no history archive).
 
