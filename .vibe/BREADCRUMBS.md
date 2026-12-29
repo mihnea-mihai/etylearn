@@ -80,8 +80,8 @@ graph index + CLI + webapp.
 - 111 tests passing.
 - Full DB: 5,162 langs / 11,071,367 entries / 4,479,678 edges.
 - Lite: 35 triggers, 287 lines, 225 closure nodes, 17 langs.
-- Last session: moved one-off scripts to `scratchpad/`, fixed 2 extraction
-  bugs (empty arg-3 fallback, artifact regex gating).
+- Last session: moved one-off scripts to `scratchpad/`; compressed this
+  file from 1326 → 88 lines (current status only, no history archive).
 
 ## History
 See git log for details. This file is periodically compressed to current
