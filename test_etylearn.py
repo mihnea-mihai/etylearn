@@ -16,19 +16,6 @@ import make_lite
 import webapp
 
 
-def reference_trim(obj):
-    """Independent re-implementation of etylearn.trim_entry for tests."""
-    trim = {k: obj[k] for k in ('word', 'lang', 'lang_code', 'pos',
-                                'etymology_templates') if k in obj}
-    templates = trim.get('etymology_templates')
-    if templates:
-        trim['etymology_templates'] = [
-            {k: v for k, v in t.items() if k != 'expansion'}
-            if isinstance(t, dict) else t
-            for t in templates]
-    return trim
-
-
 class AncestryQueryTests(unittest.TestCase):
     def setUp(self):
         self.conn = sqlite3.connect(':memory:')
@@ -693,6 +680,32 @@ class ExampleWriteTests(unittest.TestCase):
     def tearDown(self):
         self.conn.close()
 
+    def _add_source_lines(self, lines):
+        """Back the in-memory DB with a temp dump of the given (source_id, obj) lines.
+
+        Creates entry_source + meta tables whose offsets point into the temp
+        dump file; returns the TemporaryDirectory (caller must clean up).
+        """
+        import tempfile
+        d = tempfile.TemporaryDirectory()
+        dump = os.path.join(d.name, 'data.pruned.jsonl')
+        rows = []
+        with open(dump, 'wb') as f:
+            for line_no, (source_id, obj) in enumerate(lines, 1):
+                rows.append((source_id, line_no, f.tell()))
+                f.write(json.dumps(obj, ensure_ascii=False).encode('utf-8') + b'\n')
+        self.conn.execute(
+            'CREATE TABLE entry_source(source_id INTEGER PRIMARY KEY, '
+            'line_no INTEGER NOT NULL, byte_offset INTEGER NOT NULL)')
+        self.conn.executemany(
+            'INSERT INTO entry_source VALUES (?, ?, ?)', rows)
+        self.conn.execute('CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)')
+        self.conn.execute('INSERT INTO meta VALUES (?, ?)',
+                          ('dump_path', os.path.abspath(dump)))
+        self.conn.execute('INSERT INTO meta VALUES (?, ?)',
+                          ('dump_size', str(os.path.getsize(dump))))
+        return d
+
     def test_write_examples_and_stale_removal(self):
         import os
         import tempfile
@@ -732,11 +745,10 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
 
-    def test_write_examples_includes_root_entry_json(self):
+    def test_write_examples_includes_root_dump_json(self):
         import os
-        import tempfile
-        # Upgrade the in-memory DB to the entry_json schema: two root rows
-        # for 'moder' (noun + verb) and one for the parent 'modor'.
+        # Two root rows for 'moder' (noun + verb) and one for the parent
+        # 'modor'; the parent's line must not appear in the example.
         self.conn.execute(
             'ALTER TABLE entries ADD COLUMN source_id INTEGER NOT NULL DEFAULT 0')
         self.conn.execute("UPDATE entries SET source_id = 1 WHERE word = 'moder'")
@@ -744,54 +756,57 @@ class ExampleWriteTests(unittest.TestCase):
             "INSERT INTO entries(lang, word, pos, source_id) "
             "VALUES ('enm', 'moder', 'verb', 2)")
         self.conn.execute("UPDATE entries SET source_id = 3 WHERE word = 'modor'")
-        self.conn.execute(
-            'CREATE TABLE entry_json(source_id INTEGER PRIMARY KEY, '
-            'json TEXT NOT NULL)')
-        trims = {
-            1: {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun'},
-            2: {'word': 'moder', 'lang_code': 'enm', 'pos': 'verb'},
+        objs = {
+            1: {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun',
+                'senses': [{'glosses': ['man']}]},
+            2: {'word': 'moder', 'lang_code': 'enm', 'pos': 'verb',
+                'senses': [{'glosses': ['to moderate']}]},
             3: {'word': 'modor', 'lang_code': 'ang', 'pos': 'noun'},
         }
-        self.conn.executemany(
-            'INSERT INTO entry_json VALUES (?, ?)',
-            [(sid, json.dumps(t)) for sid, t in trims.items()])
-        with tempfile.TemporaryDirectory() as d:
-            written = make_lite.write_examples(
-                self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
-            self.assertEqual(written, ['moder_enm.md'])
-            with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
-                content = f.read()
+        d = self._add_source_lines(
+            [(1, objs[1]), (2, objs[2]), (3, objs[3])])
+        try:
+            import tempfile
+            with tempfile.TemporaryDirectory() as out:
+                written = make_lite.write_examples(
+                    self.conn, [('moder', 'enm')], out, logging.getLogger('test'))
+                self.assertEqual(written, ['moder_enm.md'])
+                with open(os.path.join(out, 'moder_enm.md'), encoding='utf-8') as f:
+                    content = f.read()
             self.assertIn('## Root entry JSON', content)
             m = re.search(r'```json\n(.*?)\n```', content, re.S)
             self.assertIsNotNone(m)
             # Two root rows -> a JSON array ordered by source_id; the parent
-            # 'modor' trim (source_id 3) must not appear.
+            # 'modor' line (source_id 3) must not appear.
             payload = json.loads(m.group(1))
-            self.assertEqual(payload, [trims[1], trims[2]])
+            self.assertEqual(payload, [objs[1], objs[2]])
             self.assertTrue(content.endswith('```\n'))
+        finally:
+            d.cleanup()
 
     def test_write_examples_single_root_entry_renders_bare_object(self):
         import os
-        import tempfile
         self.conn.execute(
             'ALTER TABLE entries ADD COLUMN source_id INTEGER NOT NULL DEFAULT 0')
         self.conn.execute("UPDATE entries SET source_id = 1 WHERE word = 'moder'")
         self.conn.execute("UPDATE entries SET source_id = 3 WHERE word = 'modor'")
-        self.conn.execute(
-            'CREATE TABLE entry_json(source_id INTEGER PRIMARY KEY, '
-            'json TEXT NOT NULL)')
-        trim = {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun',
-                'etymology_templates': [{'name': 'inh', 'args': {'1': 'enm'}}]}
-        self.conn.execute(
-            'INSERT INTO entry_json VALUES (?, ?)', (1, json.dumps(trim)))
-        with tempfile.TemporaryDirectory() as d:
-            make_lite.write_examples(
-                self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
-            with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
-                content = f.read()
+        obj = {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun',
+               'etymology_templates': [{'name': 'inh', 'args': {'1': 'enm'},
+                                        'expansion': 'Inherited from modor'}]}
+        d = self._add_source_lines(
+            [(1, obj), (3, {'word': 'modor', 'lang_code': 'ang'})])
+        try:
+            import tempfile
+            with tempfile.TemporaryDirectory() as out:
+                make_lite.write_examples(
+                    self.conn, [('moder', 'enm')], out, logging.getLogger('test'))
+                with open(os.path.join(out, 'moder_enm.md'), encoding='utf-8') as f:
+                    content = f.read()
             m = re.search(r'```json\n(.*?)\n```', content, re.S)
             self.assertIsNotNone(m)
-            self.assertEqual(json.loads(m.group(1)), trim)
+            self.assertEqual(json.loads(m.group(1)), obj)
+        finally:
+            d.cleanup()
 
 
 class ReconstructionEntryScriptTests(unittest.TestCase):
@@ -849,7 +864,7 @@ class LiteSyncTests(unittest.TestCase):
         os.makedirs(os.path.join(self.root, 'input'))
         shutil.copyfile(
             os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl'),
-            os.path.join(self.root, 'input', 'data.jsonl'))
+            os.path.join(self.root, 'input', 'data.pruned.jsonl'))
         os.chdir(self.root)
 
     def tearDown(self):
@@ -858,7 +873,7 @@ class LiteSyncTests(unittest.TestCase):
 
     def build_main(self, **kwargs):
         args = SimpleNamespace(
-            dump=os.path.join('input', 'data.jsonl'),
+            dump=os.path.join('input', 'data.pruned.jsonl'),
             db=os.path.join('input', 'etym.db'), limit=0, **kwargs)
         etylearn.cmd_build(args)
 
@@ -897,6 +912,32 @@ class LiteSyncTests(unittest.TestCase):
             with open(os.path.join('examples', filename), encoding='utf-8') as f:
                 markdown = f.read()
             self.assertIn('```mermaid\n' + main_mmd + '\n```', markdown)
+            self.assertIn('## Root entry JSON', markdown)
+            self.assertIn('```json\n', markdown)
+
+        # lite dump lines are byte-identical copies of source dump lines
+        with open(os.path.join('input', 'data.pruned.jsonl'), 'rb') as f:
+            source_lines = set(f.read().splitlines())
+        with open(os.path.join('input', 'data.lite.jsonl'), 'rb') as f:
+            lite_lines = f.read().splitlines()
+        self.assertTrue(lite_lines)
+        for line in lite_lines:
+            self.assertIn(line, source_lines)
+
+        # the published lite DB fetches lines from the published lite dump
+        conn = etylearn.open_db(os.path.join('input', 'etym.lite.db'))
+        try:
+            meta = {r['key']: r['value'] for r in conn.execute(
+                'SELECT key, value FROM meta')}
+            self.assertEqual(meta['dump_path'],
+                             os.path.abspath('input/data.lite.jsonl'))
+            row = conn.execute(
+                'SELECT source_id FROM entries LIMIT 1').fetchone()
+            fetched = etylearn.fetch_dump_line(conn, row['source_id'])
+            self.assertNotIn('error', fetched)
+            self.assertIn(fetched['text'].encode('utf-8'), lite_lines)
+        finally:
+            conn.close()
 
     def test_rebuild_sentinel_covers_the_lite_sync(self):
         sentinel = etylearn.rebuild_sentinel_path(os.path.join('input', 'etym.db'))
@@ -923,18 +964,37 @@ class LiteSyncTests(unittest.TestCase):
         self.build_main(sync_lite=False)
         stats = make_lite.sync_lite(
             db_path=os.path.join('input', 'etym.db'),
-            dump_path=os.path.join('input', 'data.jsonl'),
+            dump_path=os.path.join('input', 'data.pruned.jsonl'),
             limit=1, publish=False, log=logging.getLogger('test'))
         self.assertFalse(stats['published'])
         self.assertFalse(os.path.exists(os.path.join('input', 'data.lite.jsonl')))
         self.assertFalse(os.path.exists(os.path.join('input', 'etym.lite.db')))
         self.assertFalse(os.path.exists('examples'))
 
+    def test_sync_rejects_full_dump_source(self):
+        self.build_main(sync_lite=False)
+        with self.assertRaises(ValueError):
+            make_lite.sync_lite(
+                db_path=os.path.join('input', 'etym.db'),
+                dump_path=os.path.join('input', 'data.jsonl'),
+                log=logging.getLogger('test'))
+
+    def test_build_missing_dump_keeps_existing_db(self):
+        # a pre-existing db must survive a build with a bad --dump path
+        self.build_main(sync_lite=False)
+        with self.assertRaises(SystemExit):
+            etylearn.cmd_build(SimpleNamespace(
+                dump=os.path.join('input', 'nope.jsonl'),
+                db=os.path.join('input', 'etym.db'), limit=0, sync_lite=False))
+        self.assertTrue(os.path.exists(os.path.join('input', 'etym.db')))
+
     def test_sync_guard_excludes_lite_limited_and_opted_out_builds(self):
-        full = dict(dump='input/data.jsonl', db='input/etym.db', limit=0)
+        full = dict(dump='input/data.pruned.jsonl', db='input/etym.db', limit=0)
         self.assertTrue(etylearn.should_sync_lite(SimpleNamespace(**full)))
         self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
             **dict(full, dump='input/data.lite.jsonl'))))
+        self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
+            **dict(full, dump='input/data.jsonl'))))
         self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
             **dict(full, db='input/etym.lite.db'))))
         self.assertFalse(etylearn.should_sync_lite(SimpleNamespace(
@@ -1060,8 +1120,8 @@ class WebAppRebuildWarningTests(unittest.TestCase):
             thread.join(timeout=10)
 
 
-class EntryJsonTests(unittest.TestCase):
-    """build stores each dump line's KEEP_FIELDS trim in the entry_json table."""
+class EntrySourceTests(unittest.TestCase):
+    """build stores each entry's source line number + byte offset."""
 
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
@@ -1073,86 +1133,123 @@ class EntryJsonTests(unittest.TestCase):
     def tearDown(self):
         self.tempdir.cleanup()
 
-    def lite_lines_by_key(self):
-        """Map (lang, word, pos, etym_id) -> set of canonical line JSONs.
+    def dump_lines(self):
+        """Raw dump lines (without trailing newlines), independently read."""
+        with open(self.dump, 'rb') as f:
+            return [line.rstrip(b'\r\n') for line in f]
 
-        Independent reference computed straight from the dump, applying the
-        same word normalization and main-ID rules as the build.
-        """
-        expected = {}
-        with open(self.dump, encoding='utf-8') as f:
-            for line in f:
-                obj = json.loads(line)
-                cw = etylearn.clean_term(obj.get('word'))
-                if not obj.get('lang_code') or not cw:
-                    continue
-                w = etylearn.norm_node_word(cw)[0]
-                ids, extracted = etylearn.extract_entry(obj)
-                for etym_id in etylearn.entry_storage_ids(ids, extracted):
-                    key = (obj['lang_code'], w, obj.get('pos') or '', etym_id)
-                    expected.setdefault(key, set()).add(
-                        json.dumps(reference_trim(obj), sort_keys=True))
-        return expected
-
-    def test_entry_json_matches_dump_lines(self):
-        expected = self.lite_lines_by_key()
+    def test_entry_source_matches_dump_lines(self):
+        lines = self.dump_lines()
         conn = etylearn.open_db(self.db)
         try:
             rows = list(conn.execute(
                 'SELECT lang, word, pos, etym_id, source_id FROM entries'))
             self.assertTrue(rows)
-            count = conn.execute('SELECT COUNT(*) FROM entry_json').fetchone()[0]
+            count = conn.execute(
+                'SELECT COUNT(*) FROM entry_source').fetchone()[0]
             self.assertEqual(len(rows), count)
             for row in rows:
-                stored = etylearn.get_entry_json(conn, row['source_id'])
-                self.assertIsNotNone(stored)
-                key = (row['lang'], row['word'], row['pos'], row['etym_id'])
-                self.assertIn(key, expected)
-                self.assertIn(json.dumps(stored, sort_keys=True), expected[key])
+                fetched = etylearn.fetch_dump_line(conn, row['source_id'])
+                self.assertNotIn('error', fetched)
+                # fetched text is byte-identical to the dump line at the
+                # recorded line number
+                self.assertEqual(fetched['text'].encode('utf-8'),
+                                 lines[fetched['line_no'] - 1])
+                obj = json.loads(fetched['text'])
+                self.assertEqual(obj.get('lang_code'), row['lang'])
         finally:
             conn.close()
 
-    def test_entry_json_keeps_only_keep_fields(self):
+    def test_byte_offsets_are_exact(self):
+        """Stored offsets equal independently computed cumulative offsets."""
+        offsets = []
+        with open(self.dump, 'rb') as f:
+            pos = 0
+            for line in f:
+                offsets.append(pos)
+                pos += len(line)
+        conn = etylearn.open_db(self.db)
+        try:
+            for row in conn.execute(
+                    'SELECT line_no, byte_offset FROM entry_source'):
+                self.assertEqual(row['byte_offset'],
+                                 offsets[row['line_no'] - 1])
+        finally:
+            conn.close()
+
+    def test_meta_records_dump_path_and_size(self):
+        conn = etylearn.open_db(self.db)
+        try:
+            meta = {r['key']: r['value'] for r in conn.execute(
+                'SELECT key, value FROM meta')}
+            self.assertEqual(meta['dump_path'], os.path.abspath(self.dump))
+            self.assertEqual(int(meta['dump_size']),
+                             os.path.getsize(self.dump))
+        finally:
+            conn.close()
+
+    def test_trimmed_view_derives_from_fetched_line(self):
         conn = etylearn.open_db(self.db)
         try:
             row = conn.execute(
-                "SELECT source_id FROM entry_json "
-                "WHERE json LIKE '%etymology_templates%' LIMIT 1").fetchone()
-            self.assertIsNotNone(row)
-            stored = etylearn.get_entry_json(conn, row['source_id'])
-            self.assertTrue(set(stored) <= set(etylearn.KEEP_FIELDS))
-            self.assertIn('word', stored)
-            self.assertIn('lang_code', stored)
-            templates = stored['etymology_templates']
-            self.assertTrue(templates)
-            for template in templates:
+                'SELECT source_id FROM entry_source LIMIT 1').fetchone()
+            fetched = etylearn.fetch_dump_line(conn, row['source_id'])
+            self.assertNotIn('error', fetched)
+            trim = etylearn.trim_entry(json.loads(fetched['text']))
+            self.assertTrue(set(trim) <= set(etylearn.KEEP_FIELDS))
+            self.assertIn('word', trim)
+            self.assertIn('lang_code', trim)
+            for template in trim.get('etymology_templates') or []:
                 if isinstance(template, dict):
                     self.assertNotIn('expansion', template)
-            self.assertTrue(any(isinstance(t, dict) and 'args' in t
-                                for t in templates))
         finally:
             conn.close()
 
-    def test_unknown_source_id_returns_none(self):
+    def test_unknown_source_id_returns_error(self):
         conn = etylearn.open_db(self.db)
         try:
-            self.assertIsNone(etylearn.get_entry_json(conn, 999999999))
+            fetched = etylearn.fetch_dump_line(conn, 999999999)
+            self.assertIn('error', fetched)
         finally:
             conn.close()
 
-    def test_missing_table_returns_none(self):
+    def test_missing_table_returns_error(self):
         conn = etylearn.open_db(self.db)
         try:
-            conn.execute('DROP TABLE entry_json')
+            conn.execute('DROP TABLE entry_source')
             conn.commit()
             row = conn.execute('SELECT source_id FROM entries LIMIT 1').fetchone()
-            self.assertIsNone(etylearn.get_entry_json(conn, row['source_id']))
+            fetched = etylearn.fetch_dump_line(conn, row['source_id'])
+            self.assertIn('predates', fetched['error'])
+        finally:
+            conn.close()
+
+    def test_missing_dump_file_returns_error(self):
+        conn = etylearn.open_db(self.db)
+        try:
+            conn.execute("UPDATE meta SET value = ? WHERE key = 'dump_path'",
+                         (os.path.join(self.tempdir.name, 'nope.jsonl'),))
+            conn.commit()
+            row = conn.execute('SELECT source_id FROM entries LIMIT 1').fetchone()
+            fetched = etylearn.fetch_dump_line(conn, row['source_id'])
+            self.assertIn('not found', fetched['error'])
+        finally:
+            conn.close()
+
+    def test_changed_dump_size_returns_error(self):
+        conn = etylearn.open_db(self.db)
+        try:
+            conn.execute("UPDATE meta SET value = '1' WHERE key = 'dump_size'")
+            conn.commit()
+            row = conn.execute('SELECT source_id FROM entries LIMIT 1').fetchone()
+            fetched = etylearn.fetch_dump_line(conn, row['source_id'])
+            self.assertIn('changed', fetched['error'])
         finally:
             conn.close()
 
 
 class WebAppAncestryPageTests(unittest.TestCase):
-    """GET /ancestry renders graph + trimmed entry; GET / is a GET form."""
+    """GET /ancestry renders graph + collapsible dump JSON; GET / a GET form."""
 
     def setUp(self):
         import threading
@@ -1194,28 +1291,30 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.assertIn('name="word"', body)
         self.assertIn('name="lang"', body)
 
-    def test_ancestry_page_renders_graph_and_trimmed_entry(self):
+    def test_ancestry_page_renders_graph_and_dump_json(self):
         import html as html_module
         status, body = self.get('/ancestry?word=modren&lang=enm')
         self.assertEqual(status, 200)
         self.assertIn('modren', body)
         self.assertIn('id="graph"', body)
-        self.assertIn('id="entry-json"', body)
+        self.assertIn('<details id="entry-json">', body)
         self.assertIn('etymology_templates', body)
         self.assertIn('mermaid', body)
         data = webapp.ancestry_data('modren', 'enm')
         self.assertIsNotNone(data['entry'])
+        self.assertIsInstance(data['entry_line_no'], int)
         pretty = json.dumps(data['entry'], ensure_ascii=False, indent=2)
         self.assertIn(html_module.escape(pretty), body)
 
-    def test_ancestry_entry_matches_lite_dump_line(self):
+    def test_ancestry_entry_matches_dump_line(self):
         data = webapp.ancestry_data('modren', 'enm')
         with open(self.dump, encoding='utf-8') as f:
-            lines = [reference_trim(json.loads(line)) for line in f]
+            lines = [json.loads(line) for line in f]
         self.assertIn(data['entry'], lines)
         templates = data['entry'].get('etymology_templates') or []
-        self.assertTrue(all('expansion' not in t for t in templates
-                            if isinstance(t, dict)))
+        # the dump line is shown untrimmed: template expansions are present
+        self.assertTrue(any(isinstance(t, dict) and 'expansion' in t
+                            for t in templates))
 
     def test_ancestry_page_ambiguous_shows_choice_links(self):
         status, body = self.get('/ancestry?word=mother&lang=en')

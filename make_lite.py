@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """make_lite.py - build a reduced, committable dump: input/data.lite.jsonl.
 
-The full kaikki.org dump (input/data.jsonl, ~26 GB) and the SQLite index
-built from it (input/etym.db) are too big to commit, so they cannot be
+The pruned kaikki.org dump (input/data.pruned.jsonl, ~4 GiB) and the SQLite
+index built from it (input/etym.db) are too big to commit, so they cannot be
 recreated in a fresh checkout (e.g. a Vibe cloud session).  This script
-produces a small subset dump that CAN be committed:
+produces a small subset dump that CAN be committed (pipeline: full
+data.jsonl -> pruned data.pruned.jsonl -> lite data.lite.jsonl):
 
   1. For every trigger word in TRIGGERS, compute its ascendant closure of
      valid entries (all ancestors with entries rows, recursively) from the
      SQLite index - the same BFS that `etylearn.py ancestry` uses.
-  2. Stream the original dump once; keep only the lines whose
+  2. Stream the PRUNED dump once; keep only the lines whose
      (lang_code, word) belongs to the closure (all POS sections of those
-     words), and strip every field except KEEP_FIELDS.
+     words), copied byte-identically (pruned shape, no further field
+     stripping - "trimmed" here means few entries kept).
   3. Write the result to input/data.lite.jsonl.
 
 A successful full run also builds input/etym.lite.db and verifies that its
@@ -21,8 +23,8 @@ trigger graphs and generated examples are byte-identical to the main DB:
     python etylearn.py ancestry mother --lang en --db input/etym.lite.db
 
 The same sync runs automatically after a full `etylearn.py build` of
-data.jsonl (unless --no-sync-lite is passed). Limited runs are dry-runs and
-never publish partial artifacts.
+data.pruned.jsonl (unless --no-sync-lite is passed). Limited runs are
+dry-runs and never publish partial artifacts.
 
 To cover more words, add (word, lang) pairs to TRIGGERS below and re-run;
 the lite dump then covers the union of all their ascendant closures.
@@ -32,14 +34,17 @@ trigger is generated independently from the main and lite DBs using the same
 query defaults as `etylearn.py ancestry`. The two sets must be byte-identical
 before anything is published to --examples-dir (default: examples/). Each .md
 file contains basic summary text, a fenced `mermaid` code block, and a fenced
-`json` block with the root entries' trimmed dump JSON (when the DB has the
-entry_json table), so GitHub can render the diagram directly. Stale .md and legacy .mmd files in that
+`json` block with the root entries' pruned dump JSON (fetched on demand from
+the source dump via the DB's stored line numbers + byte offsets), so GitHub
+can render the diagram directly. Stale .md and legacy .mmd files in that
 folder are removed only during the verified publish step.
 
 NOTE: --db must be an index built from the same dump passed via --dump
 (the default input/etym.db is). Every closure node is a valid entries row;
 the script cross-checks that every one is found while scanning the dump and
-reports any miss as an error.
+reports any miss as an error. The source dump must be the PRUNED dump:
+scanning the full data.jsonl would embed unpruned lines and break the
+main/lite example byte-equality.
 
 Logs to logs/etylearn.log per project convention.
 """
@@ -104,13 +109,12 @@ TRIGGERS = [
     ('cer', 'ro'),
 ]
 
-# Fields kept in the lite dump; everything else is stripped.  Shared with
-# `etylearn.py build`, which stores the same trim per entry in entry_json:
-#   word, lang, lang_code, pos  -> langs / entries tables
-#   etymology_templates         -> edges table
-KEEP_FIELDS = etylearn.KEEP_FIELDS
+# The lite dump keeps the source (pruned) lines byte-identically; no field
+# list is applied here anymore. etylearn.KEEP_FIELDS / etylearn.trim_entry
+# remain available for deriving the optional trimmed view from a fetched
+# line, but nothing in this script stores or writes that view.
 
-DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
+DEFAULT_DUMP = os.path.join('input', 'data.pruned.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')
 DEFAULT_OUT = os.path.join('input', 'data.lite.jsonl')
 DEFAULT_LITE_DB = os.path.join('input', 'etym.lite.db')
@@ -137,9 +141,12 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
 
 
 def scan_dump(dump_path, out_path, nodes, limit, log):
-    """Stream the dump, write stripped lines of closure nodes to out_path.
+    """Stream the pruned dump, copy closure lines byte-identically to out_path.
 
-    Returns (lines_scanned, lines_kept, nodes_seen).
+    Returns (lines_scanned, lines_kept, nodes_seen). Lines are copied raw
+    (binary mode) so the lite dump lines stay byte-identical to the pruned
+    source lines - this is what keeps the main/lite generated examples
+    byte-identical, and avoids Windows text-mode newline translation.
     """
     closure_words = {(lang, word) for lang, word, _etym_id in nodes}
     closure_langs = sorted({lang for lang, _word in closure_words})
@@ -155,9 +162,9 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
     seen = set()
     n_lines = n_kept = 0
     t0 = time.time()
-    with open(dump_path, 'r', encoding='utf-8') as fin, \
-            open(out_path, 'w', encoding='utf-8') as fout:
-        for line in fin:
+    with open(dump_path, 'rb') as fin, \
+            open(out_path, 'wb') as fout:
+        for raw in fin:
             n_lines += 1
             if limit and n_lines > limit:
                 break
@@ -165,10 +172,10 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
                 dt = time.time() - t0
                 log.info('... %d lines, %d kept, %.1fs (%.0f lines/s)',
                          n_lines, n_kept, dt, n_lines / dt)
-            if not pre.search(line):
+            if not pre.search(raw.decode('utf-8', errors='replace')):
                 continue
             try:
-                obj = json.loads(line)
+                obj = json.loads(raw)
             except Exception:
                 continue
             lc = obj.get('lang_code')
@@ -182,8 +189,7 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
             cw, _ = etylearn.norm_node_word(cw)
             if (lc, cw) not in closure_words:
                 continue
-            strip = {k: obj[k] for k in KEEP_FIELDS if k in obj}
-            fout.write(json.dumps(strip, ensure_ascii=False) + '\n')
+            fout.write(raw)
             entry_ids, extracted = etylearn.extract_entry(obj)
             for etym_id in etylearn.entry_storage_ids(entry_ids, extracted):
                 seen.add((lc, cw, etym_id))
@@ -204,12 +210,13 @@ def sanitize_filename(s):
     return re.sub(r'[\\/:*?"<>|\s]+', '_', s).strip('._') or '_'
 
 
-def root_entry_json(conn, code, entry_word):
-    """Trimmed entry_json of every entries row of the root word (the graph roots).
+def root_entry_lines(conn, code, entry_word):
+    """Fetched source dump lines of every entries row of the root word.
 
-    Returns a list of trim dicts, ordered by source_id; empty when the DB
-    predates the entries.source_id column or the entry_json table, or when
-    no trim is stored. Rows whose trim is missing are skipped.
+    Returns a list of parsed JSON objects ordered by source_id; empty when
+    the DB predates the entries.source_id column or the entry_source table.
+    Rows whose source line cannot be fetched (dump file missing/changed)
+    are skipped.
     """
     try:
         rows = list(conn.execute(
@@ -217,31 +224,40 @@ def root_entry_json(conn, code, entry_word):
             'ORDER BY source_id', (code, entry_word)))
     except sqlite3.OperationalError:
         return []
-    trims = []
+    objs = []
     for row in rows:
-        trim = etylearn.get_entry_json(conn, row[0])
-        if trim is not None:
-            trims.append(trim)
-    return trims
+        fetched = etylearn.fetch_dump_line(conn, row[0])
+        if 'error' in fetched:
+            continue
+        try:
+            objs.append(json.loads(fetched['text']))
+        except Exception:
+            continue
+    return objs
 
 
-def root_json_section(trims):
-    """Markdown section with the root entries' trimmed JSON in one json fence.
+def root_json_section(objs):
+    """Markdown section with the root entries' pruned dump JSON in one fence.
 
     A single root entry renders as a bare JSON object (mirroring what
     /ancestry shows for that word); several root entries render as an array.
+    The prose names no dump file or line numbers: those legitimately differ
+    between the main and lite DBs, and the sync requires the two generated
+    example sets to be byte-identical.
     """
-    if not trims:
+    if not objs:
         return ''
-    if len(trims) == 1:
-        payload, phrase = trims[0], 'root entry'
+    if len(objs) == 1:
+        payload, phrase = objs[0], 'root entry'
     else:
-        payload, phrase = trims, f'{len(trims)} root entries'
+        payload, phrase = objs, f'{len(objs)} root entries'
     return (
         '\n## Root entry JSON\n\n'
-        f'Trimmed dump JSON of the {phrase} (KEEP_FIELDS, template '
-        "expansions dropped), from the DB's entry_json table - the same "
-        'per-entry data the webapp\'s /ancestry page renders.\n\n'
+        f'Pruned dump JSON of the {phrase} (fields per '
+        'specs/dump-lite.schema.jsonc), fetched on demand from the source '
+        'dump via the DB\'s stored line numbers + byte offsets - the same '
+        'per-entry data the webapp\'s /ancestry page renders (which also '
+        'shows the source line number).\n\n'
         '```json\n'
         + json.dumps(payload, ensure_ascii=False, indent=2)
         + '\n```\n'
@@ -255,8 +271,8 @@ def write_examples(conn, triggers, out_dir, log):
     the given (source) DB connection; the lite DB built from the resulting
     dump reproduces these byte-identically.  Each Markdown file contains a
     short summary, one fenced `mermaid` block for GitHub to render, and (when
-    the DB has entry_json) one fenced `json` block with the root entries'
-    trimmed dump JSON.
+    the root entries' source lines can be fetched) one fenced `json` block
+    with the root entries' pruned dump JSON.
     Stale .md files and all legacy .mmd files in out_dir are removed, so the
     dedicated folder only contains examples for current lite-dump triggers.
     Returns the list of written file names.
@@ -297,7 +313,7 @@ def write_examples(conn, triggers, out_dir, log):
             f'{mmd}\n'
             '```\n'
         )
-        markdown += root_json_section(root_entry_json(conn, code, entry_word))
+        markdown += root_json_section(root_entry_lines(conn, code, entry_word))
         with open(path, 'w', encoding='utf-8') as f:
             f.write(markdown)
         written.append(fname)
@@ -367,6 +383,11 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
         raise ValueError('lite output must not overwrite the source dump')
     if lite_db_path == db_path:
         raise ValueError('lite DB must not overwrite the main DB')
+    if os.path.basename(dump_path).lower() == 'data.jsonl':
+        raise ValueError(
+            'lite sync must scan the PRUNED dump (input/data.pruned.jsonl); '
+            'run make_pruned.py first - scanning the full data.jsonl would '
+            'embed unpruned lines and break main/lite example equality')
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     stats = {'published': False, 'missing': 0, 'examples': 0}
 
@@ -437,6 +458,23 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
                 write_examples(conn, TRIGGERS, lite_examples_dir, log)
         finally:
             conn.close()
+
+        # cmd_build recorded the TEMP dump path in meta; repoint it at the
+        # published lite dump path NOW, after the lite examples were
+        # generated (they fetch source lines via meta, and out_path does not
+        # exist until the publish step below). The published file is
+        # byte-identical to temp_out, so the stored offsets stay valid.
+        meta_conn = sqlite3.connect(temp_db)
+        try:
+            meta_conn.execute(
+                'INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
+                ('dump_path', out_path))
+            meta_conn.execute(
+                'INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
+                ('dump_size', str(os.path.getsize(temp_out))))
+            meta_conn.commit()
+        finally:
+            meta_conn.close()
 
         if examples_dir:
             main_examples = _example_map(main_examples_dir)

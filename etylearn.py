@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """etylearn - derive etymological relationships and word ancestry from a
-kaikki.org Wiktionary JSONL dump (input/data.jsonl).
+kaikki.org Wiktionary JSONL dump (default: the pruned input/data.pruned.jsonl;
+pipeline: full data.jsonl -> pruned data.pruned.jsonl -> lite data.lite.jsonl).
 
 Subcommands:
-  build     Stream the dump once and build a SQLite graph index (input/etym.db),
-            storing each entry's trimmed JSON (KEEP_FIELDS, template expansions
-            dropped) in entry_json.
-            Full data.jsonl builds also sync the lite dump, lite DB, and examples
+  build     Stream the dump once (binary mode, recording each line's byte
+            offset) and build a SQLite graph index (input/etym.db). Per entry
+            only the source line number + byte offset are stored (entry_source
+            table, no JSON text); the entry's dump JSON is fetched from the
+            dump file on demand via fetch_dump_line(). Full data.pruned.jsonl
+            builds also sync the lite dump, lite DB, and examples
             (disable with --no-sync-lite).
   ancestry  Print ancestry using valid dump entries only, as Mermaid text.
   info      Show what the dump knows about a word (pos, parents, children).
@@ -26,22 +29,24 @@ from collections import Counter, deque
 from urllib.parse import quote
 
 LOG_PATH = os.path.join('logs', 'etylearn.log')
-DEFAULT_DUMP = os.path.join('input', 'data.jsonl')
+DEFAULT_DUMP = os.path.join('input', 'data.pruned.jsonl')
 DEFAULT_DB = os.path.join('input', 'etym.db')
 
-# Dump fields kept in the trimmed per-entry JSON stored at build time
-# (entry_json table) and in the lite dump (make_lite.py shares this list):
-# exactly the fields `build` consumes - word, lang, lang_code, pos feed the
-# langs/entries tables, etymology_templates feeds the edges table.
+# Dump fields of the optional "trimmed" per-entry view: exactly the fields
+# `build` consumes - word, lang, lang_code, pos feed the langs/entries
+# tables, etymology_templates feeds the edges table. No JSON text is stored
+# in the DB anymore (entries keep only their source line number + byte
+# offset); trim_entry() derives this view on demand from a fetched line.
 KEEP_FIELDS = ('word', 'lang', 'lang_code', 'pos', 'etymology_templates')
 
 
 def trim_entry(obj):
-    """Return the KEEP_FIELDS trim of one dump entry, for entry_json storage.
+    """Return the KEEP_FIELDS trim of one dump entry (derived view).
 
     Template 'expansion' strings (the rendered text, ~74% of template
     bytes) are dropped per user request; name, args, and any other
-    template keys are kept. make_lite.py's lite dump keeps expansions.
+    template keys are kept. Apply to a line fetched with fetch_dump_line()
+    when the trimmed view is needed; the DB itself stores no JSON text.
     """
     trim = {k: obj[k] for k in KEEP_FIELDS if k in obj}
     templates = trim.get('etymology_templates')
@@ -414,9 +419,12 @@ def extract_edges(obj):
 def should_sync_lite(args):
     """Return whether a build should refresh the derived lite artifacts.
 
-    Full ``data.jsonl`` builds opt in by default. Lite dumps/DBs, limited
-    runs, and an explicit ``sync_lite=False`` opt out. Output paths are relative
-    to the current working directory, so run the build from the project root.
+    Full ``data.pruned.jsonl`` builds opt in by default (the lite dump is
+    scanned from the pruned dump so its lines stay pruned-shaped; building
+    from the full ``data.jsonl`` does not auto-sync). Lite dumps/DBs,
+    limited runs, and an explicit ``sync_lite=False`` opt out. Output paths
+    are relative to the current working directory, so run the build from
+    the project root.
     """
     if not getattr(args, 'sync_lite', True) or getattr(args, 'limit', 0):
         return False
@@ -424,7 +432,7 @@ def should_sync_lite(args):
         os.path.normpath(os.fspath(args.dump))).lower()
     db_name = os.path.basename(
         os.path.normpath(os.fspath(args.db))).lower()
-    return (dump_name == 'data.jsonl'
+    return (dump_name == 'data.pruned.jsonl'
             and db_name not in (':memory:', 'etym.lite.db'))
 
 
@@ -473,6 +481,11 @@ def cmd_build(args):
 def _build_database(args):
     log = logging.getLogger('build')
     t0 = time.time()
+    if not os.path.exists(args.dump):
+        raise SystemExit(
+            f'dump {args.dump} not found; run make_pruned.py first to produce '
+            'input/data.pruned.jsonl, or pass --dump explicitly (cloud '
+            'sessions: --dump input/data.lite.jsonl)')
     if os.path.exists(args.db):
         log.info('removing existing db %s', args.db)
         os.remove(args.db)
@@ -503,7 +516,9 @@ def _build_database(args):
                            PRIMARY KEY(child_lang, child_word, child_id, child_source,
                                        parent_lang, parent_word, parent_id, rel)) WITHOUT ROWID;
         CREATE INDEX idx_edges_parent ON edges(parent_lang, parent_word, parent_id);
-        CREATE TABLE entry_json(source_id INTEGER PRIMARY KEY, json TEXT NOT NULL);
+        CREATE TABLE entry_source(source_id INTEGER PRIMARY KEY,
+                                  line_no INTEGER NOT NULL,
+                                  byte_offset INTEGER NOT NULL);
         CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
     ''')
     conn.commit()
@@ -512,7 +527,7 @@ def _build_database(args):
     langs_batch = {}
     entries_batch = []
     edges_batch = []
-    entry_json_batch = []
+    entry_source_batch = []
     BATCH = 500000  # bulk-load batch; measured optimum with the build pragmas above
 
     def flush():
@@ -531,16 +546,25 @@ def _build_database(args):
                 'child_source, parent_lang, parent_word, parent_id, rel, gloss) '
                 'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', edges_batch)
             edges_batch.clear()
-        if entry_json_batch:
+        if entry_source_batch:
             cur.executemany(
-                'INSERT OR REPLACE INTO entry_json(source_id, json) VALUES (?, ?)',
-                entry_json_batch)
-            entry_json_batch.clear()
+                'INSERT OR REPLACE INTO entry_source(source_id, line_no, '
+                'byte_offset) VALUES (?, ?, ?)', entry_source_batch)
+            entry_source_batch.clear()
         conn.commit()
 
+    dump_path = os.path.abspath(args.dump)
+    dump_size = os.path.getsize(dump_path)
     log.info('scanning dump %s -> %s', args.dump, args.db)
-    with open(args.dump, 'r', encoding='utf-8') as f:
-        for line in f:
+    # Binary mode: the recorded byte offsets must be exact for
+    # fetch_dump_line() seeks; text-mode newline translation would corrupt
+    # them on Windows.
+    with open(dump_path, 'rb') as f:
+        while True:
+            offset = f.tell()
+            line = f.readline()
+            if not line:
+                break
             n_lines += 1
             if args.limit and n_lines > args.limit:
                 break
@@ -570,8 +594,7 @@ def _build_database(args):
             entry_ids, extracted = (extract_entry(obj)
                                     if obj.get('etymology_templates') else ([], []))
             n_entries += 1
-            entry_json_batch.append(
-                (n_entries, json.dumps(trim_entry(obj), ensure_ascii=False)))
+            entry_source_batch.append((n_entries, n_lines, offset))
             for etym_id in entry_storage_ids(entry_ids, extracted):
                 entries_batch.append((lc, w_clean, pos, etym_id, n_entries))
             edges_batch.extend(
@@ -587,6 +610,10 @@ def _build_database(args):
                 ('built_at', time.strftime('%Y-%m-%d %H:%M:%S')))
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
                 ('lines', str(n_lines)))
+    cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
+                ('dump_path', dump_path))
+    cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
+                ('dump_size', str(dump_size)))
     conn.commit()
     # stats
     for table in ('langs', 'entries', 'edges'):
@@ -617,19 +644,59 @@ def open_db(path):
     return conn
 
 
-def get_entry_json(conn, source_id):
-    """Return the trimmed dump entry stored at build time, or None.
+def fetch_dump_line(conn, source_id):
+    """Fetch the entry's source dump line on demand.
 
-    The entry is the dump line stripped to KEEP_FIELDS (the same shape as
-    make_lite.py's lite dump lines). Returns None when the db predates the
-    entry_json table or no entry has this source_id.
+    Returns a dict with keys line_no, text (the raw line without its
+    trailing newline) and dump (source file basename) on success, or a
+    dict with a single 'error' key explaining why the line is unavailable
+    (old database, unknown source_id, dump file missing or changed since
+    the build). The byte offset recorded at build time makes this a single
+    seek + read, independent of the dump's size.
     """
     try:
-        row = conn.execute('SELECT json FROM entry_json WHERE source_id = ?',
-                           (source_id,)).fetchone()
+        row = conn.execute(
+            'SELECT line_no, byte_offset FROM entry_source '
+            'WHERE source_id = ?', (source_id,)).fetchone()
     except sqlite3.OperationalError:
-        return None
-    return json.loads(row['json']) if row else None
+        return {'error': 'the database predates the entry_source table; '
+                         'rebuild with "python etylearn.py build"'}
+    if row is None:
+        return {'error': 'no source line recorded for this entry'}
+    try:
+        meta = {r['key']: r['value'] for r in conn.execute(
+            'SELECT key, value FROM meta')}
+    except sqlite3.OperationalError:
+        return {'error': 'the database has no meta table; rebuild with '
+                         '"python etylearn.py build"'}
+    dump_path = meta.get('dump_path')
+    if not dump_path:
+        return {'error': 'the database records no source dump path; rebuild '
+                         'with "python etylearn.py build"'}
+    if not os.path.isabs(dump_path):
+        dump_path = os.path.abspath(dump_path)
+    try:
+        size = os.path.getsize(dump_path)
+    except OSError:
+        return {'error': 'source dump not found: %s' % dump_path}
+    recorded = meta.get('dump_size')
+    if recorded is not None and int(recorded) != size:
+        return {'error': 'source dump changed since the build (%s -> %d '
+                         'bytes); rebuild with "python etylearn.py build"'
+                         % (recorded, size)}
+    try:
+        with open(dump_path, 'rb') as f:
+            f.seek(row['byte_offset'])
+            raw = f.readline()
+    except OSError as exc:
+        return {'error': 'cannot read source dump %s: %s' % (dump_path, exc)}
+    text = raw.decode('utf-8')
+    if text.endswith('\n'):
+        text = text[:-1]
+    if text.endswith('\r'):
+        text = text[:-1]
+    return {'line_no': row['line_no'], 'text': text,
+            'dump': os.path.basename(dump_path)}
 
 
 def load_langs(conn):
@@ -946,7 +1013,7 @@ def main():
     pb.add_argument('--no-sync-lite', dest='sync_lite', action='store_false',
                     default=True,
                     help='do not regenerate the lite dump, lite DB, and examples '
-                         'after a full data.jsonl build')
+                         'after a full data.pruned.jsonl build')
     pb.set_defaults(func=cmd_build)
 
     pa = sub.add_parser(

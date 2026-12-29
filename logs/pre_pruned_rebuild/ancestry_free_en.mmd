@@ -1,0 +1,103 @@
+flowchart BT
+    free_en["free<br/>English<br/>id: (none)"]
+    free_en_adjective["free<br/>English<br/>id: adjective"]
+    freon_ang["freon<br/>Old English"]
+    freen_enm["freen<br/>Middle English"]
+    frij_n_gem_pro_love["*frijōną<br/>Proto-Germanic"]
+    frij_n_gmw_pro["*frijōn<br/>Proto-West Germanic"]
+    preyH_ine_pro_love["*preyH-<br/>Proto-Indo-European"]
+    freo_ang["freo<br/>Old English<br/>id: (none)"]
+    freo_ang_free["freo<br/>Old English<br/>id: free"]
+    fre_enm["fre<br/>Middle English"]
+    frijaz_gem_pro_free["*frijaz<br/>Proto-Germanic"]
+    fr_gmw_pro_free["*frī<br/>Proto-West Germanic"]
+    priH_s_ine_pro_beloved["*priHós<br/>Proto-Indo-European"]
+    freogan_ang["freogan<br/>Old English"]
+    en_enm_infinitival["-en<br/>Middle English"]
+    frawj_gem_pro_lady["*frawjǭ<br/>Proto-Germanic"]
+    frij_gem_pro_spouse["*frijō<br/>Proto-Germanic"]
+    frauwj_gmw_pro_lady["*frauwjā<br/>Proto-West Germanic"]
+    friund_gmw_pro_friend["*friund<br/>Proto-West Germanic"]
+    s_ine_pro_e_grade["*-ós<br/>Proto-Indo-European<br/>id: e-grade"]
+    s_ine_pro_o_grade["*-ós<br/>Proto-Indo-European<br/>id: o-grade"]
+    s_ine_pro_possessive["*-ós<br/>Proto-Indo-European<br/>id: possessive"]
+    s_ine_pro_vrddhi["*-ós<br/>Proto-Indo-European<br/>id: vrddhi"]
+    an_ang_infinitival["-an<br/>Old English"]
+    frawj_gem_pro_lord["*frawjô<br/>Proto-Germanic"]
+    frij_ndz_gem_pro_friend["*frijōndz<br/>Proto-Germanic"]
+    os_ine_pro_thematic["*-os<br/>Proto-Indo-European"]
+    an_gem_pro["*-aną<br/>Proto-Germanic"]
+    j_gem_pro_agent_nouns["*-jô<br/>Proto-Germanic"]
+    per_ine_pro_fare["*per-<br/>Proto-Indo-European"]
+    ndz_gem_pro["*-ndz<br/>Proto-Germanic"]
+    node_ine_pro_individualizing_nouns["*-ō<br/>Proto-Indo-European"]
+    onts_ine_pro_adjectival["*-onts<br/>Proto-Indo-European"]
+    free_en -->|inherited| freon_ang
+    free_en -->|inherited| freen_enm
+    free_en_adjective -->|inherited| fre_enm
+    freen_enm -->|inherited| freogan_ang
+    freen_enm -->|suffix| en_enm_infinitival
+    freen_enm -->|suffix-base| fre_enm
+    frij_n_gem_pro_love -->|surface analysis| frijaz_gem_pro_free
+    frij_n_gmw_pro -->|inherited| frij_n_gem_pro_love
+    freo_ang -->|inherited| frij_gem_pro_spouse
+    freo_ang -->|inherited| frauwj_gmw_pro_lady
+    freo_ang_free -->|inherited| friund_gmw_pro_friend
+    fre_enm -->|inherited| freo_ang
+    fre_enm -->|inherited| freo_ang_free
+    fre_enm -->|inherited| fr_gmw_pro_free
+    frijaz_gem_pro_free -->|inherited| priH_s_ine_pro_beloved
+    fr_gmw_pro_free -->|inherited| frijaz_gem_pro_free
+    priH_s_ine_pro_beloved -->|suffix/affix| s_ine_pro_e_grade
+    priH_s_ine_pro_beloved -->|suffix| s_ine_pro_o_grade
+    priH_s_ine_pro_beloved -->|suffix| s_ine_pro_possessive
+    priH_s_ine_pro_beloved -->|suffix| s_ine_pro_vrddhi
+    priH_s_ine_pro_beloved -->|affix-base/suffix-base| preyH_ine_pro_love
+    freogan_ang -->|inherited| frij_n_gmw_pro
+    en_enm_infinitival -->|inherited| an_ang_infinitival
+    frawj_gem_pro_lady -->|derived| frawj_gem_pro_lord
+    frauwj_gmw_pro_lady -->|inherited| frawj_gem_pro_lady
+    friund_gmw_pro_friend -->|inherited| frij_ndz_gem_pro_friend
+    s_ine_pro_o_grade -->|affix| os_ine_pro_thematic
+    an_ang_infinitival -->|inherited| an_gem_pro
+    frawj_gem_pro_lord -->|affix| j_gem_pro_agent_nouns
+    frawj_gem_pro_lord -->|derived| per_ine_pro_fare
+    frij_ndz_gem_pro_friend -->|affix| ndz_gem_pro
+    frij_ndz_gem_pro_friend -->|affix-base/derived| frij_n_gem_pro_love
+    j_gem_pro_agent_nouns -->|affix| node_ine_pro_individualizing_nouns
+    ndz_gem_pro -->|inherited| onts_ine_pro_adjectival
+    click free_en "https://en.wiktionary.org/wiki/free"
+    click free_en_adjective "https://en.wiktionary.org/wiki/free"
+    click freon_ang "https://en.wiktionary.org/wiki/freon"
+    click freen_enm "https://en.wiktionary.org/wiki/freen"
+    click frij_n_gem_pro_love "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/frij%C5%8Dn%C4%85"
+    click frij_n_gmw_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/frij%C5%8Dn"
+    click preyH_ine_pro_love "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/preyH-"
+    click freo_ang "https://en.wiktionary.org/wiki/freo"
+    click freo_ang_free "https://en.wiktionary.org/wiki/freo"
+    click fre_enm "https://en.wiktionary.org/wiki/fre"
+    click frijaz_gem_pro_free "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/frijaz"
+    click fr_gmw_pro_free "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/fr%C4%AB"
+    click priH_s_ine_pro_beloved "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/priH%C3%B3s"
+    click freogan_ang "https://en.wiktionary.org/wiki/freogan"
+    click en_enm_infinitival "https://en.wiktionary.org/wiki/-en"
+    click frawj_gem_pro_lady "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/frawj%C7%AD"
+    click frij_gem_pro_spouse "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/frij%C5%8D"
+    click frauwj_gmw_pro_lady "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/frauwj%C4%81"
+    click friund_gmw_pro_friend "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/friund"
+    click s_ine_pro_e_grade "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%B3s"
+    click s_ine_pro_o_grade "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%B3s"
+    click s_ine_pro_possessive "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%B3s"
+    click s_ine_pro_vrddhi "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%B3s"
+    click an_ang_infinitival "https://en.wiktionary.org/wiki/-an"
+    click frawj_gem_pro_lord "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/frawj%C3%B4"
+    click frij_ndz_gem_pro_friend "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/frij%C5%8Dndz"
+    click os_ine_pro_thematic "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-os"
+    click an_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-an%C4%85"
+    click j_gem_pro_agent_nouns "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-j%C3%B4"
+    click per_ine_pro_fare "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/per-"
+    click ndz_gem_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-ndz"
+    click node_ine_pro_individualizing_nouns "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D"
+    click onts_ine_pro_adjectival "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-onts"
+    classDef recon stroke-dasharray:4 3;
+    class frij_n_gem_pro_love,frij_n_gmw_pro,preyH_ine_pro_love,frijaz_gem_pro_free,fr_gmw_pro_free,priH_s_ine_pro_beloved,frawj_gem_pro_lady,frij_gem_pro_spouse,frauwj_gmw_pro_lady,friund_gmw_pro_friend,s_ine_pro_e_grade,s_ine_pro_o_grade,s_ine_pro_possessive,s_ine_pro_vrddhi,frawj_gem_pro_lord,frij_ndz_gem_pro_friend,os_ine_pro_thematic,an_gem_pro,j_gem_pro_agent_nouns,per_ine_pro_fare,ndz_gem_pro,node_ine_pro_individualizing_nouns,onts_ine_pro_adjectival recon;

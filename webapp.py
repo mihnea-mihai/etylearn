@@ -4,9 +4,11 @@
 Serves two pages:
   GET /          search form (word + language); submits GET to /ancestry
   GET /ancestry  the ancestry page for one specific entry: the Mermaid
-                 ancestry graph plus the entry's trimmed dump JSON (the
-                 KEEP_FIELDS strip with template expansions dropped, stored
-                 at build time in the db's entry_json table). URL params: word, lang, plus optional
+                 ancestry graph plus a collapsible section with the entry's
+                 pruned dump JSON, fetched on demand from the source dump
+                 (default input/data.pruned.jsonl) via the line number +
+                 byte offset stored at build time in the db's entry_source
+                 table. URL params: word, lang, plus optional
                  source_id and etym_id to pick one entry when several
                  match (ambiguous lookups render a choice list linking to
                  the per-entry URLs). Mermaid renders in the browser via
@@ -20,8 +22,8 @@ Usage:
 
 Reuses etylearn.py's query functions against input/etym.db (run
 "python etylearn.py build" first if the db is missing). A db built before
-the entry_json table existed still serves graphs but shows a note instead
-of the trimmed JSON. Logs to logs/etylearn.log like the CLI.
+the entry_source table existed still serves graphs but shows a note instead
+of the dump JSON. Logs to logs/etylearn.log like the CLI.
 """
 import argparse
 import html
@@ -35,6 +37,10 @@ import etylearn
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'input', 'etym.db')
+
+# Pretty-printed dump JSON longer than this is truncated in the /ancestry
+# page (the full line stays in the source dump file).
+ENTRY_JSON_DISPLAY_CAP = 2000000
 
 
 def rebuild_status():
@@ -90,7 +96,7 @@ PAGE = page_head('etylearn') + """<h1>etylearn</h1>
   <input name="lang" placeholder="lang code or name" value="en" required>
   <button type="submit">Ancestry</button>
 </form>
-<p class="note">The ancestry graph and the entry's trimmed dump JSON render
+<p class="note">The ancestry graph and the entry's pruned dump JSON render
 at the <a href="/ancestry">/ancestry</a> URL.</p>
 <script>
 const rebuildBanner = document.getElementById('rebuild');
@@ -138,7 +144,7 @@ def _rebuild_banner(rebuild):
 
 
 def render_ancestry_page(data, rebuild):
-    """HTML for GET /ancestry once the entry resolved: graph + trimmed JSON."""
+    """HTML for GET /ancestry once the entry resolved: graph + dump JSON."""
     parts = [page_head('etylearn ancestry: ' + data['word'], mermaid=True),
              '<h1>etylearn ancestry</h1>\n',
              _rebuild_banner(rebuild),
@@ -157,17 +163,25 @@ def render_ancestry_page(data, rebuild):
     parts.append('<div id="graph">Loading graph...</div>\n')
     parts.append('<details id="src"><summary>Mermaid source</summary><pre>' +
                  html.escape(data['mmd']) + '</pre></details>\n')
-    parts.append('<h2>Trimmed dump entry</h2>\n')
     entry = data['entry']
     if entry is None:
-        parts.append('<p class="note">No trimmed JSON stored for this entry: '
-                     'the database predates the entry_json table (rebuild '
-                     'with "python etylearn.py build") or the entry is '
-                     'missing.</p>\n')
+        parts.append('<p class="note">Dump JSON unavailable: ' +
+                     html.escape(data['entry_error'] or 'unknown reason') +
+                     '</p>\n')
     else:
         pretty = json.dumps(entry, ensure_ascii=False, indent=2)
-        parts.append('<pre id="entry-json">' + html.escape(pretty) +
-                     '</pre>\n')
+        truncated = len(pretty) > ENTRY_JSON_DISPLAY_CAP
+        if truncated:
+            pretty = pretty[:ENTRY_JSON_DISPLAY_CAP]
+        summary = 'Dump JSON (%s, line %d%s)' % (
+            data['entry_dump'], data['entry_line_no'],
+            '; truncated for display' if truncated else '')
+        parts.append('<details id="entry-json"><summary>' +
+                     html.escape(summary) + '</summary><pre>' +
+                     html.escape(pretty) +
+                     ('\n... (truncated for display; the full line is in ' +
+                      data['entry_dump'] + ')' if truncated else '') +
+                     '</pre></details>\n')
     parts.append('<script>\n'
                  "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });\n"
                  'const mmd = ' + _js_string(data['mmd']) + ';\n'
@@ -263,12 +277,13 @@ def entry_candidates(conn, lang, word, langs):
 
 
 def ancestry_data(word, lang, source_id=None, etym_id=None):
-    """Resolve one entry; return its ancestry graph + trimmed dump JSON.
+    """Resolve one entry; return its ancestry graph + source dump JSON.
 
     Returns a dict with keys: word, lang, lang_name, pos, source_id, etym_id,
-    mmd, warning, entry (the KEEP_FIELDS-trimmed dump entry, or None when the
-    db has no entry_json table). Raises ValueError on bad input and
-    AmbiguousEntryError when several entries match without a selection.
+    mmd, warning, entry (the parsed source dump line, or None when it cannot
+    be fetched), entry_line_no, entry_dump (source file basename),
+    entry_error (why the line is unavailable). Raises ValueError on bad input
+    and AmbiguousEntryError when several entries match without a selection.
     """
     word = (word or '').strip()
     lang = (lang or '').strip()
@@ -316,6 +331,20 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             warning = None
         else:
             warning = f'no etymology edges found for {w!r} ({code})'
+        fetched = etylearn.fetch_dump_line(conn, selected['source_id'])
+        entry = None
+        entry_line_no = None
+        entry_dump = None
+        entry_error = None
+        if 'error' in fetched:
+            entry_error = fetched['error']
+        else:
+            try:
+                entry = json.loads(fetched['text'])
+                entry_line_no = fetched['line_no']
+                entry_dump = fetched['dump']
+            except Exception:
+                entry_error = 'source dump line is not valid JSON'
         return {
             'word': entry_word,
             'lang': code,
@@ -325,7 +354,10 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'etym_id': selected['etym_id'],
             'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs),
             'warning': warning,
-            'entry': etylearn.get_entry_json(conn, selected['source_id']),
+            'entry': entry,
+            'entry_line_no': entry_line_no,
+            'entry_dump': entry_dump,
+            'entry_error': entry_error,
         }
     finally:
         conn.close()

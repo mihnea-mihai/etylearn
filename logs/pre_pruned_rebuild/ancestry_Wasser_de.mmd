@@ -1,0 +1,23 @@
+flowchart BT
+    Wasser_de_water["Wasser<br/>German"]
+    wat_r_gem_pro_water["*watōr<br/>Proto-Germanic"]
+    watar_gmw_pro_water["*watar<br/>Proto-West Germanic"]
+    w_d_r_ine_pro["*wédōr<br/>Proto-Indo-European"]
+    wed_ine_pro_water["*wed-<br/>Proto-Indo-European"]
+    w_dr_ine_pro_water["*wódr̥<br/>Proto-Indo-European"]
+    r_ine_pro_mass_nouns["*-r̥<br/>Proto-Indo-European"]
+    Wasser_de_water -->|inherited| watar_gmw_pro_water
+    wat_r_gem_pro_water -->|inherited| w_d_r_ine_pro
+    wat_r_gem_pro_water -->|inherited| w_dr_ine_pro_water
+    watar_gmw_pro_water -->|inherited| wat_r_gem_pro_water
+    w_dr_ine_pro_water -->|affix| r_ine_pro_mass_nouns
+    w_dr_ine_pro_water -->|suffix-base/affix-base| wed_ine_pro_water
+    click Wasser_de_water "https://en.wiktionary.org/wiki/Wasser"
+    click wat_r_gem_pro_water "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/wat%C5%8Dr"
+    click watar_gmw_pro_water "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/watar"
+    click w_d_r_ine_pro "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%A9d%C5%8Dr"
+    click wed_ine_pro_water "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/wed-"
+    click w_dr_ine_pro_water "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%B3dr%CC%A5"
+    click r_ine_pro_mass_nouns "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-r%CC%A5"
+    classDef recon stroke-dasharray:4 3;
+    class wat_r_gem_pro_water,watar_gmw_pro_water,w_d_r_ine_pro,wed_ine_pro_water,w_dr_ine_pro_water,r_ine_pro_mass_nouns recon;
