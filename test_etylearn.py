@@ -147,6 +147,29 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertEqual(
             etylearn.query_word_variants('gmh', 'rüche'), ('rüche',))
 
+    def test_letter_substitutions_extend_query_variants(self):
+        # ȥ (U+0225) has no Unicode decomposition; gmh/goh entries use z.
+        # Tiers: exact -> mark-normalized -> substitutions on each tier.
+        for lang in ('gmh', 'goh'):
+            with self.subTest(lang=lang):
+                self.assertEqual(
+                    etylearn.query_word_variants(lang, 'grōȥ'),
+                    ('grōȥ', 'groȥ', 'grōz', 'groz'))
+
+    def test_letter_substitutions_leak_to_no_other_lang(self):
+        # de has no mark normalization and no substitutions
+        self.assertEqual(etylearn.query_word_variants('de', 'grōȥ'),
+                         ('grōȥ',))
+
+    def test_letter_substitutions_extendable_per_lang(self):
+        # new language pairs plug in via the dict (mocked here)
+        with mock.patch.dict(etylearn.LETTER_SUBSTITUTIONS,
+                             {'xx': {'æ': 'ae'}}):
+            self.assertEqual(etylearn.query_word_variants('xx', 'æther'),
+                             ('æther', 'aether'))
+        self.assertEqual(etylearn.query_word_variants('de', 'æther'),
+                         ('æther',))
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
         # unsafe for any stripping (contrastive letters, see scratchpad/scan_diacritic_risk.py)
@@ -358,6 +381,69 @@ class GmhKeepUmlautFallbackTests(unittest.TestCase):
             etylearn.resolve_entry_word(self.conn, 'gmh', 'ruche'))
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'gmh', 'rüche'), 'rüche')
+
+
+class LetterSubstitutionFallbackTests(unittest.TestCase):
+    """de:groß's inh edges point to gmh/goh:grōȥ, but the entries are
+    stored as groz: ȥ (U+0225) has no Unicode decomposition (NFD/NFKD
+    unchanged), so the per-lang LETTER_SUBSTITUTIONS tier bridges
+    grōȥ -> groȥ -> groz (user spec 2026-12-29)."""
+
+    def setUp(self):
+        self.conn = sqlite3.connect(':memory:')
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        self.conn.executemany(
+            'INSERT INTO langs VALUES (?, ?)',
+            [('de', 'German'), ('gmh', 'Middle High German'),
+             ('goh', 'Old High German')])
+        self.conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
+        self.conn.executemany(
+            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
+            [('de', 'groß', 'adj', ''), ('gmh', 'groz', 'adj', ''),
+             ('goh', 'groz', 'adj', '')])
+        self.conn.execute(
+            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
+            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
+            "gloss TEXT)")
+        self.conn.executemany(
+            'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
+            'parent_word, parent_id, rel) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [('de', 'groß', '', 'gmh', 'grōȥ', '', 'inherited'),
+             ('de', 'groß', '', 'goh', 'grōȥ', '', 'inherited')])
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_resolve_entry_word_falls_back_to_letter_substitution(self):
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'gmh', 'grōȥ'), 'groz')
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'goh', 'grōȥ'), 'groz')
+
+    def test_bfs_reaches_entries_via_letter_substitution(self):
+        order, edges = etylearn.bfs_ancestry(
+            self.conn, ('de', 'groß'), max_depth=40, max_nodes=400)
+        self.assertIn(('gmh', 'groz', ''), order)
+        self.assertIn(('goh', 'groz', ''), order)
+        self.assertIn(
+            (('de', 'groß', ''), ('gmh', 'groz', ''), 'inherited'), edges)
+        self.assertIn(
+            (('de', 'groß', ''), ('goh', 'groz', ''), 'inherited'), edges)
+
+    def test_exact_spelling_still_preferred(self):
+        self.conn.execute(
+            "INSERT INTO entries(lang, word, pos, etym_id) "
+            "VALUES ('gmh', 'grōȥ', 'adj', '')")
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'gmh', 'grōȥ'), 'grōȥ')
+
+    def test_substitution_does_not_leak_to_other_langs(self):
+        self.assertIsNone(
+            etylearn.resolve_entry_word(self.conn, 'de', 'grōȥ'))
 
 
 class SourceAwareAncestryTests(unittest.TestCase):

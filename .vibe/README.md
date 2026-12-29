@@ -30,12 +30,16 @@ graph index + CLI + webapp.
 - **Affix/base roles.** `af`/`suffix`/`prefix`/`confix` etc. distinguish
   `affix` from `affix-base` via inline/`typeN` overrides and hyphenation.
 - **Diacritic-insensitive lookup.** Fallback chain: exact → per-lang
-  normalized (query-time only; exact always wins first).
+  normalized → per-lang letter substitutions (query-time only; exact
+  always wins first, later tiers never reorder earlier ones).
   STRIP_DIACRITICS_LANGS (16 langs, Mn marks are notation),
   STRIP_MARK_CODEPOINTS (ru/uk/be/bg: stress acutes only),
   KEEP_MARK_CODEPOINTS (gmh: drop all marks EXCEPT umlaut U+0308 —
   umlaut is contrastive in Middle High German; user spec 2026-12-29),
-  grc keeps tonos+breathings. Unsafe langs pinned in tests: ar sh lt ro yo sa.
+  LETTER_SUBSTITUTIONS (gmh/goh: ȥ→z, Ȥ→Z — letter equivalences Unicode
+  does not encode as decompositions; EXTENDABLE per-lang dict, add pairs
+  as found, measure conflation first), grc keeps tonos+breathings.
+  Unsafe langs pinned in tests: ar sh lt ro yo sa.
 - **Build performance.** BATCH=500000, PRAGMA journal_mode=MEMORY,
   synchronous=OFF, cache_size=-200000 (build-time only). ~15 min → ~5 min.
 - **entry_source table** stores (source_id, line_no, byte_offset) into the
@@ -79,30 +83,37 @@ graph index + CLI + webapp.
 - **Coordinate** with other sessions via `.vibe/README.md` before heavy
   dump scans or DB rebuilds (check for running builds first).
 
-## Current state (2026-12-29 late evening, gmh keep-umlaut fallback added)
-- 149 tests passing (was 143; +6 new: gmh normalize/variants unit tests +
-  GmhKeepUmlautFallbackTests end-to-end incl. exact-first and
-  umlaut-not-conflated cases).
+## Current state (2026-12-29 late evening, gmh/goh lookup fallbacks done)
+- 156 tests passing (was 143; +13 new across the gmh keep-umlaut and
+  letter-substitution work: normalize/variants units, extendability mock
+  test, GmhKeepUmlautFallbackTests + LetterSubstitutionFallbackTests
+  end-to-end incl. exact-first and no-leak-to-other-langs cases).
 - **gmh fix (user-reported: Zeit missing ancestors).** Edge de:Zeit ->
-  gmh:zīt (macron) vs entry gmh:zit; gmh had no strip fallback. Added
-  KEEP_MARK_CODEPOINTS {'gmh': {U+0308 umlaut}} — drop all Mn marks except
-  umlaut, exact match first. Verified on full DB: 0 conflate pairs,
-  0 ambiguous refs, +176 dangling gmh refs fixed. Zeit now 13 nodes /
-  12 edges (Zeit -> gmh:zit -> goh:zit -> *tīdi -> *tīdiz -> *déh₂itis ->
-  ... -> *deh₂-). Full strip was measured and rejected (88 umlaut conflate
-  pairs, 2 cross-lexeme ambiguous refs). Query-time only: full DB NOT
-  rebuilt; make_lite.py re-sync done (closure 561 -> 571 nodes, lite dump
-  758 -> 768 lines; examples Zeit_de.md + gehen_de.md improved).
+  gmh:zīt (macron) vs entry gmh:zit; added KEEP_MARK_CODEPOINTS
+  {'gmh': {U+0308 umlaut}} — drop all Mn marks except umlaut, exact
+  first. Measured: 0 conflate pairs, 0 ambiguous, +176 dangling refs.
+  Zeit now 13 nodes / 12 edges (-> gmh:zit -> goh:zit -> *tīdi ->
+  *tīdiz -> *déh₂itis -> ... -> *deh₂-).
+- **Letter-substitution tier (user spec: extendable mapping).**
+  LETTER_SUBSTITUTIONS per-lang dict {'gmh','goh': ȥ→z, Ȥ→Z}, applied as
+  the LAST query_word_variants tier composed on top of every earlier
+  tier (grōȥ -> groȥ -> groz). U+0225 has NO Unicode decomposition
+  (empty field, NFD/NFKD unchanged — verified). Measured: gmh 0
+  conflates / 0 ambiguous / 218 refs fixed; goh 0 / 0 / 544. groß now
+  5 nodes / 4 edges (-> gmh:groz + goh:groz -> *grautaz -> *gʰer-);
+  Wasser_de also improved. All 95 examples now have edges.
 - Full DB (from 21:46 build): 5,162 langs / 11,071,367 entries /
-  4,445,616 edges; entries.gloss populated (10,561,260).
+  4,445,616 edges; entries.gloss populated (10,561,260). Query-time
+  lookup changes never require a full rebuild.
 - Triggers: 95 (35 original + 60 most-used content words EN/DE/RO/IS/FR/ES).
-- Lite: 768 lines, 571 closure nodes, 25 langs. Examples: 95 files;
-  only groß_de has 0 edges now — its refs are gmh/goh:grōȥ vs entry groz:
-  ȥ (U+0225) -> z is a LETTER variant, not a diacritic; needs a separate
-  letter-mapping mechanism (open item, not implemented).
-- Concurrent session awareness: "Webapp system dark mode" session was
-  editing webapp.py uncommitted during this work — committed explicit
-  paths only, never `git add -A`, and sent it a coordination note.
+- Lite: 774 lines, 576 closure nodes, 25 langs (after the letter-sub
+  re-sync; was 768/571 after the gmh re-sync, 758/561 before).
+- Concurrent sessions this evening: "Webapp system dark mode" (committed
+  040e399, idle) and "Zeit/de graph entry conflation" (working, spawned
+  ~22:24 local — investigating the Zeit root node showing gloss
+  'a surname' under etym_id 'time'; likely entries.gloss per-source-line
+  behavior, unrelated to the query-time lookup tiers). Coordinated via
+  send_to_session; committed explicit paths only.
 - **entries.gloss column** (merged): extract_full_gloss() concatenates
   senses[].glosses[] — single gloss as-is, multiple numbered "1. ...; 2. ...".
 - **Gloss in Mermaid labels** (merged): format_gloss_for_label() truncates
@@ -141,9 +152,16 @@ graph index + CLI + webapp.
   ambiguous. User spec wording that worked: "strip anything except
   umlauts, but then check exact match with entry".
 - **Umlaut (U+0308) is contrastive in gmh/de** — never strip it there.
-- **Letter variants are NOT diacritics**: gmh/goh ȥ (U+0225) vs z
-  (de:groß -> grōȥ vs entry groz) needs a letter-mapping mechanism, not
-  mark stripping. Open item, not implemented.
+- **Letter variants are NOT diacritics**: U+0225 ȥ has NO Unicode
+  decomposition (empty decomposition field; NFD and NFKD both unchanged;
+  normalization stability policy freezes this permanently). Implemented
+  as the extendable per-lang LETTER_SUBSTITUTIONS dict — last
+  query_word_variants tier, composed on top of every earlier variant
+  (mark-normalized forms included, so grōȥ -> groȥ -> groz). gmh/goh
+  ȥ→z/Ȥ→Z measured 0 conflate pairs / 0 ambiguous refs (+218/+544
+  dangling refs fixed). To extend: add a lang key with {src: dst} string
+  pairs; ALWAYS measure conflation/ambiguity on the full DB first
+  (pattern in scratchpad/gmh_strip_analysis.py).
 - **Check list_sessions before committing in a shared checkout**; commit
   explicit paths only, never `git add -A` (concurrent "Webapp system dark
   mode" session had uncommitted webapp.py work during the gmh fix; sent it

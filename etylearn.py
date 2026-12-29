@@ -164,6 +164,31 @@ UMLAUT = 0x0308  # combining diaeresis
 KEEP_MARK_CODEPOINTS = {
     'gmh': frozenset({UMLAUT}),
 }
+# LETTER_SUBSTITUTIONS: per-lang character substitutions for equivalences
+# Unicode does NOT encode as decompositions (verified 2026-12-29: U+0225 ȥ
+# has an empty decomposition field and NFD/NFKD leave it unchanged, Unicode
+# 15.1; normalization stability means this never changes). Applied as the
+# LAST query variant tier in query_word_variants, composed on top of every
+# earlier variant (exact, mark-normalized, ...), so e.g. the gmh ref grōȥ
+# reaches entry groz via groȥ -> groz. First variant with rows still wins,
+# so exact/mark tiers are never reordered.
+# EXTENDABLE: add a lang key with {src: dst} string pairs (applied in
+# dict order via str.replace) as new equivalences are found for other
+# languages; measure conflation risk first like the diacritic lists
+# (scratchpad/gmh_strip_analysis.py). Measured for ȥ->z / Ȥ->Z on the
+# full DB: gmh 0 conflate pairs / 0 ambiguous refs / 218 dangling refs
+# fixed; goh 0 / 0 / 544. (user spec 2026-12-29)
+LETTER_SUBSTITUTIONS = {
+    'gmh': {'ȥ': 'z', 'Ȥ': 'Z'},
+    'goh': {'ȥ': 'z', 'Ȥ': 'Z'},
+}
+
+
+def apply_letter_substitutions(word, subs):
+    """Apply {src: dst} replacements in dict order (str.replace per pair)."""
+    for src, dst in subs.items():
+        word = word.replace(src, dst)
+    return word
 # TONOS_ONLY_LANGS: NFD, keep only the tonos (combining acute U+0301),
 # drop every other mark, compose back (NFC) — the primary form under
 # which Greek refs fallback-match entries (user spec 2026-12-29).
@@ -235,8 +260,10 @@ def normalize_query_word(lang, word):
 
 
 def query_word_variants(lang, word):
-    """Ordered lookup forms: exact word, then per-lang normalized fallbacks.
-    First variant with rows wins, so later tiers never reorder earlier ones."""
+    """Ordered lookup forms: exact word, then per-lang normalized fallbacks,
+    then per-lang letter substitutions composed on top of every earlier
+    tier. First variant with rows wins, so later tiers never reorder
+    earlier ones."""
     variants = [word]
     normalized = normalize_query_word(lang, word)
     if normalized != word:
@@ -245,6 +272,12 @@ def query_word_variants(lang, word):
         extra = _keep_only_marks(word, {TONOS} | BREATHING_MARKS)
         if extra not in variants:
             variants.append(extra)
+    subs = LETTER_SUBSTITUTIONS.get(lang)
+    if subs:
+        for base in list(variants):
+            substituted = apply_letter_substitutions(base, subs)
+            if substituted not in variants:
+                variants.append(substituted)
     return tuple(variants)
 
 
