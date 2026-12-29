@@ -134,7 +134,7 @@ SHORTHAND_TYPE_RE = re.compile(
 # Per-language diacritic normalization for ref/entry lookup.
 # STRIP_DIACRITICS_LANGS: remove every combining mark (Mn) — safe where
 # marks are notation (vowel points, length macrons), not distinct letters;
-# verified near-zero conflation of entry pairs (see scan_diacritic_risk.py).
+# verified near-zero conflation of entry pairs (see scratchpad/scan_diacritic_risk.py).
 STRIP_DIACRITICS_LANGS = frozenset({
     'ang', 'la',
     'he', 'arc', 'aii', 'syc',                    # vowel points

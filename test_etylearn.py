@@ -124,7 +124,7 @@ class AncestryQueryTests(unittest.TestCase):
 
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
-        # unsafe for any stripping (contrastive letters, see scan_diacritic_risk.py)
+        # unsafe for any stripping (contrastive letters, see scratchpad/scan_diacritic_risk.py)
         for lang, word in [('ar', 'آدَم'), ('sh', 'Azerbàjdžān'),
                            ('lt', '-aĩp'), ('ro', 'Alexăndru'),
                            ('yo', 'Adéjùgbé'), ('sa', '-अय॑ति')]:
@@ -1024,7 +1024,7 @@ class ReconstructionEntryScriptTests(unittest.TestCase):
             with open(dump, 'w', encoding='utf-8', newline='') as f:
                 f.write(json.dumps(obj, ensure_ascii=False))  # no final newline
             script = os.path.abspath(os.path.join(
-                os.path.dirname(__file__), 'list_reconstruction_entries.py'))
+                os.path.dirname(__file__), 'scratchpad', 'list_reconstruction_entries.py'))
             result = subprocess.run([
                 sys.executable, '-X', 'utf8', script,
                 '--dump', dump, '--lang', 'ine-pro', '--word=-éh₂',

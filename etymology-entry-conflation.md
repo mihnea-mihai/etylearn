@@ -3,8 +3,8 @@
 **Date:** 2026-12-28 · **DB:** `D:/etylearn/input/etym.db`, regenerated the same
 day with the current (source_id) schema — 11,121,531 dump lines → 11,071,756
 entries rows, 4,430,112 edges. **Raw numbers:** `logs/conflation_stats.txt`.
-**Scripts:** `measure_conflation.py`, `count_edgeless_groups.py`,
-`variant_nodes.py`.
+**Scripts:** `scratchpad/measure_conflation.py`, `scratchpad/count_edgeless_groups.py`,
+`scratchpad/variant_nodes.py`.
 
 ## 1. The proposal
 
