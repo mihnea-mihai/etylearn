@@ -353,7 +353,7 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs),
+            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs, conn=conn),
             'warning': warning,
             'entry': entry,
             'entry_line_no': entry_line_no,

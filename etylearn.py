@@ -960,7 +960,57 @@ def sanitize_id(s):
     return s or 'node'
 
 
-def emit_mermaid(root, order, edges, langs):
+def format_gloss_for_label(gloss, max_total=50, max_line=25):
+    """Format a gloss for a Mermaid node label.
+
+    Truncates to max_total chars (at a word boundary, with ellipsis when
+    truncated), then word-wraps into lines of at most max_line chars.
+    Returns the text with <br/> line breaks, or '' when gloss is empty.
+    """
+    if not gloss:
+        return ''
+    text = gloss
+    if len(text) > max_total:
+        text = text[:max_total]
+        last_space = text.rfind(' ')
+        if last_space > max_total // 2:
+            text = text[:last_space]
+        text = text.rstrip() + '…'
+    lines = []
+    current = ''
+    for word in text.split():
+        candidate = f'{current} {word}' if current else word
+        if current and len(candidate) > max_line:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+    if current:
+        lines.append(current)
+    return '<br/>'.join(lines)
+
+
+def fetch_glosses(conn, order):
+    """Return {(lang, word, etym_id): gloss} for nodes in order.
+
+    Returns {} when the entries table has no gloss column (old DB).
+    """
+    glosses = {}
+    try:
+        for lang, word, etym_id in order:
+            row = conn.execute(
+                'SELECT gloss FROM entries WHERE lang = ? AND word = ? '
+                'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
+            if row is not None:
+                gloss = row['gloss'] if isinstance(row, sqlite3.Row) else row[0]
+                if gloss:
+                    glosses[(lang, word, etym_id)] = gloss
+    except sqlite3.OperationalError:
+        return {}
+    return glosses
+
+
+def emit_mermaid(root, order, edges, langs, conn=None):
     idx = {}
     used_ids = set()
     for node in order:
@@ -977,6 +1027,7 @@ def emit_mermaid(root, order, edges, langs):
         used_ids.add(node_id)
         idx[node] = node_id
     word_counts = Counter((node[0], node[1]) for node in order)
+    glosses = fetch_glosses(conn, order) if conn is not None else {}
     lines = ['flowchart BT']
     recon_ids = []
     for node in order:
@@ -986,6 +1037,9 @@ def emit_mermaid(root, order, edges, langs):
         label = f'{disp}<br/>{lname}'
         if word_counts[(lang, word)] > 1:
             label += f'<br/>id: {etym_id or "(none)"}'
+        gloss = glosses.get(node)
+        if gloss:
+            label += f'<br/>{format_gloss_for_label(gloss)}'
         label = label.replace('"', "'").replace('\n', ' ')
         lines.append(f'    {idx[node]}["{label}"]')
         if is_recon(lang):
@@ -1034,7 +1088,7 @@ def cmd_ancestry(args):
         log.warning('no etymology edges found for %r (%s)', word, lang)
     if not args.no_reduce and edges:
         edges = transitive_reduction(order, edges)
-    mmd = emit_mermaid(root, order, edges, langs)
+    mmd = emit_mermaid(root, order, edges, langs, conn=conn)
     if args.out:
         with open(args.out, 'w', encoding='utf-8') as f:
             f.write(mmd + '\n')
