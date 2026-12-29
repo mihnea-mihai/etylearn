@@ -80,7 +80,14 @@ graph index + CLI + webapp.
 - 111 tests passing.
 - Full DB: 5,162 langs / 11,071,367 entries / 4,479,678 edges.
 - Lite: 35 triggers, 287 lines, 225 closure nodes, 17 langs.
-- 130 tests passing (was 111; +8 FullGlossTests, +11 MermaidGlossTests).
+- 144 tests passing (was 111; +8 FullGlossTests, +11 MermaidGlossTests,
+  +14 DisambiguationTests).
+- **Query-time disambiguation** (same branch): when a parent reference matches
+  multiple entries (empty parent_id), disambiguate_parent() picks one candidate.
+  Strategy: etym_id match → gloss similarity (Jaccard + stemming + stopwords,
+  child+edge gloss vs candidate) → POS match → prefer noun → first by etym_id.
+  get_parents() returns 5-tuple (now includes edge gloss). On lite data: 13
+  ambiguous cases, 8 resolved by similarity, 5 by fallback. Brother: 3→1 edges.
 - **entries.gloss column added** (this session, branch vibe/add-entry-gloss-8600bf,
   committed not pushed): extract_full_gloss() concatenates senses[].glosses[] —
   single gloss as-is, multiple numbered "1. ...; 2. ...". Lite DB rebuilt:
