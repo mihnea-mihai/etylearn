@@ -149,6 +149,21 @@ STRIP_MARK_CODEPOINTS = {
     'ru': STRESS_MARKS, 'uk': STRESS_MARKS,
     'be': STRESS_MARKS, 'bg': STRESS_MARKS,
 }
+# KEEP_MARK_CODEPOINTS: inverse mechanism — drop every Mn mark EXCEPT the
+# listed ones (kept because they are contrastive letters, not notation).
+# gmh (Middle High German): umlaut is contrastive, macrons/circumflexes are
+# notation (user spec 2026-12-29: "strip anything except umlauts, but then
+# check exact match with entry (which might have the umlauts)"). Exact match
+# is always tried first (query_word_variants), so only previously-dangling
+# refs change. Measured on the full DB: 0 conflate pairs, 0 ambiguous refs,
+# +176 dangling refs fixed incl. de:Zeit -> gmh:zīt -> entry gmh:zit
+# (scratchpad/gmh_strip_analysis.py). Full stripping was rejected: it
+# conflates 88 umlaut entry pairs (ruche/rüche ...) and leaves 2 refs
+# ambiguous across lexemes (rūchen 'smoke' vs rüchen 'smell').
+UMLAUT = 0x0308  # combining diaeresis
+KEEP_MARK_CODEPOINTS = {
+    'gmh': frozenset({UMLAUT}),
+}
 # TONOS_ONLY_LANGS: NFD, keep only the tonos (combining acute U+0301),
 # drop every other mark, compose back (NFC) — the primary form under
 # which Greek refs fallback-match entries (user spec 2026-12-29).
@@ -208,6 +223,9 @@ def norm_node_word(w):
 def normalize_query_word(lang, word):
     if lang in TONOS_ONLY_LANGS:
         return _keep_only_marks(word, {TONOS})
+    keep = KEEP_MARK_CODEPOINTS.get(lang)
+    if keep is not None:
+        return _keep_only_marks(word, keep)
     codepoints = STRIP_MARK_CODEPOINTS.get(lang)
     if codepoints is not None:
         return _drop_marks(word, codepoints)

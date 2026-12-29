@@ -123,6 +123,30 @@ class AncestryQueryTests(unittest.TestCase):
             etylearn.query_word_variants('grc', 'ὖ ψῑλόν'),
             ('ὖ ψῑλόν', 'υ ψιλόν', 'ὐ ψιλόν'))
 
+    def test_gmh_keeps_umlaut_strips_other_marks(self):
+        # user spec 2026-12-29: strip anything except umlauts (contrastive
+        # in Middle High German); macrons/circumflexes are notation
+        cases = [
+            ('zīt', 'zit'),        # macron dropped (de:Zeit's parent ref)
+            ('zît', 'zit'),        # circumflex dropped
+            ('tūche', 'tuche'),    # macron dropped
+            ('rüche', 'rüche'),    # umlaut kept: contrastive letter
+            ('brüche', 'brüche'),  # umlaut kept
+            ('bruoch', 'bruoch'),  # no marks: unchanged
+        ]
+        for word, expected in cases:
+            with self.subTest(word=word):
+                self.assertEqual(
+                    etylearn.normalize_query_word('gmh', word), expected)
+
+    def test_gmh_variants_exact_first_then_umlaut_kept_fallback(self):
+        # exact (umlaut-preserving) form first, stripped fallback second
+        self.assertEqual(
+            etylearn.query_word_variants('gmh', 'zīt'), ('zīt', 'zit'))
+        # umlaut-only word normalizes to itself: single variant
+        self.assertEqual(
+            etylearn.query_word_variants('gmh', 'rüche'), ('rüche',))
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
         # unsafe for any stripping (contrastive letters, see scratchpad/scan_diacritic_risk.py)
@@ -272,6 +296,68 @@ class GreekBreathingFallbackTests(unittest.TestCase):
         self.assertIn(
             (('la', 'aer', 'air'), ('grc', 'ἀήρ', 'mist, air'), 'borrowed'),
             edges)
+
+
+class GmhKeepUmlautFallbackTests(unittest.TestCase):
+    """de:Zeit's inh edge points to gmh:zīt (macron), but the entry is
+    stored as gmh:zit. gmh keeps umlauts (contrastive letters) and strips
+    other marks, so the fallback bridges zīt -> zit (user spec 2026-12-29).
+    Full stripping was rejected: it conflates umlaut pairs (ruche/rüche)."""
+
+    def setUp(self):
+        self.conn = sqlite3.connect(':memory:')
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        self.conn.executemany(
+            'INSERT INTO langs VALUES (?, ?)',
+            [('de', 'German'), ('gmh', 'Middle High German')])
+        self.conn.execute(
+            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
+            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
+        self.conn.executemany(
+            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
+            [('de', 'Zeit', 'noun', 'time'), ('gmh', 'zit', 'noun', 'time')])
+        self.conn.execute(
+            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
+            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
+            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
+            "gloss TEXT)")
+        self.conn.execute(
+            'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
+            "parent_word, parent_id, rel) VALUES ('de', 'Zeit', 'time', 'gmh', "
+            "'zīt', 'time', 'inherited')")
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_resolve_entry_word_falls_back_to_umlaut_kept_strip(self):
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'gmh', 'zīt'), 'zit')
+
+    def test_bfs_reaches_gmh_entry_via_keep_umlaut_fallback(self):
+        order, edges = etylearn.bfs_ancestry(
+            self.conn, ('de', 'Zeit'), max_depth=40, max_nodes=400)
+        self.assertIn(('gmh', 'zit', 'time'), order)
+        self.assertIn(
+            (('de', 'Zeit', 'time'), ('gmh', 'zit', 'time'), 'inherited'),
+            edges)
+
+    def test_exact_macron_spelling_still_preferred(self):
+        self.conn.execute(
+            "INSERT INTO entries(lang, word, pos, etym_id) "
+            "VALUES ('gmh', 'zīt', 'noun', 'time')")
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'gmh', 'zīt'), 'zīt')
+
+    def test_umlaut_entry_not_conflated_with_plain_form(self):
+        # rüche keeps its umlaut: a plain-form ref must not resolve to it
+        self.conn.execute(
+            "INSERT INTO entries(lang, word, pos, etym_id) "
+            "VALUES ('gmh', 'rüche', 'verb', '')")
+        self.assertIsNone(
+            etylearn.resolve_entry_word(self.conn, 'gmh', 'ruche'))
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'gmh', 'rüche'), 'rüche')
 
 
 class SourceAwareAncestryTests(unittest.TestCase):

@@ -30,9 +30,12 @@ graph index + CLI + webapp.
 - **Affix/base roles.** `af`/`suffix`/`prefix`/`confix` etc. distinguish
   `affix` from `affix-base` via inline/`typeN` overrides and hyphenation.
 - **Diacritic-insensitive lookup.** Fallback chain: exact → per-lang
-  normalized. STRIP_DIACRITICS_LANGS (16 langs, Mn marks are notation),
-  STRIP_MARK_CODEPOINTS (ru/uk/be/bg: stress acutes only), grc keeps
-  tonos+breathings. Unsafe langs pinned in tests: ar sh lt ro yo sa.
+  normalized (query-time only; exact always wins first).
+  STRIP_DIACRITICS_LANGS (16 langs, Mn marks are notation),
+  STRIP_MARK_CODEPOINTS (ru/uk/be/bg: stress acutes only),
+  KEEP_MARK_CODEPOINTS (gmh: drop all marks EXCEPT umlaut U+0308 —
+  umlaut is contrastive in Middle High German; user spec 2026-12-29),
+  grc keeps tonos+breathings. Unsafe langs pinned in tests: ar sh lt ro yo sa.
 - **Build performance.** BATCH=500000, PRAGMA journal_mode=MEMORY,
   synchronous=OFF, cache_size=-200000 (build-time only). ~15 min → ~5 min.
 - **entry_source table** stores (source_id, line_no, byte_offset) into the
@@ -76,29 +79,30 @@ graph index + CLI + webapp.
 - **Coordinate** with other sessions via `.vibe/README.md` before heavy
   dump scans or DB rebuilds (check for running builds first).
 
-## Current state (2026-12-29 evening, post 95-trigger regeneration)
-- 143 tests passing (incl. LiteSyncTests end-to-end over all 95 triggers:
-  main/lite graphs + examples byte-identical).
-- Full DB rebuilt 21:46 local from `data.pruned.jsonl` with current code:
-  5,162 langs / 11,071,367 entries / 4,445,616 edges; `entries.gloss` now
-  populated (10,561,260 entries with gloss). Edge count is -34,062 vs the
-  old 02:08 build (4,479,678) because extraction fixes 999caca (empty-arg3
-  fallback) + 3db29eb (artifact guard) landed after that build; entries
-  identical. Old README numbers were stale, not a regression.
-- Triggers: 95 = original 35 (EN/DE/RO family/elements/sky) + 60 most-used
-  content words (nouns/verbs/adjectives, no function words; user-confirmed
-  list) added 2026-12-29: EN time/people/year/way/day/work/make/go/good/new,
-  DE Zeit/Jahr/Mensch/Tag/Land/machen/gehen/sehen/gut/groß, RO
-  timp/an/om/zi/viață/face/merge/vedea/bun/mare, IS
-  ár/tími/maður/dagur/land/gera/fara/sjá/góður/stór, FR
-  temps/an/jour/homme/vie/faire/aller/voir/bon/grand, ES
-  tiempo/año/día/hombre/vida/hacer/ir/ver/bueno/grande.
-- Lite: 758 lines, 561 closure nodes, 25 langs; lite DB 758 entries /
-  1,524 edges (757 with gloss). Examples: 95 files; only Zeit_de and
-  groß_de have 0 edges (no extractable etymology templates on those entries).
-- `scratchpad/preflight_triggers.py`: checks every TRIGGERS pair resolves
-  (lang code + entries row) against a DB; gloss-free queries so it works on
-  pre-gloss DBs too. All 95 resolved clean before the rebuild.
+## Current state (2026-12-29 late evening, gmh keep-umlaut fallback added)
+- 149 tests passing (was 143; +6 new: gmh normalize/variants unit tests +
+  GmhKeepUmlautFallbackTests end-to-end incl. exact-first and
+  umlaut-not-conflated cases).
+- **gmh fix (user-reported: Zeit missing ancestors).** Edge de:Zeit ->
+  gmh:zīt (macron) vs entry gmh:zit; gmh had no strip fallback. Added
+  KEEP_MARK_CODEPOINTS {'gmh': {U+0308 umlaut}} — drop all Mn marks except
+  umlaut, exact match first. Verified on full DB: 0 conflate pairs,
+  0 ambiguous refs, +176 dangling gmh refs fixed. Zeit now 13 nodes /
+  12 edges (Zeit -> gmh:zit -> goh:zit -> *tīdi -> *tīdiz -> *déh₂itis ->
+  ... -> *deh₂-). Full strip was measured and rejected (88 umlaut conflate
+  pairs, 2 cross-lexeme ambiguous refs). Query-time only: full DB NOT
+  rebuilt; make_lite.py re-sync done (closure 561 -> 571 nodes, lite dump
+  758 -> 768 lines; examples Zeit_de.md + gehen_de.md improved).
+- Full DB (from 21:46 build): 5,162 langs / 11,071,367 entries /
+  4,445,616 edges; entries.gloss populated (10,561,260).
+- Triggers: 95 (35 original + 60 most-used content words EN/DE/RO/IS/FR/ES).
+- Lite: 768 lines, 571 closure nodes, 25 langs. Examples: 95 files;
+  only groß_de has 0 edges now — its refs are gmh/goh:grōȥ vs entry groz:
+  ȥ (U+0225) -> z is a LETTER variant, not a diacritic; needs a separate
+  letter-mapping mechanism (open item, not implemented).
+- Concurrent session awareness: "Webapp system dark mode" session was
+  editing webapp.py uncommitted during this work — committed explicit
+  paths only, never `git add -A`, and sent it a coordination note.
 - **entries.gloss column** (merged): extract_full_gloss() concatenates
   senses[].glosses[] — single gloss as-is, multiple numbered "1. ...; 2. ...".
 - **Gloss in Mermaid labels** (merged): format_gloss_for_label() truncates
@@ -113,6 +117,42 @@ graph index + CLI + webapp.
   ambiguous cases, 8 resolved by similarity, 5 by fallback. Brother: 3→1 edges.
 - **No stale-DB fallbacks**: defensive code for old DBs without gloss column
   was removed per user request — DBs will be rebuilt.
+
+## Rules / reminders / lessons learned
+
+- **Verify bug reports against the DB first** (one SQL query: edges out of
+  the child + entries rows for the parent lang). gmh/Zeit: edge
+  de:Zeit -> gmh:zīt (macron) vs entry gmh:zit confirmed before any code
+  change.
+- **Diacritic fixes are query-time only** (normalize_query_word /
+  query_word_variants; exact match always tried first). Never rebuild the
+  full DB for them — re-run `python make_lite.py` (~36s, regenerates lite
+  dump/DB/examples with main/lite verification) + the test suite.
+- **Measure conflation before widening any strip/keep list**
+  (scratchpad/scan_diacritic_risk.py, scratchpad/gmh_strip_analysis.py):
+  count entry pairs sharing a stripped form + dangling refs that would
+  resolve ambiguously. Prefer the narrowest mechanism that fixes the case:
+  STRIP_MARK_CODEPOINTS (strip only listed marks) >
+  KEEP_MARK_CODEPOINTS (drop all but listed marks) >
+  STRIP_DIACRITICS_LANGS (strip everything). gmh lesson 2026-12-29: full
+  strip conflated 88 umlaut entry pairs (ruche/rüche ...) and left 2 refs
+  ambiguous across lexemes (rūchen 'smoke' vs rüchen 'smell'); the
+  keep-umlaut mechanism fixed Zeit + 176 refs with 0 conflates / 0
+  ambiguous. User spec wording that worked: "strip anything except
+  umlauts, but then check exact match with entry".
+- **Umlaut (U+0308) is contrastive in gmh/de** — never strip it there.
+- **Letter variants are NOT diacritics**: gmh/goh ȥ (U+0225) vs z
+  (de:groß -> grōȥ vs entry groz) needs a letter-mapping mechanism, not
+  mark stripping. Open item, not implemented.
+- **Check list_sessions before committing in a shared checkout**; commit
+  explicit paths only, never `git add -A` (concurrent "Webapp system dark
+  mode" session had uncommitted webapp.py work during the gmh fix; sent it
+  a coordination note via send_to_session).
+- **Windows console is cp1252**: rich characters (ī, ȥ, Greek, Arabic)
+  crash print() with UnicodeEncodeError — run with PYTHONIOENCODING=utf-8
+  or reconfigure streams (build_db.py/make_lite.py already do).
+- **Preflight trigger lists** with scratchpad/preflight_triggers.py
+  (gloss-free queries, works on pre-gloss DBs) before any full rebuild.
 
 ## History
 See git log for details. This file is periodically compressed to current
