@@ -1,24 +1,27 @@
-# `input/` data pipeline
+# Architecture
 
-How the files in [`input/`](README.md) are produced, from the raw kaikki.org
-Wiktextract dump down to the committable lite artifacts:
+Pipeline behind the files in [`input/`](input/README.md) — from the raw
+kaikki.org Wiktextract dump down to the committable lite artifacts — plus
+the webapp that queries the index:
 
 **unzip → prune → build → lite**
 
 ```mermaid
-flowchart LR
-    raw_gz["raw-wiktextract-data.jsonl.gz<br/>raw kaikki.org dump<br/>(gitignored)"]
-    data_jsonl["data.jsonl<br/>full unzipped dump ~26.6 GB<br/>(gitignored)"]
-    data_pruned["data.pruned.jsonl<br/>all lines, fields pruned ~4 GiB<br/>(gitignored)"]
-    etym_db["etym.db<br/>SQLite graph index<br/>(gitignored)"]
-    data_lite["data.lite.jsonl<br/>committed entry subset"]
-    etym_lite_db["etym.lite.db<br/>committed SQLite subset"]
+flowchart TD
+    raw_gz["fa:fa-file raw-wiktextract-data.jsonl.gz"]
+    data_jsonl["fa:fa-file data.jsonl"]
+    data_pruned["fa:fa-file data.pruned.jsonl"]
+    data_lite["fa:fa-file data.lite.jsonl"]
+    etym_db[("fa:fa-database etym.db")]
+    etym_lite_db[("fa:fa-database etym.lite.db")]
 
-    unzip_dump["unzip_dump.py"]
-    make_pruned["make_pruned.py"]
-    build_db["build_db.py"]
-    make_lite["make_lite.py"]
-    build_lite["etylearn.py build<br/>(run by make_lite.py)"]
+    unzip_dump["fa:fa-code unzip_dump.py"]
+    make_pruned["fa:fa-code make_pruned.py"]
+    build_db["fa:fa-code build_db.py"]
+    make_lite["fa:fa-code make_lite.py"]
+    build_lite["fa:fa-code etylearn.py"]
+    webapp["fa:fa-globe webapp.py"]
+    examples["fa:fa-folder examples/"]
 
     raw_gz --> unzip_dump
     unzip_dump --> data_jsonl
@@ -31,39 +34,43 @@ flowchart LR
     make_lite --> data_lite
     data_lite --> build_lite
     build_lite --> etym_lite_db
+    make_lite --> examples
+    etym_db <--> webapp
 
     click raw_gz "https://github.com/mihnea-mihai/etylearn/blob/main/input/raw-wiktextract-data.jsonl.gz"
     click data_jsonl "https://github.com/mihnea-mihai/etylearn/blob/main/input/data.jsonl"
     click data_pruned "https://github.com/mihnea-mihai/etylearn/blob/main/input/data.pruned.jsonl"
-    click etym_db "https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.db"
     click data_lite "https://github.com/mihnea-mihai/etylearn/blob/main/input/data.lite.jsonl"
+    click etym_db "https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.db"
     click etym_lite_db "https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.lite.db"
     click unzip_dump "https://github.com/mihnea-mihai/etylearn/blob/main/unzip_dump.py"
     click make_pruned "https://github.com/mihnea-mihai/etylearn/blob/main/make_pruned.py"
     click build_db "https://github.com/mihnea-mihai/etylearn/blob/main/build_db.py"
     click make_lite "https://github.com/mihnea-mihai/etylearn/blob/main/make_lite.py"
     click build_lite "https://github.com/mihnea-mihai/etylearn/blob/main/etylearn.py"
+    click webapp "https://github.com/mihnea-mihai/etylearn/blob/main/webapp.py"
+    click examples "https://github.com/mihnea-mihai/etylearn/tree/main/examples"
 
     classDef script fill:#f6f8fa,stroke:#d0d7de,color:#6e7781;
     classDef gitignored stroke-dasharray:5 5,color:#6e7781;
-    class unzip_dump,make_pruned,build_db,make_lite,build_lite script;
+    class unzip_dump,make_pruned,build_db,make_lite,build_lite,webapp script;
     class raw_gz,data_jsonl,data_pruned,etym_db gitignored;
 ```
 
 ## How to read the diagram
 
-- **File nodes** (large) are clickable and point to the file's absolute URL
-  on GitHub. **Dashed nodes are gitignored** (too big to commit), so their
-  GitHub links 404 — they exist only in a local checkout that has the full
-  dump. Only `data.lite.jsonl` and `etym.lite.db` are committed.
-- **Script nodes** (small, grey) sit between two edges: Mermaid edges cannot
-  be clickable, so each transition is simulated as `file → script → file`.
-  The script node names the tool responsible for the transition and is
-  clickable, pointing to its source on GitHub.
-- All step scripts share their logging setup via `logsetup.py` (logs to
-  `logs/etylearn.log`). `build_db.py` is a thin wrapper over
-  `etylearn.py build`, which remains available; the lite DB is built by
-  `etylearn.py build` as invoked from `make_lite.py`.
+- Every node is clickable and points to its absolute URL on GitHub.
+- **Cylinders** are SQLite databases; **`examples/`** is a folder.
+- **Dashed border** = gitignored (too big to commit, so the GitHub link
+  404s — the file exists only in a local checkout with the full dump).
+  Only `data.lite.jsonl` and `etym.lite.db` are committed.
+- **Small grey nodes** are scripts: Mermaid edges cannot be clickable, so
+  each transition is simulated as `file → script → file`, and the script
+  node carries the link to its source.
+- `webapp.py` queries `etym.db` (bidirectional edge); `make_lite.py` also
+  generates the `examples/` folder. All scripts log via `logsetup.py` to
+  `logs/etylearn.log`; `build_db.py` is a thin wrapper over
+  `etylearn.py build`, which remains available.
 
 ## Steps
 

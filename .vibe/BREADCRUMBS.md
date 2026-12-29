@@ -9,7 +9,10 @@
 - Step entry points, all in root: `unzip_dump.py` (.gz -> data.jsonl),
   `make_pruned.py` (prune), `build_db.py` (thin wrapper over etylearn.cmd_build;
   `etylearn.py build` still works), `make_lite.py` (lite).
-- `input/pipeline.md` = clickable Mermaid diagram of the whole pipeline.
+- `architecture.md` (root, moved from input/pipeline.md) = clickable Mermaid
+  diagram of the whole pipeline: TD flow, cylinder DB shapes, fa icons, bare
+  file-name labels, dashed = gitignored, webapp.py <-> etym.db, make_lite.py
+  -> examples/ folder. Follow-up redesign committed locally, NOT yet pushed.
 - Verified in cloud session: 106 tests OK, smoke runs of all four step scripts
   (lite data only). Full-dump builds still need a local session.
 
