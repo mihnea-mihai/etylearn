@@ -1192,3 +1192,47 @@ brother/sister (all 'en'); add pairs there to widen coverage.
 - Commits: 07071e2 (code + tests + pre-rebuild snapshot), then this
   note + regenerated examples/ + input/data.lite.jsonl + .gitattributes
   + logs/verify_fetch.py + logs/post_pruned_rebuild/. NOT pushed.
+
+## Diacritic stripping expansion (2026-12-29) — FINAL STATE
+- Query-time fallback chain in query_word_variants: exact word first,
+  then per-lang normalized forms; first variant with rows wins, so
+  later tiers never reorder or regress earlier ones.
+- STRIP_DIACRITICS_LANGS (drop all Mn marks, NFC compose back):
+  ang la he arc aii syc goh odt osx dum gml ofs enm ha aa cu
+  (16 langs; marks are notation, not letters — near-zero conflation
+  verified on full DB). Safe set alone: 5,453 refs newly resolvable.
+- STRIP_MARK_CODEPOINTS: ru uk be bg drop only stress acutes
+  (U+0301+U+0300), preserving ё/й/ї/ў as letters. Verified: 27,647
+  refs newly resolvable, ZERO ambiguous resolutions, ~0 conflate keys.
+- grc (TONOS_ONLY_LANGS): primary fallback keeps only tonos (U+0301);
+  query_word_variants appends a second fallback keeping tonos +
+  breathings (psili U+0313 / dasia U+0314) — fixes la:aer -> grc:ἀήρ
+  (40.9% of grc entries carry breathings). grc dangling ref pairs
+  resolved 2,661 -> 4,056 (+1,395, zero regressions; a plain switch
+  of the primary norm would have lost 2 refs: γονόῥροια, ὖ ψῑλόν).
+  aer/ro ancestry now reconstructs the full chain to PIE roots.
+- Still unsafe, pinned in tests: ar sh lt ro yo sa (contrastive
+  letters). Deferred ideas: both-sides norm-key matching for grc
+  (would add +1,753 refs but 5.6% multi-match even with etym_id
+  filters); category-B refs (entry carries the marks, ~17k).
+- Scan tooling (rerun after dump updates): scan_diacritic_langs.py
+  -> logs/diacritic_langs.txt (per-lang dangling classification);
+  scan_diacritic_risk.py -> logs/diacritic_risk.txt (conflate /
+  ambiguity safety metrics).
+- Side findings (NOT diacritics): malformed parent_lang codes
+  (['ar, +suf, ...) = template parsing artifacts; la-lat/la-vul/
+  la-med/la-new/fa-cls/grc-koi etc. have ZERO entries -> lang-code
+  mapping issue, needs its own fix.
+- Session commits: a41bd75 (la), bd6a658 (scan tooling + reports),
+  6aa60cd (safe set), 32540f7 (per-lang dispatch: Cyrillic + grc
+  keep-tonos), 00a8926 (grc breathing fallback), + this note.
+  Breadcrumbs append-only commits squashed into this note at
+  conclude (user choice); no code was reverted during the session.
+
+## Session conclusion (2026-12-29, diacritics session)
+- 106 tests green at HEAD; working tree clean. input/etym.db is
+  built from data.pruned.jsonl (02:08 build; meta dump_size staleness
+  guard matches) — query-time changes need no DB rebuild.
+- Concluded with breadcrumbs squash (above), then push origin/main
+  (fast-forward; includes 07071e2 + deff661, the idle "Ancestry JSON
+  viewer" session's completed pruned-dump build work) and archive.
