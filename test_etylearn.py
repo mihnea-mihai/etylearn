@@ -57,8 +57,36 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertEqual(etylearn.normalize_query_word('la', 'āēr'), 'aer')
         self.assertEqual(etylearn.normalize_query_word('la', 'a\u0304e\u0304r'), 'aer')
 
+    def test_safe_set_languages_strip_diacritics(self):
+        cases = [
+            ('he', 'יִצְחָק', 'יצחק'),
+            ('arc', '־ָאָה', '־אה'),
+            ('aii', '-ܐܝܼܬ', '-ܐܝܬ'),
+            ('syc', 'ܐܰܠܳܗܳܐ', 'ܐܠܗܐ'),
+            ('goh', '-līh', '-lih'),
+            ('odt', 'alsō', 'also'),
+            ('osx', '-dōm', '-dom'),
+            ('dum', 'Alcmāer', 'Alcmaer'),
+            ('gml', 'abbedīe', 'abbedie'),
+            ('ofs', 'aldēr', 'alder'),
+            ('enm', 'blāk', 'blak'),
+            ('ha', 'Audù', 'Audu'),
+            ('aa', '-eená', '-eena'),
+            ('cu', 'Аарѡ́нъ', 'Аарѡнъ'),
+        ]
+        for lang, word, expected in cases:
+            with self.subTest(lang=lang):
+                self.assertEqual(
+                    etylearn.normalize_query_word(lang, word), expected)
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
+        # unsafe for blind NFD stripping (conflation risk, see scan_diacritic_risk.py)
+        for lang, word in [('ru', 'мо́й'), ('grc', 'āḗr'), ('ar', 'آدَم'),
+                           ('sh', 'Azerbàjdžān'), ('lt', '-aĩp'), ('ro', 'Alexăndru'),
+                           ('yo', 'Adéjùgbé'), ('sa', '-अय॑ति')]:
+            with self.subTest(lang=lang):
+                self.assertEqual(etylearn.normalize_query_word(lang, word), word)
 
     def test_exact_entry_spelling_is_preferred(self):
         self.conn.execute(

@@ -130,7 +130,16 @@ TYPE_RE = re.compile(r'<type:\s*([^>]+?)\s*>', re.IGNORECASE)
 SHORTHAND_TYPE_RE = re.compile(
     r'<\s*(prefix|pre|suffix|suf|infix|in|interfix|inter|circumfix|circum|'
     r'non-affix|naf|root)\s*>', re.IGNORECASE)
-STRIP_DIACRITICS_LANGS = frozenset({'ang', 'la'})
+# Languages where diacritics are notation (vowel points, length macrons,
+# stress acutes), not distinct letters — verified near-zero conflation of
+# existing entry pairs on the full DB (see scan_diacritic_risk.py).
+# NOT safe for blind NFD stripping: ru (ё/й), ar, sh, lt, ro, yo, sa, grc.
+STRIP_DIACRITICS_LANGS = frozenset({
+    'ang', 'la',
+    'he', 'arc', 'aii', 'syc',                    # vowel points
+    'goh', 'odt', 'osx', 'dum', 'gml', 'ofs', 'enm',  # length macrons
+    'ha', 'aa', 'cu',
+})
 
 
 def setup_logging():
