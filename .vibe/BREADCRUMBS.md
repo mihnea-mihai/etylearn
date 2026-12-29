@@ -1,5 +1,18 @@
 # etylearn — project breadcrumbs (agent-only notes)
 
+## Session note (2026-12-29): step scripts + shared logging
+- `logsetup.py` now holds `LOG_PATH`/`setup_logging()`; `etylearn.py` re-exports
+  both, so old `etylearn.setup_logging()` callers keep working. `make_pruned.py`
+  no longer imports etylearn at all (fully standalone). Two one-off helpers in
+  `logs/` (mother_loss_detail.py, report_ety_suppression.py) keep their own
+  local setup_logging copies — deliberately left alone.
+- Step entry points, all in root: `unzip_dump.py` (.gz -> data.jsonl),
+  `make_pruned.py` (prune), `build_db.py` (thin wrapper over etylearn.cmd_build;
+  `etylearn.py build` still works), `make_lite.py` (lite).
+- `input/pipeline.md` = clickable Mermaid diagram of the whole pipeline.
+- Verified in cloud session: 106 tests OK, smoke runs of all four step scripts
+  (lite data only). Full-dump builds still need a local session.
+
 ## Goal
 Derive etymological relationships + full word ancestry from the Wiktionary dump
 (`input/data.jsonl`, kaikki.org JSONL format, ~26.6 GB) and render ancestry as
