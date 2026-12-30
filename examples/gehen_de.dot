@@ -1,0 +1,26 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "gehen_de_verb" [label="gehen\nGerman\nverb\n1. to go, to walk; 2. to\nleave; 3. to leave, to…", URL="https://en.wiktionary.org/wiki/gehen"];
+    "gan_gmh_verb" [label="gan\nMiddle High German\nverb\nto go", URL="https://en.wiktionary.org/wiki/gan"];
+    "gan_goh_verb" [label="gan\nOld High German\nverb\nto go", URL="https://en.wiktionary.org/wiki/gan"];
+    "gangan_gem_pro_verb" [label="*ganganą\nProto-Germanic\nverb\nto go, walk, step", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/gangan%C4%85", style="rounded,filled,dashed"];
+    "g_n_gem_pro_verb" [label="*gāną\nProto-Germanic\nverb\nto go, walk", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/g%C4%81n%C4%85", style="rounded,filled,dashed"];
+    "gangan_goh_verb" [label="gangan\nOld High German\nverb\nto go, walk", URL="https://en.wiktionary.org/wiki/gangan"];
+    "eh_ine_pro_leave_root" [label="*ǵʰeh₁-\nProto-Indo-European\nroot\nto leave, abandon", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0eh%E2%82%81-", style="rounded,filled,dashed"];
+    "eng_ine_pro_walk_root" [label="*ǵʰengʰ-\nProto-Indo-European\nroot\n1. to walk; 2. to step", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0eng%CA%B0-", style="rounded,filled,dashed"];
+    "g_n_gmw_pro_verb" [label="*gān\nProto-West Germanic\nverb\nto go", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/g%C4%81n", style="rounded,filled,dashed"];
+    "gangan_gmw_pro_verb" [label="*gangan\nProto-West Germanic\nverb\nto go, walk, step", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/gangan", style="rounded,filled,dashed"];
+    "h_ey_ine_pro_go_root" [label="*h₁ey-\nProto-Indo-European\nroot\nto go", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81ey-", style="rounded,filled,dashed"];
+    "gehen_de_verb" -> "gan_gmh_verb" [label="inherited"];
+    "gan_gmh_verb" -> "gan_goh_verb" [label="inherited"];
+    "gan_gmh_verb" -> "gangan_goh_verb" [label="derived/inherited"];
+    "gan_goh_verb" -> "g_n_gmw_pro_verb" [label="inherited"];
+    "gangan_gem_pro_verb" -> "eng_ine_pro_walk_root" [label="derived/root"];
+    "g_n_gem_pro_verb" -> "h_ey_ine_pro_go_root" [label="derived"];
+    "g_n_gem_pro_verb" -> "eh_ine_pro_leave_root" [label="derived"];
+    "gangan_goh_verb" -> "gangan_gmw_pro_verb" [label="inherited"];
+    "g_n_gmw_pro_verb" -> "g_n_gem_pro_verb" [label="inherited"];
+    "gangan_gmw_pro_verb" -> "gangan_gem_pro_verb" [label="inherited"];
+}

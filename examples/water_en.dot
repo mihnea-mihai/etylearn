@@ -1,0 +1,28 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "water_en_liquid_noun" [label="water\nEnglish\nnoun\nid: liquid\n1. An inorganic compound\n(of molecular formula…", URL="https://en.wiktionary.org/wiki/water"];
+    "water_en_verb" [label="water\nEnglish\nverb\nid: (none)\n1. To wet or supply with\nwater; to moisten; to…", URL="https://en.wiktionary.org/wiki/water"];
+    "w_ter_ang_water_noun" [label="wæter\nOld English\nnoun\nwater", URL="https://en.wiktionary.org/wiki/w%C3%A6ter"];
+    "w_dr_ine_pro_water_noun" [label="*wódr̥\nProto-Indo-European\nnoun\nwater", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%B3dr%CC%A5", style="rounded,filled,dashed"];
+    "wat_r_gem_pro_water_noun" [label="*watōr\nProto-Germanic\nnoun\nwater", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/wat%C5%8Dr", style="rounded,filled,dashed"];
+    "water_enm_liquid_noun" [label="water\nMiddle English\nnoun\n1. water (liquid H₂O); 2.\nwater vapour,…", URL="https://en.wiktionary.org/wiki/water"];
+    "wed_ine_pro_water_root" [label="*wed-\nProto-Indo-European\nroot\n1. to well; 2. water", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/wed-", style="rounded,filled,dashed"];
+    "watar_gmw_pro_water_noun" [label="*watar\nProto-West Germanic\nnoun\nwater", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/watar", style="rounded,filled,dashed"];
+    "w_terian_ang_verb" [label="wæterian\nOld English\nverb\nto water, supply water\nto, give drink to", URL="https://en.wiktionary.org/wiki/w%C3%A6terian"];
+    "w_d_r_ine_pro_noun" [label="*wédōr\nProto-Indo-European\nnoun\ncollective of *wódr̥ or\n*wédr̥", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%A9d%C5%8Dr", style="rounded,filled,dashed"];
+    "r_ine_pro_mass_nouns_suffix" [label="*-r̥\nProto-Indo-European\nsuffix\nDerives nouns from roots,\nfrequently mass nouns.", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-r%CC%A5", style="rounded,filled,dashed"];
+    "watar_n_gmw_pro_verb" [label="*watarōn\nProto-West Germanic\nverb\n1. to give water; 2. to\nsoak in water", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/watar%C5%8Dn", style="rounded,filled,dashed"];
+    "water_en_liquid_noun" -> "water_enm_liquid_noun" [label="inherited"];
+    "water_en_verb" -> "w_terian_ang_verb" [label="inherited"];
+    "w_ter_ang_water_noun" -> "watar_gmw_pro_water_noun" [label="inherited"];
+    "w_dr_ine_pro_water_noun" -> "wed_ine_pro_water_root" [label="affix-base"];
+    "w_dr_ine_pro_water_noun" -> "r_ine_pro_mass_nouns_suffix" [label="affix"];
+    "wat_r_gem_pro_water_noun" -> "w_d_r_ine_pro_noun" [label="inherited"];
+    "water_enm_liquid_noun" -> "w_ter_ang_water_noun" [label="inherited"];
+    "watar_gmw_pro_water_noun" -> "wat_r_gem_pro_water_noun" [label="inherited"];
+    "w_terian_ang_verb" -> "watar_gmw_pro_water_noun" [label="derived"];
+    "w_terian_ang_verb" -> "watar_n_gmw_pro_verb" [label="inherited"];
+    "w_d_r_ine_pro_noun" -> "w_dr_ine_pro_water_noun" [label="form_of"];
+}

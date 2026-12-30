@@ -1,0 +1,12 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "st_r_is_adj" [label="stór\nIcelandic\nadj\n1. big; 2. great", URL="https://en.wiktionary.org/wiki/st%C3%B3r"];
+    "st_rr_non_adj" [label="stórr\nOld Norse\nadj\nbig, large, tall, great", URL="https://en.wiktionary.org/wiki/st%C3%B3rr"];
+    "st_raz_gem_pro_adj" [label="*stōraz\nProto-Germanic\nadj\n1. big, large; 2. strong", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/st%C5%8Draz", style="rounded,filled,dashed"];
+    "steh_ine_pro_to_stand_root" [label="*steh₂-\nProto-Indo-European\nroot\nto stand (up)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/steh%E2%82%82-", style="rounded,filled,dashed"];
+    "st_r_is_adj" -> "st_rr_non_adj" [label="inherited"];
+    "st_rr_non_adj" -> "st_raz_gem_pro_adj" [label="inherited"];
+    "st_raz_gem_pro_adj" -> "steh_ine_pro_to_stand_root" [label="root"];
+}

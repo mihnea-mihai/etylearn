@@ -1,0 +1,18 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "vind_nn_noun" [label="vind\nNorwegian Nynorsk\nnoun\nwind (movement of air)", URL="https://en.wiktionary.org/wiki/vind"];
+    "vindr_non_noun" [label="vindr\nOld Norse\nnoun\nwind", URL="https://en.wiktionary.org/wiki/vindr"];
+    "windaz_gem_pro_noun" [label="*windaz\nProto-Germanic\nnoun\nwind", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/windaz", style="rounded,filled,dashed"];
+    "h_w_h_n_ts_ine_pro_adj" [label="*h₂wéh₁n̥ts\nProto-Indo-European\nadj\n1. blowing; 2. that which\nblows; the wind, air", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82w%C3%A9h%E2%82%81n%CC%A5ts", style="rounded,filled,dashed"];
+    "h_weh_ine_pro_blow_root" [label="*h₂weh₁-\nProto-Indo-European\nroot\nto blow (of wind)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82weh%E2%82%81-", style="rounded,filled,dashed"];
+    "h_w_h_ti_ine_pro_verb" [label="*h₂wḗh₁ti\nProto-Indo-European\nverb\nto blow (of wind)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82w%E1%B8%97h%E2%82%81ti", style="rounded,filled,dashed"];
+    "ti_ine_pro_verb_suffix" [label="*-ti\nProto-Indo-European\nsuffix\nForms regular\nimperfective verbs", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-ti", style="rounded,filled,dashed"];
+    "vind_nn_noun" -> "vindr_non_noun" [label="derived"];
+    "vindr_non_noun" -> "windaz_gem_pro_noun" [label="inherited"];
+    "windaz_gem_pro_noun" -> "h_w_h_n_ts_ine_pro_adj" [label="inherited"];
+    "h_w_h_n_ts_ine_pro_adj" -> "h_w_h_ti_ine_pro_verb" [label="derived"];
+    "h_w_h_ti_ine_pro_verb" -> "h_weh_ine_pro_blow_root" [label="affix-base"];
+    "h_w_h_ti_ine_pro_verb" -> "ti_ine_pro_verb_suffix" [label="affix"];
+}

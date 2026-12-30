@@ -1,0 +1,26 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "gera_is_verb" [label="gera\nIcelandic\nverb\n1. to do; 2. to make; 3.\nto arbitrate, to…", URL="https://en.wiktionary.org/wiki/gera"];
+    "gera_non_verb" [label="gera\nOld Norse\nverb\nto do, make", URL="https://en.wiktionary.org/wiki/gera"];
+    "garwijan_gem_pro_verb" [label="*garwijaną\nProto-Germanic\nverb\nto prepare", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/garwijan%C4%85", style="rounded,filled,dashed"];
+    "garwaz_gem_pro_adj" [label="*garwaz\nProto-Germanic\nadj\nready, prepared", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/garwaz", style="rounded,filled,dashed"];
+    "ga_gem_pro_together_prefix" [label="*ga-\nProto-Germanic\nprefix\n1. Indicates association\nor togetherness; co-.;…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/ga-", style="rounded,filled,dashed"];
+    "arwaz_gem_pro_ready_adj" [label="*arwaz\nProto-Germanic\nadj\nready, fast", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/arwaz", style="rounded,filled,dashed"];
+    "m_ine_pro_beside_adv" [label="*ḱóm\nProto-Indo-European\nadv\nbeside, near, by, with", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%E1%B8%B1%C3%B3m", style="rounded,filled,dashed"];
+    "g_e_ine_pro_intensifier_particle" [label="*gʰe\nProto-Indo-European\nparticle\nPostpositional\nintensifying particle:\nindeed, at…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B0e", style="rounded,filled,dashed"];
+    "h_er_ine_pro_to_fit_root" [label="*h₂er-\nProto-Indo-European\nroot\nto fit, to fix, to put\ntogether, to slot", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82er-", style="rounded,filled,dashed"];
+    "h_er_ine_pro_move_root" [label="*h₃er-\nProto-Indo-European\nroot\n1. to move, to stir; 2.\nto rise, to spring", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83er-", style="rounded,filled,dashed"];
+    "e_ine_pro_here_particle" [label="*ḱe\nProto-Indo-European\nparticle\n1. Deictic particle,\nhere; 2. Post-positional…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%E1%B8%B1e", style="rounded,filled,dashed"];
+    "gera_is_verb" -> "gera_non_verb" [label="inherited"];
+    "gera_non_verb" -> "garwijan_gem_pro_verb" [label="inherited"];
+    "garwijan_gem_pro_verb" -> "garwaz_gem_pro_adj" [label="affix-base"];
+    "garwaz_gem_pro_adj" -> "ga_gem_pro_together_prefix" [label="affix"];
+    "garwaz_gem_pro_adj" -> "arwaz_gem_pro_ready_adj" [label="affix-base"];
+    "ga_gem_pro_together_prefix" -> "m_ine_pro_beside_adv" [label="derived/inherited"];
+    "ga_gem_pro_together_prefix" -> "g_e_ine_pro_intensifier_particle" [label="derived"];
+    "arwaz_gem_pro_ready_adj" -> "h_er_ine_pro_to_fit_root" [label="derived"];
+    "arwaz_gem_pro_ready_adj" -> "h_er_ine_pro_move_root" [label="derived"];
+    "m_ine_pro_beside_adv" -> "e_ine_pro_here_particle" [label="derived"];
+}

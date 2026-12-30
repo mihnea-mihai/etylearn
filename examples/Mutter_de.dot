@@ -1,0 +1,21 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Mutter_de_noun" [label="Mutter\nGerman\nnoun\nid: (none)\nmother", URL="https://en.wiktionary.org/wiki/Mutter"];
+    "Mutter_de_name" [label="Mutter\nGerman\nname\nid: (none)\nMother; Mum; Mom: one's\nmother", URL="https://en.wiktionary.org/wiki/Mutter"];
+    "Mutter_de_noun_1" [label="Mutter\nGerman\nnoun\nid: (none)\nnut (for a bolt)", URL="https://en.wiktionary.org/wiki/Mutter"];
+    "m_h_t_r_ine_pro_mother_noun" [label="*méh₂tēr\nProto-Indo-European\nnoun\nmother", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%C3%A9h%E2%82%82t%C4%93r", style="rounded,filled,dashed"];
+    "muoter_gmh_mother_noun" [label="muoter\nMiddle High German\nnoun\nmother", URL="https://en.wiktionary.org/wiki/muoter"];
+    "muoter_goh_mother_noun" [label="muoter\nOld High German\nnoun\nmother", URL="https://en.wiktionary.org/wiki/muoter"];
+    "m_d_r_gem_pro_mother_noun" [label="*mōdēr\nProto-Germanic\nnoun\nmother", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/m%C5%8Dd%C4%93r", style="rounded,filled,dashed"];
+    "m_der_gmw_pro_mother_noun" [label="*mōder\nProto-West Germanic\nnoun\nmother", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/m%C5%8Dder", style="rounded,filled,dashed"];
+    "t_r_ine_pro_agent_noun_suffix" [label="*-tḗr\nProto-Indo-European\nsuffix\nDerives agent nouns from\nverb roots, denoting…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-t%E1%B8%97r", style="rounded,filled,dashed"];
+    "Mutter_de_noun" -> "muoter_gmh_mother_noun" [label="inherited"];
+    "Mutter_de_name" -> "muoter_gmh_mother_noun" [label="inherited"];
+    "m_h_t_r_ine_pro_mother_noun" -> "t_r_ine_pro_agent_noun_suffix" [label="affix"];
+    "muoter_gmh_mother_noun" -> "muoter_goh_mother_noun" [label="inherited"];
+    "muoter_goh_mother_noun" -> "m_der_gmw_pro_mother_noun" [label="inherited"];
+    "m_d_r_gem_pro_mother_noun" -> "m_h_t_r_ine_pro_mother_noun" [label="inherited"];
+    "m_der_gmw_pro_mother_noun" -> "m_d_r_gem_pro_mother_noun" [label="inherited"];
+}

@@ -1,0 +1,10 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Luft_de_air_noun" [label="Luft\nGerman\nnoun\n1. air, atmosphere; 2.\nbreeze, zephyr, breath", URL="https://en.wiktionary.org/wiki/Luft"];
+    "luftuz_gem_pro_noun" [label="*luftuz\nProto-Germanic\nnoun\n1. roof; 2. roof of the\nearth, firmament;…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/luftuz", style="rounded,filled,dashed"];
+    "luftu_gmw_pro_noun" [label="*luftu\nProto-West Germanic\nnoun\n1. roof; 2. atmosphere;\n3. air", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/luftu", style="rounded,filled,dashed"];
+    "Luft_de_air_noun" -> "luftu_gmw_pro_noun" [label="inherited"];
+    "luftu_gmw_pro_noun" -> "luftuz_gem_pro_noun" [label="inherited"];
+}

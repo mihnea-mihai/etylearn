@@ -1,0 +1,16 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "tiempo_es_noun" [label="tiempo\nSpanish\nnoun\n1. time; 2. a while,\nperiod of time, long\ntime,…", URL="https://en.wiktionary.org/wiki/tiempo"];
+    "tempus_la_noun" [label="tempus\nLatin\nnoun\n1. a time (a portion or\nperiod of time); 2. a…", URL="https://en.wiktionary.org/wiki/tempus"];
+    "tiempo_osp_noun" [label="tiempo\nOld Spanish\nnoun\ntime (period)", URL="https://en.wiktionary.org/wiki/tiempo"];
+    "temh_ine_pro_to_cut_root" [label="*temh₁-\nProto-Indo-European\nroot\nto cut", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/temh%E2%82%81-", style="rounded,filled,dashed"];
+    "tempos_itc_pro_noun" [label="*tempos\nProto-Italic\nnoun\n1. stretch; or section,\nperiod (of time. See…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/tempos", style="rounded,filled,dashed"];
+    "ten_ine_pro_stretch_root" [label="*ten-\nProto-Indo-European\nroot\nto stretch, extend", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/ten-", style="rounded,filled,dashed"];
+    "tiempo_es_noun" -> "tiempo_osp_noun" [label="inherited"];
+    "tempus_la_noun" -> "tempos_itc_pro_noun" [label="inherited"];
+    "tiempo_osp_noun" -> "tempus_la_noun" [label="inherited"];
+    "tempos_itc_pro_noun" -> "ten_ine_pro_stretch_root" [label="derived"];
+    "tempos_itc_pro_noun" -> "temh_ine_pro_to_cut_root" [label="derived"];
+}

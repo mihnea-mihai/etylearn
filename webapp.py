@@ -3,7 +3,7 @@
 
 Serves two pages:
   GET /          search form (word + language); submits GET to /ancestry
-  GET /ancestry  the ancestry page for one specific entry: the Mermaid
+  GET /ancestry  the ancestry page for one specific entry: the Graphviz
                  ancestry graph plus a collapsible section with the entry's
                  pruned dump JSON, fetched on demand from the source dump
                  (default input/data.pruned.jsonl) via the line number +
@@ -11,10 +11,10 @@ Serves two pages:
                  table. URL params: word, lang, plus optional
                  source_id and etym_id to pick one entry when several
                  match (ambiguous lookups render a choice list linking to
-                 the per-entry URLs). Mermaid renders in the browser via
-                 CDN, so the browser needs internet access.
+                 the per-entry URLs). Graphviz renders in the browser via
+                 Viz.js from a CDN, so the browser needs internet access.
 
-JSON API (unchanged): GET /api/status, GET /api/ancestry.
+JSON API: GET /api/status, GET /api/ancestry.
 
 Usage:
     python webapp.py [--port 8000]
@@ -171,6 +171,7 @@ button { padding: .4rem 1rem; font-size: 1rem; cursor: pointer; background: var(
 #warn { color: var(--warn); margin: .5rem 0; }
 #rebuild { display: none; background: var(--rebuild-bg); border: 1px solid var(--rebuild-border); border-radius: .25rem; padding: .6rem .8rem; margin: .5rem 0; color: var(--rebuild-fg); }
 #graph { overflow: auto; border: 1px solid var(--border); padding: 1rem; min-height: 150px; }
+#graph svg { max-width: 100%; height: auto; }
 .choice { display: block; border: 1px solid var(--border); border-radius: .25rem; padding: .7rem; margin: .5rem 0; color: inherit; text-decoration: none; }
 .choice:hover { background: var(--subtle-bg); }
 details { margin-top: 1rem; }
@@ -179,13 +180,13 @@ pre { background: var(--subtle-bg); padding: .5rem; overflow: auto; }
 .note { color: var(--muted); }
 """
 
-MERMAID_CDN = ('<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/'
-               'mermaid.min.js"></script>\n')
+VIZ_CDN = ('<script src="https://cdn.jsdelivr.net/npm/@viz-js/viz@3.11.0/'
+           'lib/viz-standalone.js"></script>\n')
 
 
-def page_head(title, mermaid=False):
-    """Shared HTML head; mermaid=True also loads the mermaid.js CDN script."""
-    scripts = MERMAID_CDN if mermaid else ''
+def page_head(title, graphviz=False):
+    """Shared HTML head; graphviz=True also loads the Viz.js CDN script."""
+    scripts = VIZ_CDN if graphviz else ''
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<title>' + html.escape(title) + '</title>\n' + scripts +
             '<style>' + STYLE + '</style>\n</head>\n<body>\n')
@@ -251,7 +252,7 @@ def render_ancestry_page(data, rebuild):
     Shows a single combined bidirectional graph (ancestors ← root →
     descendants) plus the source dump JSON.
     """
-    parts = [page_head('etylearn ancestry: ' + data['word'], mermaid=True),
+    parts = [page_head('etylearn ancestry: ' + data['word'], graphviz=True),
              '<h1>etylearn ancestry</h1>\n',
              _rebuild_banner(rebuild),
              '<p><a href="/">&#8592; new search</a></p>\n',
@@ -272,8 +273,8 @@ def render_ancestry_page(data, rebuild):
                      ' nodes, ' + str(data['edges']) +
                      ' edges — ancestors above, descendants below</p>\n')
     parts.append('<div id="graph">Loading graph...</div>\n')
-    parts.append('<details id="src"><summary>Mermaid source</summary><pre>' +
-                 html.escape(data['mmd']) + '</pre></details>\n')
+    parts.append('<details id="src"><summary>Graphviz DOT source</summary><pre>' +
+                 html.escape(data['dot']) + '</pre></details>\n')
 
     # --- Dump JSON ---
     entry = data['entry']
@@ -296,17 +297,14 @@ def render_ancestry_page(data, rebuild):
                       data['entry_dump'] + ')' if truncated else '') +
                      '</pre></details>\n')
 
-    # --- Mermaid rendering script ---
     parts.append('<script>\n'
-                 "const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\n"
-                 "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose',\n"
-                 "  theme: dark ? 'dark' : 'default' });\n"
-                 'const mmd = ' + _js_string(data['mmd']) + ';\n'
-                 "mermaid.render('ancestry-graph', mmd).then(({ svg }) => {\n"
-                 "  document.getElementById('graph').innerHTML = svg;\n"
+                 'const dotSource = ' + _js_string(data['dot']) + ';\n'
+                 'Viz.instance().then((viz) => {\n'
+                 '  const svg = viz.renderSVGElement(dotSource);\n'
+                 "  document.getElementById('graph').replaceChildren(svg);\n"
                  '}).catch((ex) => {\n'
                  "  document.getElementById('graph').textContent =\n"
-                 "    'Mermaid render failed: ' + ex;\n"
+                 "    'Graphviz render failed: ' + ex;\n"
                  '});\n'
                  '</script>\n</body>\n</html>\n')
     return ''.join(parts)
@@ -398,11 +396,8 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
                   exclude_rels=frozenset()):
     """Resolve one entry; return its ancestry + descendants graphs + dump JSON.
 
-    Returns a dict with keys: word, lang, lang_name, pos, source_id, etym_id,
-    mmd (ancestry Mermaid), mmd_desc (descendants Mermaid), warning,
-    desc_warning, entry (the parsed source dump line, or None when it cannot
-    be fetched), entry_line_no, entry_dump (source file basename),
-    entry_error (why the line is unavailable), desc_nodes, desc_edges.
+    Returns a dict with the selected entry's metadata, dot (Graphviz DOT),
+    warning, graph node/edge counts, and source dump JSON details.
     Raises ValueError on bad input and AmbiguousEntryError when several
     entries match without a selection.
     """
@@ -455,9 +450,9 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
             warning = None
         else:
             warning = f'no etymology edges found for {w!r} ({code})'
-        mmd = etylearn.emit_mermaid(
+        dot_source = etylearn.emit_dot(
             root_source_id, order, edges, langs,
-            conn=conn, direction='TD', highlight_root=True)
+            conn=conn, direction='TB', highlight_root=True)
 
         fetched = etylearn.fetch_dump_line(conn, selected['source_id'])
         entry = None
@@ -480,7 +475,7 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': mmd,
+            'dot': dot_source,
             'warning': warning,
             'nodes': len(order),
             'edges': len(edges),
@@ -493,11 +488,11 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
         conn.close()
 
 
-def ancestry_mmd(word, lang, source_id=None, etym_id=None,
+def ancestry_dot(word, lang, source_id=None, etym_id=None,
                  exclude_rels=frozenset()):
-    """Return (mermaid_text, warning_or_None). Raises ValueError on bad input."""
+    """Return (dot_text, warning_or_None). Raises ValueError on bad input."""
     data = ancestry_data(word, lang, source_id, etym_id, exclude_rels)
-    return data['mmd'], data['warning']
+    return data['dot'], data['warning']
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -555,10 +550,10 @@ class Handler(BaseHTTPRequestHandler):
                 if r.strip())
             record_queried_trigger(word, lang)
             try:
-                mmd, warning = ancestry_mmd(word, lang, source_id, etym_id,
-                                            exclude_rels)
+                dot_source, warning = ancestry_dot(
+                    word, lang, source_id, etym_id, exclude_rels)
                 self._send(200, json.dumps(
-                    {'mmd': mmd, 'warning': warning,
+                    {'dot': dot_source, 'warning': warning,
                      'rebuilding': rebuild_status()}),
                     'application/json; charset=utf-8')
             except AmbiguousEntryError as e:

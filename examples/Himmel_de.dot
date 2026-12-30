@@ -1,0 +1,20 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Himmel_de_noun" [label="Himmel\nGerman\nnoun\n1. sky; 2. heaven; 3.\ncanopy; 4. headliner…", URL="https://en.wiktionary.org/wiki/Himmel"];
+    "himil_goh_noun" [label="himil\nOld High German\nnoun\n1. sky; 2. heaven", URL="https://en.wiktionary.org/wiki/himil"];
+    "himil_gmw_pro_noun" [label="*himil\nProto-West Germanic\nnoun\n1. sky; 2. heaven", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/himil", style="rounded,filled,dashed"];
+    "himel_gmh_noun" [label="himel\nMiddle High German\nnoun\n1. sky; 2. heaven", URL="https://en.wiktionary.org/wiki/himel"];
+    "himinaz_gem_pro_noun" [label="*himinaz\nProto-Germanic\nnoun\n1. cloud cover; 2. sky", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/himinaz", style="rounded,filled,dashed"];
+    "h_m_ine_pro_stone_noun" [label="*h₂éḱmō\nProto-Indo-European\nnoun\n1. stone; 2. heaven, the\nheavenly vault?", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82%C3%A9%E1%B8%B1m%C5%8D", style="rounded,filled,dashed"];
+    "ey_ine_pro_lie_root" [label="*ḱey-\nProto-Indo-European\nroot\n1. to be lying down; 2.\nto settle", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%E1%B8%B1ey-", style="rounded,filled,dashed"];
+    "h_e_ine_pro_sharp_root" [label="*h₂eḱ-\nProto-Indo-European\nroot\nsharp", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82e%E1%B8%B1-", style="rounded,filled,dashed"];
+    "Himmel_de_noun" -> "himel_gmh_noun" [label="inherited"];
+    "himil_goh_noun" -> "himil_gmw_pro_noun" [label="inherited"];
+    "himil_gmw_pro_noun" -> "himinaz_gem_pro_noun" [label="inherited"];
+    "himel_gmh_noun" -> "himil_goh_noun" [label="inherited"];
+    "himinaz_gem_pro_noun" -> "h_m_ine_pro_stone_noun" [label="inherited"];
+    "himinaz_gem_pro_noun" -> "ey_ine_pro_lie_root" [label="inherited"];
+    "h_m_ine_pro_stone_noun" -> "h_e_ine_pro_sharp_root" [label="affix-base/root"];
+}

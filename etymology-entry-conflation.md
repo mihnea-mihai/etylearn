@@ -127,7 +127,7 @@ under the literal rule, 225,476 of them artifacts of F2.
   sig map. A post-build migration that *adds* ids without touching the raw
   tables keeps full provenance and is reversible.
 - **etylearn.py:** node identity in `bfs_ancestry` / `resolve_entry_nodes` /
-  `get_parents` changes from (lang,word,etym_id) to etym_entry; `emit_mermaid`
+  `get_parents` changes from (lang,word,etym_id) to etym_entry; `emit_dot`
   disambiguator (currently `etym_id`) becomes sig-based; `cmd_info`.
 - **webapp.py:** `entry_candidates` groups rows by sig → one candidate per
   etymology-entry (label: pos set + parent summary); selection passes the
@@ -136,8 +136,8 @@ under the literal rule, 225,476 of them artifacts of F2.
   (lang,word) only, so lite-dump line selection is mostly unaffected.
 - **tests/examples:** `SourceAwareAncestryTests` encode per-line root
   semantics (those lines have *different* sigs, so they stay separate — but
-  candidate-count assertions may change); `examples/*.md` mermaid blocks would
-  need regeneration (`make_lite.write_examples` + `check_mmd.py`).
+  candidate-count assertions may change); `examples/*` Markdown, DOT, and SVG
+  files would need regeneration (`make_lite.write_examples` + `check_dot.py`).
 - **Preserved:** pos (as a set), etym_id labels (as node attributes), source_id
   provenance (member list). **Lost:** nothing etymological, provided the
   signature excludes only ids/gloss.

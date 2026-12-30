@@ -1,0 +1,10 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "t_mi_is_noun" [label="tími\nIcelandic\nnoun\n1. time (inevitable\npassing of events); 2.\ntime…", URL="https://en.wiktionary.org/wiki/t%C3%ADmi"];
+    "t_mi_non_noun" [label="tími\nOld Norse\nnoun\ntime", URL="https://en.wiktionary.org/wiki/t%C3%ADmi"];
+    "t_m_gem_pro_time_noun" [label="*tīmô\nProto-Germanic\nnoun\n1. a division, period (of\ntime); interval; 2. time", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/t%C4%ABm%C3%B4", style="rounded,filled,dashed"];
+    "t_mi_is_noun" -> "t_mi_non_noun" [label="inherited"];
+    "t_mi_non_noun" -> "t_m_gem_pro_time_noun" [label="inherited"];
+}

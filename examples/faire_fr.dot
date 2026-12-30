@@ -1,0 +1,16 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "faire_fr_verb" [label="faire\nFrench\nverb\n1. to do; 2. to make; 3.\nto say (of a person), to…", URL="https://en.wiktionary.org/wiki/faire"];
+    "faire_frm_verb" [label="faire\nMiddle French\nverb\n1. to do; 2. to make; 3.\nto choose; to elect", URL="https://en.wiktionary.org/wiki/faire"];
+    "faire_fro_to_do_verb" [label="faire\nOld French\nverb\n1. to do; 2. to make", URL="https://en.wiktionary.org/wiki/faire"];
+    "facio_la_to_do_verb" [label="facio\nLatin\nverb\n1. to do (particularly as\na specific instance or…", URL="https://en.wiktionary.org/wiki/facio"];
+    "d_eh_ine_pro_do_root" [label="*dʰeh₁-\nProto-Indo-European\nroot\n1. to do; 2. to put,\nplace", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0eh%E2%82%81-", style="rounded,filled,dashed"];
+    "fakj_itc_pro_to_make_verb" [label="*fakjō\nProto-Italic\nverb\nto make", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/fakj%C5%8D", style="rounded,filled,dashed"];
+    "faire_fr_verb" -> "faire_frm_verb" [label="inherited"];
+    "faire_frm_verb" -> "faire_fro_to_do_verb" [label="inherited"];
+    "faire_fro_to_do_verb" -> "facio_la_to_do_verb" [label="inherited"];
+    "facio_la_to_do_verb" -> "d_eh_ine_pro_do_root" [label="inherited"];
+    "facio_la_to_do_verb" -> "fakj_itc_pro_to_make_verb" [label="inherited"];
+}

@@ -1,0 +1,18 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "frate_ro_noun" [label="frate\nRomanian\nnoun\n1. brother; 2. dude", URL="https://en.wiktionary.org/wiki/frate"];
+    "frater_la_noun" [label="frater\nLatin\nnoun\n1. brother; 2. male\nfriend, lover; 3.\nsibling; 4.…", URL="https://en.wiktionary.org/wiki/frater"];
+    "b_r_h_t_r_ine_pro_noun" [label="*bʰréh₂tēr\nProto-Indo-European\nnoun\nbrother", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0r%C3%A9h%E2%82%82t%C4%93r", style="rounded,filled,dashed"];
+    "fr_t_r_itc_pro_brother_noun" [label="*frātēr\nProto-Italic\nnoun\nbrother", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/fr%C4%81t%C4%93r", style="rounded,filled,dashed"];
+    "b_er_ine_pro_bear_root" [label="*bʰer-\nProto-Indo-European\nroot\nto bear, carry", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0er-", style="rounded,filled,dashed"];
+    "h_ine_pro_collective_nouns_suffix" [label="*-éh₂\nProto-Indo-European\nsuffix\nCreates collective nouns\nand mass nouns,…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82", style="rounded,filled,dashed"];
+    "h_ine_pro_collective_nouns_suffix_1" [label="*-h₂\nProto-Indo-European\nsuffix\nCreates collective nouns,\nwhich refer to groups…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-h%E2%82%82", style="rounded,filled,dashed"];
+    "frate_ro_noun" -> "frater_la_noun" [label="inherited"];
+    "frate_ro_noun" -> "fr_t_r_itc_pro_brother_noun" [label="inherited"];
+    "b_r_h_t_r_ine_pro_noun" -> "b_er_ine_pro_bear_root" [label="affix-base"];
+    "b_r_h_t_r_ine_pro_noun" -> "h_ine_pro_collective_nouns_suffix" [label="affix"];
+    "fr_t_r_itc_pro_brother_noun" -> "b_r_h_t_r_ine_pro_noun" [label="inherited"];
+    "h_ine_pro_collective_nouns_suffix" -> "h_ine_pro_collective_nouns_suffix_1" [label="derived"];
+}

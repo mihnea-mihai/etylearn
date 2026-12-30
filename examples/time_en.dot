@@ -1,0 +1,18 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "time_en_main_noun" [label="time\nEnglish\nnoun\nid: main\n1. The inevitable\nprogression into the\nfuture…", URL="https://en.wiktionary.org/wiki/time"];
+    "time_en_main_verb" [label="time\nEnglish\nverb\nid: main\n1. To measure or record\nthe time, duration, or…", URL="https://en.wiktionary.org/wiki/time"];
+    "time_en_main_intj" [label="time\nEnglish\nintj\nid: main\n1. Reminder by the umpire\nfor the players to…", URL="https://en.wiktionary.org/wiki/time"];
+    "time_en_main_prep" [label="time\nEnglish\nprep\nid: main\nby the time; once.", URL="https://en.wiktionary.org/wiki/time"];
+    "tima_ang_time_noun" [label="tima\nOld English\nnoun\n1. a time, hour (period\nof time); 2. an age (of…", URL="https://en.wiktionary.org/wiki/tima"];
+    "tyme_enm_time_noun" [label="tyme\nMiddle English\nnoun\n1. The concept of time or\nduration.; 2. An…", URL="https://en.wiktionary.org/wiki/tyme"];
+    "t_m_gem_pro_time_noun" [label="*tīmô\nProto-Germanic\nnoun\n1. a division, period (of\ntime); interval; 2. time", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/t%C4%ABm%C3%B4", style="rounded,filled,dashed"];
+    "time_en_main_noun" -> "tyme_enm_time_noun" [label="inherited"];
+    "time_en_main_verb" -> "tyme_enm_time_noun" [label="inherited"];
+    "time_en_main_intj" -> "tyme_enm_time_noun" [label="inherited"];
+    "time_en_main_prep" -> "tyme_enm_time_noun" [label="inherited"];
+    "tima_ang_time_noun" -> "t_m_gem_pro_time_noun" [label="inherited"];
+    "tyme_enm_time_noun" -> "tima_ang_time_noun" [label="inherited"];
+}

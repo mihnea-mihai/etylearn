@@ -1,0 +1,26 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Zeit_de_time_noun" [label="Zeit\nGerman\nnoun\nid: time\n1. time (as a concept);\n2. time of day (clipping…", URL="https://en.wiktionary.org/wiki/Zeit"];
+    "Zeit_de_time_name" [label="Zeit\nGerman\nname\nid: time\na surname", URL="https://en.wiktionary.org/wiki/Zeit"];
+    "zit_gmh_time_noun" [label="zit\nMiddle High German\nnoun\ntime", URL="https://en.wiktionary.org/wiki/zit"];
+    "zit_goh_time_noun" [label="zit\nOld High German\nnoun\ntime", URL="https://en.wiktionary.org/wiki/zit"];
+    "t_di_gmw_pro_time_noun" [label="*tīdi\nProto-West Germanic\nnoun\n1. time; 2. interval;\nperiod", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/t%C4%ABdi", style="rounded,filled,dashed"];
+    "t_diz_gem_pro_time_noun" [label="*tīdiz\nProto-Germanic\nnoun\n1. time; 2. period,\ninterval", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/t%C4%ABdiz", style="rounded,filled,dashed"];
+    "d_h_itis_ine_pro_division_noun" [label="*déh₂itis\nProto-Indo-European\nnoun\n1. division, section; 2.\ninterval, period of time", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%C3%A9h%E2%82%82itis", style="rounded,filled,dashed"];
+    "deh_y_ine_pro_to_divide_root" [label="*deh₂y-\nProto-Indo-European\nroot\nto share, divide", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/deh%E2%82%82y-", style="rounded,filled,dashed"];
+    "y_ti_ine_pro_intransitive_verbs_suffix" [label="*-yéti\nProto-Indo-European\nsuffix\nCreates intransitive,\noften deponent,…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-y%C3%A9ti", style="rounded,filled,dashed"];
+    "yeti_ine_pro_forming_verbs_suffix" [label="*-yeti\nProto-Indo-European\nsuffix\nCreates transitive\nimperfective verbs from\nroots.", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-yeti", style="rounded,filled,dashed"];
+    "deh_ine_pro_share_root" [label="*deh₂-\nProto-Indo-European\nroot\nto share, divide", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/deh%E2%82%82-", style="rounded,filled,dashed"];
+    "Zeit_de_time_noun" -> "zit_gmh_time_noun" [label="inherited"];
+    "Zeit_de_time_name" -> "zit_gmh_time_noun" [label="inherited"];
+    "zit_gmh_time_noun" -> "zit_goh_time_noun" [label="inherited"];
+    "zit_goh_time_noun" -> "t_di_gmw_pro_time_noun" [label="inherited"];
+    "t_di_gmw_pro_time_noun" -> "t_diz_gem_pro_time_noun" [label="inherited"];
+    "t_diz_gem_pro_time_noun" -> "d_h_itis_ine_pro_division_noun" [label="inherited"];
+    "d_h_itis_ine_pro_division_noun" -> "deh_y_ine_pro_to_divide_root" [label="affix-base"];
+    "deh_y_ine_pro_to_divide_root" -> "y_ti_ine_pro_intransitive_verbs_suffix" [label="affix"];
+    "deh_y_ine_pro_to_divide_root" -> "yeti_ine_pro_forming_verbs_suffix" [label="affix"];
+    "deh_y_ine_pro_to_divide_root" -> "deh_ine_pro_share_root" [label="affix-base"];
+}

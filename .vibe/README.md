@@ -1,5 +1,22 @@
 # etylearn — project breadcrumbs
 
+## Current state (Graphviz migration)
+- **Rendering changed from Mermaid to Graphviz**: `emit_dot()` produces DOT;
+  the CLI and webapp API expose `dot` instead of `mmd`; the webapp renders
+  through pinned Viz.js; `render_dot_svg()` uses the Graphviz `dot` executable.
+- **Examples**: every trigger now publishes `.md`, `.dot`, and `.svg` files.
+  Main/lite sync compares all three byte-for-byte. `check_dot.py` replaces
+  `check_mmd.py`; `architecture.md` also has DOT + SVG sources.
+- **Dependency**: example regeneration and tests that render SVG require
+  Graphviz on `PATH`. Browser rendering uses Viz.js from a CDN and does not
+  require server-side Graphviz.
+- **Verification**: 233 tests pass; all 99 examples plus `architecture.md`
+  pass `check_dot.py`; CLI DOT/SVG and Viz.js rendering smoke tests pass.
+- **Cloud verification limit**: only `input/etym.lite.db` is available, so
+  `logs/verify_lite.py` still needs a local full-DB run. Examples can be
+  regenerated without a full rebuild by pointing a temporary copy of the lite
+  DB's `meta.dump_path` at the local `input/data.lite.jsonl`.
+
 ## Session conclusion (2026-12-30 evening, "No-edge m template fallback" local session — NO code changes)
 
 **User report (scamnum/la): "if no edges are found, m templates should be taken
@@ -63,7 +80,7 @@ Findings worth keeping:
   refs skipped (~14.5% on lite dump).
 - **Bidirectional queries**: `get_parents`/`get_children`/`bfs_ancestry`/
   `bfs_descendants`/`bfs_bidirectional` — all source_id-based.
-- **Webapp**: single combined `flowchart TD` graph — ancestors above, queried
+- **Webapp**: single combined `rankdir=TB` graph — ancestors above, queried
   node (thick-border highlight) in middle, descendants below.
 - **28 new tests** (`IntegerIdSchemaTests`, `BuildTimeDisambiguationTests`,
   `TwoPassBuildTests`).
@@ -80,8 +97,8 @@ Findings worth keeping:
 
 ## What this is
 Derive etymological relationships + full word ancestry from the Wiktionary
-dump (kaikki.org JSONL) and render ancestry as Mermaid diagrams. SQLite
-graph index + CLI + webapp.
+dump (kaikki.org JSONL) and render ancestry as Graphviz DOT/SVG diagrams.
+SQLite graph index + CLI + webapp.
 
 ## Pipeline (see architecture.md for diagram)
 `unzip_dump.py` → `make_pruned.py` → `build_db.py` → `make_lite.py`
@@ -202,12 +219,12 @@ graph index + CLI + webapp.
 
 ## File organization
 - Root: pipeline scripts + `etylearn.py` (core engine) + `webapp.py` +
-  `logsetup.py` (shared logging) + `test_etylearn.py` + `check_mmd.py`
+  `logsetup.py` (shared logging) + `test_etylearn.py` + `check_dot.py`
   + schema tools (`make_lite_schema.py`, `validate_lite_schema.py`, `make_jsonc.py`)
 - `scratchpad/`: one-off analysis/scan/bench scripts (not part of the flow)
 - `logs/`: log output + `verify_lite.py` / `verify_fetch.py` (reusable verifiers)
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
-- `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
+- `examples/`: generated Graphviz DOT + SVG + pruned JSON examples for trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
 ## Current state (2026-12-30, form_of lemma disambiguation shipped — rebuild PENDING)
@@ -383,8 +400,6 @@ graph index + CLI + webapp.
   two-pass build (dangling refs skipped); only affects synthetic DBs.
 - **Trimmed-dump variant undecided**: options A (~3 GB) / B (~1.3 GB) /
   A+glosses / B+glosses. Content examples in `logs/field_examples.md`.
-- **check_mmd.py orphan check can never fire** (root exemption makes it
-  vacuous) — candidate for removal.
 - **Known extraction gaps** (user said "rest ignore"):
   (a) 7 templates use `-` as parent word placeholder;
   (b) ANNOT_RE `<[^>]*>` not recursive — nested <> leave orphaned `>`;

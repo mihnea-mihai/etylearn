@@ -1,0 +1,18 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Feuer_de_noun" [label="Feuer\nGerman\nnoun\n1. fire (chemical\nprocess); 2. fire\n(instance of…", URL="https://en.wiktionary.org/wiki/Feuer"];
+    "fiur_goh_noun" [label="fiur\nOld High German\nnoun\nfire", URL="https://en.wiktionary.org/wiki/fiur"];
+    "fuir_gmw_pro_noun" [label="*fuir\nProto-West Germanic\nnoun\nfire", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/fuir", style="rounded,filled,dashed"];
+    "viur_gmh_noun" [label="viur\nMiddle High German\nnoun\nfire", URL="https://en.wiktionary.org/wiki/viur"];
+    "f_r_gem_pro_noun" [label="*fōr\nProto-Germanic\nnoun\nfire", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/f%C5%8Dr", style="rounded,filled,dashed"];
+    "p_h_wr_ine_pro_fire_noun" [label="*péh₂wr̥\nProto-Indo-European\nnoun\n1. fire; 2. spelt (grain)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/p%C3%A9h%E2%82%82wr%CC%A5", style="rounded,filled,dashed"];
+    "wr_ine_pro_heteroclitic_suffix" [label="*-wr̥\nProto-Indo-European\nsuffix\nDerives object nouns from\nverbal roots.", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-wr%CC%A5", style="rounded,filled,dashed"];
+    "Feuer_de_noun" -> "viur_gmh_noun" [label="inherited"];
+    "fiur_goh_noun" -> "fuir_gmw_pro_noun" [label="inherited"];
+    "fuir_gmw_pro_noun" -> "f_r_gem_pro_noun" [label="inherited"];
+    "viur_gmh_noun" -> "fiur_goh_noun" [label="inherited"];
+    "f_r_gem_pro_noun" -> "p_h_wr_ine_pro_fire_noun" [label="inherited"];
+    "p_h_wr_ine_pro_fire_noun" -> "wr_ine_pro_heteroclitic_suffix" [label="affix"];
+}

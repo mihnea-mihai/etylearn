@@ -1,0 +1,16 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "machen_de_verb" [label="machen\nGerman\nverb\n1. to make, to produce,\nto create (an object,…", URL="https://en.wiktionary.org/wiki/machen"];
+    "machen_gmh_verb" [label="machen\nMiddle High German\nverb\n1. to make; 2. to do", URL="https://en.wiktionary.org/wiki/machen"];
+    "mak_n_gmw_pro_verb" [label="*makōn\nProto-West Germanic\nverb\n1. to make suitable;\nprepare; arrange; 2. to…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/mak%C5%8Dn", style="rounded,filled,dashed"];
+    "mahhon_goh_verb" [label="mahhon\nOld High German\nverb\n1. to make; 2. to do", URL="https://en.wiktionary.org/wiki/mahhon"];
+    "mak_gmw_pro_adj" [label="*mak\nProto-West Germanic\nadj\nfit, suitable, agreeable,\ncomfortable", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/mak", style="rounded,filled,dashed"];
+    "makaz_gem_pro_fit_adj" [label="*makaz\nProto-Germanic\nadj\nfit, suitable, agreeable,\ncomfortable", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/makaz", style="rounded,filled,dashed"];
+    "machen_de_verb" -> "machen_gmh_verb" [label="inherited"];
+    "machen_gmh_verb" -> "mahhon_goh_verb" [label="inherited"];
+    "mak_n_gmw_pro_verb" -> "mak_gmw_pro_adj" [label="affix-base"];
+    "mahhon_goh_verb" -> "mak_n_gmw_pro_verb" [label="inherited"];
+    "mak_gmw_pro_adj" -> "makaz_gem_pro_fit_adj" [label="inherited"];
+}

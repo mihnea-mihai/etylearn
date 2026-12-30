@@ -1,0 +1,34 @@
+digraph architecture {
+    graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#57606a", fontname="Helvetica", fontsize=10];
+
+    raw_gz [label="raw-wiktextract-data.jsonl.gz", shape=note, style="filled,dashed", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/input/raw-wiktextract-data.jsonl.gz"];
+    data_jsonl [label="data.jsonl", shape=note, style="filled,dashed", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/input/data.jsonl"];
+    data_pruned [label="data.pruned.jsonl", shape=note, style="filled,dashed", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/input/data.pruned.jsonl"];
+    data_lite [label="data.lite.jsonl", shape=note, URL="https://github.com/mihnea-mihai/etylearn/blob/main/input/data.lite.jsonl"];
+    etym_db [label="etym.db", shape=cylinder, style="filled,dashed", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.db"];
+    etym_lite_db [label="etym.lite.db", shape=cylinder, URL="https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.lite.db"];
+
+    unzip_dump [label="unzip_dump.py", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/unzip_dump.py"];
+    make_pruned [label="make_pruned.py", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/make_pruned.py"];
+    build_db [label="build_db.py", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/build_db.py"];
+    make_lite [label="make_lite.py", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/make_lite.py"];
+    build_lite [label="etylearn.py", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/etylearn.py"];
+    webapp [label="webapp.py", fontcolor="#6e7781", URL="https://github.com/mihnea-mihai/etylearn/blob/main/webapp.py"];
+    examples [label="examples/", shape=folder, URL="https://github.com/mihnea-mihai/etylearn/tree/main/examples"];
+
+    raw_gz -> unzip_dump;
+    unzip_dump -> data_jsonl;
+    data_jsonl -> make_pruned;
+    make_pruned -> data_pruned;
+    data_pruned -> build_db;
+    build_db -> etym_db;
+    data_pruned -> make_lite;
+    etym_db -> make_lite;
+    make_lite -> data_lite;
+    data_lite -> build_lite;
+    build_lite -> etym_lite_db;
+    make_lite -> examples;
+    etym_db -> webapp [dir=both];
+}

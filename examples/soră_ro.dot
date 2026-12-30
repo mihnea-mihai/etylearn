@@ -1,0 +1,8 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "sor_ro_noun" [label="soră\nRomanian\nnoun\nsister", URL="https://en.wiktionary.org/wiki/sor%C4%83"];
+    "soror_la_noun" [label="soror\nLatin\nnoun\n1. sister; 2. cousin,\ndaughter of either a…", URL="https://en.wiktionary.org/wiki/soror"];
+    "sor_ro_noun" -> "soror_la_noun" [label="inherited"];
+}

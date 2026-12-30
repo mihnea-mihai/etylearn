@@ -1,0 +1,28 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Mensch_de_noun" [label="Mensch\nGerman\nnoun\nid: (none)\nhuman, human being,\nperson, man", URL="https://en.wiktionary.org/wiki/Mensch"];
+    "Mensch_de_noun_1" [label="Mensch\nGerman\nnoun\nid: (none)\nwoman", URL="https://en.wiktionary.org/wiki/Mensch"];
+    "Mensch_de_intj" [label="Mensch\nGerman\nintj\nid: (none)\nman! rah!", URL="https://en.wiktionary.org/wiki/Mensch"];
+    "mennisko_goh_noun" [label="mennisko\nOld High German\nnoun\n1. a man; 2. a human; a\nhuman being", URL="https://en.wiktionary.org/wiki/mennisko"];
+    "mann_gem_pro_noun" [label="*mann-\nProto-Germanic\nnoun\n1. human, human being,\nperson, individual; 2.…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/mann-", style="rounded,filled,dashed"];
+    "manniskaz_gem_pro_adj" [label="*manniskaz\nProto-Germanic\nadj\nhuman", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/manniskaz", style="rounded,filled,dashed"];
+    "mon_ine_pro_man_noun" [label="*mon-\nProto-Indo-European\nnoun\nman, human being", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/mon-", style="rounded,filled,dashed"];
+    "m_ine_pro_human_noun" [label="*ǵʰmṓ\nProto-Indo-European\nnoun\nhuman (cf. Earthling)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93", style="rounded,filled,dashed"];
+    "iskaz_gem_pro_pertaining_to_adj" [label="*-iskaz\nProto-Germanic\nadj\nForms adjectives from\nnouns with the sense…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-iskaz", style="rounded,filled,dashed"];
+    "d_m_ine_pro_earth_noun" [label="*dʰéǵʰōm\nProto-Indo-European\nnoun\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0%C3%A9%C7%B5%CA%B0%C5%8Dm", style="rounded,filled,dashed"];
+    "node_ine_pro_individualizing_nouns_suffix" [label="*-ō\nProto-Indo-European\nsuffix\n1. Forms so-called\n\"individualizing\" or…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D", style="rounded,filled,dashed"];
+    "iskos_ine_pro_pertaining_to_suffix" [label="*-iskos\nProto-Indo-European\nsuffix\nCharacteristic of,\ntypical of, pertaining to", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-iskos", style="rounded,filled,dashed"];
+    "Mensch_de_noun" -> "mennisko_goh_noun" [label="inherited"];
+    "Mensch_de_noun_1" -> "mennisko_goh_noun" [label="inherited"];
+    "Mensch_de_intj" -> "mennisko_goh_noun" [label="inherited"];
+    "mennisko_goh_noun" -> "manniskaz_gem_pro_adj" [label="inherited"];
+    "mann_gem_pro_noun" -> "mon_ine_pro_man_noun" [label="derived/inherited"];
+    "mann_gem_pro_noun" -> "m_ine_pro_human_noun" [label="derived"];
+    "manniskaz_gem_pro_adj" -> "mann_gem_pro_noun" [label="affix-base"];
+    "manniskaz_gem_pro_adj" -> "iskaz_gem_pro_pertaining_to_adj" [label="affix"];
+    "m_ine_pro_human_noun" -> "d_m_ine_pro_earth_noun" [label="affix-base"];
+    "m_ine_pro_human_noun" -> "node_ine_pro_individualizing_nouns_suffix" [label="affix"];
+    "iskaz_gem_pro_pertaining_to_adj" -> "iskos_ine_pro_pertaining_to_suffix" [label="inherited"];
+}

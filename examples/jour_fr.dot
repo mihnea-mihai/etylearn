@@ -1,0 +1,10 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "jour_fr_day_noun" [label="jour\nFrench\nnoun\n1. day; 2. daylight,\nlight; 3. opening,\naperture", URL="https://en.wiktionary.org/wiki/jour"];
+    "jour_frm_day_noun" [label="jour\nMiddle French\nnoun\n1. daylight; 2. opening;\n3. day", URL="https://en.wiktionary.org/wiki/jour"];
+    "jor_fro_day_noun" [label="jor\nOld French\nnoun\nday (24-hour period)", URL="https://en.wiktionary.org/wiki/jor"];
+    "jour_fr_day_noun" -> "jour_frm_day_noun" [label="inherited"];
+    "jour_frm_day_noun" -> "jor_fro_day_noun" [label="inherited"];
+}

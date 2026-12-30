@@ -1,0 +1,24 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Sonne_de_name" [label="Sonne\nGerman\nname\nid: (none)\nthe Sun", URL="https://en.wiktionary.org/wiki/Sonne"];
+    "Sonne_de_noun" [label="Sonne\nGerman\nnoun\nid: (none)\n1. a sun (a star,\nespecially when being\nthe…", URL="https://en.wiktionary.org/wiki/Sonne"];
+    "sunne_gmh_Sun_noun" [label="sunne\nMiddle High German\nnoun\nsun", URL="https://en.wiktionary.org/wiki/sunne"];
+    "sunna_goh_Sun_noun" [label="sunna\nOld High German\nnoun\nsun", URL="https://en.wiktionary.org/wiki/sunna"];
+    "sunn_gem_pro_Sun_noun" [label="*sunnǭ\nProto-Germanic\nnoun\nthe sun", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/sunn%C7%AD", style="rounded,filled,dashed"];
+    "sunn_gmw_pro_Sun_noun" [label="*sunnā\nProto-West Germanic\nnoun\nsun", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/sunn%C4%81", style="rounded,filled,dashed"];
+    "sunn_gem_pro_Sun_noun_1" [label="*sunnô\nProto-Germanic\nnoun\nthe sun", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/sunn%C3%B4", style="rounded,filled,dashed"];
+    "s_h_wl_ine_pro_Sun_noun" [label="*sóh₂wl̥\nProto-Indo-European\nnoun\nsun", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/s%C3%B3h%E2%82%82wl%CC%A5", style="rounded,filled,dashed"];
+    "node_gem_pro_agent_noun" [label="*-ô\nProto-Germanic\nnoun\n-er. Forms agent nouns,\noften from the\nzero-grade…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-%C3%B4", style="rounded,filled,dashed"];
+    "node_ine_pro_individualizing_nouns_suffix" [label="*-ō\nProto-Indo-European\nsuffix\n1. Forms so-called\n\"individualizing\" or…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D", style="rounded,filled,dashed"];
+    "Sonne_de_name" -> "sunne_gmh_Sun_noun" [label="inherited"];
+    "Sonne_de_noun" -> "sunne_gmh_Sun_noun" [label="inherited"];
+    "sunne_gmh_Sun_noun" -> "sunna_goh_Sun_noun" [label="inherited"];
+    "sunna_goh_Sun_noun" -> "sunn_gmw_pro_Sun_noun" [label="inherited"];
+    "sunn_gem_pro_Sun_noun" -> "sunn_gem_pro_Sun_noun_1" [label="derived"];
+    "sunn_gmw_pro_Sun_noun" -> "sunn_gem_pro_Sun_noun" [label="inherited"];
+    "sunn_gem_pro_Sun_noun_1" -> "s_h_wl_ine_pro_Sun_noun" [label="derived"];
+    "sunn_gem_pro_Sun_noun_1" -> "node_gem_pro_agent_noun" [label="affix"];
+    "node_gem_pro_agent_noun" -> "node_ine_pro_individualizing_nouns_suffix" [label="inherited"];
+}

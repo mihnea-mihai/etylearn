@@ -1,0 +1,16 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Erde_de_noun" [label="Erde\nGerman\nnoun\nid: (none)\n1. earth; 2. soil; 3. the\nground; 4. a world; a…", URL="https://en.wiktionary.org/wiki/Erde"];
+    "Erde_de_name" [label="Erde\nGerman\nname\nid: (none)\nthe planet Earth", URL="https://en.wiktionary.org/wiki/Erde"];
+    "erda_goh_noun" [label="erda\nOld High German\nnoun\n1. The Earth; 2. earth,\nground, soil", URL="https://en.wiktionary.org/wiki/erda"];
+    "er_gem_pro_earth_noun" [label="*erþō\nProto-Germanic\nnoun\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/er%C3%BE%C5%8D", style="rounded,filled,dashed"];
+    "h_er_ine_pro_earth_root" [label="*h₁er-\nProto-Indo-European\nroot\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81er-", style="rounded,filled,dashed"];
+    "er_u_gmw_pro_noun" [label="*erþu\nProto-West Germanic\nnoun\n1. earth, world; 2.\nearth, soil", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/er%C3%BEu", style="rounded,filled,dashed"];
+    "Erde_de_noun" -> "erda_goh_noun" [label="inherited"];
+    "Erde_de_name" -> "erda_goh_noun" [label="inherited"];
+    "erda_goh_noun" -> "er_u_gmw_pro_noun" [label="inherited"];
+    "er_gem_pro_earth_noun" -> "h_er_ine_pro_earth_root" [label="derived"];
+    "er_u_gmw_pro_noun" -> "er_gem_pro_earth_noun" [label="inherited"];
+}

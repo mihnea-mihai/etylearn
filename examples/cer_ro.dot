@@ -1,0 +1,24 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "cer_ro_sky_noun" [label="cer\nRomanian\nnoun\nid: sky\n1. sky; 2. heaven", URL="https://en.wiktionary.org/wiki/cer"];
+    "cer_ro_verb" [label="cer\nRomanian\nverb\nid: (none)\n1. inflection of cere\n(“to ask”):; 2.…", URL="https://en.wiktionary.org/wiki/cer"];
+    "cer_ro_Turkey_oak_noun" [label="cer\nRomanian\nnoun\nid: Turkey oak\nTurkey oak (tree, Quercus\ncerris)", URL="https://en.wiktionary.org/wiki/cer"];
+    "caelum_la_noun" [label="caelum\nLatin\nnoun\n1. heaven (where the\nstars and the Milky Way\nis);…", URL="https://en.wiktionary.org/wiki/caelum"];
+    "cere_ro_verb" [label="cere\nRomanian\nverb\nto request, to ask for", URL="https://en.wiktionary.org/wiki/cere"];
+    "cerrus_la_noun" [label="cerrus\nLatin\nnoun\nTurkey oak (tree, Quercus\ncerris)", URL="https://en.wiktionary.org/wiki/cerrus"];
+    "kailom_itc_pro_noun" [label="*kailom\nProto-Italic\nnoun\nsky", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/kailom", style="rounded,filled,dashed"];
+    "k_h_ilos_ine_pro_whole_adj" [label="*kéh₂ilos\nProto-Indo-European\nadj\n1. healthy; 2. whole", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/k%C3%A9h%E2%82%82ilos", style="rounded,filled,dashed"];
+    "quaero_la_seek_verb" [label="quaero\nLatin\nverb\n1. to seek, look for; 2.\nto ask, question, seek…", URL="https://en.wiktionary.org/wiki/quaero"];
+    "k_eys_ine_pro_to_heed_root" [label="*kʷeys-\nProto-Indo-European\nroot\nto see; to heed", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/k%CA%B7eys-", style="rounded,filled,dashed"];
+    "k_ey_ine_pro_perceive_root" [label="*kʷey-\nProto-Indo-European\nroot\n1. to perceive, notice;\n2. to fear, revere", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/k%CA%B7ey-", style="rounded,filled,dashed"];
+    "cer_ro_sky_noun" -> "caelum_la_noun" [label="inherited"];
+    "cer_ro_verb" -> "cere_ro_verb" [label="form_of"];
+    "cer_ro_Turkey_oak_noun" -> "cerrus_la_noun" [label="inherited"];
+    "caelum_la_noun" -> "kailom_itc_pro_noun" [label="inherited"];
+    "cere_ro_verb" -> "quaero_la_seek_verb" [label="inherited"];
+    "kailom_itc_pro_noun" -> "k_h_ilos_ine_pro_whole_adj" [label="inherited"];
+    "quaero_la_seek_verb" -> "k_eys_ine_pro_to_heed_root" [label="derived"];
+    "k_eys_ine_pro_to_heed_root" -> "k_ey_ine_pro_perceive_root" [label="derived"];
+}

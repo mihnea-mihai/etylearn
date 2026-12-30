@@ -1,0 +1,24 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "hombre_es_noun" [label="hombre\nSpanish\nnoun\nid: (none)\n1. man (adult male\nhuman); 2. man (all\nhumans…", URL="https://en.wiktionary.org/wiki/hombre"];
+    "hombre_es_intj" [label="hombre\nSpanish\nintj\nid: (none)\n1. man!; 2. hey!; 3. oh,\ncome on!", URL="https://en.wiktionary.org/wiki/hombre"];
+    "homo_la_human_noun" [label="homo\nLatin\nnoun\n1. human, person, man; 2.\nmale human being, man;…", URL="https://en.wiktionary.org/wiki/homo"];
+    "omne_osp_noun" [label="omne\nOld Spanish\nnoun\nman", URL="https://en.wiktionary.org/wiki/omne"];
+    "m_ine_pro_human_noun" [label="*ǵʰmṓ\nProto-Indo-European\nnoun\nhuman (cf. Earthling)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93", style="rounded,filled,dashed"];
+    "hemo_la_human_noun" [label="hemo\nLatin\nnoun\nalternative form of homō", URL="https://en.wiktionary.org/wiki/hemo"];
+    "hem_itc_pro_man_noun" [label="*hemō\nProto-Italic\nnoun\nman", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/hem%C5%8D", style="rounded,filled,dashed"];
+    "hominem_la_noun" [label="hominem\nLatin\nnoun\naccusative singular of\nhomō̆", URL="https://en.wiktionary.org/wiki/hominem"];
+    "d_m_ine_pro_earth_noun" [label="*dʰéǵʰōm\nProto-Indo-European\nnoun\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0%C3%A9%C7%B5%CA%B0%C5%8Dm", style="rounded,filled,dashed"];
+    "node_ine_pro_individualizing_nouns_suffix" [label="*-ō\nProto-Indo-European\nsuffix\n1. Forms so-called\n\"individualizing\" or…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D", style="rounded,filled,dashed"];
+    "hombre_es_noun" -> "omne_osp_noun" [label="inherited"];
+    "hombre_es_intj" -> "omne_osp_noun" [label="inherited"];
+    "homo_la_human_noun" -> "hemo_la_human_noun" [label="derived"];
+    "omne_osp_noun" -> "hominem_la_noun" [label="inherited"];
+    "m_ine_pro_human_noun" -> "d_m_ine_pro_earth_noun" [label="affix-base"];
+    "m_ine_pro_human_noun" -> "node_ine_pro_individualizing_nouns_suffix" [label="affix"];
+    "hemo_la_human_noun" -> "hem_itc_pro_man_noun" [label="inherited"];
+    "hem_itc_pro_man_noun" -> "m_ine_pro_human_noun" [label="inherited"];
+    "hominem_la_noun" -> "homo_la_human_noun" [label="form_of"];
+}

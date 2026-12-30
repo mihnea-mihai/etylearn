@@ -1,0 +1,26 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "fire_en_noun_noun" [label="fire\nEnglish\nnoun\nid: noun\n1. A (usually\nself-sustaining) chemical\nreaction…", URL="https://en.wiktionary.org/wiki/fire"];
+    "fire_en_noun_adj" [label="fire\nEnglish\nadj\nid: noun\nAmazing; excellent.", URL="https://en.wiktionary.org/wiki/fire"];
+    "fire_en_verb" [label="fire\nEnglish\nverb\nid: (none)\n1. To set (something,\noften a building) on\nfire.;…", URL="https://en.wiktionary.org/wiki/fire"];
+    "fire_en_intj" [label="fire\nEnglish\nintj\nid: (none)\nCommand to shoot with\nfirearms.", URL="https://en.wiktionary.org/wiki/fire"];
+    "fyr_enm_fire_noun" [label="fyr\nMiddle English\nnoun\n1. Fire (the chemical\nreaction); 2. Fire (the…", URL="https://en.wiktionary.org/wiki/fyr"];
+    "fyr_ang_fire_noun" [label="fyr\nOld English\nnoun\nfire", URL="https://en.wiktionary.org/wiki/fyr"];
+    "f_r_gem_pro_noun" [label="*fōr\nProto-Germanic\nnoun\nfire", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/f%C5%8Dr", style="rounded,filled,dashed"];
+    "p_h_wr_ine_pro_fire_noun" [label="*péh₂wr̥\nProto-Indo-European\nnoun\n1. fire; 2. spelt (grain)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/p%C3%A9h%E2%82%82wr%CC%A5", style="rounded,filled,dashed"];
+    "fuir_gmw_pro_noun" [label="*fuir\nProto-West Germanic\nnoun\nfire", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/fuir", style="rounded,filled,dashed"];
+    "fyrian_ang_verb" [label="fyrian\nOld English\nverb\nto make a fire, give\nwarmth, to cherish", URL="https://en.wiktionary.org/wiki/fyrian"];
+    "wr_ine_pro_heteroclitic_suffix" [label="*-wr̥\nProto-Indo-European\nsuffix\nDerives object nouns from\nverbal roots.", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-wr%CC%A5", style="rounded,filled,dashed"];
+    "fire_en_noun_noun" -> "fyr_enm_fire_noun" [label="inherited"];
+    "fire_en_noun_adj" -> "fyr_enm_fire_noun" [label="inherited"];
+    "fire_en_verb" -> "fyrian_ang_verb" [label="inherited"];
+    "fire_en_intj" -> "fyrian_ang_verb" [label="inherited"];
+    "fyr_enm_fire_noun" -> "fyr_ang_fire_noun" [label="inherited"];
+    "fyr_ang_fire_noun" -> "fuir_gmw_pro_noun" [label="inherited"];
+    "f_r_gem_pro_noun" -> "p_h_wr_ine_pro_fire_noun" [label="inherited"];
+    "p_h_wr_ine_pro_fire_noun" -> "wr_ine_pro_heteroclitic_suffix" [label="affix"];
+    "fuir_gmw_pro_noun" -> "f_r_gem_pro_noun" [label="inherited"];
+    "fyrian_ang_verb" -> "fyr_ang_fire_noun" [label="suffix-base"];
+}

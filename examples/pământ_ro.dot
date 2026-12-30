@@ -1,0 +1,14 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "p_m_nt_ro_noun" [label="pământ\nRomanian\nnoun\n1. earth, ground; 2. land", URL="https://en.wiktionary.org/wiki/p%C4%83m%C3%A2nt"];
+    "pavimentum_la_noun" [label="pavimentum\nLatin\nnoun\na floor composed of small\nstones beaten down", URL="https://en.wiktionary.org/wiki/pavimentum"];
+    "pavio_la_verb" [label="pavio\nLatin\nverb\n1. to beat, strike; 2. to\nram; 3. to tread down", URL="https://en.wiktionary.org/wiki/pavio"];
+    "mentum_la_instrumental_suffix_suffix" [label="-mentum\nLatin\nsuffix\ninstrument, medium, or\nresult of", URL="https://en.wiktionary.org/wiki/-mentum"];
+    "peh_w_ine_pro_few_root" [label="*peh₂w-\nProto-Indo-European\nroot\n1. few, little; 2.\nsmallness", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/peh%E2%82%82w-", style="rounded,filled,dashed"];
+    "p_m_nt_ro_noun" -> "pavimentum_la_noun" [label="inherited"];
+    "pavimentum_la_noun" -> "pavio_la_verb" [label="affix-base"];
+    "pavimentum_la_noun" -> "mentum_la_instrumental_suffix_suffix" [label="affix"];
+    "pavio_la_verb" -> "peh_w_ine_pro_few_root" [label="derived"];
+}

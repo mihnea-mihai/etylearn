@@ -6,56 +6,9 @@ the webapp that queries the index:
 
 **unzip → prune → build → lite**
 
-```mermaid
-flowchart TD
-    raw_gz["fa:fa-file raw-wiktextract-data.jsonl.gz"]
-    data_jsonl["fa:fa-file data.jsonl"]
-    data_pruned["fa:fa-file data.pruned.jsonl"]
-    data_lite["fa:fa-file data.lite.jsonl"]
-    etym_db[("fa:fa-database etym.db")]
-    etym_lite_db[("fa:fa-database etym.lite.db")]
+![Pipeline architecture](architecture.svg)
 
-    unzip_dump["fa:fa-code unzip_dump.py"]
-    make_pruned["fa:fa-code make_pruned.py"]
-    build_db["fa:fa-code build_db.py"]
-    make_lite["fa:fa-code make_lite.py"]
-    build_lite["fa:fa-code etylearn.py"]
-    webapp["fa:fa-globe webapp.py"]
-    examples["fa:fa-folder examples/"]
-
-    raw_gz --> unzip_dump
-    unzip_dump --> data_jsonl
-    data_jsonl --> make_pruned
-    make_pruned --> data_pruned
-    data_pruned --> build_db
-    build_db --> etym_db
-    data_pruned --> make_lite
-    etym_db --> make_lite
-    make_lite --> data_lite
-    data_lite --> build_lite
-    build_lite --> etym_lite_db
-    make_lite --> examples
-    etym_db <--> webapp
-
-    click raw_gz "https://github.com/mihnea-mihai/etylearn/blob/main/input/raw-wiktextract-data.jsonl.gz"
-    click data_jsonl "https://github.com/mihnea-mihai/etylearn/blob/main/input/data.jsonl"
-    click data_pruned "https://github.com/mihnea-mihai/etylearn/blob/main/input/data.pruned.jsonl"
-    click data_lite "https://github.com/mihnea-mihai/etylearn/blob/main/input/data.lite.jsonl"
-    click etym_db "https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.db"
-    click etym_lite_db "https://github.com/mihnea-mihai/etylearn/blob/main/input/etym.lite.db"
-    click unzip_dump "https://github.com/mihnea-mihai/etylearn/blob/main/unzip_dump.py"
-    click make_pruned "https://github.com/mihnea-mihai/etylearn/blob/main/make_pruned.py"
-    click build_db "https://github.com/mihnea-mihai/etylearn/blob/main/build_db.py"
-    click make_lite "https://github.com/mihnea-mihai/etylearn/blob/main/make_lite.py"
-    click build_lite "https://github.com/mihnea-mihai/etylearn/blob/main/etylearn.py"
-    click webapp "https://github.com/mihnea-mihai/etylearn/blob/main/webapp.py"
-    click examples "https://github.com/mihnea-mihai/etylearn/tree/main/examples"
-
-    classDef script fill:#f6f8fa,stroke:#d0d7de,color:#6e7781;
-    classDef gitignored stroke-dasharray:5 5,color:#6e7781;
-    class unzip_dump,make_pruned,build_db,make_lite,build_lite,webapp script;
-    class raw_gz,data_jsonl,data_pruned,etym_db gitignored;
-```
+[Graphviz DOT source](architecture.dot) · [SVG image](architecture.svg)
 
 ## How to read the diagram
 
@@ -64,13 +17,25 @@ flowchart TD
 - **Dashed border** = gitignored (too big to commit, so the GitHub link
   404s — the file exists only in a local checkout with the full dump).
   Only `data.lite.jsonl` and `etym.lite.db` are committed.
-- **Small grey nodes** are scripts: Mermaid edges cannot be clickable, so
-  each transition is simulated as `file → script → file`, and the script
-  node carries the link to its source.
+- **Small grey nodes** are scripts. Each transition is simulated as
+  `file → script → file`, and the script node carries the link to its source.
 - `webapp.py` queries `etym.db` (bidirectional edge); `make_lite.py` also
   generates the `examples/` folder. All scripts log via `logsetup.py` to
   `logs/etylearn.log`; `build_db.py` is a thin wrapper over
   `etylearn.py build`, which remains available.
+
+## Graphviz rendering
+
+- `etylearn.py ancestry` emits Graphviz DOT. Use `dot -Tsvg graph.dot -o
+  graph.svg` to render it locally.
+- `make_lite.py` requires the Graphviz `dot` executable on `PATH` and writes
+  `.md`, `.dot`, and `.svg` files for every example. Install Graphviz from
+  <https://graphviz.org/download/> if `dot -V` is unavailable.
+- The webapp renders DOT in the browser with Viz.js (Graphviz compiled to
+  WebAssembly) from a pinned CDN URL, so browser rendering needs internet
+  access but the web server does not need Graphviz installed.
+- `check_dot.py` compiles DOT sources with Graphviz and validates the SVG
+  images linked from generated Markdown pages.
 
 ## Steps
 
@@ -87,7 +52,8 @@ flowchart TD
    `TRIGGERS` from `etym.db`, scans `data.pruned.jsonl` once and copies the
    closure lines byte-identically into `data.lite.jsonl`; it then runs
    `etylearn.py build` on the lite dump to produce `etym.lite.db`, verifies
-   that main/lite ancestry graphs and generated examples are byte-identical,
-   and only then publishes both files plus `examples/*.md`. The same sync
-   runs automatically after a full `build_db.py` / `etylearn.py build` of
-   `data.pruned.jsonl` (unless `--no-sync-lite` is passed).
+   that main/lite ancestry graphs and generated Markdown, DOT, and SVG
+   examples are byte-identical, and only then publishes both files plus
+   `examples/*`. The same sync runs automatically after a full `build_db.py`
+   / `etylearn.py build` of `data.pruned.jsonl` (unless `--no-sync-lite` is
+   passed).

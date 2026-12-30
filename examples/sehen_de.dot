@@ -1,0 +1,14 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "sehen_de_verb" [label="sehen\nGerman\nverb\n1. to see; to have sight;\n2. to see (something);…", URL="https://en.wiktionary.org/wiki/sehen"];
+    "sehan_goh_verb" [label="sehan\nOld High German\nverb\nto see, to look", URL="https://en.wiktionary.org/wiki/sehan"];
+    "sehwan_gmw_pro_verb" [label="*sehwan\nProto-West Germanic\nverb\nto see", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/sehwan", style="rounded,filled,dashed"];
+    "sehwan_gem_pro_verb" [label="*sehwaną\nProto-Germanic\nverb\nto see", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/sehwan%C4%85", style="rounded,filled,dashed"];
+    "sek_ine_pro_see_root" [label="*sekʷ-\nProto-Indo-European\nroot\nto see", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sek%CA%B7-", style="rounded,filled,dashed"];
+    "sehen_de_verb" -> "sehan_goh_verb" [label="inherited"];
+    "sehan_goh_verb" -> "sehwan_gmw_pro_verb" [label="inherited"];
+    "sehwan_gmw_pro_verb" -> "sehwan_gem_pro_verb" [label="inherited"];
+    "sehwan_gem_pro_verb" -> "sek_ine_pro_see_root" [label="derived"];
+}

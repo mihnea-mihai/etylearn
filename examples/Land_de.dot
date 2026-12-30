@@ -1,0 +1,16 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Land_de_noun" [label="Land\nGerman\nnoun\n1. country (territory of\na nation); 2. state,…", URL="https://en.wiktionary.org/wiki/Land"];
+    "lant_gmh_land_noun" [label="lant\nMiddle High German\nnoun\n1. land; 2. country", URL="https://en.wiktionary.org/wiki/lant"];
+    "lant_goh_land_noun" [label="lant\nOld High German\nnoun\n1. land; 2. country", URL="https://en.wiktionary.org/wiki/lant"];
+    "land_gem_pro_land_noun" [label="*landą\nProto-Germanic\nnoun\nland, area of ground", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/land%C4%85", style="rounded,filled,dashed"];
+    "lend_ine_pro_land_root" [label="*lendʰ-\nProto-Indo-European\nroot\nland, heath", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/lend%CA%B0-", style="rounded,filled,dashed"];
+    "land_gmw_pro_area_of_ground_noun" [label="*land\nProto-West Germanic\nnoun\nland, area of ground", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/land", style="rounded,filled,dashed"];
+    "Land_de_noun" -> "lant_gmh_land_noun" [label="inherited"];
+    "lant_gmh_land_noun" -> "lant_goh_land_noun" [label="inherited"];
+    "lant_goh_land_noun" -> "land_gmw_pro_area_of_ground_noun" [label="inherited"];
+    "land_gem_pro_land_noun" -> "lend_ine_pro_land_root" [label="affix-base/derived"];
+    "land_gmw_pro_area_of_ground_noun" -> "land_gem_pro_land_noun" [label="inherited"];
+}

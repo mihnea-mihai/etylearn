@@ -1,0 +1,20 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "earth_en_name" [label="earth\nEnglish\nname\nid: (none)\nAlternative letter-case\nform of Earth (“the\nthird…", URL="https://en.wiktionary.org/wiki/earth"];
+    "earth_en_noun" [label="earth\nEnglish\nnoun\nid: (none)\n1. Soil.; 2. Any general\nrock-based material.; 3.…", URL="https://en.wiktionary.org/wiki/earth"];
+    "earth_en_verb" [label="earth\nEnglish\nverb\nid: (none)\n1. To connect\nelectrically to the\nearth.; 2. To…", URL="https://en.wiktionary.org/wiki/earth"];
+    "eor_e_ang_noun" [label="eorþe\nOld English\nnoun\n1. ground; 2. dirt; 3.\nthe planet Earth", URL="https://en.wiktionary.org/wiki/eor%C3%BEe"];
+    "er_gem_pro_earth_noun" [label="*erþō\nProto-Germanic\nnoun\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/er%C3%BE%C5%8D", style="rounded,filled,dashed"];
+    "erthe_enm_earth_noun" [label="erthe\nMiddle English\nnoun\n1. Earth; the world; 2.\nThe Earth's people or…", URL="https://en.wiktionary.org/wiki/erthe"];
+    "h_er_ine_pro_earth_root" [label="*h₁er-\nProto-Indo-European\nroot\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81er-", style="rounded,filled,dashed"];
+    "er_u_gmw_pro_noun" [label="*erþu\nProto-West Germanic\nnoun\n1. earth, world; 2.\nearth, soil", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/er%C3%BEu", style="rounded,filled,dashed"];
+    "earth_en_name" -> "erthe_enm_earth_noun" [label="inherited"];
+    "earth_en_noun" -> "erthe_enm_earth_noun" [label="inherited"];
+    "earth_en_verb" -> "erthe_enm_earth_noun" [label="inherited"];
+    "eor_e_ang_noun" -> "er_u_gmw_pro_noun" [label="inherited"];
+    "er_gem_pro_earth_noun" -> "h_er_ine_pro_earth_root" [label="derived"];
+    "erthe_enm_earth_noun" -> "eor_e_ang_noun" [label="inherited"];
+    "er_u_gmw_pro_noun" -> "er_gem_pro_earth_noun" [label="inherited"];
+}

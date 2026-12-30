@@ -1,0 +1,20 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "daughter_en_noun" [label="daughter\nEnglish\nnoun\n1. One’s female\noffspring.; 2. A female…", URL="https://en.wiktionary.org/wiki/daughter"];
+    "dohtor_ang_noun" [label="dohtor\nOld English\nnoun\ndaughter", URL="https://en.wiktionary.org/wiki/dohtor"];
+    "d_ugh_t_r_ine_pro_daughter_noun" [label="*dʰugh₂tḗr\nProto-Indo-European\nnoun\ndaughter", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0ugh%E2%82%82t%E1%B8%97r", style="rounded,filled,dashed"];
+    "duht_r_gem_pro_noun" [label="*duhtēr\nProto-Germanic\nnoun\ndaughter", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/duht%C4%93r", style="rounded,filled,dashed"];
+    "doghter_enm_noun" [label="doghter\nMiddle English\nnoun\n1. A daughter; one's\nfemale offspring.; 2. A…", URL="https://en.wiktionary.org/wiki/doghter"];
+    "dohter_gmw_pro_noun" [label="*dohter\nProto-West Germanic\nnoun\ndaughter", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/dohter", style="rounded,filled,dashed"];
+    "t_r_ine_pro_agent_noun_suffix" [label="*-tḗr\nProto-Indo-European\nsuffix\nDerives agent nouns from\nverb roots, denoting…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-t%E1%B8%97r", style="rounded,filled,dashed"];
+    "d_ewg_ine_pro_hit_root" [label="*dʰewgʰ-\nProto-Indo-European\nroot\n1. to hit (to not miss);\n2. to produce; to…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0ewg%CA%B0-", style="rounded,filled,dashed"];
+    "daughter_en_noun" -> "doghter_enm_noun" [label="inherited"];
+    "dohtor_ang_noun" -> "dohter_gmw_pro_noun" [label="inherited"];
+    "d_ugh_t_r_ine_pro_daughter_noun" -> "t_r_ine_pro_agent_noun_suffix" [label="affix"];
+    "d_ugh_t_r_ine_pro_daughter_noun" -> "d_ewg_ine_pro_hit_root" [label="affix-base"];
+    "duht_r_gem_pro_noun" -> "d_ugh_t_r_ine_pro_daughter_noun" [label="inherited"];
+    "doghter_enm_noun" -> "dohtor_ang_noun" [label="inherited"];
+    "dohter_gmw_pro_noun" -> "duht_r_gem_pro_noun" [label="inherited"];
+}

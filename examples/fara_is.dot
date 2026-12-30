@@ -1,0 +1,24 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "fara_is_verb" [label="fara\nIcelandic\nverb\nid: (none)\nto go, to leave", URL="https://en.wiktionary.org/wiki/fara"];
+    "fara_is_noun" [label="fara\nIcelandic\nnoun\nid: (none)\nindefinite genitive\nplural of far", URL="https://en.wiktionary.org/wiki/fara"];
+    "fara_is_noun_1" [label="fara\nIcelandic\nnoun\nid: (none)\nindefinite genitive\nplural of för", URL="https://en.wiktionary.org/wiki/fara"];
+    "fara_non_verb" [label="fara\nOld Norse\nverb\n1. to fare, to travel; 2.\nto kill, destroy", URL="https://en.wiktionary.org/wiki/fara"];
+    "faran_gem_pro_go_verb" [label="*faraną\nProto-Germanic\nverb\nto go, to travel", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/faran%C4%85", style="rounded,filled,dashed"];
+    "far_is_noun" [label="far\nIcelandic\nnoun\n1. passage, ride; 2.\nimprint, trace; 3.…", URL="https://en.wiktionary.org/wiki/far"];
+    "f_r_is_noun" [label="för\nIcelandic\nnoun\n1. inflection of far:; 2.\nindefinite nominative…", URL="https://en.wiktionary.org/wiki/f%C3%B6r"];
+    "per_ine_pro_fare_root" [label="*per-\nProto-Indo-European\nroot\nid: fare\n1. to go through; 2. to\npierce; 3. to carry…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/per-", style="rounded,filled,dashed"];
+    "per_ine_pro_before_root" [label="*per-\nProto-Indo-European\nroot\nid: before\n1. before, in front; 2.\nfirst", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/per-", style="rounded,filled,dashed"];
+    "far_gem_pro_noun" [label="*farą\nProto-Germanic\nnoun\na means of passing, ford,\nferry", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/far%C4%85", style="rounded,filled,dashed"];
+    "fara_is_verb" -> "fara_non_verb" [label="inherited"];
+    "fara_is_noun" -> "far_is_noun" [label="form_of"];
+    "fara_is_noun_1" -> "f_r_is_noun" [label="form_of"];
+    "fara_non_verb" -> "faran_gem_pro_go_verb" [label="inherited"];
+    "faran_gem_pro_go_verb" -> "per_ine_pro_before_root" [label="derived"];
+    "faran_gem_pro_go_verb" -> "per_ine_pro_fare_root" [label="derived"];
+    "far_is_noun" -> "far_gem_pro_noun" [label="inherited"];
+    "f_r_is_noun" -> "far_is_noun" [label="form_of"];
+    "far_gem_pro_noun" -> "per_ine_pro_before_root" [label="derived"];
+}

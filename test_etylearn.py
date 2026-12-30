@@ -183,15 +183,17 @@ class AncestryQueryTests(unittest.TestCase):
             (1, 2, 'inherited'),
             (2, 3, 'inherited'),
         ])
-        mmd = etylearn.emit_mermaid(
+        dot = etylearn.emit_dot(
             1, order, edges, etylearn.load_langs(self.conn), conn=self.conn)
-        self.assertIn('modor<br/>Old English', mmd)
-        self.assertNotIn('mōdor', mmd)
-        self.assertIn('click moder_enm_noun "https://en.wiktionary.org/wiki/moder"', mmd)
-        self.assertIn('click modor_ang_noun "https://en.wiktionary.org/wiki/modor"', mmd)
+        self.assertIn('modor\\nOld English', dot)
+        self.assertNotIn('mōdor', dot)
+        self.assertIn('"moder_enm_noun" [label=', dot)
+        self.assertIn('URL="https://en.wiktionary.org/wiki/moder"', dot)
+        self.assertIn('"modor_ang_noun" [label=', dot)
+        self.assertIn('URL="https://en.wiktionary.org/wiki/modor"', dot)
         self.assertIn(
-            'click m_der_gmw_pro_noun "https://en.wiktionary.org/wiki/'
-            'Reconstruction:Proto-West_Germanic/m%C5%8Dder"', mmd)
+            'URL="https://en.wiktionary.org/wiki/'
+            'Reconstruction:Proto-West_Germanic/m%C5%8Dder"', dot)
 
     def test_bfs_rejects_root_without_an_entry(self):
         self.assertEqual(
@@ -456,7 +458,7 @@ class WebAppDisambiguationTests(unittest.TestCase):
 
     def ambiguous_candidates(self):
         with self.assertRaises(webapp.AmbiguousEntryError) as raised:
-            webapp.ancestry_mmd('mother', 'en')
+            webapp.ancestry_dot('mother', 'en')
         return raised.exception.candidates
 
     def test_ambiguous_lookup_returns_all_four_labeled_sources(self):
@@ -472,16 +474,16 @@ class WebAppDisambiguationTests(unittest.TestCase):
 
     def test_selected_blank_id_source_uses_only_its_own_edges(self):
         candidates = self.ambiguous_candidates()
-        mmd, warning = webapp.ancestry_mmd(
+        dot, warning = webapp.ancestry_dot(
             'mother', 'en', candidates[1]['source_id'], candidates[1]['etym_id'])
         self.assertIsNone(warning)
-        self.assertIn('modren', mmd)
-        self.assertNotIn('motherfucker', mmd)
+        self.assertIn('modren', dot)
+        self.assertNotIn('motherfucker', dot)
 
-        mmd, warning = webapp.ancestry_mmd(
+        dot, warning = webapp.ancestry_dot(
             'mother', 'en', candidates[2]['source_id'], candidates[2]['etym_id'])
         self.assertIsNone(warning)
-        self.assertIn('motherfucker', mmd)
+        self.assertIn('motherfucker', dot)
 
     def test_selected_source_without_edges_returns_its_warning(self):
         # The webapp renders one combined bidirectional graph, so a source
@@ -505,10 +507,10 @@ class WebAppDisambiguationTests(unittest.TestCase):
             sid, etym_id = row['source_id'], row['etym_id']
         finally:
             conn.close()
-        mmd, warning = webapp.ancestry_mmd(word, lang, sid, etym_id)
-        self.assertIn('flowchart TD', mmd)
-        self.assertIn(word, mmd)
-        self.assertNotIn('-->', mmd)
+        dot, warning = webapp.ancestry_dot(word, lang, sid, etym_id)
+        self.assertIn('rankdir=TB', dot)
+        self.assertIn(word, dot)
+        self.assertNotIn(' -> ', dot)
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word)
         self.assertEqual(
             warning, f"no etymology edges found for {w!r} ({lang})")
@@ -516,15 +518,15 @@ class WebAppDisambiguationTests(unittest.TestCase):
     def test_invalid_selection_is_rejected(self):
         candidates = self.ambiguous_candidates()
         with self.assertRaisesRegex(ValueError, 'selected entry not found'):
-            webapp.ancestry_mmd(
+            webapp.ancestry_dot(
                 'mother', 'en', candidates[0]['source_id'], 'not an etymology')
         with self.assertRaisesRegex(ValueError, 'source_id must be an integer'):
-            webapp.ancestry_mmd('mother', 'en', 'invalid', '')
+            webapp.ancestry_dot('mother', 'en', 'invalid', '')
 
     def test_single_source_lookup_does_not_require_selection(self):
-        mmd, _warning = webapp.ancestry_mmd('modren', 'enm')
-        self.assertIn('flowchart TD', mmd)
-        self.assertIn('modren', mmd)
+        dot, _warning = webapp.ancestry_dot('modren', 'enm')
+        self.assertIn('rankdir=TB', dot)
+        self.assertIn('modren', dot)
 
 
 class WebAppRootGlossTests(unittest.TestCase):
@@ -576,16 +578,16 @@ class WebAppRootGlossTests(unittest.TestCase):
 
         noun = webapp.ancestry_data(
             'Zeit', 'de', candidates[0]['source_id'], candidates[0]['etym_id'])
-        self.assertIn('time (as a concept)', noun['mmd'])
-        self.assertNotIn('a surname', noun['mmd'])
+        self.assertIn('time (as a concept)', noun['dot'])
+        self.assertNotIn('a surname', noun['dot'])
 
         name = webapp.ancestry_data(
             'Zeit', 'de', candidates[1]['source_id'], candidates[1]['etym_id'])
-        self.assertIn('a surname', name['mmd'])
-        self.assertNotIn('time (as a concept)', name['mmd'])
+        self.assertIn('a surname', name['dot'])
+        self.assertNotIn('time (as a concept)', name['dot'])
 
         # The two choices must produce different graphs.
-        self.assertNotEqual(noun['mmd'], name['mmd'])
+        self.assertNotEqual(noun['dot'], name['dot'])
 
     def test_selected_row_without_gloss_shows_no_root_gloss(self):
         # An empty gloss on the selected row must not fall back to another
@@ -603,8 +605,8 @@ class WebAppRootGlossTests(unittest.TestCase):
             conn.close()
         data = webapp.ancestry_data(
             'Zeit', 'de', candidates[0]['source_id'], candidates[0]['etym_id'])
-        root_line = [l for l in data['mmd'].split('\n')
-                     if l.strip().startswith('Zeit_')]
+        root_line = [l for l in data['dot'].split('\n')
+                     if l.strip().startswith('"Zeit_')]
         self.assertEqual(len(root_line), 1)
         self.assertNotIn('a surname', root_line[0])
         self.assertNotIn('time (as a concept)', root_line[0])
@@ -1162,8 +1164,8 @@ class FullGlossTests(unittest.TestCase):
                         f'sky should have numbered glosses, got: {sky}')
 
 
-class MermaidGlossTests(unittest.TestCase):
-    """format_gloss_for_label and emit_mermaid gloss display."""
+class GraphvizGlossTests(unittest.TestCase):
+    """format_gloss_for_label and emit_dot gloss display."""
 
     def test_format_empty_gloss(self):
         self.assertEqual(etylearn.format_gloss_for_label(''), '')
@@ -1178,22 +1180,21 @@ class MermaidGlossTests(unittest.TestCase):
                  'from the surface of the Earth as the place where the sun, '
                  'moon, stars, and clouds are seen.')
         result = etylearn.format_gloss_for_label(gloss)
-        # Remove <br/> to measure total text length
-        text = result.replace('<br/>', ' ')
+        text = result.replace('\n', ' ')
         self.assertLessEqual(len(text), 51)  # 50 + ellipsis
         self.assertTrue(result.endswith('…') or '…' in result)
 
     def test_format_wraps_at_25_chars(self):
         gloss = 'one two three four five six seven eight nine ten eleven'
         result = etylearn.format_gloss_for_label(gloss)
-        lines = result.split('<br/>')
+        lines = result.split('\n')
         for line in lines:
             self.assertLessEqual(len(line), 25, f'line too long: {line!r}')
 
     def test_format_wraps_at_word_boundary(self):
         gloss = 'aaa bbb ccc ddd eee fff ggg hhh iii jjj kkk'
         result = etylearn.format_gloss_for_label(gloss)
-        lines = result.split('<br/>')
+        lines = result.split('\n')
         # Each line should contain whole words (no partial words)
         for line in lines:
             for word in line.split():
@@ -1203,44 +1204,57 @@ class MermaidGlossTests(unittest.TestCase):
         gloss = ('1. The atmosphere above a given point; '
                  '2. The sky visible from somewhere')
         result = etylearn.format_gloss_for_label(gloss)
-        self.assertIn('<br/>', result)
+        self.assertIn('\n', result)
 
-    def test_emit_mermaid_without_conn_no_gloss(self):
-        # emit_mermaid looks up display info + glosses via conn; without a
-        # conn no node labels are rendered at all (hence no glosses).
-        mmd = etylearn.emit_mermaid(1, [1], [], {'en': 'English'})
-        self.assertIn('flowchart BT', mmd)
-        self.assertNotIn('<br/>', mmd)
+    def test_emit_dot_without_conn_no_gloss(self):
+        dot = etylearn.emit_dot(1, [1], [], {'en': 'English'})
+        self.assertIn('digraph ancestry {', dot)
+        self.assertIn('rankdir=BT', dot)
+        self.assertNotIn('label=', dot)
 
-    def test_emit_mermaid_with_conn_shows_gloss(self):
+    def test_emit_dot_with_conn_shows_gloss(self):
         conn = _make_id_db(
             entries=[(1, 'en', 'sky', 'noun', '',
                       'the atmosphere above the earth')],
             edges=[])
-        mmd = etylearn.emit_mermaid(1, [1], [], {'en': 'English'}, conn=conn)
+        dot = etylearn.emit_dot(1, [1], [], {'en': 'English'}, conn=conn)
         conn.close()
-        self.assertIn('sky<br/>English<br/>noun<br/>the atmosphere above the<br/>earth',
-                      mmd)
+        self.assertIn(
+            'sky\\nEnglish\\nnoun\\nthe atmosphere above the\\nearth', dot)
+        svg = etylearn.render_dot_svg(dot)
+        self.assertIn('<svg', svg)
+        self.assertIn('sky', svg)
 
-    def test_emit_mermaid_gloss_truncated_and_wrapped(self):
+    def test_emit_dot_gloss_truncated_and_wrapped(self):
         long_gloss = ('The atmosphere above a given point, especially as '
                       'visible from the surface of the Earth')
         conn = _make_id_db(
             entries=[(1, 'en', 'sky', 'noun', '', long_gloss)],
             edges=[])
-        mmd = etylearn.emit_mermaid(1, [1], [], {'en': 'English'}, conn=conn)
+        dot = etylearn.emit_dot(1, [1], [], {'en': 'English'}, conn=conn)
         conn.close()
-        # The node line should contain <br/> for the wrapped gloss
-        node_line = [l for l in mmd.split('\n') if l.strip().startswith('sky_')]
+        node_line = [l for l in dot.split('\n')
+                     if l.strip().startswith('"sky_')]
         self.assertEqual(len(node_line), 1)
-        self.assertIn('<br/>', node_line[0])
-        self.assertIn('…', node_line[0])  # truncated at 50 chars
-        label = node_line[0].split('["', 1)[1].rsplit('"]', 1)[0]
-        parts = label.split('<br/>')
-        # parts[0]=word, parts[1]=lang, parts[2]=pos, rest=gloss lines
+        self.assertIn('\\n', node_line[0])
+        self.assertIn('…', node_line[0])
+        label = node_line[0].split('label="', 1)[1].split('", URL=', 1)[0]
+        parts = label.split('\\n')
         for gloss_line in parts[3:]:
             self.assertLessEqual(len(gloss_line), 26,  # 25 + possible ellipsis
                                  f'gloss line too long: {gloss_line!r}')
+
+    def test_dot_quote_escapes_special_characters(self):
+        self.assertEqual(
+            etylearn.dot_quote('a"b\\c\nd'), '"a\\"b\\\\c\\nd"')
+
+    def test_emit_dot_rejects_invalid_direction(self):
+        with self.assertRaisesRegex(ValueError, 'unsupported Graphviz rankdir'):
+            etylearn.emit_dot(1, [], [], {}, direction='TD')
+
+    def test_render_dot_svg_rejects_invalid_dot(self):
+        with self.assertRaisesRegex(RuntimeError, 'Graphviz dot failed'):
+            etylearn.render_dot_svg('digraph { a -> }')
 
     def test_fetch_glosses_returns_glosses(self):
         conn = _make_id_db(
@@ -1336,7 +1350,7 @@ class DisambiguationTests(unittest.TestCase):
 
 
 class ExampleWriteTests(unittest.TestCase):
-    """make_lite.write_examples: Markdown/Mermaid files + stale cleanup."""
+    """make_lite.write_examples: Markdown/Graphviz files + stale cleanup."""
 
     def setUp(self):
         self.conn = _make_id_db(
@@ -1379,16 +1393,19 @@ class ExampleWriteTests(unittest.TestCase):
         import os
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            stale_mmd = os.path.join(d, 'stale_en.mmd')
-            stale_md = os.path.join(d, 'stale_en.md')
-            for path in (stale_mmd, stale_md):
+            stale_paths = [os.path.join(d, 'stale_en' + suffix)
+                           for suffix in ('.mmd', '.dot', '.svg', '.md')]
+            for path in stale_paths:
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write('stale\n')
             written = make_lite.write_examples(
                 self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, ['moder_enm.md'])
-            self.assertFalse(os.path.exists(stale_mmd))
-            self.assertFalse(os.path.exists(stale_md))
+            for path in stale_paths:
+                self.assertFalse(os.path.exists(path))
+            self.assertEqual(
+                sorted(os.listdir(d)),
+                ['moder_enm.dot', 'moder_enm.md', 'moder_enm.svg'])
             with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
                 content = f.read()
             self.assertTrue(content.startswith('# Ancestry: moder (enm)\n\n'))
@@ -1397,10 +1414,16 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertIn('- Language: Middle English\n', content)
             self.assertIn('- Nodes: 2\n', content)
             self.assertIn('- Edges: 1\n', content)
-            self.assertIn('```mermaid\nflowchart BT\n', content)
-            self.assertTrue(content.endswith('```\n'))
-            self.assertIn('moder', content)
-            self.assertIn('modor', content)
+            self.assertIn('![Ancestry graph](moder_enm.svg)', content)
+            self.assertIn('[Graphviz DOT source](moder_enm.dot)', content)
+            with open(os.path.join(d, 'moder_enm.dot'), encoding='utf-8') as f:
+                dot_source = f.read()
+            self.assertTrue(dot_source.startswith('digraph ancestry {\n'))
+            self.assertIn('rankdir=BT', dot_source)
+            self.assertIn('moder', dot_source)
+            self.assertIn('modor', dot_source)
+            with open(os.path.join(d, 'moder_enm.svg'), encoding='utf-8') as f:
+                self.assertIn('<svg', f.read())
 
     def test_write_examples_skips_unknown_word(self):
         import os
@@ -1408,7 +1431,7 @@ class ExampleWriteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             legacy = os.path.join(d, 'nonexistent_enm.mmd')
             with open(legacy, 'w', encoding='utf-8') as f:
-                f.write('flowchart BT\n')
+                f.write('stale\n')
             written = make_lite.write_examples(
                 self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
             self.assertEqual(written, [])
@@ -1553,9 +1576,9 @@ class LiteSyncTests(unittest.TestCase):
                 make_lite.EXAMPLE_MAX_NODES)
             if edges:
                 edges = etylearn.transitive_reduction(order, edges)
-            mmd = etylearn.emit_mermaid(
+            dot = etylearn.emit_dot(
                 source_ids[0], order, edges, langs, conn=conn)
-            return mmd, code
+            return dot, code
         finally:
             conn.close()
 
@@ -1591,17 +1614,25 @@ class LiteSyncTests(unittest.TestCase):
                      os.path.join('input', 'etym.lite.db'), 'examples'):
             self.assertTrue(os.path.exists(path), path)
         triggers = self.resolvable_triggers(os.path.join('input', 'etym.db'))
-        self.assertEqual(len(os.listdir('examples')), len(triggers))
+        self.assertEqual(len(os.listdir('examples')), len(triggers) * 3)
 
         for word, lang in triggers:
-            main_mmd, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
-            lite_mmd, _ = self.graph(
+            main_dot, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
+            lite_dot, _ = self.graph(
                 os.path.join('input', 'etym.lite.db'), word, lang)
-            self.assertEqual(main_mmd, lite_mmd, word)
-            filename = '%s_%s.md' % (make_lite.sanitize_filename(word), code)
-            with open(os.path.join('examples', filename), encoding='utf-8') as f:
+            self.assertEqual(main_dot, lite_dot, word)
+            stem = '%s_%s' % (make_lite.sanitize_filename(word), code)
+            with open(os.path.join('examples', stem + '.md'),
+                      encoding='utf-8') as f:
                 markdown = f.read()
-            self.assertIn('```mermaid\n' + main_mmd + '\n```', markdown)
+            with open(os.path.join('examples', stem + '.dot'),
+                      encoding='utf-8') as f:
+                self.assertEqual(f.read(), main_dot + '\n')
+            with open(os.path.join('examples', stem + '.svg'),
+                      encoding='utf-8') as f:
+                self.assertIn('<svg', f.read())
+            self.assertIn(f'![Ancestry graph]({stem}.svg)', markdown)
+            self.assertIn(f'[Graphviz DOT source]({stem}.dot)', markdown)
             self.assertIn('## Root entry JSON', markdown)
             self.assertIn('```json\n', markdown)
 
@@ -1806,7 +1837,7 @@ class WebAppRebuildWarningTests(unittest.TestCase):
             self.assertIn('pid=', data['rebuilding']['since'])
 
             _status, data = get('/api/ancestry?word=modren&lang=enm')
-            self.assertIn('mmd', data)
+            self.assertIn('dot', data)
             self.assertIsNotNone(data['rebuilding'])
 
             etylearn.mark_rebuild_finished(self.sentinel)
@@ -2011,7 +2042,9 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.assertIn('id="graph"', body)
         self.assertIn('<details id="entry-json">', body)
         self.assertIn('etymology_templates', body)
-        self.assertIn('mermaid', body)
+        self.assertIn('@viz-js/viz', body)
+        self.assertIn('Graphviz DOT source', body)
+        self.assertIn('viz.renderSVGElement(dotSource)', body)
         data = webapp.ancestry_data('modren', 'enm')
         self.assertIsNotNone(data['entry'])
         self.assertIsInstance(data['entry_line_no'], int)
@@ -2199,12 +2232,12 @@ class IntegerIdSchemaTests(unittest.TestCase):
         self.assertEqual(glosses[1], 'A female parent')
         self.assertEqual(glosses[2], 'A mother')
 
-    def test_emit_mermaid_with_conn(self):
+    def test_emit_dot_with_conn(self):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
-        mmd = etylearn.emit_mermaid(1, order, edges, {}, conn=self.conn)
-        self.assertIn('flowchart BT', mmd)
-        self.assertIn('mother', mmd)
-        self.assertIn('moder', mmd)
+        dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn)
+        self.assertIn('rankdir=BT', dot)
+        self.assertIn('mother', dot)
+        self.assertIn('moder', dot)
 
     def test_transitive_reduction_with_ids(self):
         # Add a shortcut edge: 1 -> 3 (direct), in addition to 1 -> 2 -> 3
@@ -2255,20 +2288,19 @@ class IntegerIdSchemaTests(unittest.TestCase):
         # Root first
         self.assertEqual(order[0], 5)
 
-    def test_emit_mermaid_highlight_root(self):
+    def test_emit_dot_highlight_root(self):
         order, edges = etylearn.bfs_bidirectional(self.conn, 1, 40, 400)
-        mmd = etylearn.emit_mermaid(1, order, edges, {}, conn=self.conn,
-                                    direction='TD', highlight_root=True)
-        self.assertIn('flowchart TD', mmd)
-        self.assertIn('classDef root', mmd)
-        self.assertIn('class ', mmd)
-        self.assertIn(' root;', mmd)
+        dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn,
+                                direction='TB', highlight_root=True)
+        self.assertIn('rankdir=TB', dot)
+        self.assertIn('penwidth=3', dot)
+        self.assertIn('color="#333333"', dot)
 
-    def test_emit_mermaid_no_highlight(self):
+    def test_emit_dot_no_highlight(self):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
-        mmd = etylearn.emit_mermaid(1, order, edges, {}, conn=self.conn,
-                                    direction='BT', highlight_root=False)
-        self.assertNotIn('classDef root', mmd)
+        dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn,
+                                direction='BT', highlight_root=False)
+        self.assertNotIn('penwidth=3', dot)
 
 
 class BuildTimeDisambiguationTests(unittest.TestCase):
@@ -3004,11 +3036,11 @@ class FormOfBuildTests(unittest.TestCase):
             webapp.DB_PATH = db
             try:
                 data = webapp.ancestry_data('wédōr', 'ine-pro')
-                self.assertIn('form_of', data['mmd'])
+                self.assertIn('form_of', data['dot'])
                 data = webapp.ancestry_data(
                     'wédōr', 'ine-pro',
                     exclude_rels=frozenset({'form_of'}))
-                self.assertNotIn('form_of', data['mmd'])
+                self.assertNotIn('form_of', data['dot'])
             finally:
                 webapp.DB_PATH = old_db_path
 
@@ -3172,13 +3204,13 @@ class FormOfWebappDirectionTests(unittest.TestCase):
             try:
                 # From the collective: the lemma is an ancestor (up) — kept.
                 data = webapp.ancestry_data('wédōr', 'ine-pro')
-                self.assertIn('form_of', data['mmd'])
-                self.assertIn('wódr̥', data['mmd'])
+                self.assertIn('form_of', data['dot'])
+                self.assertIn('wódr̥', data['dot'])
                 # From the lemma: the collective would be a descendant
                 # (down) via form_of — excluded.
                 data = webapp.ancestry_data('wódr̥', 'ine-pro')
-                self.assertNotIn('form_of', data['mmd'])
-                self.assertNotIn('wédōr', data['mmd'])
+                self.assertNotIn('form_of', data['dot'])
+                self.assertNotIn('wédōr', data['dot'])
             finally:
                 webapp.DB_PATH = old_db_path
 
@@ -3215,13 +3247,13 @@ class DownwardAllowlistWebappTests(unittest.TestCase):
                 # From the component: the compound word would be a
                 # descendant via 'compound' — excluded going down.
                 data = webapp.ancestry_data('mother', 'en')
-                self.assertNotIn('compound', data['mmd'])
-                self.assertNotIn('motherfucker', data['mmd'])
+                self.assertNotIn('compound', data['dot'])
+                self.assertNotIn('motherfucker', data['dot'])
                 # From the compound word itself: the component IS an
                 # ancestor via 'compound' — kept going up.
                 data = webapp.ancestry_data('motherfucker', 'en')
-                self.assertIn('compound', data['mmd'])
-                self.assertIn('mother', data['mmd'])
+                self.assertIn('compound', data['dot'])
+                self.assertIn('mother', data['dot'])
             finally:
                 webapp.DB_PATH = old_db_path
 
@@ -3268,8 +3300,9 @@ class UnknownLangTriggerTests(unittest.TestCase):
                     written = make_lite.write_examples(
                         conn, triggers, out_dir, log)
                 self.assertEqual(written, ['mother_en.md'])
-                self.assertEqual(sorted(os.listdir(out_dir)),
-                                 ['mother_en.md'])
+                self.assertEqual(
+                    sorted(os.listdir(out_dir)),
+                    ['mother_en.dot', 'mother_en.md', 'mother_en.svg'])
             finally:
                 conn.close()
 

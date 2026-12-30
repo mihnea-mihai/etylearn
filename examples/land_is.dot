@@ -1,0 +1,12 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "land_is_noun" [label="land\nIcelandic\nnoun\n1. land, earth, ground\n(part of the Earth not…", URL="https://en.wiktionary.org/wiki/land"];
+    "land_non_noun" [label="land\nOld Norse\nnoun\nland", URL="https://en.wiktionary.org/wiki/land"];
+    "land_gem_pro_land_noun" [label="*landą\nProto-Germanic\nnoun\nland, area of ground", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/land%C4%85", style="rounded,filled,dashed"];
+    "lend_ine_pro_land_root" [label="*lendʰ-\nProto-Indo-European\nroot\nland, heath", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/lend%CA%B0-", style="rounded,filled,dashed"];
+    "land_is_noun" -> "land_non_noun" [label="inherited"];
+    "land_non_noun" -> "land_gem_pro_land_noun" [label="inherited"];
+    "land_gem_pro_land_noun" -> "lend_ine_pro_land_root" [label="affix-base/derived"];
+}

@@ -1,0 +1,22 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "Wasser_de_water_noun" [label="Wasser\nGerman\nnoun\n1. water (H₂O); 2. water,\nwaters (body of water,…", URL="https://en.wiktionary.org/wiki/Wasser"];
+    "wazzar_goh_water_noun" [label="wazzar\nOld High German\nnoun\nwater", URL="https://en.wiktionary.org/wiki/wazzar"];
+    "wazzer_gmh_water_noun" [label="wazzer\nMiddle High German\nnoun\nwater", URL="https://en.wiktionary.org/wiki/wazzer"];
+    "wat_r_gem_pro_water_noun" [label="*watōr\nProto-Germanic\nnoun\nwater", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/wat%C5%8Dr", style="rounded,filled,dashed"];
+    "w_d_r_ine_pro_noun" [label="*wédōr\nProto-Indo-European\nnoun\ncollective of *wódr̥ or\n*wédr̥", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%A9d%C5%8Dr", style="rounded,filled,dashed"];
+    "watar_gmw_pro_water_noun" [label="*watar\nProto-West Germanic\nnoun\nwater", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/watar", style="rounded,filled,dashed"];
+    "wed_ine_pro_water_root" [label="*wed-\nProto-Indo-European\nroot\n1. to well; 2. water", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/wed-", style="rounded,filled,dashed"];
+    "w_dr_ine_pro_water_noun" [label="*wódr̥\nProto-Indo-European\nnoun\nwater", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%B3dr%CC%A5", style="rounded,filled,dashed"];
+    "r_ine_pro_mass_nouns_suffix" [label="*-r̥\nProto-Indo-European\nsuffix\nDerives nouns from roots,\nfrequently mass nouns.", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-r%CC%A5", style="rounded,filled,dashed"];
+    "Wasser_de_water_noun" -> "wazzer_gmh_water_noun" [label="inherited"];
+    "wazzar_goh_water_noun" -> "watar_gmw_pro_water_noun" [label="inherited"];
+    "wazzer_gmh_water_noun" -> "wazzar_goh_water_noun" [label="inherited"];
+    "wat_r_gem_pro_water_noun" -> "w_d_r_ine_pro_noun" [label="inherited"];
+    "w_d_r_ine_pro_noun" -> "w_dr_ine_pro_water_noun" [label="form_of"];
+    "watar_gmw_pro_water_noun" -> "wat_r_gem_pro_water_noun" [label="inherited"];
+    "w_dr_ine_pro_water_noun" -> "wed_ine_pro_water_root" [label="affix-base"];
+    "w_dr_ine_pro_water_noun" -> "r_ine_pro_mass_nouns_suffix" [label="affix"];
+}

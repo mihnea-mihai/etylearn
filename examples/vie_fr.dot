@@ -1,0 +1,19 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "vie_fr_noun" [label="vie\nFrench\nnoun\nid: (none)\n1. life, the state of\norganisms (organic\nbeings)…", URL="https://en.wiktionary.org/wiki/vie"];
+    "vie_fr_noun_1" [label="vie\nFrench\nnoun\nid: (none)\nway, path (road, railway,\netc)", URL="https://en.wiktionary.org/wiki/vie"];
+    "vita_la_noun" [label="vita\nLatin\nnoun\n1. life; 2. living,\nsupport, subsistence; 3.\na…", URL="https://en.wiktionary.org/wiki/vita"];
+    "vie_fro_noun" [label="vie\nOld French\nnoun\nlife", URL="https://en.wiktionary.org/wiki/vie"];
+    "g_t_itc_pro_noun" [label="*gʷītā\nProto-Italic\nnoun\nlife", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/g%CA%B7%C4%ABt%C4%81", style="rounded,filled,dashed"];
+    "via_la_road_noun" [label="via\nLatin\nnoun\n1. road, street, path; 2.\nhighway; 3. way,…", URL="https://en.wiktionary.org/wiki/via"];
+    "g_eyh_ine_pro_live_root" [label="*gʷeyh₃-\nProto-Indo-European\nroot\nto live", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B7eyh%E2%82%83-", style="rounded,filled,dashed"];
+    "wi_itc_pro_noun" [label="*wiā\nProto-Italic\nnoun\nroad", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/wi%C4%81", style="rounded,filled,dashed"];
+    "vie_fr_noun" -> "vie_fro_noun" [label="inherited"];
+    "vie_fr_noun_1" -> "via_la_road_noun" [label="inherited"];
+    "vita_la_noun" -> "g_t_itc_pro_noun" [label="inherited"];
+    "vie_fro_noun" -> "vita_la_noun" [label="inherited"];
+    "g_t_itc_pro_noun" -> "g_eyh_ine_pro_live_root" [label="derived"];
+    "via_la_road_noun" -> "wi_itc_pro_noun" [label="derived"];
+}

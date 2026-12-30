@@ -1,0 +1,12 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "dagur_is_day_noun" [label="dagur\nIcelandic\nnoun\na day", URL="https://en.wiktionary.org/wiki/dagur"];
+    "dagr_non_noun" [label="dagr\nOld Norse\nnoun\n1. a day; 2. days, times", URL="https://en.wiktionary.org/wiki/dagr"];
+    "dagaz_gem_pro_day_noun" [label="*dagaz\nProto-Germanic\nnoun\n1. day (the period\nbetween sunrise and\nsunset);…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/dagaz", style="rounded,filled,dashed"];
+    "d_eg_ine_pro_burn_root" [label="*dʰegʷʰ-\nProto-Indo-European\nroot\n1. to burn; 2. warm, hot", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0eg%CA%B7%CA%B0-", style="rounded,filled,dashed"];
+    "dagur_is_day_noun" -> "dagr_non_noun" [label="inherited"];
+    "dagr_non_noun" -> "dagaz_gem_pro_day_noun" [label="inherited"];
+    "dagaz_gem_pro_day_noun" -> "d_eg_ine_pro_burn_root" [label="inherited"];
+}

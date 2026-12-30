@@ -1,0 +1,12 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "mam_ro_noun" [label="mamă\nRomanian\nnoun\nid: (none)\n1. mum, mom, mother; 2. A\nterm of address used by…", URL="https://en.wiktionary.org/wiki/mam%C4%83"];
+    "mam_ro_intj" [label="mamă\nRomanian\nintj\nid: (none)\ndang, damn, wow\n(expressing surprise).", URL="https://en.wiktionary.org/wiki/mam%C4%83"];
+    "mamma_la_breast_noun" [label="mamma\nLatin\nnoun\n1. breast; 2. udder; pap;\n3. teat; dug; 4. mama…", URL="https://en.wiktionary.org/wiki/mamma"];
+    "node_grc_noun" [label="μάμμη\nAncient Greek\nnoun\n1. mamma; mammy; 2.\nmother's breast; 3.…", URL="https://en.wiktionary.org/wiki/%CE%BC%CE%AC%CE%BC%CE%BC%CE%B7"];
+    "mam_ro_noun" -> "mamma_la_breast_noun" [label="inherited"];
+    "mam_ro_intj" -> "mamma_la_breast_noun" [label="inherited"];
+    "mamma_la_breast_noun" -> "node_grc_noun" [label="borrowed"];
+}

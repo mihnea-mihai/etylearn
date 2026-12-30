@@ -1,0 +1,27 @@
+digraph ancestry {
+    graph [rankdir=BT, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.5"];
+    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];
+    edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
+    "om_ro_noun" [label="om\nRomanian\nnoun\nid: (none)\n1. man (male); 2. human", URL="https://en.wiktionary.org/wiki/om"];
+    "om_ro_verb" [label="om\nRomanian\nverb\nid: (none)\nmight", URL="https://en.wiktionary.org/wiki/om"];
+    "homo_la_human_noun" [label="homo\nLatin\nnoun\n1. human, person, man; 2.\nmale human being, man;…", URL="https://en.wiktionary.org/wiki/homo"];
+    "vrea_ro_verb" [label="vrea\nRomanian\nverb\n1. to want; 2. Used to\nform other tenses.; 3.…", URL="https://en.wiktionary.org/wiki/vrea"];
+    "hemo_la_human_noun" [label="hemo\nLatin\nnoun\nalternative form of homō", URL="https://en.wiktionary.org/wiki/hemo"];
+    "m_ine_pro_human_noun" [label="*ǵʰmṓ\nProto-Indo-European\nnoun\nhuman (cf. Earthling)", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93", style="rounded,filled,dashed"];
+    "hem_itc_pro_man_noun" [label="*hemō\nProto-Italic\nnoun\nman", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/hem%C5%8D", style="rounded,filled,dashed"];
+    "volo_la_choose_verb" [label="volo\nLatin\nverb\n1. to wish, to please; 2.\nto want; 3. to mean, to…", URL="https://en.wiktionary.org/wiki/volo"];
+    "welh_ine_pro_choose_root" [label="*welh₁-\nProto-Indo-European\nroot\n1. to choose; 2. to want", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/welh%E2%82%81-", style="rounded,filled,dashed"];
+    "wel_itc_pro_want_verb" [label="*welō\nProto-Italic\nverb\nto want, will", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/wel%C5%8D", style="rounded,filled,dashed"];
+    "d_m_ine_pro_earth_noun" [label="*dʰéǵʰōm\nProto-Indo-European\nnoun\nearth", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0%C3%A9%C7%B5%CA%B0%C5%8Dm", style="rounded,filled,dashed"];
+    "node_ine_pro_individualizing_nouns_suffix" [label="*-ō\nProto-Indo-European\nsuffix\n1. Forms so-called\n\"individualizing\" or…", URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D", style="rounded,filled,dashed"];
+    "om_ro_noun" -> "homo_la_human_noun" [label="inherited"];
+    "om_ro_verb" -> "vrea_ro_verb" [label="form_of"];
+    "homo_la_human_noun" -> "hemo_la_human_noun" [label="derived"];
+    "vrea_ro_verb" -> "volo_la_choose_verb" [label="derived"];
+    "hemo_la_human_noun" -> "hem_itc_pro_man_noun" [label="inherited"];
+    "m_ine_pro_human_noun" -> "d_m_ine_pro_earth_noun" [label="affix-base"];
+    "m_ine_pro_human_noun" -> "node_ine_pro_individualizing_nouns_suffix" [label="affix"];
+    "hem_itc_pro_man_noun" -> "m_ine_pro_human_noun" [label="inherited"];
+    "volo_la_choose_verb" -> "wel_itc_pro_want_verb" [label="inherited"];
+    "wel_itc_pro_want_verb" -> "welh_ine_pro_choose_root" [label="derived"];
+}
