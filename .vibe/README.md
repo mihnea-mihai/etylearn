@@ -115,9 +115,10 @@ graph index + CLI + webapp.
   Suite re-run post-build: 193 OK.
 - **Branch cleanup** (user decision this session): `vibe/5field-node-identity`
   (the superseded old-schema line) deleted local + remote. All other
-  remote branches were already fully merged into main; origin still carries
-  3 merged branches (add-entry-gloss-8600bf, integer-ids-707d55,
-  list-all-entries-for-reconstruction) — not pruned (needs user OK + push).
+  remote branches were already fully merged into main; the 3 remaining
+  merged remote branches (add-entry-gloss-8600bf, integer-ids-707d55,
+  list-all-entries-for-reconstruction) were pruned on conclude — origin
+  now carries only `main`. All session commits pushed on conclude.
 
 ## Active concerns / open items
 - **Dangling parent refs** (TODO #2, parked): measured 2026-12-30 on the
