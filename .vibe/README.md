@@ -4,10 +4,11 @@
 - **Rendering changed from Mermaid to Graphviz**: `emit_dot()` produces DOT;
   the CLI and webapp API expose `dot` instead of `mmd`; the webapp renders
   through pinned Viz.js; `render_dot_svg()` uses the Graphviz `dot` executable.
-- **Examples**: every trigger publishes one self-contained `.md` file with
-  inline SVG and a fenced DOT block. Main/lite sync compares the complete
-  Markdown byte-for-byte. `check_dot.py` replaces `check_mmd.py`;
-  `architecture.md` is self-contained too.
+- **Examples**: every trigger publishes one `.md` file with an absolute
+  `raw.githubusercontent.com/.../main/examples/data/` image URL and a fenced
+  DOT block. SVGs live under `examples/data/`; main/lite sync compares both
+  formats byte-for-byte. `check_dot.py` replaces `check_mmd.py`;
+  `architecture.md` remains self-contained.
 - **Node labels**: language + POS are 10pt, lemmas are 16pt bold, and glosses
   are 8pt italic using Graphviz HTML-like labels.
 - **Dependency**: example regeneration and tests that render SVG require
@@ -227,7 +228,7 @@ SQLite graph index + CLI + webapp.
 - `scratchpad/`: one-off analysis/scan/bench scripts (not part of the flow)
 - `logs/`: log output + `verify_lite.py` / `verify_fetch.py` (reusable verifiers)
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
-- `examples/`: self-contained Markdown with inline Graphviz SVG, fenced DOT, and pruned JSON
+- `examples/`: Markdown with absolute SVG URLs, fenced DOT, pruned JSON, and `data/*.svg`
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
 ## Current state (2026-12-30, form_of lemma disambiguation shipped — rebuild PENDING)

@@ -136,9 +136,9 @@ under the literal rule, 225,476 of them artifacts of F2.
   (lang,word) only, so lite-dump line selection is mostly unaffected.
 - **tests/examples:** `SourceAwareAncestryTests` encode per-line root
   semantics (those lines have *different* sigs, so they stay separate — but
-  candidate-count assertions may change); self-contained `examples/*.md` files
-  with embedded DOT and SVG would need regeneration (`make_lite.write_examples`
-  + `check_dot.py`).
+  candidate-count assertions may change); `examples/*.md` files with embedded
+  DOT and absolute SVG URLs, plus `examples/data/*.svg`, would need regeneration
+  (`make_lite.write_examples` + `check_dot.py`).
 - **Preserved:** pos (as a set), etym_id labels (as node attributes), source_id
   provenance (member list). **Lost:** nothing etymological, provided the
   signature excludes only ids/gloss.

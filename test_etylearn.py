@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest import mock
+from urllib.parse import quote
 
 import etylearn
 import make_lite
@@ -1408,6 +1409,9 @@ class ExampleWriteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             stale_paths = [os.path.join(d, 'stale_en' + suffix)
                            for suffix in ('.mmd', '.dot', '.svg', '.md')]
+            data_dir = os.path.join(d, 'data')
+            os.makedirs(data_dir)
+            stale_paths.append(os.path.join(data_dir, 'stale_en.svg'))
             for path in stale_paths:
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write('stale\n')
@@ -1416,7 +1420,8 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertEqual(written, ['moder_enm.md'])
             for path in stale_paths:
                 self.assertFalse(os.path.exists(path))
-            self.assertEqual(sorted(os.listdir(d)), ['moder_enm.md'])
+            self.assertEqual(sorted(os.listdir(d)), ['data', 'moder_enm.md'])
+            self.assertEqual(sorted(os.listdir(data_dir)), ['moder_enm.svg'])
             with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
                 content = f.read()
             self.assertTrue(content.startswith('# Ancestry: moder (enm)\n\n'))
@@ -1425,13 +1430,21 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertIn('- Language: Middle English\n', content)
             self.assertIn('- Nodes: 2\n', content)
             self.assertIn('- Edges: 1\n', content)
-            self.assertIn('<svg', content)
+            self.assertNotIn('<svg', content)
+            svg_url = ('https://raw.githubusercontent.com/mihnea-mihai/'
+                       'etylearn/main/examples/data/moder_enm.svg')
+            self.assertIn(f'![Ancestry graph]({svg_url})', content)
             self.assertIn('```dot\ndigraph ancestry {\n', content)
             self.assertIn('rankdir=BT', content)
             self.assertIn('moder', content)
             self.assertIn('modor', content)
             self.assertIn(
                 '<FONT POINT-SIZE="16"><B>moder</B></FONT>', content)
+            with open(os.path.join(data_dir, 'moder_enm.svg'),
+                      encoding='utf-8') as f:
+                svg = f.read()
+            self.assertIn('<svg', svg)
+            self.assertIn('font-weight="bold"', svg)
 
     def test_write_examples_skips_unknown_word(self):
         import os
@@ -1622,7 +1635,12 @@ class LiteSyncTests(unittest.TestCase):
                      os.path.join('input', 'etym.lite.db'), 'examples'):
             self.assertTrue(os.path.exists(path), path)
         triggers = self.resolvable_triggers(os.path.join('input', 'etym.db'))
-        self.assertEqual(len(os.listdir('examples')), len(triggers))
+        markdown_names = [name for name in os.listdir('examples')
+                          if name.endswith('.md')]
+        svg_names = [name for name in os.listdir('examples/data')
+                     if name.endswith('.svg')]
+        self.assertEqual(len(markdown_names), len(triggers))
+        self.assertEqual(len(svg_names), len(triggers))
 
         for word, lang in triggers:
             main_dot, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
@@ -1633,9 +1651,14 @@ class LiteSyncTests(unittest.TestCase):
             with open(os.path.join('examples', stem + '.md'),
                       encoding='utf-8') as f:
                 markdown = f.read()
-            self.assertIn('<svg', markdown)
+            svg_url = make_lite.EXAMPLE_SVG_BASE_URL + quote(stem + '.svg')
+            self.assertIn(f'![Ancestry graph]({svg_url})', markdown)
+            self.assertNotIn('<svg', markdown)
             self.assertIn('```dot\n' + main_dot + '\n```', markdown)
             self.assertIn('<summary>Graphviz DOT source</summary>', markdown)
+            with open(os.path.join('examples', 'data', stem + '.svg'),
+                      encoding='utf-8') as f:
+                self.assertIn('<svg', f.read())
             self.assertIn('## Root entry JSON', markdown)
             self.assertIn('```json\n', markdown)
 
@@ -3303,7 +3326,11 @@ class UnknownLangTriggerTests(unittest.TestCase):
                     written = make_lite.write_examples(
                         conn, triggers, out_dir, log)
                 self.assertEqual(written, ['mother_en.md'])
-                self.assertEqual(sorted(os.listdir(out_dir)), ['mother_en.md'])
+                self.assertEqual(
+                    sorted(os.listdir(out_dir)), ['data', 'mother_en.md'])
+                self.assertEqual(
+                    sorted(os.listdir(os.path.join(out_dir, 'data'))),
+                    ['mother_en.svg'])
             finally:
                 conn.close()
 

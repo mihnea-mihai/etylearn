@@ -29,14 +29,15 @@ dry-runs and never publish partial artifacts.
 To cover more words, add (word, lang) pairs to TRIGGERS below and re-run;
 the lite dump then covers the union of all their ascendant closures.
 
-Examples: during a successful full sync, one self-contained Markdown ancestry
-file per trigger is generated independently from the main and lite DBs using
-the same query defaults as `etylearn.py ancestry`. The two sets must be
-byte-identical before anything is published to --examples-dir (default:
-examples/). Each .md file contains inline SVG, a fenced `dot` block, and a
-fenced `json` block with the root entries' pruned dump JSON (fetched on demand
-from the source dump via the DB's stored line numbers + byte offsets). Stale
-generated files, including legacy .mmd, .dot, and .svg files, are removed only
+Examples: during a successful full sync, one Markdown ancestry file per
+trigger is generated independently from the main and lite DBs using the same
+query defaults as `etylearn.py ancestry`. SVG renderings are written under
+`data/`. The two sets must be byte-identical before anything is published to
+--examples-dir (default: examples/). Each .md file contains an absolute
+`raw.githubusercontent.com` image URL targeting `main`, a fenced `dot` block,
+and a fenced `json` block with the root entries' pruned dump JSON (fetched on
+demand from the source dump via the DB's stored line numbers + byte offsets).
+Stale generated files, including legacy .mmd and .dot files, are removed only
 during the verified publish step. Graphviz must be installed and its `dot`
 executable must be on PATH.
 
@@ -61,6 +62,7 @@ import sys
 import tempfile
 import time
 from types import SimpleNamespace
+from urllib.parse import quote
 
 import etylearn
 import logsetup
@@ -334,6 +336,8 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
 # transitive reduction on, no relation exclusions).
 EXAMPLE_DEPTH = 40
 EXAMPLE_MAX_NODES = 400
+EXAMPLE_SVG_BASE_URL = ('https://raw.githubusercontent.com/mihnea-mihai/'
+                        'etylearn/main/examples/data/')
 
 
 def sanitize_filename(s):
@@ -392,20 +396,22 @@ def root_json_section(objs):
 
 
 def write_examples(conn, triggers, out_dir, log):
-    """Write self-contained Markdown ancestry examples per trigger.
+    """Write Markdown ancestry examples and SVG files under data/.
 
     Uses the same query path and defaults as `etylearn.py ancestry`, against
     the given (source) DB connection; the lite DB built from the resulting
-    dump reproduces these byte-identically. Each Markdown file contains inline
-    SVG, a fenced Graphviz DOT block, and the root entries' pruned dump JSON
-    when their source lines can be fetched. Stale generated files are removed
-    so the folder only contains current lite-dump triggers. Triggers whose
-    language or word is not in the DB are skipped with a warning. Returns the
-    list of written Markdown file names.
+    dump reproduces these byte-identically. Each Markdown file links to its
+    absolute main-branch SVG URL, contains a fenced Graphviz DOT block, and
+    includes the root entries' pruned dump JSON when available. Stale generated
+    files are removed so the folder only contains current lite-dump triggers.
+    Triggers whose language or word is not in the DB are skipped with a
+    warning. Returns the list of written Markdown file names.
     """
     langs = etylearn.load_langs(conn)
     os.makedirs(out_dir, exist_ok=True)
+    data_dir = os.path.join(out_dir, 'data')
     expected = set()
+    expected_svg = set()
     written = []
     for word, lang_arg in triggers:
         code = _resolve_trigger_lang(conn, langs, lang_arg, word, log)
@@ -414,7 +420,9 @@ def write_examples(conn, triggers, out_dir, log):
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word.strip())
         stem = '%s_%s' % (sanitize_filename(word), code)
         fname = stem + '.md'
+        svg_fname = stem + '.svg'
         path = os.path.join(out_dir, fname)
+        svg_path = os.path.join(data_dir, svg_fname)
         expected.add(fname)
         entry_word = etylearn.resolve_entry_word(conn, code, w)
         if entry_word is None:
@@ -436,10 +444,11 @@ def write_examples(conn, triggers, out_dir, log):
         dot_source = etylearn.emit_dot(
             source_ids[0], order, edges, langs, conn=conn)
         svg_source = etylearn.render_dot_svg(dot_source)
-        svg_start = svg_source.find('<svg')
-        if svg_start < 0:
-            raise RuntimeError('Graphviz returned no SVG element')
-        svg_markup = svg_source[svg_start:].strip()
+        os.makedirs(data_dir, exist_ok=True)
+        with open(svg_path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(svg_source)
+        expected_svg.add(svg_fname)
+        svg_url = EXAMPLE_SVG_BASE_URL + quote(svg_fname)
         markdown = (
             f'# Ancestry: {word} ({code})\n\n'
             f'Lite etymology ancestry example for `{word}` (`{code}`).\n\n'
@@ -449,7 +458,7 @@ def write_examples(conn, triggers, out_dir, log):
             f'- Query: depth {EXAMPLE_DEPTH}, max nodes {EXAMPLE_MAX_NODES}, '
             'transitive reduction on\n\n'
             'Generated by `make_lite.py` with Graphviz.\n\n'
-            f'{svg_markup}\n\n'
+            f'![Ancestry graph]({svg_url})\n\n'
             '<details>\n'
             '<summary>Graphviz DOT source</summary>\n\n'
             '```dot\n'
@@ -467,16 +476,28 @@ def write_examples(conn, triggers, out_dir, log):
                 and fname.endswith(('.md', '.mmd', '.dot', '.svg'))):
             os.remove(os.path.join(out_dir, fname))
             log.info('removed stale example %s', fname)
+    if os.path.isdir(data_dir):
+        for fname in sorted(os.listdir(data_dir)):
+            if (fname not in expected_svg
+                    and fname.endswith(('.md', '.mmd', '.dot', '.svg'))):
+                os.remove(os.path.join(data_dir, fname))
+                log.info('removed stale example data/%s', fname)
     return written
 
 
 def _example_map(directory):
-    """Return generated example names and bytes for exact comparisons."""
+    """Return generated example relative names and bytes for comparisons."""
     result = {}
     for name in os.listdir(directory):
         if name.endswith('.md'):
             with open(os.path.join(directory, name), 'rb') as f:
                 result[name] = f.read()
+    data_dir = os.path.join(directory, 'data')
+    if os.path.isdir(data_dir):
+        for name in os.listdir(data_dir):
+            if name.endswith('.svg'):
+                with open(os.path.join(data_dir, name), 'rb') as f:
+                    result['data/' + name] = f.read()
     return result
 
 
@@ -503,6 +524,21 @@ def _publish_examples(source_dir, target_dir):
         if (name not in names
                 and name.endswith(('.md', '.mmd', '.dot', '.svg'))):
             os.remove(os.path.join(target_dir, name))
+    source_data_dir = os.path.join(source_dir, 'data')
+    target_data_dir = os.path.join(target_dir, 'data')
+    data_names = set()
+    if os.path.isdir(source_data_dir):
+        os.makedirs(target_data_dir, exist_ok=True)
+        data_names = {name for name in os.listdir(source_data_dir)
+                      if name.endswith('.svg')}
+        for name in sorted(data_names):
+            _publish_file(os.path.join(source_data_dir, name),
+                          os.path.join(target_data_dir, name))
+    if os.path.isdir(target_data_dir):
+        for name in os.listdir(target_data_dir):
+            if (name not in data_names
+                    and name.endswith(('.md', '.mmd', '.dot', '.svg'))):
+                os.remove(os.path.join(target_data_dir, name))
 
 
 def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
@@ -639,7 +675,8 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
                 raise RuntimeError(
                     'main/lite example mismatch: %s; existing artifacts were '
                     'not replaced' % ', '.join(different))
-            stats['examples'] = len(lite_examples)
+            stats['examples'] = sum(
+                name.endswith('.md') for name in lite_examples)
 
         # All checks have passed; only now replace the real artifacts.
         _publish_file(temp_out, out_path)

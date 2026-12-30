@@ -4,9 +4,9 @@
 
 - Replaced Mermaid generation and browser rendering with Graphviz DOT and
   Viz.js. The CLI and JSON API now expose DOT source.
-- Generated examples are self-contained Markdown files with inline SVG and
-  fenced DOT. Lite sync compares the complete Markdown, and `check_dot.py`
-  validates both embedded formats.
+- Generated examples use Markdown with absolute `main`-branch SVG URLs and
+  fenced DOT. SVGs live under `examples/data/`; lite sync compares both
+  formats, and `check_dot.py` validates the DOT and local SVG files.
 - Node labels use normal-size language + POS, large bold lemmas, and small
   italic glosses.
 - Example regeneration requires the Graphviz `dot` executable on `PATH`;

@@ -1,8 +1,10 @@
-"""Validate Graphviz DOT files and self-contained Markdown examples."""
+"""Validate Graphviz DOT files and Markdown diagram references."""
+import os
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from urllib.parse import unquote
 
 
 def check(path):
@@ -20,16 +22,32 @@ def check(path):
             flags=re.DOTALL | re.IGNORECASE | re.MULTILINE)
         svg_blocks = re.findall(
             r'<svg\b.*?</svg>', text, flags=re.DOTALL | re.IGNORECASE)
+        svg_links = re.findall(
+            r'!\[[^]]*\]\(https://raw\.githubusercontent\.com/'
+            r'mihnea-mihai/etylearn/main/examples/data/([^)]+\.svg)\)', text)
         if len(dot_blocks) != 1:
             problems.append(f'expected exactly one DOT fence, found {len(dot_blocks)}')
-        if len(svg_blocks) != 1:
-            problems.append(f'expected exactly one inline SVG, found {len(svg_blocks)}')
+        diagram_count = len(svg_blocks) + len(svg_links)
+        if diagram_count != 1:
+            problems.append(
+                'expected exactly one inline SVG or absolute data SVG image, '
+                f'found {diagram_count}')
         if problems:
             for problem in problems:
                 print(f'{path}: {problem}')
             return False
         dot_source = dot_blocks[0]
-        svg_markup = svg_blocks[0]
+        if svg_blocks:
+            svg_markup = svg_blocks[0]
+        else:
+            svg_path = os.path.join(
+                os.path.dirname(path), 'data', unquote(svg_links[0]))
+            try:
+                with open(svg_path, encoding='utf-8') as f:
+                    svg_markup = f.read()
+            except OSError as exc:
+                print(f'{path}: cannot read linked SVG {svg_path}: {exc}')
+                return False
     elif path.lower().endswith('.dot'):
         try:
             with open(path, encoding='utf-8') as f:
@@ -56,9 +74,9 @@ def check(path):
         try:
             root = ET.fromstring(svg_markup)
             if root.tag.rsplit('}', 1)[-1] != 'svg':
-                problems.append('inline root element is not SVG')
+                problems.append('SVG root element is not SVG')
         except ET.ParseError as exc:
-            problems.append(f'cannot parse inline SVG: {exc}')
+            problems.append(f'cannot parse SVG: {exc}')
     status = 'OK' if not problems else 'PROBLEMS'
     print(f'{path}: Graphviz {status}')
     for problem in problems:

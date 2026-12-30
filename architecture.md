@@ -280,14 +280,14 @@ digraph architecture {
 - `etylearn.py ancestry` emits Graphviz DOT. Use `dot -Tsvg graph.dot -o
   graph.svg` to render it locally.
 - `make_lite.py` requires the Graphviz `dot` executable on `PATH` and writes
-  one self-contained `.md` file per example, with inline SVG and fenced DOT.
-  Install Graphviz from
-  <https://graphviz.org/download/> if `dot -V` is unavailable.
+  one `.md` file per example with an absolute `main`-branch image URL and
+  fenced DOT. SVG renderings are written to `examples/data/`. Install Graphviz
+  from <https://graphviz.org/download/> if `dot -V` is unavailable.
 - The webapp renders DOT in the browser with Viz.js (Graphviz compiled to
   WebAssembly) from a pinned CDN URL, so browser rendering needs internet
   access but the web server does not need Graphviz installed.
 - `check_dot.py` compiles fenced DOT sources with Graphviz and validates
-  the inline SVG in generated Markdown pages.
+  inline SVG or the local `data/` SVG referenced by each Markdown page.
 
 ## Steps
 
@@ -304,8 +304,8 @@ digraph architecture {
    `TRIGGERS` from `etym.db`, scans `data.pruned.jsonl` once and copies the
    closure lines byte-identically into `data.lite.jsonl`; it then runs
    `etylearn.py build` on the lite dump to produce `etym.lite.db`, verifies
-   that main/lite ancestry graphs and self-contained Markdown examples
-   are byte-identical, and only then publishes both files plus
+   that main/lite ancestry graphs, Markdown examples, and their `data/` SVG
+   renderings are byte-identical, and only then publishes both files plus
    `examples/*`. The same sync runs automatically after a full `build_db.py`
    / `etylearn.py build` of `data.pruned.jsonl` (unless `--no-sync-lite` is
    passed).
