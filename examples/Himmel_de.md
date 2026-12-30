@@ -25,7 +25,7 @@ flowchart BT
     himel_gmh_noun -->|inherited| himil_goh_noun
     himinaz_gem_pro_noun -->|inherited| h_m_ine_pro_stone_noun
     himinaz_gem_pro_noun -->|inherited| ey_ine_pro_lie_root
-    h_m_ine_pro_stone_noun -->|affix-base/root/suffix-base| h_e_ine_pro_sharp_root
+    h_m_ine_pro_stone_noun -->|affix-base/root| h_e_ine_pro_sharp_root
     click Himmel_de_noun "https://en.wiktionary.org/wiki/Himmel"
     click himil_goh_noun "https://en.wiktionary.org/wiki/himil"
     click himil_gmw_pro_noun "https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/himil"

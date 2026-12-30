@@ -24,8 +24,8 @@ flowchart BT
     father_en_male_parent_verb -->|inherited| fader_enm_father_noun
     fader_enm_father_noun -->|inherited| f_der_ang_father_noun
     f_der_ang_father_noun -->|inherited| fader_gmw_pro_father_noun
-    ph_t_r_ine_pro_father_noun -->|affix-base/suffix-base| peh_ine_pro_protect_root
-    ph_t_r_ine_pro_father_noun -->|affix/suffix| t_r_ine_pro_agent_noun_suffix
+    ph_t_r_ine_pro_father_noun -->|affix-base| peh_ine_pro_protect_root
+    ph_t_r_ine_pro_father_noun -->|affix| t_r_ine_pro_agent_noun_suffix
     fad_r_gem_pro_father_noun -->|inherited| ph_t_r_ine_pro_father_noun
     fader_gmw_pro_father_noun -->|inherited| fad_r_gem_pro_father_noun
     click father_en_male_parent_noun "https://en.wiktionary.org/wiki/father"

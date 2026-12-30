@@ -72,7 +72,7 @@ flowchart BT
     auga_non_noun -->|inherited| node_gmq_pro_noun
     vindr_non_noun -->|inherited| windaz_gem_pro_noun
     vind_non_noun -->|form_of| vindr_non_verb
-    h_k_s_ine_pro_eye_noun -->|affix-base/suffix-base| h_ek_ine_pro_see_root
+    h_k_s_ine_pro_eye_noun -->|affix-base| h_ek_ine_pro_see_root
     h_k_s_ine_pro_eye_noun -->|affix| s_ine_pro_acrostatic_suffix
     h_w_h_n_ts_ine_pro_adj -->|derived| h_w_h_ti_ine_pro_verb
     node_gmq_pro_noun -->|inherited| aug_gem_pro_noun

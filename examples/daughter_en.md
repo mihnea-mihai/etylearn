@@ -21,7 +21,7 @@ flowchart BT
     d_ewg_ine_pro_hit_root["*dʰewgʰ-<br/>Proto-Indo-European<br/>root<br/>1. to hit (to not miss);<br/>2. to produce; to…"]
     daughter_en_noun -->|inherited| doghter_enm_noun
     dohtor_ang_noun -->|inherited| dohter_gmw_pro_noun
-    d_ugh_t_r_ine_pro_daughter_noun -->|affix/suffix| t_r_ine_pro_agent_noun_suffix
+    d_ugh_t_r_ine_pro_daughter_noun -->|affix| t_r_ine_pro_agent_noun_suffix
     d_ugh_t_r_ine_pro_daughter_noun -->|affix-base| d_ewg_ine_pro_hit_root
     duht_r_gem_pro_noun -->|inherited| d_ugh_t_r_ine_pro_daughter_noun
     doghter_enm_noun -->|inherited| dohtor_ang_noun

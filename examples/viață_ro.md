@@ -30,7 +30,7 @@ flowchart BT
     viu_ro_adj -->|inherited| vivus_la_adj
     ea_ro_suffix -->|inherited| itia_la_ness_suffix
     vivus_la_adj -->|inherited| g_wos_itc_pro_adj
-    g_ih_w_s_ine_pro_alive_adj -->|affix-base/suffix-base| g_eyh_ine_pro_live_root
+    g_ih_w_s_ine_pro_alive_adj -->|affix-base| g_eyh_ine_pro_live_root
     g_ih_w_s_ine_pro_alive_adj -->|affix| w_s_ine_pro_adjectival_suffix_suffix
     g_wos_itc_pro_adj -->|inherited| g_ih_w_s_ine_pro_alive_adj
     itia_la_ness_suffix -->|derived| ia_la_abstract_noun_suffix

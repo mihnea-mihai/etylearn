@@ -29,7 +29,7 @@ flowchart BT
     zi_ro_noun -->|inherited| dy_ws_ine_pro_sky_noun
     zi_ro_verb -->|form_of| zice_ro_verb
     zi_ro_verb -->|inherited| dic_la_verb
-    dy_ws_ine_pro_sky_noun -->|affix-base/suffix-base| dyew_ine_pro_be_bright_root
+    dy_ws_ine_pro_sky_noun -->|affix-base| dyew_ine_pro_be_bright_root
     dy_ws_ine_pro_sky_noun -->|affix| s_ine_pro_amphikinetic_suffix
     dico_la_to_speak_verb -->|inherited| deik_itc_pro_to_show_verb
     dico_la_to_speak_verb -->|inherited| d_y_st_ine_pro_verb

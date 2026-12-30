@@ -43,7 +43,7 @@ flowchart BT
     node_is_noun -->|form_of| r_is_noun_1
     node_gmq_pro_noun -->|inherited| j_r_gem_pro_noun
     y_h_r_ine_pro_year_noun -->|derived| H_yeh_ine_pro_throw_root
-    h_yeri_ine_pro_adv -->|affix-base/suffix-base| h_ey_ine_pro_day_root
+    h_yeri_ine_pro_adv -->|affix-base| h_ey_ine_pro_day_root
     r_is_noun_1 -->|inherited| r_non_noun
     r_non_noun -->|derived| h_wis_ine_pro_sheep_noun
     r_non_noun -->|inherited| awiz_gem_pro_noun

@@ -32,7 +32,7 @@ flowchart BT
     manniskaz_gem_pro_adj -->|affix-base| mann_gem_pro_noun
     manniskaz_gem_pro_adj -->|affix| iskaz_gem_pro_pertaining_to_adj
     m_ine_pro_human_noun -->|affix-base| d_m_ine_pro_earth_noun
-    m_ine_pro_human_noun -->|affix/suffix-base| node_ine_pro_individualizing_nouns_suffix
+    m_ine_pro_human_noun -->|affix| node_ine_pro_individualizing_nouns_suffix
     iskaz_gem_pro_pertaining_to_adj -->|inherited| iskos_ine_pro_pertaining_to_suffix
     click Mensch_de_noun "https://en.wiktionary.org/wiki/Mensch"
     click Mensch_de_noun_1 "https://en.wiktionary.org/wiki/Mensch"

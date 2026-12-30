@@ -69,7 +69,7 @@ flowchart BT
     node_grc_neuter_suffix -->|form_of| node_grc_other_o_stems_suffix
     persono_la_verb -->|affix-base| sono_la_verb
     persono_la_verb -->|affix| per_la_through_prefix
-    h_k_s_ine_pro_eye_noun -->|affix-base/suffix-base| h_ek_ine_pro_see_root
+    h_k_s_ine_pro_eye_noun -->|affix-base| h_ek_ine_pro_see_root
     h_k_s_ine_pro_eye_noun -->|affix| s_ine_pro_acrostatic_suffix
     h_k_ih_ine_pro_noun -->|form_of| h_k_s_ine_pro_eye_noun
     k_s_grk_pro_eye_noun -->|inherited| h_k_s_ine_pro_eye_noun

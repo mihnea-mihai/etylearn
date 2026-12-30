@@ -1,5 +1,31 @@
 # etylearn — project breadcrumbs
 
+## Session conclusion (2026-12-30, integer-ids cloud session — MERGED)
+
+**Branch `vibe/integer-ids-707d55` merged to main** (merge commit `967005b`).
+
+### What this session shipped
+- **Integer `source_id` graph schema**: `entries.source_id INTEGER PRIMARY KEY`
+  (merged old `entry_source`); `edges(child_source_id, parent_source_id, rel, gloss)`.
+  Two-pass build with in-memory lookup, build-time disambiguation, dangling
+  refs skipped (~14.5% on lite dump).
+- **Bidirectional queries**: `get_parents`/`get_children`/`bfs_ancestry`/
+  `bfs_descendants`/`bfs_bidirectional` — all source_id-based.
+- **Webapp**: single combined `flowchart TD` graph — ancestors above, queried
+  node (thick-border highlight) in middle, descendants below.
+- **28 new tests** (`IntegerIdSchemaTests`, `BuildTimeDisambiguationTests`,
+  `TwoPassBuildTests`).
+- **Closure investigation** (`scratchpad/closure_size.py`): lite DB closure =
+  4,720 entries (3.9× edges), 32.8% smaller without affix/prefix/suffix edges.
+
+### Follow-up done by local session (same day)
+- Test rewrite for old-schema tests (`81d90e1`)
+- Full DB rebuild with new schema (`a0ef3c1`)
+- Webapp-to-TRIGGERS auto-append re-applied (`607e5ca`)
+- See `.vibe/LOCAL.md` for any remaining items.
+
+---
+
 ## What this is
 Derive etymological relationships + full word ancestry from the Wiktionary
 dump (kaikki.org JSONL) and render ancestry as Mermaid diagrams. SQLite
@@ -119,6 +145,31 @@ graph index + CLI + webapp.
 - `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
+## Current state (2026-12-30 evening, MERGE: form_of line + secondary-affix suppression line integrated)
+- **Merge in progress → completed this session** (user decision: "merge
+  now, then conclude"): local main (7 form_of commits 0024eac..ff47ba0)
+  merged with origin/main (6 commits 33a7ecd..09b3fdc, cloud session's
+  secondary-affix suppression made UNCONDITIONAL + conclusion commits).
+  Merge-base a7438e0. The "Downward etymology edges" session (same
+  checkout) confirmed zero uncommitted edits and made no git ops during
+  the merge; its downward rel-allowlist spec (locked with user) is
+  implemented in ITS session after this one concludes — its allowlist
+  subsumes the form_of always-skip.
+- **Conflict resolution**: form_of extraction moved into
+  `_extract_entry_impl` with sentinel tags `(-1, False)` (no template,
+  never affix-family → suppression never skips form_of edges);
+  pass-2 guard keeps `not etymology_templates and not has_form_of(obj)`
+  alongside remote's `extract_entry_tagged` + primary_affix_tpl
+  suppression; both test classes kept. Remote's cloud-written
+  SecondaryAffixSuppressionTests had a latent Windows bug (open SQLite
+  conn + TemporaryDirectory cleanup → WinError 32; Linux never hits
+  it): fixed helper-only (`_build` returns db path, `_parent_rels`
+  opens/closes per call), no test-body edits.
+- **Suite on merged code: 220 tests, 0 failures** (212 + 8 remote).
+- **Full DB rebuild on merged code ran** (build-time extraction changed
+  on both lines) + lite auto-sync; artifacts regenerated fresh.
+  Post-rebuild verification + suite re-run before the merge commit.
+
 ## Current state (2026-12-30 evening, form_of upward-only + sync robust to new triggers)
 - **form_of upward-only shipped** (commit c329068): bfs_descendants
   always skips rel 'form_of'; bfs_ancestry keeps it. +6 tests
@@ -188,6 +239,16 @@ graph index + CLI + webapp.
   now carries only `main`. All session commits pushed on conclude.
 
 ## Active concerns / open items
+- **Secondary-affix suppression ADOPTED as unconditional build behavior
+  (2026-12-30, cloud, pushed to main)**: every build now skips an entry's
+  later affix-family templates (af/suffix/prefix/confix incl. ety `:af`)
+  once its first affix-family template stored an edge; same-template
+  multi-edges all kept, dangling first template does not trigger,
+  non-affix templates untouched (es:ir keeps 3 origins). The
+  `--drop-secondary-affix` flag was removed everywhere. Committed
+  `etym.lite.db` has 1168 edges (was 1192 pre-adoption); examples
+  regenerated. Local session still needs a plain `python build_db.py`
+  full rebuild so the local etym.db matches (see `.vibe/LOCAL.md`).
 - **Dangling parent refs** (TODO #2, parked): measured 2026-12-30 on the
   integer-ids build — 1,096,598 refs (~18.6% of all parent refs) skipped
   at build time (was ~26.5% silently dropped at query time on the old

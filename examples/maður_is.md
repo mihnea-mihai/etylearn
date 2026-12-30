@@ -25,7 +25,7 @@ flowchart BT
     mann_gem_pro_noun -->|derived/inherited| mon_ine_pro_man_noun
     mann_gem_pro_noun -->|derived| m_ine_pro_human_noun
     m_ine_pro_human_noun -->|affix-base| d_m_ine_pro_earth_noun
-    m_ine_pro_human_noun -->|affix/suffix-base| node_ine_pro_individualizing_nouns_suffix
+    m_ine_pro_human_noun -->|affix| node_ine_pro_individualizing_nouns_suffix
     click ma_ur_is_noun "https://en.wiktionary.org/wiki/ma%C3%B0ur"
     click ma_ur_is_pron "https://en.wiktionary.org/wiki/ma%C3%B0ur"
     click ma_r_non_noun "https://en.wiktionary.org/wiki/ma%C3%B0r"
