@@ -177,6 +177,8 @@ TRIGGERS = [
     ('bueno', 'es'),
     ('grande', 'es'),
     # --- webapp-queried (auto-appended below this line; do not edit) ---
+    ('barn', 'is'),
+    ('window', 'en'),
     ('vind', 'nn'),
     ('modren', 'enm'),
 ]
