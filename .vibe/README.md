@@ -73,6 +73,18 @@ graph index + CLI + webapp.
   of". NOTE: substring scans for entry existence must match the
   top-level "word" field — `"word": "wédr̥"` also matches nested
   form_of items (wédr̥ has NO own entry; wédōr→wédr̥ is dangling).
+- **form_of is UPWARD-ONLY** (user spec 2026-12-30): bfs_descendants
+  always skips rel 'form_of' (plus exclude_rels); bfs_ancestry keeps it.
+  bfs_bidirectional inherits this for its down half — lemma pages no
+  longer drown in inflected forms. Query-time only (no rebuild; webapp
+  restart needed to load). get_children/get_parents/cmd_info stay raw.
+- **Lite sync skips triggers with unknown langs** (user spec
+  2026-12-30): make_lite._resolve_trigger_lang warns + returns None;
+  compute_closure + write_examples skip such triggers (symmetric with
+  unknown-word skip). Adding a webapp-queried trigger can never crash
+  the sync or break LiteSyncTests (fixture DBs are built from
+  data.lite.jsonl and lack most langs). LiteSyncTests iterate only
+  resolvable triggers (resolvable_triggers helper).
 
 ## Session note (2026-12-30, local session: webapp→TRIGGERS feature)
 - **Feature (re-applied on integer-ids main)**: every `/ancestry` and
@@ -106,6 +118,21 @@ graph index + CLI + webapp.
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
 - `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
+
+## Current state (2026-12-30 evening, form_of upward-only + sync robust to new triggers)
+- **form_of upward-only shipped** (commit c329068): bfs_descendants
+  always skips rel 'form_of'; bfs_ancestry keeps it. +6 tests
+  (FormOfDirectionTests, FormOfWebappDirectionTests). Query-time only.
+- **Sync robust to new triggers** (commit e7d60c7): unknown-lang
+  triggers are warned+skipped in compute_closure/write_examples;
+  LiteSyncTests iterate resolvable triggers only. +1 test
+  (UnknownLangTriggerTests). Suite: **212 tests, 0 failures** (the 3
+  LiteSyncTests errors caused by the auto-appended ('vind','nn')
+  trigger are fixed; proven pre-existing via A/B against HEAD).
+- **('vind','nn') committed** in make_lite.py TRIGGERS (user's 15:52
+  webapp query; kept so added triggers don't break tests). Lite sync
+  re-run against the existing full DB to pull vind/nn + closure into
+  data.lite.jsonl and generate vind_nn.md (see artifacts commit).
 
 ## Current state (2026-12-30 afternoon, form_of edges captured + full rebuild done)
 - **form_of capture shipped** (commit 0024eac): all sense-level + word-level

@@ -1,5 +1,24 @@
 # Local session tasks — integer-ids refactoring
 
+## Done (2026-12-30 evening, local session: form_of upward-only + sync robustness)
+
+- **form_of upward-only** (user spec: "exclude form_of when going down,
+  keep only when going up"): bfs_descendants always skips rel 'form_of';
+  bfs_ancestry keeps it; bfs_bidirectional down half inherits. Commit
+  c329068. +6 tests. Query-time only — webapp needs restart to load.
+  get_children/get_parents/cmd_info remain raw (flagged to user).
+- **3 LiteSyncTests errors diagnosed as pre-existing** (A/B vs HEAD):
+  caused by uncommitted webapp auto-append ('vind','nn') (user's 15:52
+  /ancestry query); fixture DBs built from data.lite.jsonl lack 'nn'.
+- **Sync robustness fix** (user spec: tests must not fail after adding
+  a trigger; chose "skip unknown langs in sync"): make_lite
+  ._resolve_trigger_lang warns+skips; compute_closure/write_examples use
+  it; LiteSyncTests iterate resolvable_triggers only; new
+  UnknownLangTriggerTests. Commit e7d60c7 (also commits the ('vind','nn')
+  trigger line). Suite: 212 tests, 0 failures.
+- **Lite sync re-run** against existing full DB so artifacts match
+  TRIGGERS incl. vind/nn (data.lite.jsonl + vind_nn.md + etym.lite.db).
+
 ## Done (2026-12-30 afternoon, local session: form_of edge capture)
 
 - **Task: capture the PIE wédōr → wódr̥ "collective of" edge** (user
