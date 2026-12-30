@@ -265,25 +265,25 @@ class AmbiguousEntryError(ValueError):
 
 
 def entry_candidates(conn, lang, word, langs):
-    for table, column in (('entries', 'source_id'), ('edges', 'child_source')):
-        columns = {row['name'] for row in conn.execute(f'PRAGMA table_info({table})')}
-        if column not in columns:
-            raise ValueError(
-                'database schema is too old for disambiguation; '
-                'run "python etylearn.py build" again')
     rows = list(conn.execute(
         'SELECT source_id, pos, etym_id, gloss FROM entries '
         'WHERE lang = ? AND word = ? ORDER BY source_id, etym_id', (lang, word)))
     candidates = []
     for index, row in enumerate(rows, 1):
-        parent_rows = etylearn.get_parents(
-            conn, lang, word, row['etym_id'], row['source_id'])
-        parents = [{
-            'lang': parent_lang,
-            'word': parent_word,
-            'etym_id': parent_id,
-            'relation': rel,
-        } for parent_lang, parent_word, parent_id, rel, _gloss in parent_rows]
+        parent_rows = etylearn.get_parents(conn, row['source_id'])
+        parent_display = etylearn.get_entry_display(
+            conn, [p[0] for p in parent_rows])
+        parents = []
+        for parent_id, rel, _gloss in parent_rows:
+            info = parent_display.get(parent_id)
+            if info:
+                pl, pw, _pos, parent_etym_id, _gloss = info
+                parents.append({
+                    'lang': pl,
+                    'word': pw,
+                    'etym_id': parent_etym_id,
+                    'relation': rel,
+                })
         identity = row['pos'] or 'entry'
         if row['etym_id']:
             identity += f" (etymology ID: {row['etym_id']})"
@@ -358,13 +358,8 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             if not matches:
                 raise ValueError('selected entry not found; submit the word again')
             selected = matches[0]
-        root = (code, entry_word, selected['etym_id'], selected['source_id'])
-        order, edges = etylearn.bfs_ancestry(conn, root, 40, 400)
-        # The root node's gloss must come from the selected row: several
-        # rows can share its (lang, word, etym_id) (de:Zeit noun vs surname,
-        # both etym_id 'time'), and the plain lookup picks an arbitrary one.
-        # order[0] is the single source-filtered root node.
-        gloss_overrides = {order[0]: selected['gloss']} if order else None
+        root_source_id = selected['source_id']
+        order, edges = etylearn.bfs_ancestry(conn, root_source_id, 40, 400)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
             warning = None
@@ -391,9 +386,8 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs,
-                                         conn=conn,
-                                         gloss_overrides=gloss_overrides),
+            'mmd': etylearn.emit_mermaid(root_source_id, order, edges, langs,
+                                         conn=conn),
             'warning': warning,
             'entry': entry,
             'entry_line_no': entry_line_no,

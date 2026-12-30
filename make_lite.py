@@ -191,13 +191,27 @@ DEFAULT_EXAMPLES_DIR = 'examples'
 
 
 def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
-    """Union valid entry nodes, optionally retaining each trigger's raw graph."""
+    """Union valid entry nodes, optionally retaining each trigger's raw graph.
+
+    Returns a set of (lang, word) pairs (the closure words for scan_dump).
+    When graphs is provided, stores {trigger: (order, edges)} where order
+    is [source_id, ...] and edges is [(child_id, parent_id, rel), ...].
+    """
     langs = etylearn.load_langs(conn)
     nodes = set()
     for word, lang_arg in triggers:
         code = etylearn.resolve_lang(conn, langs, lang_arg)
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word.strip())
-        order, edges = etylearn.bfs_ancestry(conn, (code, w), max_depth, max_nodes)
+        entry_word = etylearn.resolve_entry_word(conn, code, w)
+        if entry_word is None:
+            log.warning('trigger %r (%s): not in entries table', word, code)
+            continue
+        source_ids = etylearn.find_entry_source_ids(conn, code, entry_word)
+        if not source_ids:
+            log.warning('trigger %r (%s): no source_ids found', word, code)
+            continue
+        order, edges = etylearn.bfs_ancestry(
+            conn, source_ids, max_depth, max_nodes)
         if graphs is not None:
             graphs[(word, lang_arg)] = (order, edges)
         log.info('trigger %r (%s): %d nodes, %d raw edges',
@@ -205,26 +219,50 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
         if len(order) >= max_nodes:
             log.warning('trigger %r reached max-nodes %d; closure may be truncated',
                         word, max_nodes)
-        nodes.update(order)
+        display = etylearn.get_entry_display(conn, order)
+        for sid in order:
+            info = display.get(sid)
+            if info:
+                nodes.add((info[0], info[1]))
     return nodes
+
+
+def graph_to_display(conn, order, edges):
+    """Convert source_id-based graph to display-based for main/lite comparison.
+
+    Returns (display_order, display_edges) where nodes are identified by
+    (lang, word, pos, etym_id) tuples — stable across main and lite DBs
+    even though source_ids differ.
+    """
+    display = etylearn.get_entry_display(conn, order)
+    display_order = []
+    sid_to_display = {}
+    for sid in order:
+        info = display.get(sid)
+        if info is None:
+            continue
+        key = (info[0], info[1], info[2], info[3])
+        sid_to_display[sid] = key
+        display_order.append(key)
+    display_edges = []
+    for u, v, rel in edges:
+        if u in sid_to_display and v in sid_to_display:
+            display_edges.append(
+                (sid_to_display[u], sid_to_display[v], rel))
+    return display_order, display_edges
 
 
 def scan_dump(dump_path, out_path, nodes, limit, log):
     """Stream the pruned dump, copy closure lines byte-identically to out_path.
 
-    Returns (lines_scanned, lines_kept, nodes_seen). Lines are copied raw
-    (binary mode) so the lite dump lines stay byte-identical to the pruned
-    source lines - this is what keeps the main/lite generated examples
-    byte-identical, and avoids Windows text-mode newline translation.
+    nodes: set of (lang, word) pairs in the closure.
+    Returns (lines_scanned, lines_kept, nodes_seen) where nodes_seen is the
+    set of (lang, word) pairs actually found in the dump.
+    Lines are copied raw (binary mode) so the lite dump lines stay
+    byte-identical to the pruned source lines.
     """
-    closure_words = {(lang, word) for lang, word, _etym_id in nodes}
+    closure_words = set(nodes)
     closure_langs = sorted({lang for lang, _word in closure_words})
-    # Boolean prefilter: a line can only belong to the closure if one of the
-    # closure lang codes appears as a "lang_code" value in it.  Nested objects
-    # (translations, derived, ...) may carry lang_code values too, which only
-    # causes false positives (extra json.loads), never false negatives - the
-    # top-level lang_code is always present in the line, and lang codes are
-    # plain ASCII so they appear unescaped.  Covers both `": "` and `":"`.
     pre = re.compile(r'"lang_code": ?"(?:' + '|'.join(
         re.escape(c) for c in closure_langs) + r'")')
 
@@ -251,7 +289,6 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
             w = obj.get('word')
             if not lc or not w:
                 continue
-            # same normalization `etylearn.py build` applies to entries
             cw = etylearn.clean_term(w)
             if not cw:
                 continue
@@ -259,9 +296,7 @@ def scan_dump(dump_path, out_path, nodes, limit, log):
             if (lc, cw) not in closure_words:
                 continue
             fout.write(raw)
-            entry_ids, extracted = etylearn.extract_entry(obj)
-            for etym_id in etylearn.entry_storage_ids(entry_ids, extracted):
-                seen.add((lc, cw, etym_id))
+            seen.add((lc, cw))
             n_kept += 1
     return n_lines, n_kept, seen
 
@@ -282,17 +317,13 @@ def sanitize_filename(s):
 def root_entry_lines(conn, code, entry_word):
     """Fetched source dump lines of every entries row of the root word.
 
-    Returns a list of parsed JSON objects ordered by source_id; empty when
-    the DB predates the entries.source_id column or the entry_source table.
+    Returns a list of parsed JSON objects ordered by source_id.
     Rows whose source line cannot be fetched (dump file missing/changed)
     are skipped.
     """
-    try:
-        rows = list(conn.execute(
-            'SELECT source_id FROM entries WHERE lang = ? AND word = ? '
-            'ORDER BY source_id', (code, entry_word)))
-    except sqlite3.OperationalError:
-        return []
+    rows = list(conn.execute(
+        'SELECT source_id FROM entries WHERE lang = ? AND word = ? '
+        'ORDER BY source_id', (code, entry_word)))
     objs = []
     for row in rows:
         fetched = etylearn.fetch_dump_line(conn, row[0])
@@ -363,11 +394,17 @@ def write_examples(conn, triggers, out_dir, log):
             if os.path.exists(path):
                 os.remove(path)
             continue
-        order, edges = etylearn.bfs_ancestry(conn, (code, entry_word),
-                                             EXAMPLE_DEPTH, EXAMPLE_MAX_NODES)
+        source_ids = etylearn.find_entry_source_ids(conn, code, entry_word)
+        if not source_ids:
+            log.warning('example %r (%s): no source_ids; skipped', word, code)
+            if os.path.exists(path):
+                os.remove(path)
+            continue
+        order, edges = etylearn.bfs_ancestry(
+            conn, source_ids, EXAMPLE_DEPTH, EXAMPLE_MAX_NODES)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
-        mmd = etylearn.emit_mermaid((code, entry_word), order, edges, langs, conn=conn)
+        mmd = etylearn.emit_mermaid(source_ids[0], order, edges, langs, conn=conn)
         markdown = (
             f'# Ancestry: {word} ({code})\n\n'
             f'Lite etymology ancestry example for `{word}` (`{code}`).\n\n'
@@ -482,9 +519,14 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
                     % truncated)
             if examples_dir and publish and not limit:
                 write_examples(conn, TRIGGERS, main_examples_dir, log)
+            # Convert main graphs to display form for later comparison
+            main_display_graphs = {
+                key: graph_to_display(conn, order, edges)
+                for key, (order, edges) in main_graphs.items()
+            }
         finally:
             conn.close()
-        log.info('lite sync closure: %d valid entry nodes', len(nodes))
+        log.info('lite sync closure: %d closure words', len(nodes))
 
         n_lines, n_kept, seen = scan_dump(
             dump_path, temp_out, nodes, limit, log)
@@ -493,8 +535,8 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
                      missing=len(missing))
         if missing and not limit:
             raise RuntimeError(
-                'lite sync coverage failed: %d main-DB nodes were not found '
-                'in the source dump; existing artifacts were not replaced'
+                'lite sync coverage failed: %d main-DB closure words were not '
+                'found in the source dump; existing artifacts were not replaced'
                 % len(missing))
         if limit or not publish:
             log.info('limited/dry-run lite sync: no artifacts published')
@@ -513,11 +555,15 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
                 conn, TRIGGERS, depth, max_nodes, log, graphs=lite_graphs)
             if lite_nodes != nodes:
                 raise RuntimeError(
-                    'main/lite closure mismatch: %d main nodes vs %d lite nodes; '
+                    'main/lite closure mismatch: %d main words vs %d lite words; '
                     'existing artifacts were not replaced'
                     % (len(nodes), len(lite_nodes)))
-            different = [key for key in set(main_graphs) | set(lite_graphs)
-                         if main_graphs.get(key) != lite_graphs.get(key)]
+            lite_display_graphs = {
+                key: graph_to_display(conn, order, edges)
+                for key, (order, edges) in lite_graphs.items()
+            }
+            different = [key for key in set(main_display_graphs) | set(lite_display_graphs)
+                         if main_display_graphs.get(key) != lite_display_graphs.get(key)]
             if different:
                 raise RuntimeError(
                     'main/lite ancestry mismatch at depth %d for %s; existing '
