@@ -1,5 +1,25 @@
 # Local session tasks — integer-ids refactoring (cloud session 2026-12-30)
 
+## URGENT: Rewrite broken tests before next full DB build
+
+**36 old tests are broken** (they construct the old text-based schema in
+`setUp`). The new schema uses integer `source_id` PKs. Do NOT run a full
+database build until tests are rewritten — the webapp and CLI depend on
+the new schema and the old tests will give false confidence.
+
+See "What needs to be done" section below for the full list.
+
+## Recent additions (same branch)
+
+- **Bidirectional webapp graph**: `bfs_bidirectional()` merges ancestry +
+  descendants from one root into a single `flowchart TD` Mermaid graph.
+  Ancestors at top, queried node (highlighted with `classDef root`) in
+  middle, descendants at bottom. All edges oriented parent→child.
+- **Closure table investigation**: `scratchpad/closure_size.py` measures
+  transitive closure size on lite DB. Results: 4,720 entries (3.9× edges),
+  32.8% reduction when excluding affix/prefix/suffix edges. Full DB
+  extrapolation suggests depth-limited closure or recursive CTEs preferred.
+
 ## What was done (cloud session, branch `vibe/integer-ids-707d55`)
 
 The entire graph schema was refactored from text-based node identifiers to
@@ -103,10 +123,21 @@ Check:
 Helper: `_make_id_db(entries, edges)` at end of test file creates in-memory
 DB with new schema.
 
-### 4. Downward query support (future)
+### 4. Webapp tests for bidirectional graph
 
-`bfs_descendants()` and `get_children()` are implemented and tested but not
-yet exposed in CLI or webapp. Consider adding:
-- `etylearn.py descendants <word> --lang <lang>` subcommand
-- Webapp `/descendants` page
-- Mermaid `flowchart TD` direction for descendant graphs
+The webapp now shows a single combined `flowchart TD` graph (ancestors above,
+queried node highlighted in middle, descendants below). The following need
+test coverage:
+- `ancestry_data()` returns `nodes`/`edges` counts (not `desc_nodes`/`desc_edges`)
+- `render_ancestry_page()` renders single graph (not two sections)
+- `bfs_bidirectional()` edge orientation (all parent→child)
+- Root node highlighting (`classDef root` in Mermaid output)
+- Old `WebAppDisambiguationTests`, `WebAppRootGlossTests`,
+  `WebAppAncestryPageTests` need rewriting for the new single-graph UI
+
+### 5. Downward query CLI support (future)
+
+`bfs_descendants()` and `get_children()` are implemented and tested. The
+webapp uses them via `bfs_bidirectional()`. Consider adding:
+- `etylearn.py descendants <word> --lang <lang>` CLI subcommand
+- `etylearn.py graph <word> --lang <lang>` for the combined bidirectional view
