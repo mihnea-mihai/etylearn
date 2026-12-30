@@ -1,5 +1,24 @@
 # Local session tasks
 
+## PENDING (from "la:ossum etymology link" session — concluded 2026-12-30, no code changes)
+
+- **Verify la:ossum → la:os(bone) after the etymology_links fallback rebuild.**
+  User reported the link from live Wiktionary (template
+  `{{ety|la|:from<text:variant of>|os<id:bone>|text=+}}`); the Dec 19 dump line
+  (data.jsonl 4703147, source_id 4687781) has only etymology_text +
+  etymology_links. User decision: solved by the "No-edge m template fallback"
+  session's work. After that session's rebuild, check ossum has an edge to
+  la:os etym_id 'bone' (source_id 6116), NOT 'mouth' (6115) — two-candidate
+  build-time disambiguation case (dump links carry no `<id:bone>`).
+- **Variety-code parent refs dangle: 149 `la-cla:` refs, 0 `la-cla` entries.**
+  Example: la:retundus (data.jsonl 8967123) → `la-cla:rotundus`, edge extracted
+  but dropped at build (rotundus stored as lang 'la'). Candidate fix: map
+  variety codes to base lang at extraction/resolution. Unassigned; the
+  m-fallback session was informed and may fold it in.
+- The "la:ossum etymology link" session is CONCLUDED/archived — do not wait on
+  it for rebuild coordination (see updated note in the PENDING rebuild section
+  below).
+
 ## PENDING: full DB rebuild for form_of lemma disambiguation (user decision 2026-12-30: batch later)
 
 - **Fix implemented + committed** (`4d199e9`, session "la:carnem form_of
@@ -11,8 +30,9 @@
   lemma 182590 ("flesh, meat"). Suite: 230 tests, 0 failures.
 - **NOT yet rebuilt**: `input/etym.db` still stores the wrong edge
   (carnem 2914940 -> 182591). When batching a rebuild: coordinate with
-  the "la:ossum etymology link" and "No-edge m template fallback"
-  sessions (both may also need rebuilds), check the build sentinel, run
+  the "No-edge m template fallback" session (may also need a rebuild;
+  the "la:ossum etymology link" session concluded 2026-12-30 with no
+  changes — see PENDING section above), check the build sentinel, run
   plain `python build_db.py` (background, ~8-10 min), then verify:
   - carnem (source_id 2914940) form_of edge -> parent 182590;
   - form_of edge-count / disambiguation stats vs the previous build

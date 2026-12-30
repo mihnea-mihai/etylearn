@@ -1,5 +1,41 @@
 # etylearn — project breadcrumbs
 
+## Session conclusion (2026-12-30, "la:ossum etymology link" local session — NO code changes)
+
+**User report:** template `{{ety|la|:from<text:variant of>|os<id:bone>|text=+}}` —
+"la:ossum should point to la:os". **Resolution: concluded without changes** —
+user confirmed (2026-12-30) they were checking live Wiktionary, which is ahead
+of the local Dec 19 kaikki dump; per the current dump the link is solved by the
+"No-edge m template fallback" session's etymology_links fallback (user decision).
+This session was investigation + coordination only.
+
+Findings worth keeping:
+- **The `ety` `:from<text:...>` / `<id:...>` template shape already parses and
+  resolves correctly.** Synthetic check: `extract_entry_tagged` on
+  `{name:'ety', args:{'1':'la','2':':from<text:variant of>','3':'os<id:bone>','text':'+'}}`
+  yields `('la','ossum','','la','os','bone','derived',None)`, and
+  `_resolve_parent_at_build` with parent_id='bone' filters to the correct entry.
+  No parser change needed for this shape.
+- **la:ossum (data.jsonl line 4703147) has NO etymology_templates** — only
+  `etymology_text: "Popular variant of os."` + `etymology_links: [["os","os#Latin"]]`.
+  The prune schema drops `etymology_links` entirely (0 occurrences in
+  data.pruned.jsonl) and the pass-2 build guard skips template-less/no-form_of
+  lines — both must change for any links-based fallback (owned by the
+  m-fallback session).
+- **la:os has two entries**: etym_id 'bone' (source_id 6116) and 'mouth'
+  (source_id 6115). Dump links carry no `<id:bone>` annotation, so a fallback
+  edge (la,ossum)->(la,os) resolves to 2 candidates and relies on build-time
+  disambiguation (gloss similarity should pick 'bone'; ossum gloss "bone (dead);
+  kernel, stone (of a nut, fruit)"). Good test case for the fallback session.
+- **Known issue (unassigned): variety-code parent refs dangle.** 149 `la-cla:`
+  refs in the pruned dump, 0 `la-cla` entries (e.g. la:retundus, data.jsonl line
+  8967123, has `ety` arg3 `la-cla:rotundus`; edge extracted but dropped at
+  build). Candidate fix: map variety codes (la-cla) to base lang (la) at
+  extraction or resolution. Reported to the m-fallback session; not claimed
+  by anyone yet.
+
+---
+
 ## Session conclusion (2026-12-30, integer-ids cloud session — MERGED)
 
 **Branch `vibe/integer-ids-707d55` merged to main** (merge commit `967005b`).
