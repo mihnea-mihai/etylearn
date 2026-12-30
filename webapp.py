@@ -175,7 +175,11 @@ def _rebuild_banner(rebuild):
 
 
 def render_ancestry_page(data, rebuild):
-    """HTML for GET /ancestry once the entry resolved: graph + dump JSON."""
+    """HTML for GET /ancestry once the entry resolved.
+
+    Shows both ancestry (upward) and descendants (downward) graphs from the
+    queried node, plus the source dump JSON.
+    """
     parts = [page_head('etylearn ancestry: ' + data['word'], mermaid=True),
              '<h1>etylearn ancestry</h1>\n',
              _rebuild_banner(rebuild),
@@ -188,12 +192,31 @@ def render_ancestry_page(data, rebuild):
     if data['etym_id']:
         meta += ' · etymology ID: ' + data['etym_id']
     parts.append('<p class="meta">' + html.escape(meta) + '</p>\n')
+
+    # --- Ancestry (upward) ---
+    parts.append('<h3>Ancestry (upward)</h3>\n')
     if data['warning']:
         parts.append('<div id="warn">' + html.escape(data['warning']) +
                      '</div>\n')
     parts.append('<div id="graph">Loading graph...</div>\n')
     parts.append('<details id="src"><summary>Mermaid source</summary><pre>' +
                  html.escape(data['mmd']) + '</pre></details>\n')
+
+    # --- Descendants (downward) ---
+    parts.append('<h3>Descendants (downward)</h3>\n')
+    if data.get('desc_warning'):
+        parts.append('<div class="note">' +
+                     html.escape(data['desc_warning']) + '</div>\n')
+    elif data.get('desc_nodes', 0) > 1:
+        parts.append('<p class="note">' + str(data['desc_nodes']) +
+                     ' nodes, ' + str(data['desc_edges']) + ' edges</p>\n')
+        parts.append('<div id="graph-desc">Loading graph...</div>\n')
+        parts.append('<details id="src-desc"><summary>Mermaid source</summary><pre>' +
+                     html.escape(data['mmd_desc']) + '</pre></details>\n')
+    else:
+        parts.append('<p class="note">No descendants found.</p>\n')
+
+    # --- Dump JSON ---
     entry = data['entry']
     if entry is None:
         parts.append('<p class="note">Dump JSON unavailable: ' +
@@ -213,6 +236,8 @@ def render_ancestry_page(data, rebuild):
                      ('\n... (truncated for display; the full line is in ' +
                       data['entry_dump'] + ')' if truncated else '') +
                      '</pre></details>\n')
+
+    # --- Mermaid rendering script ---
     parts.append('<script>\n'
                  "const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\n"
                  "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose',\n"
@@ -223,8 +248,16 @@ def render_ancestry_page(data, rebuild):
                  '}).catch((ex) => {\n'
                  "  document.getElementById('graph').textContent =\n"
                  "    'Mermaid render failed: ' + ex;\n"
-                 '});\n'
-                 '</script>\n</body>\n</html>\n')
+                 '});\n')
+    if data.get('desc_nodes', 0) > 1:
+        parts.append('const mmdDesc = ' + _js_string(data['mmd_desc']) + ';\n'
+                     "mermaid.render('desc-graph', mmdDesc).then(({ svg }) => {\n"
+                     "  document.getElementById('graph-desc').innerHTML = svg;\n"
+                     '}).catch((ex) => {\n'
+                     "  document.getElementById('graph-desc').textContent =\n"
+                     "    'Mermaid render failed: ' + ex;\n"
+                     '});\n')
+    parts.append('</script>\n</body>\n</html>\n')
     return ''.join(parts)
 
 
@@ -311,13 +344,15 @@ def entry_candidates(conn, lang, word, langs):
 
 
 def ancestry_data(word, lang, source_id=None, etym_id=None):
-    """Resolve one entry; return its ancestry graph + source dump JSON.
+    """Resolve one entry; return its ancestry + descendants graphs + dump JSON.
 
     Returns a dict with keys: word, lang, lang_name, pos, source_id, etym_id,
-    mmd, warning, entry (the parsed source dump line, or None when it cannot
+    mmd (ancestry Mermaid), mmd_desc (descendants Mermaid), warning,
+    desc_warning, entry (the parsed source dump line, or None when it cannot
     be fetched), entry_line_no, entry_dump (source file basename),
-    entry_error (why the line is unavailable). Raises ValueError on bad input
-    and AmbiguousEntryError when several entries match without a selection.
+    entry_error (why the line is unavailable), desc_nodes, desc_edges.
+    Raises ValueError on bad input and AmbiguousEntryError when several
+    entries match without a selection.
     """
     word = (word or '').strip()
     lang = (lang or '').strip()
@@ -359,12 +394,29 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
                 raise ValueError('selected entry not found; submit the word again')
             selected = matches[0]
         root_source_id = selected['source_id']
+
+        # Upward: ancestry
         order, edges = etylearn.bfs_ancestry(conn, root_source_id, 40, 400)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
             warning = None
         else:
             warning = f'no etymology edges found for {w!r} ({code})'
+        mmd = etylearn.emit_mermaid(root_source_id, order, edges, langs,
+                                    conn=conn, direction='BT')
+
+        # Downward: descendants (from the same queried node)
+        desc_order, desc_edges = etylearn.bfs_descendants(
+            conn, root_source_id, 40, 400)
+        if desc_edges:
+            desc_edges = etylearn.transitive_reduction(desc_order, desc_edges)
+            desc_warning = None
+        else:
+            desc_warning = f'no descendants found for {w!r} ({code})'
+        mmd_desc = etylearn.emit_mermaid(
+            root_source_id, desc_order, desc_edges, langs,
+            conn=conn, direction='TD')
+
         fetched = etylearn.fetch_dump_line(conn, selected['source_id'])
         entry = None
         entry_line_no = None
@@ -386,9 +438,12 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': etylearn.emit_mermaid(root_source_id, order, edges, langs,
-                                         conn=conn),
+            'mmd': mmd,
+            'mmd_desc': mmd_desc,
             'warning': warning,
+            'desc_warning': desc_warning,
+            'desc_nodes': len(desc_order),
+            'desc_edges': len(desc_edges),
             'entry': entry,
             'entry_line_no': entry_line_no,
             'entry_dump': entry_dump,
