@@ -4,13 +4,17 @@ kaikki.org Wiktionary JSONL dump (default: the pruned input/data.pruned.jsonl;
 pipeline: full data.jsonl -> pruned data.pruned.jsonl -> lite data.lite.jsonl).
 
 Subcommands:
-  build     Stream the dump once (binary mode, recording each line's byte
-            offset) and build a SQLite graph index (input/etym.db). Per entry
-            only the source line number + byte offset are stored (entry_source
-            table, no JSON text); the entry's dump JSON is fetched from the
-            dump file on demand via fetch_dump_line(). Full data.pruned.jsonl
-            builds also sync the lite dump, lite DB, and examples
-            (disable with --no-sync-lite).
+  build     Two-pass build of a SQLite graph index (input/etym.db).
+            Pass 1 streams the dump (binary mode, recording each line's byte
+            offset) and builds the entries table keyed by integer source_id,
+            plus an in-memory lookup for parent resolution. Pass 2 streams
+            the dump again, extracts etymology edges, resolves each parent
+            reference to a source_id (using the same diacritic/letter-
+            substitution fallback chain as query time), disambiguates
+            multi-match references at build time, and skips dangling refs.
+            Edges are stored as (child_source_id, parent_source_id, rel).
+            Full data.pruned.jsonl builds also sync the lite dump, lite DB,
+            and examples (disable with --no-sync-lite).
   ancestry  Print ancestry using valid dump entries only, as Mermaid text.
   info      Show what the dump knows about a word (pos, parents, children).
 
@@ -37,7 +41,8 @@ DEFAULT_DB = os.path.join('input', 'etym.db')
 # `build` consumes - word, lang, lang_code, pos feed the langs/entries
 # tables, etymology_templates feeds the edges table. No JSON text is stored
 # in the DB anymore (entries keep only their source line number + byte
-# offset); trim_entry() derives this view on demand from a fetched line.
+# offset as integer source_id PK); trim_entry() derives this view on demand
+# from a fetched line.
 KEEP_FIELDS = ('word', 'lang', 'lang_code', 'pos', 'etymology_templates')
 
 
@@ -525,16 +530,6 @@ def extract_entry(obj):
     return entry_ids, edges
 
 
-def entry_storage_ids(entry_ids, edges):
-    """Return the single storage ID for one dump line ('' when none).
-
-    A dump line never creates more than one entries row. `edges` is unused;
-    kept for call-signature compatibility.
-    """
-    ids = list(entry_ids)
-    return [ids[0]] if ids else ['']
-
-
 def extract_edges(obj):
     """Extract parent edges as (child lang, word, parent lang, word, rel, gloss)."""
     _entry_ids, edges = extract_entry(obj)
@@ -620,75 +615,61 @@ def _build_database(args):
         os.remove(args.db)
     conn = sqlite3.connect(args.db)
     cur = conn.cursor()
-    # Build-time bulk-load pragmas (per-connection; query paths unaffected).
-    # Measured on the full dump (logs/full_bench_results.json, 2026-12-28):
-    # batch 500K + these pragmas cut a full build 907.5s -> 309.0s (-66%).
-    # Tradeoff: a crash mid-build can corrupt the DB, but build deletes and
-    # recreates it from the dump anyway.
     for pragma in ('journal_mode=MEMORY', 'synchronous=OFF',
                    'cache_size=-200000'):
         cur.execute('PRAGMA ' + pragma)
         cur.fetchall()
     cur.executescript('''
         CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT);
-        CREATE TABLE entries(lang TEXT NOT NULL, word TEXT NOT NULL,
-                             pos TEXT NOT NULL DEFAULT '',
-                             etym_id TEXT NOT NULL DEFAULT '',
-                             source_id INTEGER NOT NULL,
-                             gloss TEXT NOT NULL DEFAULT '',
-                             PRIMARY KEY(lang, word, pos, etym_id, source_id)) WITHOUT ROWID;
-        CREATE TABLE edges(child_lang TEXT NOT NULL, child_word TEXT NOT NULL,
-                           child_id TEXT NOT NULL DEFAULT '',
-                           child_source INTEGER NOT NULL,
-                           parent_lang TEXT NOT NULL, parent_word TEXT NOT NULL,
-                           parent_id TEXT NOT NULL DEFAULT '',
-                           rel TEXT NOT NULL, gloss TEXT,
-                           PRIMARY KEY(child_lang, child_word, child_id, child_source,
-                                       parent_lang, parent_word, parent_id, rel)) WITHOUT ROWID;
-        CREATE INDEX idx_edges_parent ON edges(parent_lang, parent_word, parent_id);
-        CREATE TABLE entry_source(source_id INTEGER PRIMARY KEY,
-                                  line_no INTEGER NOT NULL,
-                                  byte_offset INTEGER NOT NULL);
+        CREATE TABLE entries(
+            source_id INTEGER PRIMARY KEY,
+            line_no INTEGER NOT NULL,
+            byte_offset INTEGER NOT NULL,
+            lang TEXT NOT NULL,
+            word TEXT NOT NULL,
+            pos TEXT NOT NULL DEFAULT '',
+            etym_id TEXT NOT NULL DEFAULT '',
+            gloss TEXT NOT NULL DEFAULT ''
+        );
+        CREATE INDEX idx_entries_lookup ON entries(lang, word, etym_id);
+        CREATE TABLE edges(
+            child_source_id INTEGER NOT NULL,
+            parent_source_id INTEGER NOT NULL,
+            rel TEXT NOT NULL,
+            gloss TEXT,
+            PRIMARY KEY(child_source_id, parent_source_id, rel)
+        ) WITHOUT ROWID;
+        CREATE INDEX idx_edges_parent ON edges(parent_source_id);
         CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
     ''')
     conn.commit()
 
-    n_lines = n_entries = n_edges = 0
+    dump_path = os.path.abspath(args.dump)
+    dump_size = os.path.getsize(dump_path)
+    BATCH = 500000
+
+    # --- Pass 1: entries + in-memory lookup for parent resolution ---
+    # lookup: {(lang, word): [(source_id, pos, gloss, etym_id), ...]}
+    log.info('pass 1/2: scanning dump %s for entries', args.dump)
+    lookup = {}
     langs_batch = {}
     entries_batch = []
-    edges_batch = []
-    entry_source_batch = []
-    BATCH = 500000  # bulk-load batch; measured optimum with the build pragmas above
+    n_lines = n_entries = 0
 
-    def flush():
+    def flush_entries():
         if langs_batch:
-            cur.executemany('INSERT OR IGNORE INTO langs(code, name) VALUES (?, ?)',
-                            list(langs_batch.items()))
+            cur.executemany(
+                'INSERT OR IGNORE INTO langs(code, name) VALUES (?, ?)',
+                list(langs_batch.items()))
             langs_batch.clear()
         if entries_batch:
             cur.executemany(
-                'INSERT OR IGNORE INTO entries(lang, word, pos, etym_id, source_id, gloss) '
-                'VALUES (?, ?, ?, ?, ?, ?)', entries_batch)
+                'INSERT OR REPLACE INTO entries(source_id, line_no, byte_offset, '
+                'lang, word, pos, etym_id, gloss) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                entries_batch)
             entries_batch.clear()
-        if edges_batch:
-            cur.executemany(
-                'INSERT OR IGNORE INTO edges(child_lang, child_word, child_id, '
-                'child_source, parent_lang, parent_word, parent_id, rel, gloss) '
-                'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', edges_batch)
-            edges_batch.clear()
-        if entry_source_batch:
-            cur.executemany(
-                'INSERT OR REPLACE INTO entry_source(source_id, line_no, '
-                'byte_offset) VALUES (?, ?, ?)', entry_source_batch)
-            entry_source_batch.clear()
         conn.commit()
 
-    dump_path = os.path.abspath(args.dump)
-    dump_size = os.path.getsize(dump_path)
-    log.info('scanning dump %s -> %s', args.dump, args.db)
-    # Binary mode: the recorded byte offsets must be exact for
-    # fetch_dump_line() seeks; text-mode newline translation would corrupt
-    # them on Windows.
     with open(dump_path, 'rb') as f:
         while True:
             offset = f.tell()
@@ -700,11 +681,8 @@ def _build_database(args):
                 break
             if n_lines % 500000 == 0:
                 dt = time.time() - t0
-                log.info('... %d lines, %d entries, %d edges, %.1fs (%.0f lines/s)',
-                         n_lines, n_entries, n_edges, dt, n_lines / dt)
-            # cheap pre-filter: word/lang_code always present; parse everything
-            # because we index all entries, but skip json work when the line
-            # cannot contain etymology templates AND we only needed entries.
+                log.info('... pass 1: %d lines, %d entries, %.1fs (%.0f lines/s)',
+                         n_lines, n_entries, dt, n_lines / dt)
             try:
                 obj = json.loads(line)
             except Exception:
@@ -722,21 +700,88 @@ def _build_database(args):
                 langs_batch[lc] = lang_name
             pos = obj.get('pos') or ''
             entry_gloss = extract_full_gloss(obj)
-            entry_ids, extracted = (extract_entry(obj)
-                                    if obj.get('etymology_templates') else ([], []))
+            main_id = main_entry_id(obj)
             n_entries += 1
-            entry_source_batch.append((n_entries, n_lines, offset))
-            for etym_id in entry_storage_ids(entry_ids, extracted):
-                entries_batch.append((lc, w_clean, pos, etym_id, n_entries, entry_gloss))
-            edges_batch.extend(
-                (child_lang, child_word, child_id, n_entries,
-                 parent_lang, parent_word, parent_id, rel, gloss)
-                for child_lang, child_word, child_id, parent_lang, parent_word,
-                parent_id, rel, gloss in extracted)
-            n_edges += len(extracted)
+            source_id = n_entries
+            entries_batch.append(
+                (source_id, n_lines, offset, lc, w_clean, pos, main_id, entry_gloss))
+            key = (lc, w_clean)
+            lookup.setdefault(key, []).append(
+                (source_id, pos, entry_gloss, main_id))
             if len(entries_batch) >= BATCH:
-                flush()
-    flush()
+                flush_entries()
+    flush_entries()
+    log.info('pass 1 done: %d lines, %d entries, %d lookup keys, %.1fs',
+             n_lines, n_entries, len(lookup), time.time() - t0)
+
+    # --- Pass 2: resolve edges to source_ids ---
+    log.info('pass 2/2: resolving edges')
+    edges_batch = []
+    n_edges = n_dangling = n_disambiguated = 0
+    t1 = time.time()
+
+    def flush_edges():
+        if edges_batch:
+            cur.executemany(
+                'INSERT OR IGNORE INTO edges(child_source_id, parent_source_id, '
+                'rel, gloss) VALUES (?, ?, ?, ?)', edges_batch)
+            edges_batch.clear()
+        conn.commit()
+
+    with open(dump_path, 'rb') as f:
+        line_no = 0
+        source_id = 0
+        while True:
+            line = f.readline()
+            if not line:
+                break
+            line_no += 1
+            if args.limit and line_no > args.limit:
+                break
+            try:
+                obj = json.loads(line)
+            except Exception:
+                continue
+            lc = obj.get('lang_code')
+            w = obj.get('word')
+            if not lc or not w:
+                continue
+            w_clean = clean_term(w)
+            if not w_clean:
+                continue
+            w_clean, _ = norm_node_word(w_clean)
+            source_id += 1
+            if not obj.get('etymology_templates'):
+                continue
+            _entry_ids, extracted = extract_entry(obj)
+            if not extracted:
+                continue
+            child_pos = obj.get('pos') or ''
+            child_gloss = extract_full_gloss(obj)
+            child_id = main_entry_id(obj)
+            for (child_lang, child_word, _child_id, parent_lang, parent_word,
+                 parent_id, rel, edge_gloss) in extracted:
+                resolved = _resolve_parent_at_build(
+                    lookup, parent_lang, parent_word, parent_id)
+                if not resolved:
+                    n_dangling += 1
+                    continue
+                if len(resolved) > 1:
+                    n_disambiguated += 1
+                    parent_source_id = _disambiguate_at_build(
+                        resolved, child_id, child_gloss, child_pos,
+                        edge_gloss)
+                else:
+                    parent_source_id = resolved[0][0]
+                edges_batch.append(
+                    (source_id, parent_source_id, rel, edge_gloss))
+                n_edges += 1
+                if len(edges_batch) >= BATCH:
+                    flush_edges()
+    flush_edges()
+    log.info('pass 2 done: %d edges, %d dangling skipped, %d disambiguated, %.1fs',
+             n_edges, n_dangling, n_disambiguated, time.time() - t1)
+
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
                 ('built_at', time.strftime('%Y-%m-%d %H:%M:%S')))
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
@@ -746,12 +791,12 @@ def _build_database(args):
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
                 ('dump_size', str(dump_size)))
     conn.commit()
-    # stats
     for table in ('langs', 'entries', 'edges'):
         c = cur.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
         log.info('table %s: %d rows', table, c)
     conn.close()
-    log.info('build done: %d lines in %.1fs -> %s', n_lines, time.time() - t0, args.db)
+    log.info('build done: %d lines in %.1fs -> %s',
+             n_lines, time.time() - t0, args.db)
     if should_sync_lite(args):
         log.info('main build complete; synchronizing lite dump, lite DB, and examples')
         from make_lite import sync_lite
@@ -763,6 +808,109 @@ def _build_database(args):
         log.info('lite sync complete: published=%s nodes=%d examples=%d',
                  stats.get('published'), stats.get('nodes', 0),
                  stats.get('examples', 0))
+
+
+def _resolve_parent_at_build(lookup, parent_lang, parent_word, parent_id):
+    """Resolve a parent reference to candidate entries using the lookup dict.
+
+    Applies the same query_word_variants fallback chain used at query time:
+    exact word first, then per-lang normalized forms, then letter
+    substitutions. First variant with matches wins.
+
+    When parent_id is non-empty, only candidates with matching etym_id are
+    returned. When parent_id is empty, all candidates for (lang, word) are
+    returned (matching the old resolve_entry_nodes behavior).
+
+    Returns a list of (source_id, pos, gloss, etym_id) tuples, or [] when
+    no entry matches (dangling reference).
+    """
+    plang = clean_term(parent_lang)
+    if not plang:
+        return []
+    pw = clean_term(parent_word)
+    if not pw:
+        return []
+    pw, _ = norm_node_word(pw)
+    if not pw:
+        return []
+    pid = clean_id(parent_id)
+    for variant in query_word_variants(plang, pw):
+        key = (plang, variant)
+        if key not in lookup:
+            continue
+        candidates = lookup[key]
+        if pid:
+            filtered = [c for c in candidates if c[3] == pid]
+            if filtered:
+                return filtered
+        else:
+            return candidates
+    return []
+
+
+def _disambiguate_at_build(candidates, child_id, child_gloss, child_pos,
+                           edge_gloss):
+    """Pick one parent source_id from multiple candidates at build time.
+
+    Same strategy as the old query-time disambiguate_parent:
+    1. Etym_id match with child (when child has an etym_id)
+    2. Gloss similarity (child gloss + edge gloss vs candidate gloss)
+    3. POS match with child
+    4. Prefer noun
+    5. First by source_id (deterministic fallback)
+
+    candidates: list of (source_id, pos, gloss, etym_id) tuples.
+    Returns a single source_id.
+    """
+    if len(candidates) <= 1:
+        return candidates[0][0]
+
+    # Step 1: exact etym_id match between child and candidate
+    if child_id:
+        id_matches = [c for c in candidates if c[3] == child_id]
+        if len(id_matches) == 1:
+            return id_matches[0][0]
+        if id_matches:
+            candidates = id_matches
+
+    # Step 2: gloss similarity (child gloss + edge gloss vs candidate gloss)
+    best_score = 0.0
+    best_candidates = []
+    for cand in candidates:
+        source_id, cand_pos, cand_gloss, _cand_etym_id = cand
+        score = max(
+            gloss_similarity(child_gloss, cand_gloss),
+            gloss_similarity(edge_gloss or '', cand_gloss),
+        )
+        if score > best_score:
+            best_score = score
+            best_candidates = [cand]
+        elif score == best_score and score > 0:
+            best_candidates.append(cand)
+    if best_score > 0 and len(best_candidates) == 1:
+        return best_candidates[0][0]
+    if best_candidates:
+        candidates = best_candidates
+
+    # Step 3: POS match with child
+    if child_pos and len(candidates) > 1:
+        pos_matches = [c for c in candidates if c[1] == child_pos]
+        if len(pos_matches) == 1:
+            return pos_matches[0][0]
+        if pos_matches:
+            candidates = pos_matches
+
+    # Step 4: prefer noun
+    if len(candidates) > 1:
+        noun_matches = [c for c in candidates if c[1] == 'noun']
+        if len(noun_matches) == 1:
+            return noun_matches[0][0]
+        if noun_matches:
+            candidates = noun_matches
+
+    # Step 5: deterministic fallback — first by source_id
+    candidates.sort(key=lambda c: c[0])
+    return candidates[0][0]
 
 
 # --- query helpers ------------------------------------------------------------
@@ -787,10 +935,10 @@ def fetch_dump_line(conn, source_id):
     """
     try:
         row = conn.execute(
-            'SELECT line_no, byte_offset FROM entry_source '
+            'SELECT line_no, byte_offset FROM entries '
             'WHERE source_id = ?', (source_id,)).fetchone()
     except sqlite3.OperationalError:
-        return {'error': 'the database predates the entry_source table; '
+        return {'error': 'the database has an old schema; '
                          'rebuild with "python etylearn.py build"'}
     if row is None:
         return {'error': 'no source line recorded for this entry'}
@@ -851,6 +999,7 @@ def resolve_lang(conn, langs, lang_arg):
 
 
 def resolve_entry_word(conn, lang, word):
+    """Return the canonical word form as stored in entries, or None."""
     for query_word in query_word_variants(lang, word):
         row = conn.execute(
             'SELECT word FROM entries WHERE lang = ? AND word = ? LIMIT 1',
@@ -860,23 +1009,45 @@ def resolve_entry_word(conn, lang, word):
     return None
 
 
-def resolve_entry_nodes(conn, lang, word, etym_id=None, source_id=None):
-    """Resolve canonical (lang, word, etymology ID) nodes for a reference."""
+def find_entry_source_ids(conn, lang, word, etym_id=None):
+    """Return source_ids of entries matching (lang, word[, etym_id]).
+
+    Applies the query_word_variants fallback chain. First variant with
+    matches wins. Returns [] when no entry matches.
+    """
     for query_word in query_word_variants(lang, word):
-        sql = ('SELECT DISTINCT word, etym_id FROM entries '
-               'WHERE lang = ? AND word = ?')
+        sql = ('SELECT source_id FROM entries WHERE lang = ? AND word = ?')
         params = [lang, query_word]
         if etym_id is not None:
             sql += ' AND etym_id = ?'
             params.append(etym_id)
-        if source_id is not None:
-            sql += ' AND source_id = ?'
-            params.append(source_id)
-        sql += ' ORDER BY etym_id'
+        sql += ' ORDER BY source_id'
         rows = list(conn.execute(sql, params))
         if rows:
-            return [(lang, row['word'], row['etym_id']) for row in rows]
+            return [r['source_id'] for r in rows]
     return []
+
+
+def get_entry_info(conn, source_id):
+    """Return {source_id, lang, word, pos, etym_id, gloss} for one entry."""
+    row = conn.execute(
+        'SELECT source_id, lang, word, pos, etym_id, gloss FROM entries '
+        'WHERE source_id = ?', (source_id,)).fetchone()
+    if row is None:
+        return None
+    return dict(row)
+
+
+def get_entry_display(conn, source_ids):
+    """Return {source_id: (lang, word, pos, etym_id, gloss)} for many entries."""
+    if not source_ids:
+        return {}
+    placeholders = ','.join('?' * len(source_ids))
+    rows = conn.execute(
+        f'SELECT source_id, lang, word, pos, etym_id, gloss FROM entries '
+        f'WHERE source_id IN ({placeholders})', list(source_ids)).fetchall()
+    return {r['source_id']: (r['lang'], r['word'], r['pos'], r['etym_id'],
+                             r['gloss']) for r in rows}
 
 
 # --- disambiguation -----------------------------------------------------------
@@ -923,152 +1094,148 @@ def gloss_similarity(gloss1, gloss2):
     return len(intersection) / len(union) if union else 0.0
 
 
-def _fetch_entry_gloss_pos(conn, lang, word, etym_id):
-    """Fetch (gloss, pos) for one entry. Returns ('', '') when not found."""
-    row = conn.execute(
-        'SELECT gloss, pos FROM entries WHERE lang = ? AND word = ? '
-        'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
-    if row is None:
-        return '', ''
-    if isinstance(row, sqlite3.Row):
-        return row['gloss'] or '', row['pos'] or ''
-    return row[0] or '', row[1] or ''
+def get_parents(conn, source_id):
+    """Return [(parent_source_id, rel, gloss), ...] for one entry."""
+    rows = list(conn.execute(
+        'SELECT parent_source_id, rel, gloss FROM edges '
+        'WHERE child_source_id = ? ORDER BY parent_source_id, rel',
+        (source_id,)))
+    return [(r['parent_source_id'], r['rel'], r['gloss']) for r in rows]
 
 
-def disambiguate_parent(conn, child_node, edge_gloss, candidates):
-    """Pick the single best parent candidate from multiple matches.
+def get_children(conn, source_id):
+    """Return [(child_source_id, rel, gloss), ...] for one entry."""
+    rows = list(conn.execute(
+        'SELECT child_source_id, rel, gloss FROM edges '
+        'WHERE parent_source_id = ? ORDER BY child_source_id, rel',
+        (source_id,)))
+    return [(r['child_source_id'], r['rel'], r['gloss']) for r in rows]
 
-    Strategy (in order):
-    1. Etym_id match: candidate whose etym_id equals the child's etym_id.
-    2. Gloss similarity: max of child gloss and edge gloss vs candidate gloss.
-    3. POS match: candidate whose POS equals the child's POS.
-    4. Prefer POS=noun.
-    5. First candidate by etym_id (deterministic fallback).
 
-    Returns a list with one (lang, word, etym_id) tuple.
+def bfs_ancestry(conn, root_source_ids, max_depth, max_nodes,
+                 exclude_rels=frozenset()):
+    """BFS upward from one or more root source_ids. Returns (order, edges).
+
+    root_source_ids: a single source_id or a list of source_ids.
+    order: [source_id, ...] in BFS discovery order.
+    edges: [(child_source_id, parent_source_id, rel), ...]
     """
-    if len(candidates) <= 1:
-        return candidates
-
-    child_lang, child_word, child_id = child_node
-    child_gloss, child_pos = _fetch_entry_gloss_pos(
-        conn, child_lang, child_word, child_id)
-
-    # Step 1: exact etym_id match between child and candidate
-    if child_id:
-        id_matches = [c for c in candidates if c[2] == child_id]
-        if len(id_matches) == 1:
-            return id_matches
-        if id_matches:
-            candidates = id_matches
-
-    # Step 2: gloss similarity (child gloss + edge gloss vs candidate gloss)
-    best_score = 0.0
-    best_candidates = []
-    for cand in candidates:
-        cand_gloss, cand_pos = _fetch_entry_gloss_pos(conn, *cand)
-        score = max(
-            gloss_similarity(child_gloss, cand_gloss),
-            gloss_similarity(edge_gloss, cand_gloss),
-        )
-        if score > best_score:
-            best_score = score
-            best_candidates = [cand]
-        elif score == best_score and score > 0:
-            best_candidates.append(cand)
-    if best_score > 0 and len(best_candidates) == 1:
-        return best_candidates
-    if best_candidates:
-        candidates = best_candidates
-
-    # Step 3: POS match with child
-    if child_pos and len(candidates) > 1:
-        pos_matches = []
-        for cand in candidates:
-            _gloss, cand_pos = _fetch_entry_gloss_pos(conn, *cand)
-            if cand_pos == child_pos:
-                pos_matches.append(cand)
-        if len(pos_matches) == 1:
-            return pos_matches
-        if pos_matches:
-            candidates = pos_matches
-
-    # Step 4: prefer noun
-    if len(candidates) > 1:
-        noun_matches = []
-        for cand in candidates:
-            _gloss, cand_pos = _fetch_entry_gloss_pos(conn, *cand)
-            if cand_pos == 'noun':
-                noun_matches.append(cand)
-        if len(noun_matches) == 1:
-            return noun_matches
-        if noun_matches:
-            candidates = noun_matches
-
-    # Step 5: deterministic fallback — first by etym_id
-    candidates.sort(key=lambda c: c[2])
-    return [candidates[0]]
-
-
-def get_parents(conn, lang, word, etym_id=None, source_id=None):
-    for query_word in query_word_variants(lang, word):
-        params = [lang, query_word]
-        sql = ('SELECT DISTINCT parent_lang, parent_word, parent_id, rel, gloss '
-               'FROM edges WHERE child_lang = ? AND child_word = ?')
-        if etym_id is not None:
-            sql += ' AND child_id = ?'
-            params.append(etym_id)
-        if source_id is not None:
-            sql += ' AND child_source = ?'
-            params.append(source_id)
-        sql += ' ORDER BY parent_lang, parent_word, parent_id, rel'
-        rows = list(conn.execute(sql, params))
-        if rows:
-            return [(r['parent_lang'], r['parent_word'], r['parent_id'], r['rel'],
-                     r['gloss']) for r in rows]
-    return []
-
-
-def bfs_ancestry(conn, root, max_depth, max_nodes, exclude_rels=frozenset()):
-    """Collect valid (lang, word, etymology ID) nodes and their edges."""
-    source_id = root[3] if len(root) > 3 else None
-    roots = resolve_entry_nodes(conn, root[0], root[1],
-                                root[2] if len(root) > 2 else None, source_id)
+    if isinstance(root_source_ids, int):
+        root_source_ids = [root_source_ids]
+    roots = [sid for sid in root_source_ids
+             if get_entry_info(conn, sid) is not None]
     if not roots:
         return [], []
     visited = set(roots)
     order = list(roots)
-    queue = deque((node, 0, source_id) for node in roots)
+    queue = deque((sid, 0) for sid in roots)
     edges = []
     seen_edges = set()
     while queue:
-        node, depth, child_source = queue.popleft()
+        node_id, depth = queue.popleft()
         if depth >= max_depth:
             continue
-        parents_to_visit = get_parents(
-            conn, node[0], node[1], node[2], child_source)
-        for pl, pw, parent_id, rel, edge_gloss in parents_to_visit:
+        for parent_id, rel, _gloss in get_parents(conn, node_id):
             if rel in exclude_rels:
                 continue
-            parents = resolve_entry_nodes(conn, pl, pw, parent_id or None)
-            if len(parents) > 1 and not parent_id:
-                parents = disambiguate_parent(
-                    conn, node, edge_gloss, parents)
-            for parent in parents:
-                if parent == node:
-                    continue
-                edge = (node, parent, rel)
-                if edge not in seen_edges:
-                    edges.append(edge)
-                    seen_edges.add(edge)
-                if parent not in visited:
-                    visited.add(parent)
-                    order.append(parent)
-                    queue.append((parent, depth + 1, None))
-                    if len(visited) > max_nodes:
-                        logging.getLogger('ancestry').warning(
-                            'node limit %d reached; graph truncated', max_nodes)
-                        return order, edges
+            if parent_id == node_id:
+                continue
+            edge = (node_id, parent_id, rel)
+            if edge not in seen_edges:
+                edges.append(edge)
+                seen_edges.add(edge)
+            if parent_id not in visited:
+                visited.add(parent_id)
+                order.append(parent_id)
+                queue.append((parent_id, depth + 1))
+                if len(visited) > max_nodes:
+                    logging.getLogger('ancestry').warning(
+                        'node limit %d reached; graph truncated', max_nodes)
+                    return order, edges
+    return order, edges
+
+
+def bfs_descendants(conn, root_source_ids, max_depth, max_nodes,
+                    exclude_rels=frozenset()):
+    """BFS downward from one or more root source_ids. Returns (order, edges).
+
+    root_source_ids: a single source_id or a list of source_ids.
+    order: [source_id, ...] in BFS discovery order.
+    edges: [(parent_source_id, child_source_id, rel), ...]
+    """
+    if isinstance(root_source_ids, int):
+        root_source_ids = [root_source_ids]
+    roots = [sid for sid in root_source_ids
+             if get_entry_info(conn, sid) is not None]
+    if not roots:
+        return [], []
+    visited = set(roots)
+    order = list(roots)
+    queue = deque((sid, 0) for sid in roots)
+    edges = []
+    seen_edges = set()
+    while queue:
+        node_id, depth = queue.popleft()
+        if depth >= max_depth:
+            continue
+        for child_id, rel, _gloss in get_children(conn, node_id):
+            if rel in exclude_rels:
+                continue
+            if child_id == node_id:
+                continue
+            edge = (node_id, child_id, rel)
+            if edge not in seen_edges:
+                edges.append(edge)
+                seen_edges.add(edge)
+            if child_id not in visited:
+                visited.add(child_id)
+                order.append(child_id)
+                queue.append((child_id, depth + 1))
+                if len(visited) > max_nodes:
+                    logging.getLogger('ancestry').warning(
+                        'node limit %d reached; graph truncated', max_nodes)
+                    return order, edges
+    return order, edges
+
+
+def bfs_bidirectional(conn, root_source_id, max_depth, max_nodes,
+                      exclude_rels=frozenset()):
+    """BFS both upward (ancestry) and downward (descendants) from one root.
+
+    Returns (order, edges) where:
+    - order: [source_id, ...] with root first, then ancestors, then
+      descendants (deduplicated).
+    - edges: [(parent_source_id, child_source_id, rel), ...] — all edges
+      oriented parent→child. With flowchart TD this renders ancestors at
+      the top, the root in the middle, and descendants at the bottom.
+    """
+    up_order, up_edges = bfs_ancestry(
+        conn, root_source_id, max_depth, max_nodes, exclude_rels)
+    down_order, down_edges = bfs_descendants(
+        conn, root_source_id, max_depth, max_nodes, exclude_rels)
+
+    seen = set()
+    order = []
+    for sid in [root_source_id] + up_order + down_order:
+        if sid not in seen:
+            seen.add(sid)
+            order.append(sid)
+
+    edges = []
+    seen_edges = set()
+    # Ancestry edges come as (child, parent, rel); reverse to (parent, child).
+    for child, parent, rel in up_edges:
+        edge = (parent, child, rel)
+        if edge not in seen_edges:
+            seen_edges.add(edge)
+            edges.append(edge)
+    # Descendants edges are already (parent, child, rel).
+    for parent, child, rel in down_edges:
+        edge = (parent, child, rel)
+        if edge not in seen_edges:
+            seen_edges.add(edge)
+            edges.append(edge)
+
     return order, edges
 
 
@@ -1175,48 +1342,44 @@ def format_gloss_for_label(gloss, max_total=50, max_line=25):
     return '<br/>'.join(lines)
 
 
-def fetch_glosses(conn, order, overrides=None):
-    """Return {(lang, word, etym_id): gloss} for nodes in order.
-
-    overrides: optional {node: gloss} map for nodes whose exact source row
-    is known (e.g. the webapp's selected entry). Several entries rows can
-    share one node's (lang, word, etym_id) — de:Zeit noun vs surname, both
-    etym_id 'time' — and the plain LIMIT 1 lookup then picks an arbitrary
-    row. An override wins instead; an empty override suppresses the gloss
-    rather than falling back to another row's.
-    """
-    overrides = overrides or {}
+def fetch_glosses(conn, order):
+    """Return {source_id: gloss} for source_ids in order."""
     glosses = {}
-    for lang, word, etym_id in order:
-        node = (lang, word, etym_id)
-        if node in overrides:
-            gloss = overrides[node]
-        else:
-            row = conn.execute(
-                'SELECT gloss FROM entries WHERE lang = ? AND word = ? '
-                'AND etym_id = ? LIMIT 1', (lang, word, etym_id)).fetchone()
-            if row is None:
-                continue
-            gloss = row['gloss'] if isinstance(row, sqlite3.Row) else row[0]
-        if gloss:
-            glosses[node] = gloss
+    if not order:
+        return glosses
+    placeholders = ','.join('?' * len(order))
+    rows = conn.execute(
+        f'SELECT source_id, gloss FROM entries WHERE source_id IN ({placeholders})',
+        list(order)).fetchall()
+    for r in rows:
+        if r['gloss']:
+            glosses[r['source_id']] = r['gloss']
     return glosses
 
 
-def emit_mermaid(root, order, edges, langs, conn=None, gloss_overrides=None):
-    """Render the ancestry graph as Mermaid text.
+def emit_mermaid(root_source_id, order, edges, langs, conn=None,
+                 direction='BT', highlight_root=False):
+    """Render the graph as Mermaid text.
 
-    gloss_overrides: optional {node: gloss} map passed through to
-    fetch_glosses (requires conn); use it when a node's exact source row is
-    known but several rows share its (lang, word, etym_id).
+    order: [source_id, ...] in display order.
+    edges: [(u_source_id, v_source_id, rel), ...]
+    direction: 'BT' (bottom-to-top), 'TD' (top-to-down), 'LR' (left-to-right).
+    highlight_root: when True, adds a 'root' CSS class to the root node.
+    Looks up (lang, word, pos, etym_id, gloss) from entries for each source_id.
     """
+    display = get_entry_display(conn, order) if conn is not None else {}
     idx = {}
     used_ids = set()
-    for node in order:
-        lang, word, etym_id = node
+    for sid in order:
+        info = display.get(sid)
+        if info is None:
+            continue
+        lang, word, pos, etym_id, _gloss = info
         parts = [sanitize_id(word), sanitize_id(lang)]
         if etym_id:
             parts.append(sanitize_id(etym_id))
+        if pos:
+            parts.append(sanitize_id(pos))
         base = '_'.join(parts)
         node_id = base
         counter = 1
@@ -1224,38 +1387,49 @@ def emit_mermaid(root, order, edges, langs, conn=None, gloss_overrides=None):
             node_id = f'{base}_{counter}'
             counter += 1
         used_ids.add(node_id)
-        idx[node] = node_id
-    word_counts = Counter((node[0], node[1]) for node in order)
-    glosses = (fetch_glosses(conn, order, gloss_overrides)
-               if conn is not None else {})
-    lines = ['flowchart BT']
+        idx[sid] = node_id
+    word_counts = Counter(
+        (display[sid][0], display[sid][1]) for sid in order if sid in display)
+    glosses = fetch_glosses(conn, order) if conn is not None else {}
+    lines = [f'flowchart {direction}']
     recon_ids = []
-    for node in order:
-        lang, word, etym_id = node
+    for sid in order:
+        info = display.get(sid)
+        if info is None:
+            continue
+        lang, word, pos, etym_id, _gloss = info
         disp = ('*' if is_recon(lang) else '') + word
         lname = langs.get(lang) or lang
         label = f'{disp}<br/>{lname}'
+        if pos:
+            label += f'<br/>{pos}'
         if word_counts[(lang, word)] > 1:
             label += f'<br/>id: {etym_id or "(none)"}'
-        gloss = glosses.get(node)
+        gloss = glosses.get(sid)
         if gloss:
             label += f'<br/>{format_gloss_for_label(gloss)}'
         label = label.replace('"', "'").replace('\n', ' ')
-        lines.append(f'    {idx[node]}["{label}"]')
+        lines.append(f'    {idx[sid]}["{label}"]')
         if is_recon(lang):
-            recon_ids.append(idx[node])
+            recon_ids.append(idx[sid])
     for u, v, rel in edges:
         if u not in idx or v not in idx:
             continue
         lbl = rel.replace('|', '/').replace('"', "'")
         lines.append(f'    {idx[u]} -->|{lbl}| {idx[v]}')
-    for node in order:
-        lang, word, _etym_id = node
+    for sid in order:
+        info = display.get(sid)
+        if info is None:
+            continue
+        lang, word, _pos, _etym_id, _gloss = info
         url = wiktionary_url(lang, word, langs)
-        lines.append(f'    click {idx[node]} "{url}"')
+        lines.append(f'    click {idx[sid]} "{url}"')
     if recon_ids:
         lines.append('    classDef recon stroke-dasharray:4 3;')
         lines.append('    class ' + ','.join(recon_ids) + ' recon;')
+    if highlight_root and root_source_id in idx:
+        lines.append('    classDef root stroke-width:3px,stroke:#333;')
+        lines.append(f'    class {idx[root_source_id]} root;')
     return '\n'.join(lines)
 
 
@@ -1269,8 +1443,14 @@ def cmd_ancestry(args):
     if entry_word is None:
         raise SystemExit(f'word {word!r} ({lang}) not found in entries table')
     word = entry_word
-    root = (lang, word)
     t0 = time.time()
+
+    source_ids = find_entry_source_ids(conn, lang, word)
+    if not source_ids:
+        raise SystemExit(f'word {word!r} ({lang}) not found in entries table')
+    if len(source_ids) > 1:
+        log.info('word %r (%s) has %d entries; starting BFS from all',
+                 word, lang, len(source_ids))
 
     poss = [r['pos'] for r in conn.execute(
         'SELECT DISTINCT pos FROM entries WHERE lang = ? AND word = ?',
@@ -1280,7 +1460,7 @@ def cmd_ancestry(args):
     exclude = frozenset(r.strip() for r in args.exclude_rels.split(',') if r.strip())
     if exclude:
         log.info('excluding relation types: %s', sorted(exclude))
-    order, edges = bfs_ancestry(conn, root, args.depth, args.max_nodes,
+    order, edges = bfs_ancestry(conn, source_ids, args.depth, args.max_nodes,
                                 exclude)
     log.info('BFS: %d nodes, %d raw edges (%.2fs)', len(order), len(edges),
              time.time() - t0)
@@ -1288,7 +1468,7 @@ def cmd_ancestry(args):
         log.warning('no etymology edges found for %r (%s)', word, lang)
     if not args.no_reduce and edges:
         edges = transitive_reduction(order, edges)
-    mmd = emit_mermaid(root, order, edges, langs, conn=conn)
+    mmd = emit_mermaid(source_ids[0], order, edges, langs, conn=conn)
     if args.out:
         with open(args.out, 'w', encoding='utf-8') as f:
             f.write(mmd + '\n')
@@ -1304,27 +1484,45 @@ def cmd_info(args):
     word, _ = norm_node_word(clean_term(args.word) or args.word.strip())
     query_word = resolve_entry_word(conn, lang, word) or word
     print(f'== {word} ({langs.get(lang, lang)} / {lang}) ==')
+    source_ids = find_entry_source_ids(conn, lang, query_word)
+    if not source_ids:
+        print('(not in entries table)')
+        conn.close()
+        return
     poss = [r['pos'] for r in conn.execute(
         'SELECT DISTINCT pos FROM entries WHERE lang = ? AND word = ?',
         (lang, query_word))]
-    print('pos:', ', '.join(poss) if poss else '(not in entries table)')
-    parents = get_parents(conn, lang, word)
+    print('pos:', ', '.join(poss) if poss else '(none)')
+    print(f'entries: {len(source_ids)}')
+    for sid in source_ids[:10]:
+        info = get_entry_info(conn, sid)
+        if info:
+            print(f'  source_id={sid} pos={info["pos"] or "?"} '
+                  f'etym_id={info["etym_id"] or "(none)"}')
+    # Use first entry for parents/children display
+    sid = source_ids[0]
+    parents = get_parents(conn, sid)
     print(f'direct parents ({len(parents)}):')
-    for pl, pw, parent_id, rel, _gloss in parents:
-        disp = ('*' if is_recon(pl) else '') + pw
-        if parent_id:
-            disp += f' [id: {parent_id}]'
-        print(f'  - {rel}: {disp} ({langs.get(pl, pl)} / {pl})')
-    children = list(conn.execute(
-        'SELECT child_lang, child_word, rel FROM edges '
-        'WHERE parent_lang = ? AND parent_word = ? LIMIT 50', (lang, word)))
-    n_children = conn.execute(
-        'SELECT COUNT(DISTINCT child_lang || char(0) || child_word) FROM edges '
-        'WHERE parent_lang = ? AND parent_word = ?', (lang, word)).fetchone()[0]
-    print(f'direct children ({n_children}, showing up to 50):')
-    for r in children:
-        disp = ('*' if is_recon(r['child_lang']) else '') + r['child_word']
-        print(f'  - {r["rel"]}: {disp} ({langs.get(r["child_lang"], r["child_lang"])})')
+    parent_display = get_entry_display(
+        conn, [p[0] for p in parents])
+    for parent_id, rel, _gloss in parents:
+        info = parent_display.get(parent_id)
+        if info:
+            pl, pw, _pos, parent_etym_id, _gloss = info
+            disp = ('*' if is_recon(pl) else '') + pw
+            if parent_etym_id:
+                disp += f' [id: {parent_etym_id}]'
+            print(f'  - {rel}: {disp} ({langs.get(pl, pl)} / {pl})')
+    children = get_children(conn, sid)
+    print(f'direct children ({len(children)}, showing up to 50):')
+    child_display = get_entry_display(
+        conn, [c[0] for c in children[:50]])
+    for child_id, rel, _gloss in children[:50]:
+        info = child_display.get(child_id)
+        if info:
+            cl, cw, _pos, _etym_id, _gloss = info
+            disp = ('*' if is_recon(cl) else '') + cw
+            print(f'  - {rel}: {disp} ({langs.get(cl, cl)} / {cl})')
     conn.close()
 
 

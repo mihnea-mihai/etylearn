@@ -175,7 +175,11 @@ def _rebuild_banner(rebuild):
 
 
 def render_ancestry_page(data, rebuild):
-    """HTML for GET /ancestry once the entry resolved: graph + dump JSON."""
+    """HTML for GET /ancestry once the entry resolved.
+
+    Shows a single combined bidirectional graph (ancestors ← root →
+    descendants) plus the source dump JSON.
+    """
     parts = [page_head('etylearn ancestry: ' + data['word'], mermaid=True),
              '<h1>etylearn ancestry</h1>\n',
              _rebuild_banner(rebuild),
@@ -188,12 +192,19 @@ def render_ancestry_page(data, rebuild):
     if data['etym_id']:
         meta += ' · etymology ID: ' + data['etym_id']
     parts.append('<p class="meta">' + html.escape(meta) + '</p>\n')
+
     if data['warning']:
         parts.append('<div id="warn">' + html.escape(data['warning']) +
                      '</div>\n')
+    else:
+        parts.append('<p class="note">' + str(data['nodes']) +
+                     ' nodes, ' + str(data['edges']) +
+                     ' edges — ancestors above, descendants below</p>\n')
     parts.append('<div id="graph">Loading graph...</div>\n')
     parts.append('<details id="src"><summary>Mermaid source</summary><pre>' +
                  html.escape(data['mmd']) + '</pre></details>\n')
+
+    # --- Dump JSON ---
     entry = data['entry']
     if entry is None:
         parts.append('<p class="note">Dump JSON unavailable: ' +
@@ -213,6 +224,8 @@ def render_ancestry_page(data, rebuild):
                      ('\n... (truncated for display; the full line is in ' +
                       data['entry_dump'] + ')' if truncated else '') +
                      '</pre></details>\n')
+
+    # --- Mermaid rendering script ---
     parts.append('<script>\n'
                  "const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\n"
                  "mermaid.initialize({ startOnLoad: false, securityLevel: 'loose',\n"
@@ -265,25 +278,25 @@ class AmbiguousEntryError(ValueError):
 
 
 def entry_candidates(conn, lang, word, langs):
-    for table, column in (('entries', 'source_id'), ('edges', 'child_source')):
-        columns = {row['name'] for row in conn.execute(f'PRAGMA table_info({table})')}
-        if column not in columns:
-            raise ValueError(
-                'database schema is too old for disambiguation; '
-                'run "python etylearn.py build" again')
     rows = list(conn.execute(
         'SELECT source_id, pos, etym_id, gloss FROM entries '
         'WHERE lang = ? AND word = ? ORDER BY source_id, etym_id', (lang, word)))
     candidates = []
     for index, row in enumerate(rows, 1):
-        parent_rows = etylearn.get_parents(
-            conn, lang, word, row['etym_id'], row['source_id'])
-        parents = [{
-            'lang': parent_lang,
-            'word': parent_word,
-            'etym_id': parent_id,
-            'relation': rel,
-        } for parent_lang, parent_word, parent_id, rel, _gloss in parent_rows]
+        parent_rows = etylearn.get_parents(conn, row['source_id'])
+        parent_display = etylearn.get_entry_display(
+            conn, [p[0] for p in parent_rows])
+        parents = []
+        for parent_id, rel, _gloss in parent_rows:
+            info = parent_display.get(parent_id)
+            if info:
+                pl, pw, _pos, parent_etym_id, _gloss = info
+                parents.append({
+                    'lang': pl,
+                    'word': pw,
+                    'etym_id': parent_etym_id,
+                    'relation': rel,
+                })
         identity = row['pos'] or 'entry'
         if row['etym_id']:
             identity += f" (etymology ID: {row['etym_id']})"
@@ -311,13 +324,15 @@ def entry_candidates(conn, lang, word, langs):
 
 
 def ancestry_data(word, lang, source_id=None, etym_id=None):
-    """Resolve one entry; return its ancestry graph + source dump JSON.
+    """Resolve one entry; return its ancestry + descendants graphs + dump JSON.
 
     Returns a dict with keys: word, lang, lang_name, pos, source_id, etym_id,
-    mmd, warning, entry (the parsed source dump line, or None when it cannot
+    mmd (ancestry Mermaid), mmd_desc (descendants Mermaid), warning,
+    desc_warning, entry (the parsed source dump line, or None when it cannot
     be fetched), entry_line_no, entry_dump (source file basename),
-    entry_error (why the line is unavailable). Raises ValueError on bad input
-    and AmbiguousEntryError when several entries match without a selection.
+    entry_error (why the line is unavailable), desc_nodes, desc_edges.
+    Raises ValueError on bad input and AmbiguousEntryError when several
+    entries match without a selection.
     """
     word = (word or '').strip()
     lang = (lang or '').strip()
@@ -358,18 +373,20 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             if not matches:
                 raise ValueError('selected entry not found; submit the word again')
             selected = matches[0]
-        root = (code, entry_word, selected['etym_id'], selected['source_id'])
-        order, edges = etylearn.bfs_ancestry(conn, root, 40, 400)
-        # The root node's gloss must come from the selected row: several
-        # rows can share its (lang, word, etym_id) (de:Zeit noun vs surname,
-        # both etym_id 'time'), and the plain lookup picks an arbitrary one.
-        # order[0] is the single source-filtered root node.
-        gloss_overrides = {order[0]: selected['gloss']} if order else None
+        root_source_id = selected['source_id']
+
+        # Combined bidirectional graph: ancestors ← root → descendants
+        order, edges = etylearn.bfs_bidirectional(
+            conn, root_source_id, 40, 400)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
             warning = None
         else:
             warning = f'no etymology edges found for {w!r} ({code})'
+        mmd = etylearn.emit_mermaid(
+            root_source_id, order, edges, langs,
+            conn=conn, direction='TD', highlight_root=True)
+
         fetched = etylearn.fetch_dump_line(conn, selected['source_id'])
         entry = None
         entry_line_no = None
@@ -391,10 +408,10 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
-            'mmd': etylearn.emit_mermaid(root[:3], order, edges, langs,
-                                         conn=conn,
-                                         gloss_overrides=gloss_overrides),
+            'mmd': mmd,
             'warning': warning,
+            'nodes': len(order),
+            'edges': len(edges),
             'entry': entry,
             'entry_line_no': entry_line_no,
             'entry_dump': entry_dump,
