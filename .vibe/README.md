@@ -3,9 +3,8 @@
 ## Session conclusion (2026-12-30, integer-ids cloud session — MERGED)
 
 **Branch `vibe/integer-ids-707d55` merged to main** (merge commit `967005b`).
-All pushes complete, working tree clean.
 
-### What shipped
+### What this session shipped
 - **Integer `source_id` graph schema**: `entries.source_id INTEGER PRIMARY KEY`
   (merged old `entry_source`); `edges(child_source_id, parent_source_id, rel, gloss)`.
   Two-pass build with in-memory lookup, build-time disambiguation, dangling
@@ -14,24 +13,16 @@ All pushes complete, working tree clean.
   `bfs_descendants`/`bfs_bidirectional` — all source_id-based.
 - **Webapp**: single combined `flowchart TD` graph — ancestors above, queried
   node (thick-border highlight) in middle, descendants below.
-- **28 new tests passing** (`IntegerIdSchemaTests`, `BuildTimeDisambiguationTests`,
+- **28 new tests** (`IntegerIdSchemaTests`, `BuildTimeDisambiguationTests`,
   `TwoPassBuildTests`).
 - **Closure investigation** (`scratchpad/closure_size.py`): lite DB closure =
   4,720 entries (3.9× edges), 32.8% smaller without affix/prefix/suffix edges.
 
-### Known issues (handed to local session — see `.vibe/LOCAL.md`)
-- **36 old tests broken** — they construct the old text-based schema.
-  URGENT: rewrite before next full DB build.
-- Full DB build not yet tested with new schema (~2-4 GB RAM for in-memory
-  lookup on 11M entries).
-- `input/etym.lite.db` and `input/data.lite.jsonl` on disk are still OLD schema
-  — need regeneration via `python build_db.py --dump input/data.lite.jsonl`
-  or full `python build_db.py` on a local session.
-
-### Files changed
-`etylearn.py` (+776/−353), `webapp.py` (+75/−9), `make_lite.py` (+116),
-`test_etylearn.py` (+377), `.vibe/LOCAL.md` (new), `.vibe/README.md`,
-`scratchpad/closure_size.py` (new).
+### Follow-up done by local session (same day)
+- Test rewrite for old-schema tests (`81d90e1`)
+- Full DB rebuild with new schema (`a0ef3c1`)
+- Webapp-to-TRIGGERS auto-append re-applied (`607e5ca`)
+- See `.vibe/LOCAL.md` for any remaining items.
 
 ---
 
