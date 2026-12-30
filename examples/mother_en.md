@@ -46,7 +46,7 @@ flowchart BT
     mu_raz_gem_pro_noun -->|inherited| m_Htrom_ine_pro_noun
     m_der_gmw_pro_mother_noun -->|inherited| m_d_r_gem_pro_mother_noun
     modren_enm_noun -->|affix| en_enm_noun_plural_suffix
-    modren_enm_noun -->|affix-base| moder_enm_mother_noun
+    modren_enm_noun -->|affix-base/form_of| moder_enm_mother_noun
     motherfucker_en_contemptible_individual_noun -->|affix-base| mother_en_female_parent_noun
     motherfucker_en_contemptible_individual_noun -->|compound| mother_en_noun_1
     motherfucker_en_contemptible_individual_noun -->|affix-base/compound| fucker_en_undesirable_person_noun

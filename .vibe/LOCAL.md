@@ -1,5 +1,28 @@
 # Local session tasks — integer-ids refactoring
 
+## Done (2026-12-30 afternoon, local session: form_of edge capture)
+
+- **Task: capture the PIE wédōr → wódr̥ "collective of" edge** (user
+  report: wédōr was a dead-end leaf in en:water's ancestry graph). Root
+  cause: the link exists only as `senses[].form_of` — wédōr's line has no
+  etymology templates, and pass 2 skipped template-less lines. User
+  decision (asked via structured question): capture ALL form_of edges
+  (sense-level + word-level) with rel `form_of`, excludable at query time.
+- Implemented in etylearn.py (extract_entry + has_form_of/iter_form_of_targets
+  helpers + relaxed pass-2 guard), webapp.py (`?exclude=` param on /ancestry
+  + /api/ancestry), tests (+12: FormOfEdgeTests, FormOfBuildTests). Commit
+  0024eac. Suite 205 tests / 0 failures, re-run OK post-build.
+- Full DB rebuilt (498.6s): 9,175,921 edges (was 3,509,333). Lite sync:
+  data.lite.jsonl 829 lines (was 761), 588 nodes, 96 examples; 17 example
+  files changed. Verified: `wédōr --form_of--> wódr̥` in full + lite DBs
+  and in CLI/webapp output; `--exclude-rels form_of` / `?exclude=form_of`
+  removes it. Transitive reduction now prunes direct watōr→wódr̥
+  (reachable via wédōr) — intended. wédōr→wédr̥ dangling (wédr̥ has no
+  own entry; substring scans match nested form_of items — match the
+  top-level "word" field when checking entry existence).
+- Survey scripts + results committed in scratchpad/ (scan_form_of.py,
+  form_of_full_survey.txt, form_of_lite_survey.txt).
+
 ## Done (2026-12-30, local session: test rewrite + full rebuild)
 
 - **Task 1 — rewrite broken tests**: all 38 old-schema failures fixed in

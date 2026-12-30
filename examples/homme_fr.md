@@ -21,7 +21,6 @@ flowchart BT
     hemo_la_human_noun["hemo<br/>Latin<br/>noun<br/>alternative form of homō"]
     d_m_ine_pro_earth_noun["*dʰéǵʰōm<br/>Proto-Indo-European<br/>noun<br/>earth"]
     node_ine_pro_individualizing_nouns_suffix["*-ō<br/>Proto-Indo-European<br/>suffix<br/>1. Forms so-called<br/>'individualizing' or…"]
-    homme_fr_noun -->|inherited| homo_la_human_noun
     homme_fr_noun -->|inherited| homme_frm_noun
     home_fro_noun -->|inherited| hominem_la_noun
     homo_la_human_noun -->|derived| hemo_la_human_noun
@@ -29,6 +28,7 @@ flowchart BT
     m_ine_pro_human_noun -->|affix-base| d_m_ine_pro_earth_noun
     m_ine_pro_human_noun -->|affix/suffix-base| node_ine_pro_individualizing_nouns_suffix
     hem_itc_pro_man_noun -->|inherited| m_ine_pro_human_noun
+    hominem_la_noun -->|form_of| homo_la_human_noun
     hemo_la_human_noun -->|inherited| hem_itc_pro_man_noun
     click homme_fr_noun "https://en.wiktionary.org/wiki/homme"
     click home_fro_noun "https://en.wiktionary.org/wiki/home"

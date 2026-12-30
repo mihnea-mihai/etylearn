@@ -57,6 +57,22 @@ graph index + CLI + webapp.
   pruned dump; webapp fetches original JSON via seek+readline (~0.1 ms).
   Replaces the old entry_json text store.
 - **Cognate templates excluded** (cog/ncog/doublet/dbt) — not ancestry.
+- **form_of linkage captured as rel `form_of`** (user spec 2026-12-30:
+  capture ALL, exclude at query time if needed). Sense-level
+  (`senses[].form_of`) and word-level `form_of` both yield edges; parent
+  lang = entry lang, no etym_id, sense gloss as edge gloss, dedup by
+  normalized parent word, self-refs skipped. Motivating case: ine-pro
+  wédōr → wódr̥ "collective of" exists ONLY as sense-level form_of (no
+  etymology templates), so pass 2's old template-only guard skipped it.
+  Pass-2 guard is now `not etymology_templates and not has_form_of(obj)`.
+  Exclusion: CLI `--exclude-rels form_of`; webapp `?exclude=form_of`
+  (comma-separated) on /ancestry + /api/ancestry; BFS functions take
+  `exclude_rels`. Full-dump survey (scratchpad/scan_form_of.py):
+  5,727,349 sense-level + 3,491 word-level form_of lines, mostly
+  inflection (1.2M "inflection of", 700k "plural of"); 12 "collective
+  of". NOTE: substring scans for entry existence must match the
+  top-level "word" field — `"word": "wédr̥"` also matches nested
+  form_of items (wédr̥ has NO own entry; wédōr→wédr̥ is dangling).
 
 ## Session note (2026-12-30, local session: webapp→TRIGGERS feature)
 - **Feature (re-applied on integer-ids main)**: every `/ancestry` and
@@ -90,6 +106,30 @@ graph index + CLI + webapp.
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
 - `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
+
+## Current state (2026-12-30 afternoon, form_of edges captured + full rebuild done)
+- **form_of capture shipped** (commit 0024eac): all sense-level + word-level
+  form_of linkage now builds edges with rel `form_of`; query-time exclusion
+  via existing `exclude_rels` (CLI `--exclude-rels`, webapp `?exclude=`).
+  +12 tests (FormOfEdgeTests, FormOfBuildTests). Suite: **205 tests, 0
+  failures**, re-run OK post-build.
+- **Full DB rebuilt** (`python build_db.py`, 498.6s: pass 2 353.6s — form_of
+  processing roughly doubled pass 2 vs the 178s baseline): 5,162 langs /
+  11,071,367 entries / **9,175,921 edges** (was 3,509,333; +5.67M mostly
+  form_of). Pass 2: 10,461,979 refs resolved, 1,181,298 dangling skipped,
+  1,870,923 disambiguated.
+- **Lite sync auto-ran**: data.lite.jsonl 829 lines (was 761; +54 entry
+  keys, 0 removed — form_of pulls inflection lemmas + their ancestries into
+  trigger closures, e.g. people→person, maior→magnus, batizô→*wela),
+  588 closure nodes, 96 examples; 17 example .md files changed.
+- **Verified end-to-end**: full-DB + lite-DB both contain
+  `wédōr --form_of--> wódr̥` (gloss "collective of *wódr̥ or *wédr̥");
+  CLI `ancestry water --lang en` renders `*wédōr -->|form_of| *wódr̥`;
+  `--exclude-rels form_of` removes it (0 matches). Transitive reduction now
+  prunes the direct `*watōr -->|inherited| *wódr̥` edge (reachable via
+  watōr→wédōr→wódr̥) — graph routes through wédōr, which is the desired
+  picture; use `--no-reduce` to see raw edges. wédōr→wédr̥ is dangling
+  (wédr̥ has no own entry) and was skipped at build.
 
 ## Current state (2026-12-30 midday, test rewrite + full rebuild done)
 - **Test rewrite done** (commit 81d90e1, via sub-session): all 38 broken

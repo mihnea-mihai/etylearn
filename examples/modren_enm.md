@@ -22,7 +22,7 @@ flowchart BT
     an_gmw_pro_n_stem_suffix["*-an<br/>Proto-West Germanic<br/>suffix<br/>1. Forms the accusative<br/>singular and…"]
     t_r_ine_pro_agent_noun_suffix["*-tḗr<br/>Proto-Indo-European<br/>suffix<br/>Derives agent nouns from<br/>verb roots, denoting…"]
     modren_enm_noun -->|affix| en_enm_noun_plural_suffix
-    modren_enm_noun -->|affix-base| moder_enm_mother_noun
+    modren_enm_noun -->|affix-base/form_of| moder_enm_mother_noun
     en_enm_noun_plural_suffix -->|inherited| an_ang_n_stem_suffix
     moder_enm_mother_noun -->|inherited| modor_ang_mother_noun
     an_ang_n_stem_suffix -->|inherited| an_gmw_pro_n_stem_suffix

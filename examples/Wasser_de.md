@@ -23,8 +23,8 @@ flowchart BT
     Wasser_de_water_noun -->|inherited| wazzer_gmh_water_noun
     wazzar_goh_water_noun -->|inherited| watar_gmw_pro_water_noun
     wazzer_gmh_water_noun -->|inherited| wazzar_goh_water_noun
-    wat_r_gem_pro_water_noun -->|inherited| w_dr_ine_pro_water_noun
     wat_r_gem_pro_water_noun -->|inherited| w_d_r_ine_pro_noun
+    w_d_r_ine_pro_noun -->|form_of| w_dr_ine_pro_water_noun
     watar_gmw_pro_water_noun -->|inherited| wat_r_gem_pro_water_noun
     w_dr_ine_pro_water_noun -->|affix-base/suffix-base| wed_ine_pro_water_root
     w_dr_ine_pro_water_noun -->|affix| r_ine_pro_mass_nouns_suffix

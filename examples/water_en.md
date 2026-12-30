@@ -28,12 +28,12 @@ flowchart BT
     w_ter_ang_water_noun -->|inherited| watar_gmw_pro_water_noun
     w_dr_ine_pro_water_noun -->|affix-base/suffix-base| wed_ine_pro_water_root
     w_dr_ine_pro_water_noun -->|affix| r_ine_pro_mass_nouns_suffix
-    wat_r_gem_pro_water_noun -->|inherited| w_dr_ine_pro_water_noun
     wat_r_gem_pro_water_noun -->|inherited| w_d_r_ine_pro_noun
     water_enm_liquid_noun -->|inherited| w_ter_ang_water_noun
     watar_gmw_pro_water_noun -->|inherited| wat_r_gem_pro_water_noun
     w_terian_ang_verb -->|derived| watar_gmw_pro_water_noun
     w_terian_ang_verb -->|inherited| watar_n_gmw_pro_verb
+    w_d_r_ine_pro_noun -->|form_of| w_dr_ine_pro_water_noun
     click water_en_liquid_noun "https://en.wiktionary.org/wiki/water"
     click water_en_verb "https://en.wiktionary.org/wiki/water"
     click w_ter_ang_water_noun "https://en.wiktionary.org/wiki/w%C3%A6ter"
