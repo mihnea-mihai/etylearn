@@ -158,6 +158,33 @@ graph index + CLI + webapp.
 - `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
+## Current state (2026-12-30, form_of lemma disambiguation shipped — rebuild PENDING)
+
+- **User report**: la:carnem (acc. sg. of carō) had its form_of edge
+  pointing at la:caro source_id 182591 ("dative/ablative singular of
+  caros" — itself an inflected form) instead of 182590 (the "flesh,
+  meat" lemma). Root cause: ref "carō" normalizes to "caro" matching 3
+  entries; build-time gloss similarity scored the inflection glosses
+  higher (0.167/0.125 vs 0.0 for the lemma) because inflection glosses
+  resemble each other.
+- **Fix** (commit 4d199e9; user decision: form_of edges ONLY, rebuild
+  batched later): `_disambiguate_at_build` gained a tier between etym_id
+  match and gloss similarity — for rel == form_of, prefer candidates
+  that are not themselves form_of entries (pass-1 lookup tuples gained a
+  5th `is_form` element via `has_form_of`). Falls through when all
+  candidates are forms; multiple non-forms continue to gloss similarity;
+  other rels keep the old ordering. Tradeoff: a lemma that itself
+  carries form_of ("alternative form of") is flagged is_form and loses
+  the preference.
+- **Tests**: +5 FormOfLemmaDisambiguationTests incl. an end-to-end
+  two-pass build of the carnem scenario. Suite: **230 tests, 0
+  failures**.
+- **PENDING full rebuild** (user decision 2026-12-30: batch later,
+  coordinate with the ossum/scamnum sessions): `input/etym.db` still
+  stores the wrong edge until `python build_db.py` runs. Verify after:
+  carnem 2914940 -> 182590; form_of edge-count delta vs the 9,175,921
+  baseline. Details in `.vibe/LOCAL.md`.
+
 ## Current state (2026-12-30 evening, downward rel allowlist shipped)
 - **DOWNWARD_ALLOWED_RELS allowlist shipped** (this session):
   bfs_descendants follows only {inherited, derived, borrowed, learned

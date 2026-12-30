@@ -1,5 +1,26 @@
 # Local session tasks
 
+## PENDING: full DB rebuild for form_of lemma disambiguation (user decision 2026-12-30: batch later)
+
+- **Fix implemented + committed** (`4d199e9`, session "la:carnem form_of
+  lemma disambiguation"): `_disambiguate_at_build` gained a form_of-only
+  tier (between etym_id match and gloss similarity) preferring candidates
+  that are not themselves form_of entries; pass-1 lookup tuples gained a
+  5th `is_form` element. Fixes la:carnem's form_of edge pointing at
+  la:caro 182591 ("dative/ablative singular of caros") instead of the
+  lemma 182590 ("flesh, meat"). Suite: 230 tests, 0 failures.
+- **NOT yet rebuilt**: `input/etym.db` still stores the wrong edge
+  (carnem 2914940 -> 182591). When batching a rebuild: coordinate with
+  the "la:ossum etymology link" and "No-edge m template fallback"
+  sessions (both may also need rebuilds), check the build sentinel, run
+  plain `python build_db.py` (background, ~8-10 min), then verify:
+  - carnem (source_id 2914940) form_of edge -> parent 182590;
+  - form_of edge-count / disambiguation stats vs the previous build
+    (9,175,921 edges total baseline; 1,870,923 disambiguated);
+  - lite auto-sync runs automatically after the build; re-run the suite.
+- Scratchpad evidence script: `scratchpad/query_carnem.py` (DB + dump
+  inspection, old-vs-new disambiguation path on the real candidates).
+
 ## Done (2026-12-30 evening, local session: form_of upward-only + sync robustness)
 
 - **form_of upward-only** (user spec: "exclude form_of when going down,
