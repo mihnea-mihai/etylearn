@@ -2359,6 +2359,122 @@ class BuildTimeDisambiguationTests(unittest.TestCase):
         self.assertEqual(result, 1)
 
 
+class FormOfLemmaDisambiguationTests(unittest.TestCase):
+    """form_of edges prefer lemma (non-form_of) candidates at build time.
+
+    User report 2026-12-30: la:carnem's form_of ref 'carō' normalized to
+    'caro' and matched 3 entries; gloss similarity picked the wrong one
+    (the 'dative/ablative singular of caros' form) because inflection
+    glosses resemble each other, instead of the 'flesh, meat' lemma.
+    Scope locked to form_of edges (user decision 2026-12-30).
+    """
+
+    # (source_id, pos, gloss, etym_id, is_form) — the real la:caro trio
+    CARO_CANDIDATES = [
+        (1, 'noun', '1. flesh, meat of an animal; 2. flesh of the human body',
+         '', False),
+        (2, 'noun', 'dative/ablative singular of caros', '', True),
+        (3, 'adj', 'dative/ablative masculine/neuter singular of cārus',
+         '', True),
+    ]
+    CARNEM_GLOSS = 'accusative singular of carō'
+
+    def test_form_of_prefers_lemma_despite_gloss_similarity(self):
+        result = etylearn._disambiguate_at_build(
+            self.CARO_CANDIDATES, '', self.CARNEM_GLOSS, 'noun',
+            self.CARNEM_GLOSS, 'form_of')
+        self.assertEqual(result, 1)
+
+    def test_old_path_still_picks_form_without_the_tier(self):
+        # Documents the bug being fixed: with rel='' (or any non-form_of
+        # rel) the same candidates resolve via gloss similarity to the
+        # inflected form, not the lemma.
+        result = etylearn._disambiguate_at_build(
+            self.CARO_CANDIDATES, '', self.CARNEM_GLOSS, 'noun',
+            self.CARNEM_GLOSS, '')
+        self.assertEqual(result, 2)
+        result = etylearn._disambiguate_at_build(
+            self.CARO_CANDIDATES, '', self.CARNEM_GLOSS, 'noun',
+            self.CARNEM_GLOSS, 'inherited')
+        self.assertEqual(result, 2)
+
+    def test_form_of_all_candidates_forms_falls_through(self):
+        candidates = [
+            (1, 'noun', 'dative/ablative singular of caros', '', True),
+            (2, 'noun', 'flesh, meat', '', True),
+        ]
+        # No non-form candidate: tier falls through, gloss similarity
+        # decides as before.
+        result = etylearn._disambiguate_at_build(
+            candidates, '', self.CARNEM_GLOSS, 'noun',
+            self.CARNEM_GLOSS, 'form_of')
+        self.assertEqual(result, 1)
+
+    def test_form_of_multiple_non_forms_continue_to_gloss_similarity(self):
+        candidates = [
+            (1, 'noun', 'flesh, meat of an animal', '', False),
+            (2, 'noun', self.CARNEM_GLOSS, '', False),
+            (3, 'noun', 'dative/ablative singular of caros', '', True),
+        ]
+        # Tier restricts to the two non-forms, then gloss similarity picks
+        # the exact-gloss match among them.
+        result = etylearn._disambiguate_at_build(
+            candidates, '', self.CARNEM_GLOSS, 'noun',
+            self.CARNEM_GLOSS, 'form_of')
+        self.assertEqual(result, 2)
+
+    def test_build_end_to_end_carnem_scenario(self):
+        """Full two-pass build: carnem's form_of edge lands on the lemma."""
+        import json
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            entries = [
+                # the lemma (no form_of of its own)
+                {'word': 'caro', 'lang': 'Latin', 'lang_code': 'la',
+                 'pos': 'noun',
+                 'senses': [{'glosses': ['flesh, meat of an animal']}]},
+                # homograph: dative/ablative form of caros
+                {'word': 'caro', 'lang': 'Latin', 'lang_code': 'la',
+                 'pos': 'noun',
+                 'senses': [{'glosses': ['dative/ablative singular of caros'],
+                             'form_of': [{'word': 'caros'}]}]},
+                # homograph: dat/abl form of cārus
+                {'word': 'caro', 'lang': 'Latin', 'lang_code': 'la',
+                 'pos': 'adj',
+                 'senses': [{'glosses': ['dative/ablative masculine/neuter '
+                                         'singular of cārus'],
+                             'form_of': [{'word': 'cārus'}]}]},
+                # the inflected form, ref carries a macron
+                {'word': 'carnem', 'lang': 'Latin', 'lang_code': 'la',
+                 'pos': 'noun',
+                 'senses': [{'glosses': ['accusative singular of carō'],
+                             'form_of': [{'word': 'carō'}]}]},
+            ]
+            with open(dump, 'w', encoding='utf-8') as f:
+                for e in entries:
+                    f.write(json.dumps(e, ensure_ascii=False) + '\n')
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            conn = etylearn.open_db(db)
+            try:
+                child = conn.execute(
+                    "SELECT source_id FROM entries WHERE word='carnem'"
+                ).fetchone()['source_id']
+                lemma = conn.execute(
+                    "SELECT source_id FROM entries WHERE word='caro' "
+                    "AND gloss LIKE 'flesh%'"
+                ).fetchone()['source_id']
+                edges = conn.execute(
+                    'SELECT parent_source_id, rel FROM edges '
+                    'WHERE child_source_id=?', (child,)).fetchall()
+                self.assertEqual(len(edges), 1)
+                self.assertEqual(edges[0]['rel'], 'form_of')
+                self.assertEqual(edges[0]['parent_source_id'], lemma)
+            finally:
+                conn.close()
+
+
 class TwoPassBuildTests(unittest.TestCase):
     """End-to-end tests for the two-pass build with integer IDs."""
 

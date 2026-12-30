@@ -823,7 +823,7 @@ def _build_database(args):
                 (source_id, n_lines, offset, lc, w_clean, pos, main_id, entry_gloss))
             key = (lc, w_clean)
             lookup.setdefault(key, []).append(
-                (source_id, pos, entry_gloss, main_id))
+                (source_id, pos, entry_gloss, main_id, has_form_of(obj)))
             if len(entries_batch) >= BATCH:
                 flush_entries()
     flush_entries()
@@ -895,7 +895,7 @@ def _build_database(args):
                     n_disambiguated += 1
                     parent_source_id = _disambiguate_at_build(
                         resolved, child_id, child_gloss, child_pos,
-                        edge_gloss)
+                        edge_gloss, rel)
                 else:
                     parent_source_id = resolved[0][0]
                 edges_batch.append(
@@ -950,8 +950,9 @@ def _resolve_parent_at_build(lookup, parent_lang, parent_word, parent_id):
     returned. When parent_id is empty, all candidates for (lang, word) are
     returned (matching the old resolve_entry_nodes behavior).
 
-    Returns a list of (source_id, pos, gloss, etym_id) tuples, or [] when
-    no entry matches (dangling reference).
+    Returns a list of (source_id, pos, gloss, etym_id, is_form) tuples
+    (is_form = the entry is itself a form_of inflection/alternative form),
+    or [] when no entry matches (dangling reference).
     """
     plang = clean_term(parent_lang)
     if not plang:
@@ -978,17 +979,21 @@ def _resolve_parent_at_build(lookup, parent_lang, parent_word, parent_id):
 
 
 def _disambiguate_at_build(candidates, child_id, child_gloss, child_pos,
-                           edge_gloss):
+                           edge_gloss, rel=''):
     """Pick one parent source_id from multiple candidates at build time.
 
     Same strategy as the old query-time disambiguate_parent:
     1. Etym_id match with child (when child has an etym_id)
-    2. Gloss similarity (child gloss + edge gloss vs candidate gloss)
-    3. POS match with child
-    4. Prefer noun
-    5. First by source_id (deterministic fallback)
+    2. form_of edges only: prefer candidates that are not themselves
+       form_of entries (lemmas) — see the tier below
+    3. Gloss similarity (child gloss + edge gloss vs candidate gloss)
+    4. POS match with child
+    5. Prefer noun
+    6. First by source_id (deterministic fallback)
 
-    candidates: list of (source_id, pos, gloss, etym_id) tuples.
+    candidates: list of (source_id, pos, gloss, etym_id[, is_form]) tuples;
+    is_form defaults to False when absent. rel is the edge relation; the
+    lemma-preference tier (step 2) applies only when rel == FORM_OF_REL.
     Returns a single source_id.
     """
     if len(candidates) <= 1:
@@ -1002,11 +1007,28 @@ def _disambiguate_at_build(candidates, child_id, child_gloss, child_pos,
         if id_matches:
             candidates = id_matches
 
-    # Step 2: gloss similarity (child gloss + edge gloss vs candidate gloss)
+    # Step 2 (form_of edges only): prefer candidates that are not
+    # themselves form_of entries. An inflection-of edge should land on a
+    # lemma; inflected-form glosses ('dative/ablative singular of caros')
+    # otherwise beat the true lemma's gloss ('flesh, meat') in step 3's
+    # gloss similarity — the la:carnem -> la:caro misresolution (user
+    # report 2026-12-30: the edge pointed at the 'caros' dative form
+    # instead of the 'flesh' lemma). Scope locked to form_of edges (user
+    # decision 2026-12-30); other rels keep the old ordering. When every
+    # candidate is itself a form, the tier falls through unchanged.
+    if rel == FORM_OF_REL and len(candidates) > 1:
+        non_form = [c for c in candidates
+                    if not (len(c) > 4 and c[4])]
+        if len(non_form) == 1:
+            return non_form[0][0]
+        if non_form:
+            candidates = non_form
+
+    # Step 3: gloss similarity (child gloss + edge gloss vs candidate gloss)
     best_score = 0.0
     best_candidates = []
     for cand in candidates:
-        source_id, cand_pos, cand_gloss, _cand_etym_id = cand
+        source_id, cand_pos, cand_gloss, _cand_etym_id = cand[:4]
         score = max(
             gloss_similarity(child_gloss, cand_gloss),
             gloss_similarity(edge_gloss or '', cand_gloss),
@@ -1021,7 +1043,7 @@ def _disambiguate_at_build(candidates, child_id, child_gloss, child_pos,
     if best_candidates:
         candidates = best_candidates
 
-    # Step 3: POS match with child
+    # Step 4: POS match with child
     if child_pos and len(candidates) > 1:
         pos_matches = [c for c in candidates if c[1] == child_pos]
         if len(pos_matches) == 1:
@@ -1029,7 +1051,7 @@ def _disambiguate_at_build(candidates, child_id, child_gloss, child_pos,
         if pos_matches:
             candidates = pos_matches
 
-    # Step 4: prefer noun
+    # Step 5: prefer noun
     if len(candidates) > 1:
         noun_matches = [c for c in candidates if c[1] == 'noun']
         if len(noun_matches) == 1:
@@ -1037,7 +1059,7 @@ def _disambiguate_at_build(candidates, child_id, child_gloss, child_pos,
         if noun_matches:
             candidates = noun_matches
 
-    # Step 5: deterministic fallback — first by source_id
+    # Step 6: deterministic fallback — first by source_id
     candidates.sort(key=lambda c: c[0])
     return candidates[0][0]
 
