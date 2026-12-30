@@ -848,7 +848,8 @@ def _build_database(args):
         log.info('main build complete; synchronizing lite dump, lite DB, and examples')
         from make_lite import sync_lite
         try:
-            stats = sync_lite(db_path=args.db, dump_path=args.dump, log=log)
+            stats = sync_lite(db_path=args.db, dump_path=args.dump, log=log,
+                              drop_secondary_affix=drop_secondary_affix)
         except Exception:
             log.exception('lite sync failed after main build %s', args.db)
             raise

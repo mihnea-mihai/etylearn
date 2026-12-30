@@ -28,7 +28,7 @@ flowchart BT
     homo_la_human_noun -->|derived| hemo_la_human_noun
     omne_osp_noun -->|inherited| hominem_la_noun
     m_ine_pro_human_noun -->|affix-base| d_m_ine_pro_earth_noun
-    m_ine_pro_human_noun -->|affix/suffix-base| node_ine_pro_individualizing_nouns_suffix
+    m_ine_pro_human_noun -->|affix| node_ine_pro_individualizing_nouns_suffix
     hemo_la_human_noun -->|inherited| hem_itc_pro_man_noun
     hem_itc_pro_man_noun -->|inherited| m_ine_pro_human_noun
     click hombre_es_noun "https://en.wiktionary.org/wiki/hombre"

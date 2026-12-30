@@ -20,8 +20,8 @@ flowchart BT
     peh_ine_pro_protect_root["*peh₂-<br/>Proto-Indo-European<br/>root<br/>1. to protect, to ward;<br/>2. to shepherd"]
     t_r_ine_pro_agent_noun_suffix["*-tḗr<br/>Proto-Indo-European<br/>suffix<br/>Derives agent nouns from<br/>verb roots, denoting…"]
     Vater_de_noun -->|inherited| vater_gmh_noun
-    ph_t_r_ine_pro_father_noun -->|affix-base/suffix-base| peh_ine_pro_protect_root
-    ph_t_r_ine_pro_father_noun -->|affix/suffix| t_r_ine_pro_agent_noun_suffix
+    ph_t_r_ine_pro_father_noun -->|affix-base| peh_ine_pro_protect_root
+    ph_t_r_ine_pro_father_noun -->|affix| t_r_ine_pro_agent_noun_suffix
     fad_r_gem_pro_father_noun -->|inherited| ph_t_r_ine_pro_father_noun
     fater_goh_noun -->|inherited| fader_gmw_pro_father_noun
     fader_gmw_pro_father_noun -->|inherited| fad_r_gem_pro_father_noun

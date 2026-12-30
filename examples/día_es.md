@@ -20,7 +20,7 @@ flowchart BT
     d_a_es_noun -->|inherited| dia_osp_noun
     dia_osp_noun -->|derived| djous_itc_pro_day_noun
     djous_itc_pro_day_noun -->|inherited| dy_ws_ine_pro_sky_noun
-    dy_ws_ine_pro_sky_noun -->|affix-base/suffix-base| dyew_ine_pro_be_bright_root
+    dy_ws_ine_pro_sky_noun -->|affix-base| dyew_ine_pro_be_bright_root
     dy_ws_ine_pro_sky_noun -->|affix| s_ine_pro_amphikinetic_suffix
     click d_a_es_noun "https://en.wiktionary.org/wiki/d%C3%ADa"
     click dia_osp_noun "https://en.wiktionary.org/wiki/dia"

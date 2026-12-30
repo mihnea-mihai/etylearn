@@ -23,7 +23,7 @@ flowchart BT
     homo_la_human_noun -->|derived| hemo_la_human_noun
     hemo_la_human_noun -->|inherited| hem_itc_pro_man_noun
     m_ine_pro_human_noun -->|affix-base| d_m_ine_pro_earth_noun
-    m_ine_pro_human_noun -->|affix/suffix-base| node_ine_pro_individualizing_nouns_suffix
+    m_ine_pro_human_noun -->|affix| node_ine_pro_individualizing_nouns_suffix
     hem_itc_pro_man_noun -->|inherited| m_ine_pro_human_noun
     click om_ro_noun "https://en.wiktionary.org/wiki/om"
     click om_ro_verb "https://en.wiktionary.org/wiki/om"

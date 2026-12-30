@@ -36,7 +36,7 @@ flowchart BT
     airi_gem_pro_adv -->|inherited| h_yeri_ine_pro_adv
     node_gmq_pro_noun -->|inherited| j_r_gem_pro_noun
     y_h_r_ine_pro_year_noun -->|derived| H_yeh_ine_pro_throw_root
-    h_yeri_ine_pro_adv -->|affix-base/suffix-base| h_ey_ine_pro_day_root
+    h_yeri_ine_pro_adv -->|affix-base| h_ey_ine_pro_day_root
     click r_is_year_noun "https://en.wiktionary.org/wiki/%C3%A1r"
     click r_is_oar_noun "https://en.wiktionary.org/wiki/%C3%A1r"
     click r_is_early_adv "https://en.wiktionary.org/wiki/%C3%A1r"

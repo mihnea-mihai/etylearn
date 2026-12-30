@@ -472,7 +472,7 @@ def _publish_examples(source_dir, target_dir):
 def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
               lite_db_path=DEFAULT_LITE_DB,
               examples_dir=DEFAULT_EXAMPLES_DIR, depth=100, max_nodes=100000,
-              limit=0, publish=True, log=None):
+              limit=0, publish=True, log=None, drop_secondary_affix=False):
     """Regenerate and verify the lite dump, lite DB, and examples from a main DB.
 
     The complete sync is built in a temporary directory. Coverage, full-depth
@@ -546,9 +546,12 @@ def sync_lite(db_path, dump_path, out_path=DEFAULT_OUT,
             return stats
 
         # Build the candidate lite DB with the post-build hook explicitly
-        # disabled, preventing recursive main/lite synchronization.
+        # disabled, preventing recursive main/lite synchronization. The
+        # secondary-affix pilot flag must match the main build so the
+        # main/lite graph identity check below compares like with like.
         etylearn.cmd_build(SimpleNamespace(
-            dump=temp_out, db=temp_db, limit=0, sync_lite=False))
+            dump=temp_out, db=temp_db, limit=0, sync_lite=False,
+            drop_secondary_affix=drop_secondary_affix))
 
         conn = etylearn.open_db(temp_db)
         try:
@@ -639,6 +642,9 @@ def main():
     ap.add_argument('--examples-dir', default=DEFAULT_EXAMPLES_DIR,
                     help='folder for per-trigger Markdown/Mermaid examples '
                          '(default: examples; pass "" to disable)')
+    ap.add_argument('--drop-secondary-affix', action='store_true', default=False,
+                    help='apply the secondary-affix pilot to the candidate '
+                         'lite DB (must match how the main DB was built)')
     args = ap.parse_args()
 
     for stream in (sys.stdout, sys.stderr):  # log lines may contain non-ASCII
@@ -656,7 +662,8 @@ def main():
             db_path=args.db, dump_path=args.dump, out_path=args.out,
             lite_db_path=lite_db_path, examples_dir=args.examples_dir,
             depth=args.depth, max_nodes=args.max_nodes, limit=args.limit,
-            publish=not args.limit, log=log)
+            publish=not args.limit, log=log,
+            drop_secondary_affix=args.drop_secondary_affix)
     except RuntimeError as exc:
         log.error('lite sync failed: %s', exc)
         sys.exit(1)

@@ -20,7 +20,7 @@ flowchart BT
     aer_ro_noun -->|inherited| aer_la_air_noun
     aer_la_air_noun -->|borrowed| node_grc_mist_air_noun
     node_grc_mist_air_noun -->|inherited| h_ews_r_ine_pro_dawn_adv
-    h_ews_r_ine_pro_dawn_adv -->|affix-base/suffix-base| h_ews_ine_pro_dawn_root
+    h_ews_r_ine_pro_dawn_adv -->|affix-base| h_ews_ine_pro_dawn_root
     h_ews_r_ine_pro_dawn_adv -->|affix| r_ine_pro_adverb_suffix
     click aer_ro_noun "https://en.wiktionary.org/wiki/aer"
     click aer_la_air_noun "https://en.wiktionary.org/wiki/aer"

@@ -26,7 +26,7 @@ flowchart BT
     water_en_liquid_noun -->|inherited| water_enm_liquid_noun
     water_en_verb -->|inherited| w_terian_ang_verb
     w_ter_ang_water_noun -->|inherited| watar_gmw_pro_water_noun
-    w_dr_ine_pro_water_noun -->|affix-base/suffix-base| wed_ine_pro_water_root
+    w_dr_ine_pro_water_noun -->|affix-base| wed_ine_pro_water_root
     w_dr_ine_pro_water_noun -->|affix| r_ine_pro_mass_nouns_suffix
     wat_r_gem_pro_water_noun -->|inherited| w_dr_ine_pro_water_noun
     wat_r_gem_pro_water_noun -->|inherited| w_d_r_ine_pro_noun

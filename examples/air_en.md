@@ -27,7 +27,7 @@ flowchart BT
     aer_la_air_noun -->|borrowed| node_grc_mist_air_noun
     aire_enm_noun -->|borrowed| air_fro_noun
     node_grc_mist_air_noun -->|inherited| h_ews_r_ine_pro_dawn_adv
-    h_ews_r_ine_pro_dawn_adv -->|affix-base/suffix-base| h_ews_ine_pro_dawn_root
+    h_ews_r_ine_pro_dawn_adv -->|affix-base| h_ews_ine_pro_dawn_root
     h_ews_r_ine_pro_dawn_adv -->|affix| r_ine_pro_adverb_suffix
     click air_en_noun "https://en.wiktionary.org/wiki/air"
     click air_en_verb "https://en.wiktionary.org/wiki/air"
