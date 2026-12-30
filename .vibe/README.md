@@ -147,6 +147,15 @@ graph index + CLI + webapp.
   now carries only `main`. All session commits pushed on conclude.
 
 ## Active concerns / open items
+- **Secondary-affix pilot (2026-12-30, cloud, branch `vibe/affix-pilot-d268a5`,
+  unpushed)**: opt-in `build --drop-secondary-affix` skips an entry's later
+  affix-family templates (af/suffix/prefix/confix incl. ety `:af`) once its
+  first affix-family template stored an edge; same-template multi-edges all
+  kept, dangling first template does not trigger, non-affix templates
+  untouched (es:ir keeps 3 origins). Default OFF, default builds unchanged.
+  Lite measurement: -24 edges (1192->1168), 69 entries lose nodes via chain
+  cascade (max -3). 9 new tests, suite 202 OK. Full-dump measurement +
+  adopt/revert decision pending (see `.vibe/LOCAL.md`).
 - **Dangling parent refs** (TODO #2, parked): measured 2026-12-30 on the
   integer-ids build — 1,096,598 refs (~18.6% of all parent refs) skipped
   at build time (was ~26.5% silently dropped at query time on the old

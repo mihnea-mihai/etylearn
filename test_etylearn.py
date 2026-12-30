@@ -2414,6 +2414,197 @@ class TwoPassBuildTests(unittest.TestCase):
             conn.close()
 
 
+class SecondaryAffixSuppressionTests(unittest.TestCase):
+    """Pilot: --drop-secondary-affix skips later affix-family templates.
+
+    Once an entry's first affix-family template (af/suffix/prefix/confix,
+    including ety :af and friends) stores an edge, edges from its later
+    affix-family templates are dropped. All edges of the primary template
+    itself are kept; non-affix templates (inh/der/root/com/...) and
+    dangling-first-template fallback are unaffected.
+    """
+
+    def _write_dump(self, path, entries):
+        import json
+        with open(path, 'w', encoding='utf-8') as f:
+            for e in entries:
+                f.write(json.dumps(e, ensure_ascii=False) + '\n')
+
+    def _build(self, td, entries, flag):
+        dump = os.path.join(td, 'test.jsonl')
+        db = os.path.join(td, 'test.db')
+        self._write_dump(dump, entries)
+        etylearn.cmd_build(SimpleNamespace(
+            dump=dump, db=db, limit=0, sync_lite=False,
+            drop_secondary_affix=flag))
+        conn = etylearn.open_db(db)
+        self.addCleanup(conn.close)
+        return conn
+
+    def _parent_rels(self, conn, word):
+        """Set of (parent_word, rel) for the entry named word."""
+        row = conn.execute(
+            'SELECT source_id FROM entries WHERE word = ?', (word,)).fetchone()
+        self.assertIsNotNone(row)
+        out = set()
+        for pid, rel, _gloss in etylearn.get_parents(conn, row['source_id']):
+            info = etylearn.get_entry_info(conn, pid)
+            out.add((info['word'], rel))
+        return out
+
+    def _affix_entry(self, word, templates):
+        return {'word': word, 'lang': 'English', 'lang_code': 'en',
+                'pos': 'noun', 'etymology_templates': templates}
+
+    def _parent_entries(self, *words):
+        return [{'word': w, 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun', 'etymology_templates': []} for w in words]
+
+    def test_secondary_affix_template_suppressed(self):
+        entries = [self._affix_entry('child', [
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+        ])] + self._parent_entries('base', '-suf', '-altsuf')
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            self.assertEqual(self._parent_rels(conn, 'child'),
+                             {('base', 'affix-base'), ('-suf', 'affix')})
+            meta = dict(conn.execute('SELECT key, value FROM meta'))
+            self.assertEqual(meta['drop_secondary_affix'], '1')
+
+    def test_flag_off_keeps_all_affix_templates(self):
+        entries = [self._affix_entry('child', [
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+        ])] + self._parent_entries('base', '-suf', '-altsuf')
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, False)
+            self.assertEqual(self._parent_rels(conn, 'child'),
+                             {('base', 'affix-base'), ('-suf', 'affix'),
+                              ('-altsuf', 'affix')})
+            meta = dict(conn.execute('SELECT key, value FROM meta'))
+            self.assertEqual(meta['drop_secondary_affix'], '0')
+
+    def test_same_template_multi_edge_all_primary(self):
+        entries = [self._affix_entry('child', [
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+        ])] + self._parent_entries('base', '-suf')
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            self.assertEqual(self._parent_rels(conn, 'child'),
+                             {('base', 'affix-base'), ('-suf', 'affix')})
+
+    def test_dangling_first_affix_template_does_not_trigger(self):
+        entries = [self._affix_entry('child', [
+            {'name': 'af', 'args': {'1': 'en', '2': 'ghost', '3': '-ghostsuf'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+        ])] + self._parent_entries('base', '-suf', '-altsuf')
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            # First template dangles -> second becomes primary, third dropped.
+            self.assertEqual(self._parent_rels(conn, 'child'),
+                             {('base', 'affix-base'), ('-suf', 'affix')})
+
+    def test_cross_type_within_family_suppressed(self):
+        entries = [self._affix_entry('child', [
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+            {'name': 'suffix', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+            {'name': 'prefix', 'args': {'1': 'en', '2': 'pre-', '3': 'base'}},
+        ])] + self._parent_entries('base', '-suf', '-altsuf', 'pre-')
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            self.assertEqual(self._parent_rels(conn, 'child'),
+                             {('base', 'affix-base'), ('-suf', 'affix')})
+
+    def test_ety_affix_relation_counts_as_family(self):
+        entries = [self._affix_entry('child', [
+            {'name': 'ety', 'args': {'1': 'en', '2': ':af',
+                                     '3': 'base', '4': '-suf'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+        ])] + self._parent_entries('base', '-suf', '-altsuf')
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            self.assertEqual(self._parent_rels(conn, 'child'),
+                             {('base', 'affix-base'), ('-suf', 'affix')})
+
+    def test_non_affix_templates_unaffected(self):
+        entries = [
+            self._affix_entry('child', [
+                {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+                {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'ancestor'}},
+                {'name': 'root', 'args': {'1': 'en', '2': 'ine-pro',
+                                          '3': 'r1', '4': 'r2'}},
+                {'name': 'com', 'args': {'1': 'en', '2': 'c1', '3': 'c2'}},
+                {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+            ]),
+            self._affix_entry('suppletive', [
+                {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'ancestor'}},
+                {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'otheranc'}},
+            ]),
+        ] + self._parent_entries('base', '-suf', '-altsuf', 'c1', 'c2')
+        entries += [
+            {'word': 'ancestor', 'lang': 'Middle English', 'lang_code': 'enm',
+             'pos': 'noun', 'etymology_templates': []},
+            {'word': 'otheranc', 'lang': 'Middle English', 'lang_code': 'enm',
+             'pos': 'noun', 'etymology_templates': []},
+            {'word': 'r1', 'lang': 'PIE', 'lang_code': 'ine-pro',
+             'pos': 'noun', 'etymology_templates': []},
+            {'word': 'r2', 'lang': 'PIE', 'lang_code': 'ine-pro',
+             'pos': 'noun', 'etymology_templates': []},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            self.assertEqual(self._parent_rels(conn, 'child'), {
+                ('base', 'affix-base'), ('-suf', 'affix'),
+                ('ancestor', 'inherited'),
+                ('r1', 'root'), ('r2', 'root'),
+                ('c1', 'compound'), ('c2', 'compound'),
+            })
+            # es:ir-style multiple inh origins all kept.
+            self.assertEqual(self._parent_rels(conn, 'suppletive'),
+                             {('ancestor', 'inherited'),
+                              ('otheranc', 'inherited')})
+
+    def test_ety_inh_does_not_trigger_suppression(self):
+        entries = [
+            self._affix_entry('child', [
+                {'name': 'ety', 'args': {'1': 'en', '2': ':inh',
+                                         '3': 'enm:ancestor'}},
+                {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+                {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
+            ]),
+        ] + self._parent_entries('base', '-suf', '-altsuf') + [
+            {'word': 'ancestor', 'lang': 'Middle English', 'lang_code': 'enm',
+             'pos': 'noun', 'etymology_templates': []},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            conn = self._build(td, entries, True)
+            self.assertEqual(self._parent_rels(conn, 'child'), {
+                ('ancestor', 'inherited'),
+                ('base', 'affix-base'), ('-suf', 'affix'),
+            })
+
+    def test_extract_entry_tagged_aligns_with_extract_entry(self):
+        obj = self._affix_entry('child', [
+            {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'ancestor'}},
+            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
+            {'name': 'ety', 'args': {'1': 'en', '2': ':af',
+                                     '3': 'base2', '4': '-suf2'}},
+            {'name': 'com', 'args': {'1': 'en', '2': 'c1', '3': 'c2'}},
+        ])
+        entry_ids, edges = etylearn.extract_entry(obj)
+        entry_ids2, edges2, tags = etylearn.extract_entry_tagged(obj)
+        self.assertEqual(entry_ids, entry_ids2)
+        self.assertEqual(edges, edges2)
+        self.assertEqual(len(edges), len(tags))
+        # inh -> not affix; af -> affix (both edges, same template index);
+        # ety :af -> affix; com -> not affix.
+        self.assertEqual([t[1] for t in tags],
+                         [False, True, True, True, True, False, False])
+        self.assertEqual([t[0] for t in tags], [0, 1, 1, 2, 2, 3, 3])
+
+
 class WebAppRecordTriggerTests(unittest.TestCase):
     """record_queried_trigger appends (word, lang) to make_lite.py TRIGGERS."""
 

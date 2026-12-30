@@ -398,24 +398,28 @@ def extract_full_gloss(obj):
     return '; '.join(f'{i}. {g}' for i, g in enumerate(glosses, 1))
 
 
-def extract_entry(obj):
-    """Return (entry IDs, ID-aware edges) for one dump entry.
+def _extract_entry_impl(obj):
+    """Return (entry IDs, ID-aware edges, edge tags) for one dump entry.
 
     entry IDs is [main_id] ([] when the entry declares no etymology ID) and
     every edge carries child_id = main_id, so all of a line's edges are found
-    through its single entries row.
+    through its single entries row. tags[i] = (template_index, is_affix) for
+    edges[i]; is_affix marks templates whose base relation belongs to the
+    affix family (affix/suffix/prefix/confix), used by the secondary-affix
+    build pilot.
     """
     entry_lang = (obj.get('lang_code') or '').strip()
     entry_word = clean_term(obj.get('word') or '')
     if not entry_lang or not entry_word:
-        return [], []
+        return [], [], []
     entry_word, _ = norm_node_word(entry_word)
     templates = obj.get('etymology_templates') or []
     main_id = main_entry_id(obj)
     entry_ids = [main_id] if main_id else []
     default_id = main_id
     edges = []
-    for t in templates:
+    tags = []
+    for tidx, t in enumerate(templates):
         if not isinstance(t, dict):
             continue
         name = (t.get('name') or '').lower().rstrip('+').strip()
@@ -504,10 +508,12 @@ def extract_entry(obj):
                               for _plang, _pw, parent_id, raw_ref, position
                               in components]
             rels = component_relations(rel, relation_words, args)
+            is_affix = rel in AFFIX_BASE_RELS
             for (plang, pw, parent_id, _raw_ref, _position), word_rel in zip(
                     components, rels):
                 edges.append((entry_lang, entry_word, child_id,
                               plang, pw, parent_id, word_rel, gloss))
+                tags.append((tidx, is_affix))
             continue
         else:
             continue
@@ -516,6 +522,7 @@ def extract_entry(obj):
             continue
         gloss = args.get('t') or args.get('t1') or None
         rels = component_relations(rel, words, args)
+        is_affix = rel in AFFIX_BASE_RELS
         for (raw_word, parent_id, _position), word_rel in zip(words, rels):
             cw = clean_term(raw_word)
             if not cw:
@@ -527,7 +534,28 @@ def extract_entry(obj):
                 continue
             edges.append((entry_lang, entry_word, child_id,
                           plang, pw, parent_id, word_rel, gloss))
+            tags.append((tidx, is_affix))
+    return entry_ids, edges, tags
+
+
+def extract_entry(obj):
+    """Return (entry IDs, ID-aware edges) for one dump entry.
+
+    entry IDs is [main_id] ([] when the entry declares no etymology ID) and
+    every edge carries child_id = main_id, so all of a line's edges are found
+    through its single entries row.
+    """
+    entry_ids, edges, _tags = _extract_entry_impl(obj)
     return entry_ids, edges
+
+
+def extract_entry_tagged(obj):
+    """Return (entry IDs, edges, tags); tags[i] = (template_index, is_affix).
+
+    Same edges as extract_entry, plus per-edge template metadata for the
+    build-time secondary-affix pilot.
+    """
+    return _extract_entry_impl(obj)
 
 
 def extract_edges(obj):
@@ -718,6 +746,8 @@ def _build_database(args):
     log.info('pass 2/2: resolving edges')
     edges_batch = []
     n_edges = n_dangling = n_disambiguated = 0
+    n_affix_suppressed = 0
+    drop_secondary_affix = getattr(args, 'drop_secondary_affix', False)
     t1 = time.time()
 
     def flush_edges():
@@ -753,14 +783,23 @@ def _build_database(args):
             source_id += 1
             if not obj.get('etymology_templates'):
                 continue
-            _entry_ids, extracted = extract_entry(obj)
+            _entry_ids, extracted, tags = extract_entry_tagged(obj)
             if not extracted:
                 continue
             child_pos = obj.get('pos') or ''
             child_gloss = extract_full_gloss(obj)
             child_id = main_entry_id(obj)
-            for (child_lang, child_word, _child_id, parent_lang, parent_word,
-                 parent_id, rel, edge_gloss) in extracted:
+            primary_affix_tpl = None
+            for edge, (tidx, is_affix) in zip(extracted, tags):
+                (child_lang, child_word, _child_id, parent_lang, parent_word,
+                 parent_id, rel, edge_gloss) = edge
+                if (drop_secondary_affix and is_affix
+                        and primary_affix_tpl is not None
+                        and tidx != primary_affix_tpl):
+                    # Pilot: an earlier affix-family template of this entry
+                    # already stored an edge; later ones are secondary.
+                    n_affix_suppressed += 1
+                    continue
                 resolved = _resolve_parent_at_build(
                     lookup, parent_lang, parent_word, parent_id)
                 if not resolved:
@@ -776,11 +815,16 @@ def _build_database(args):
                 edges_batch.append(
                     (source_id, parent_source_id, rel, edge_gloss))
                 n_edges += 1
+                if (drop_secondary_affix and is_affix
+                        and primary_affix_tpl is None):
+                    primary_affix_tpl = tidx
                 if len(edges_batch) >= BATCH:
                     flush_edges()
     flush_edges()
-    log.info('pass 2 done: %d edges, %d dangling skipped, %d disambiguated, %.1fs',
-             n_edges, n_dangling, n_disambiguated, time.time() - t1)
+    log.info('pass 2 done: %d edges, %d dangling skipped, %d disambiguated, '
+             '%d secondary-affix suppressed, %.1fs',
+             n_edges, n_dangling, n_disambiguated, n_affix_suppressed,
+             time.time() - t1)
 
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
                 ('built_at', time.strftime('%Y-%m-%d %H:%M:%S')))
@@ -790,6 +834,9 @@ def _build_database(args):
                 ('dump_path', dump_path))
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
                 ('dump_size', str(dump_size)))
+    cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
+                ('drop_secondary_affix',
+                 '1' if drop_secondary_affix else '0'))
     conn.commit()
     for table in ('langs', 'entries', 'edges'):
         c = cur.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
@@ -1546,6 +1593,11 @@ def main():
                     default=True,
                     help='do not regenerate the lite dump, lite DB, and examples '
                          'after a full data.pruned.jsonl build')
+    pb.add_argument('--drop-secondary-affix', action='store_true', default=False,
+                    help='pilot: once an entry\'s first affix-family template '
+                         '(af/suffix/prefix/confix, including ety :af etc.) '
+                         'stores an edge, skip edges from its later '
+                         'affix-family templates; other templates unaffected')
     pb.set_defaults(func=cmd_build)
 
     pa = sub.add_parser(
