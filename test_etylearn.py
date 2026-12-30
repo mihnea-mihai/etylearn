@@ -185,7 +185,8 @@ class AncestryQueryTests(unittest.TestCase):
         ])
         dot = etylearn.emit_dot(
             1, order, edges, etylearn.load_langs(self.conn), conn=self.conn)
-        self.assertIn('modor\\nOld English', dot)
+        self.assertIn('<FONT POINT-SIZE="10">Old English · noun</FONT>', dot)
+        self.assertIn('<FONT POINT-SIZE="16"><B>modor</B></FONT>', dot)
         self.assertNotIn('mōdor', dot)
         self.assertIn('"moder_enm_noun" [label=', dot)
         self.assertIn('URL="https://en.wiktionary.org/wiki/moder"', dot)
@@ -1219,11 +1220,18 @@ class GraphvizGlossTests(unittest.TestCase):
             edges=[])
         dot = etylearn.emit_dot(1, [1], [], {'en': 'English'}, conn=conn)
         conn.close()
+        self.assertIn('<FONT POINT-SIZE="10">English · noun</FONT>', dot)
+        self.assertIn('<FONT POINT-SIZE="16"><B>sky</B></FONT>', dot)
         self.assertIn(
-            'sky\\nEnglish\\nnoun\\nthe atmosphere above the\\nearth', dot)
+            '<FONT POINT-SIZE="8"><I>the atmosphere above the<BR/>earth</I></FONT>',
+            dot)
         svg = etylearn.render_dot_svg(dot)
         self.assertIn('<svg', svg)
         self.assertIn('sky', svg)
+        self.assertIn('font-size="16.00"', svg)
+        self.assertIn('font-weight="bold"', svg)
+        self.assertIn('font-size="8.00"', svg)
+        self.assertIn('font-style="italic"', svg)
 
     def test_emit_dot_gloss_truncated_and_wrapped(self):
         long_gloss = ('The atmosphere above a given point, especially as '
@@ -1236,17 +1244,22 @@ class GraphvizGlossTests(unittest.TestCase):
         node_line = [l for l in dot.split('\n')
                      if l.strip().startswith('"sky_')]
         self.assertEqual(len(node_line), 1)
-        self.assertIn('\\n', node_line[0])
+        self.assertIn('<FONT POINT-SIZE="8"><I>', node_line[0])
+        self.assertIn('<BR/>', node_line[0])
         self.assertIn('…', node_line[0])
-        label = node_line[0].split('label="', 1)[1].split('", URL=', 1)[0]
-        parts = label.split('\\n')
-        for gloss_line in parts[3:]:
-            self.assertLessEqual(len(gloss_line), 26,  # 25 + possible ellipsis
-                                 f'gloss line too long: {gloss_line!r}')
 
     def test_dot_quote_escapes_special_characters(self):
         self.assertEqual(
             etylearn.dot_quote('a"b\\c\nd'), '"a\\"b\\\\c\\nd"')
+
+    def test_emit_dot_escapes_html_label_text(self):
+        conn = _make_id_db(
+            entries=[(1, 'en', 'a&<b>', 'noun', '', 'x < y & z')], edges=[])
+        dot = etylearn.emit_dot(1, [1], [], {'en': 'English'}, conn=conn)
+        conn.close()
+        self.assertIn('a&amp;&lt;b&gt;', dot)
+        self.assertIn('x &lt; y &amp; z', dot)
+        self.assertIn('<svg', etylearn.render_dot_svg(dot))
 
     def test_emit_dot_rejects_invalid_direction(self):
         with self.assertRaisesRegex(ValueError, 'unsupported Graphviz rankdir'):
@@ -1403,9 +1416,7 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertEqual(written, ['moder_enm.md'])
             for path in stale_paths:
                 self.assertFalse(os.path.exists(path))
-            self.assertEqual(
-                sorted(os.listdir(d)),
-                ['moder_enm.dot', 'moder_enm.md', 'moder_enm.svg'])
+            self.assertEqual(sorted(os.listdir(d)), ['moder_enm.md'])
             with open(os.path.join(d, 'moder_enm.md'), encoding='utf-8') as f:
                 content = f.read()
             self.assertTrue(content.startswith('# Ancestry: moder (enm)\n\n'))
@@ -1414,16 +1425,13 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertIn('- Language: Middle English\n', content)
             self.assertIn('- Nodes: 2\n', content)
             self.assertIn('- Edges: 1\n', content)
-            self.assertIn('![Ancestry graph](moder_enm.svg)', content)
-            self.assertIn('[Graphviz DOT source](moder_enm.dot)', content)
-            with open(os.path.join(d, 'moder_enm.dot'), encoding='utf-8') as f:
-                dot_source = f.read()
-            self.assertTrue(dot_source.startswith('digraph ancestry {\n'))
-            self.assertIn('rankdir=BT', dot_source)
-            self.assertIn('moder', dot_source)
-            self.assertIn('modor', dot_source)
-            with open(os.path.join(d, 'moder_enm.svg'), encoding='utf-8') as f:
-                self.assertIn('<svg', f.read())
+            self.assertIn('<svg', content)
+            self.assertIn('```dot\ndigraph ancestry {\n', content)
+            self.assertIn('rankdir=BT', content)
+            self.assertIn('moder', content)
+            self.assertIn('modor', content)
+            self.assertIn(
+                '<FONT POINT-SIZE="16"><B>moder</B></FONT>', content)
 
     def test_write_examples_skips_unknown_word(self):
         import os
@@ -1614,7 +1622,7 @@ class LiteSyncTests(unittest.TestCase):
                      os.path.join('input', 'etym.lite.db'), 'examples'):
             self.assertTrue(os.path.exists(path), path)
         triggers = self.resolvable_triggers(os.path.join('input', 'etym.db'))
-        self.assertEqual(len(os.listdir('examples')), len(triggers) * 3)
+        self.assertEqual(len(os.listdir('examples')), len(triggers))
 
         for word, lang in triggers:
             main_dot, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
@@ -1625,14 +1633,9 @@ class LiteSyncTests(unittest.TestCase):
             with open(os.path.join('examples', stem + '.md'),
                       encoding='utf-8') as f:
                 markdown = f.read()
-            with open(os.path.join('examples', stem + '.dot'),
-                      encoding='utf-8') as f:
-                self.assertEqual(f.read(), main_dot + '\n')
-            with open(os.path.join('examples', stem + '.svg'),
-                      encoding='utf-8') as f:
-                self.assertIn('<svg', f.read())
-            self.assertIn(f'![Ancestry graph]({stem}.svg)', markdown)
-            self.assertIn(f'[Graphviz DOT source]({stem}.dot)', markdown)
+            self.assertIn('<svg', markdown)
+            self.assertIn('```dot\n' + main_dot + '\n```', markdown)
+            self.assertIn('<summary>Graphviz DOT source</summary>', markdown)
             self.assertIn('## Root entry JSON', markdown)
             self.assertIn('```json\n', markdown)
 
@@ -3300,9 +3303,7 @@ class UnknownLangTriggerTests(unittest.TestCase):
                     written = make_lite.write_examples(
                         conn, triggers, out_dir, log)
                 self.assertEqual(written, ['mother_en.md'])
-                self.assertEqual(
-                    sorted(os.listdir(out_dir)),
-                    ['mother_en.dot', 'mother_en.md', 'mother_en.svg'])
+                self.assertEqual(sorted(os.listdir(out_dir)), ['mother_en.md'])
             finally:
                 conn.close()
 

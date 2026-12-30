@@ -5,11 +5,12 @@ For every make_lite.TRIGGERS pair:
   1. Compute the ancestry Graphviz DOT from the FULL db (input/etym.db).
   2. Compute the same from the LITE db (input/etym.lite.db).
   3. Compare byte-identical.
-  4. Compare both against examples/<file>.dot.
+  4. Compare both against the DOT fence in examples/<file>.md.
 
 Read-only. Exit 1 on any mismatch.
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -41,9 +42,13 @@ def ancestry_dot(conn, langs, word, lang_arg):
 def example_dot(path):
     try:
         with open(path, 'r', encoding='utf-8') as f:
-            return f.read().rstrip('\n')
+            text = f.read()
     except OSError:
         return None
+    match = re.search(
+        r'^```dot[ \t]*\r?\n(.*?)^```[ \t]*\r?$', text,
+        flags=re.DOTALL | re.IGNORECASE | re.MULTILINE)
+    return match.group(1).rstrip('\n') if match else None
 
 
 def main():
@@ -59,7 +64,7 @@ def main():
             code2, dot_lite, n_lite, e_lite = ancestry_dot(
                 conn_lite, langs_lite, word, lang_arg)
             stem = '%s_%s' % (make_lite.sanitize_filename(word), code)
-            example = example_dot(os.path.join(EXAMPLES_DIR, stem + '.dot'))
+            example = example_dot(os.path.join(EXAMPLES_DIR, stem + '.md'))
             ok = (dot_full is not None and dot_full == dot_lite
                   and dot_full == example)
             status = 'PASS' if ok else 'FAIL'

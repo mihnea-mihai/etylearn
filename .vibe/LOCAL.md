@@ -7,7 +7,7 @@
   `python logs/verify_lite.py` from the project root when the full DB is
   available. No DB rebuild is needed for this rendering-only migration.
 - Run `python check_dot.py architecture.md examples/*.md` after any example
-  regeneration. All 233 cloud tests and lite main/lite artifact comparisons pass.
+  regeneration. All 234 cloud tests and lite main/lite artifact comparisons pass.
 
 ## PARKED (per user 2026-12-30): inh+ primary / subsequent inh secondary suppression analysis
 

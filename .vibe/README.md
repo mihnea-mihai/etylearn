@@ -4,13 +4,16 @@
 - **Rendering changed from Mermaid to Graphviz**: `emit_dot()` produces DOT;
   the CLI and webapp API expose `dot` instead of `mmd`; the webapp renders
   through pinned Viz.js; `render_dot_svg()` uses the Graphviz `dot` executable.
-- **Examples**: every trigger now publishes `.md`, `.dot`, and `.svg` files.
-  Main/lite sync compares all three byte-for-byte. `check_dot.py` replaces
-  `check_mmd.py`; `architecture.md` also has DOT + SVG sources.
+- **Examples**: every trigger publishes one self-contained `.md` file with
+  inline SVG and a fenced DOT block. Main/lite sync compares the complete
+  Markdown byte-for-byte. `check_dot.py` replaces `check_mmd.py`;
+  `architecture.md` is self-contained too.
+- **Node labels**: language + POS are 10pt, lemmas are 16pt bold, and glosses
+  are 8pt italic using Graphviz HTML-like labels.
 - **Dependency**: example regeneration and tests that render SVG require
   Graphviz on `PATH`. Browser rendering uses Viz.js from a CDN and does not
   require server-side Graphviz.
-- **Verification**: 233 tests pass; all 99 examples plus `architecture.md`
+- **Verification**: 234 tests pass; all 99 examples plus `architecture.md`
   pass `check_dot.py`; CLI DOT/SVG and Viz.js rendering smoke tests pass.
 - **Cloud verification limit**: only `input/etym.lite.db` is available, so
   `logs/verify_lite.py` still needs a local full-DB run. Examples can be
@@ -224,7 +227,7 @@ SQLite graph index + CLI + webapp.
 - `scratchpad/`: one-off analysis/scan/bench scripts (not part of the flow)
 - `logs/`: log output + `verify_lite.py` / `verify_fetch.py` (reusable verifiers)
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
-- `examples/`: generated Graphviz DOT + SVG + pruned JSON examples for trigger words
+- `examples/`: self-contained Markdown with inline Graphviz SVG, fenced DOT, and pruned JSON
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
 ## Current state (2026-12-30, form_of lemma disambiguation shipped — rebuild PENDING)

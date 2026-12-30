@@ -1505,6 +1505,12 @@ def format_gloss_for_label(gloss, max_total=50, max_line=25):
     return '\n'.join(lines)
 
 
+def dot_html_escape(value):
+    """Escape text for a Graphviz HTML-like label."""
+    return (str(value).replace('&', '&amp;')
+            .replace('<', '&lt;').replace('>', '&gt;'))
+
+
 def dot_quote(value):
     """Return a quoted Graphviz string with backslashes and lines escaped."""
     text = str(value).replace('\\', '\\\\').replace('"', '\\"')
@@ -1593,18 +1599,27 @@ def emit_dot(root_source_id, order, edges, langs, conn=None,
             continue
         lang, word, pos, etym_id, _gloss = info
         disp = ('*' if is_recon(lang) else '') + word
-        label_parts = [disp, langs.get(lang) or lang]
+        context_parts = [langs.get(lang) or lang]
         if pos:
-            label_parts.append(pos)
+            context_parts.append(pos)
         if word_counts[(lang, word)] > 1:
-            label_parts.append(f'id: {etym_id or "(none)"}')
+            context_parts.append(f'id: {etym_id or "(none)"}')
+        context = dot_html_escape(' · '.join(context_parts))
+        lemma = dot_html_escape(disp)
+        label_parts = [
+            f'<FONT POINT-SIZE="10">{context}</FONT>',
+            f'<FONT POINT-SIZE="16"><B>{lemma}</B></FONT>',
+        ]
         gloss = glosses.get(sid)
         if gloss:
-            label_parts.append(format_gloss_for_label(gloss))
+            formatted = dot_html_escape(format_gloss_for_label(gloss))
+            formatted = formatted.replace('\n', '<BR/>')
+            label_parts.append(
+                f'<FONT POINT-SIZE="8"><I>{formatted}</I></FONT>')
         url = wiktionary_url(lang, word, langs)
-        label = '\n'.join(label_parts)
+        label = '<BR/>'.join(label_parts)
         attrs = [
-            f'label={dot_quote(label)}',
+            f'label=<{label}>',
             f'URL={dot_quote(url)}',
         ]
         if is_recon(lang):
