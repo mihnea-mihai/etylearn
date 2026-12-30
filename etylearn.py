@@ -123,6 +123,24 @@ ETY_REL_MAP = {
 # sense-level form_of, no etymology templates).
 FORM_OF_REL = 'form_of'
 
+# Downward (descendants) traversal ALLOWLIST (user spec 2026-12-30:
+# "downwards edges should only be inh/bor/der and similar, and ety/etymon;
+# no affix family, no compound, etc"). bfs_descendants (and the down half
+# of bfs_bidirectional) follows ONLY these rels: the inh/bor/der family
+# incl. learned/semi-learned borrowing, plus root, back-formation and
+# calque/partial calque. Bare ety/etymon edges are stored as rel 'derived'
+# (ETY_DEFAULT_REL), so they are covered; ety:af / ety:com edges carry
+# affix/compound rels and are excluded like all other affix/compound
+# edges (user chose the rel allowlist over tracking source templates).
+# Everything else — form_of, the affix family incl. -base variants,
+# compound, surface analysis, blend, clipping — is NOT followed going
+# down. Upward (bfs_ancestry) keeps ALL rels. Query-time only, no rebuild.
+DOWNWARD_ALLOWED_RELS = frozenset({
+    'inherited', 'derived', 'borrowed',
+    'learned borrowing', 'semi-learned borrowing',
+    'root', 'back-formation', 'calque', 'partial calque',
+})
+
 AFFIX_BASE_RELS = {
     'affix': 'affix-base',
     'suffix': 'suffix-base',
@@ -1274,11 +1292,14 @@ def bfs_descendants(conn, root_source_ids, max_depth, max_nodes,
     order: [source_id, ...] in BFS discovery order.
     edges: [(parent_source_id, child_source_id, rel), ...]
 
-    form_of edges are ALWAYS skipped going down (user spec 2026-12-30:
-    form_of is upward-only). form_of points from an inflected/collective
-    form up to its lemma, so following it downward would flood descendant
-    graphs with conjugations and declensions; it is kept going up
-    (bfs_ancestry). Additional rels can be excluded via exclude_rels.
+    Only rels in DOWNWARD_ALLOWED_RELS are followed going down (user
+    spec 2026-12-30: downward edges should be inh/bor/der and similar
+    plus ety/etymon — no affix family, no compound, etc). This subsumes
+    the earlier form_of always-skip: form_of points from an inflected/
+    collective form up to its lemma, so following it downward would
+    flood descendant graphs with conjugations and declensions. Upward
+    (bfs_ancestry) follows ALL rels, form_of included. Additional rels
+    can be excluded via exclude_rels.
     """
     if isinstance(root_source_ids, int):
         root_source_ids = [root_source_ids]
@@ -1296,7 +1317,7 @@ def bfs_descendants(conn, root_source_ids, max_depth, max_nodes,
         if depth >= max_depth:
             continue
         for child_id, rel, _gloss in get_children(conn, node_id):
-            if rel == FORM_OF_REL or rel in exclude_rels:
+            if rel not in DOWNWARD_ALLOWED_RELS or rel in exclude_rels:
                 continue
             if child_id == node_id:
                 continue
@@ -1325,8 +1346,8 @@ def bfs_bidirectional(conn, root_source_id, max_depth, max_nodes,
     - edges: [(parent_source_id, child_source_id, rel), ...] — all edges
       oriented parent→child. With flowchart TD this renders ancestors at
       the top, the root in the middle, and descendants at the bottom.
-      The downward half never follows form_of edges (upward-only rel,
-      see bfs_descendants); the upward half keeps them.
+      The downward half follows only DOWNWARD_ALLOWED_RELS (see
+      bfs_descendants); the upward half keeps all rels.
     """
     up_order, up_edges = bfs_ancestry(
         conn, root_source_id, max_depth, max_nodes, exclude_rels)

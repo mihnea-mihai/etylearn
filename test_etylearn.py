@@ -2152,12 +2152,16 @@ class IntegerIdSchemaTests(unittest.TestCase):
 
     def test_bfs_descendants(self):
         order, edges = etylearn.bfs_descendants(self.conn, 3, 40, 400)
-        # From ang:modor (3), descendants are: 2 (enm:moder), 1 (en:mother),
-        # 5 (en:motherfucker). Node 4 (gem-pro) is a parent of 1, not child.
+        # From ang:modor (3), descendants via allowed rels are: 2
+        # (enm:moder) and 1 (en:mother), both via 'inherited'. Node 5
+        # (en:motherfucker) hangs off 1 via 'compound', which
+        # DOWNWARD_ALLOWED_RELS excludes going down — not reached.
+        # Node 4 (gem-pro) is a parent of 1, not a child.
         self.assertIn(3, order)
         self.assertIn(2, order)
         self.assertIn(1, order)
-        self.assertIn(5, order)
+        self.assertNotIn(5, order)
+        self.assertNotIn(4, order)
 
     def test_bfs_descendants_empty(self):
         order, edges = etylearn.bfs_descendants(self.conn, 5, 40, 400)
@@ -2217,11 +2221,13 @@ class IntegerIdSchemaTests(unittest.TestCase):
         self.assertIn((2, 3), edge_pairs)
 
     def test_bfs_bidirectional(self):
-        # Chain: 3 (ang:modor) -> 2 (enm:moder) -> 1 (en:mother) -> 5 (en:motherfucker)
-        # Also: 4 (gem-pro:mōdēr) -> 1
+        # Chain: 3 (ang:modor) -> 2 (enm:moder) -> 1 (en:mother)
+        # Also: 4 (gem-pro:mōdēr) -> 1; 5 (en:motherfucker) -compound-> 1
         order, edges = etylearn.bfs_bidirectional(self.conn, 1, 40, 400)
-        # Should include ancestors (2, 3, 4) and descendants (5)
-        self.assertEqual(set(order), {1, 2, 3, 4, 5})
+        # Ancestors (2, 3, 4) are included. Node 5 is connected to 1 via
+        # 'compound', which the downward allowlist excludes, so it is
+        # NOT reached going down (upward from 5 it would still be kept).
+        self.assertEqual(set(order), {1, 2, 3, 4})
         # Root should be first
         self.assertEqual(order[0], 1)
         # All edges should be oriented parent→child
@@ -2229,8 +2235,7 @@ class IntegerIdSchemaTests(unittest.TestCase):
             # u is the parent (closer to past), v is the child (closer to present)
             self.assertIsInstance(u, int)
             self.assertIsInstance(v, int)
-        # Check specific edge directions: ancestors point TOWARD root,
-        # descendants point AWAY from root
+        # Check specific edge directions: ancestors point TOWARD root
         edge_pairs = {(u, v) for u, v, _ in edges}
         # 2 (moder) -> 1 (mother): parent→child ✓
         self.assertIn((2, 1), edge_pairs)
@@ -2238,8 +2243,8 @@ class IntegerIdSchemaTests(unittest.TestCase):
         self.assertIn((3, 2), edge_pairs)
         # 4 (mōdēr) -> 1 (mother): parent→child ✓
         self.assertIn((4, 1), edge_pairs)
-        # 1 (mother) -> 5 (motherfucker): parent→child ✓
-        self.assertIn((1, 5), edge_pairs)
+        # 1 -> 5 via 'compound' is excluded going down (allowlist)
+        self.assertNotIn((1, 5), edge_pairs)
 
     def test_bfs_bidirectional_leaf(self):
         # Node 5 (motherfucker) has no descendants
@@ -2894,8 +2899,10 @@ class FormOfBuildTests(unittest.TestCase):
 
 class FormOfDirectionTests(unittest.TestCase):
     """form_of is upward-only (user spec 2026-12-30): kept in bfs_ancestry,
-    always skipped in bfs_descendants and the down half of
-    bfs_bidirectional — otherwise lemma pages drown in inflected forms."""
+    skipped in bfs_descendants and the down half of bfs_bidirectional —
+    otherwise lemma pages drown in inflected forms. Since the
+    DOWNWARD_ALLOWED_RELS allowlist (same spec session) the skip is
+    subsumed: form_of is simply not an allowed downward rel."""
 
     def setUp(self):
         # 2 (mice) --form_of--> 1 (mouse); 2 --inherited--> 3 (mous);
@@ -2952,6 +2959,74 @@ class FormOfDirectionTests(unittest.TestCase):
         self.assertIn((1, 2, 'form_of'), edges)
 
 
+class DownwardAllowlistTests(unittest.TestCase):
+    """Downward traversal follows ONLY DOWNWARD_ALLOWED_RELS (user spec
+    2026-12-30: 'downwards edges should only be inh/bor/der and similar,
+    and ety/etymon — no affix family, no compound, etc'). Upward keeps
+    all rels; exclude_rels applies on top of the allowlist. Bare
+    ety/etymon edges are stored as 'derived', so they are covered."""
+
+    ALLOWED = ['inherited', 'derived', 'borrowed', 'learned borrowing',
+               'semi-learned borrowing', 'root', 'back-formation',
+               'calque', 'partial calque']
+    EXCLUDED = ['form_of', 'affix', 'affix-base', 'suffix', 'suffix-base',
+                'prefix', 'prefix-base', 'confix', 'confix-base',
+                'compound', 'surface analysis', 'blend', 'clipping']
+
+    def setUp(self):
+        # Node 1 (en:base) is the hub; node 2 (enm:oldbase) its parent
+        # via 'inherited'. Nodes 10.. are children of 1 via each allowed
+        # rel, nodes 20.. via each excluded rel (edges are child->parent).
+        entries = [(1, 'en', 'base', 'noun', '', 'base'),
+                   (2, 'enm', 'oldbase', 'noun', '', 'old base')]
+        edges = [(1, 2, 'inherited')]
+        for i, rel in enumerate(self.ALLOWED):
+            entries.append((10 + i, 'en', f'allowed{i}', 'noun', '', rel))
+            edges.append((10 + i, 1, rel))
+        for i, rel in enumerate(self.EXCLUDED):
+            entries.append((20 + i, 'en', f'excluded{i}', 'noun', '', rel))
+            edges.append((20 + i, 1, rel))
+        self.conn = _make_id_db(entries=entries, edges=edges)
+        self.allowed_ids = {10 + i for i in range(len(self.ALLOWED))}
+        self.excluded_ids = {20 + i for i in range(len(self.EXCLUDED))}
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_descendants_follow_only_allowed_rels(self):
+        order, edges = etylearn.bfs_descendants(self.conn, 1, 40, 400)
+        self.assertEqual(set(order), {1} | self.allowed_ids)
+        self.assertEqual({r for _u, _v, r in edges}, set(self.ALLOWED))
+        self.assertFalse(self.excluded_ids & set(order))
+
+    def test_ancestry_keeps_excluded_rels(self):
+        # Upward is unfiltered: every excluded rel still reaches the hub.
+        for i, rel in enumerate(self.EXCLUDED):
+            sid = 20 + i
+            order, edges = etylearn.bfs_ancestry(self.conn, sid, 40, 400)
+            self.assertIn(1, order, rel)
+            self.assertIn((sid, 1, rel), edges, rel)
+
+    def test_exclude_rels_applies_on_top_of_allowlist(self):
+        order, edges = etylearn.bfs_descendants(
+            self.conn, 1, 40, 400, exclude_rels=frozenset({'derived'}))
+        self.assertNotIn(11, order)  # node 11 = ALLOWED[1] 'derived' child
+        self.assertIn(10, order)
+        self.assertEqual({r for _u, _v, r in edges},
+                         set(self.ALLOWED) - {'derived'})
+
+    def test_bidirectional_down_filtered_up_kept(self):
+        # From the hub: parent (node 2) plus only allowed-rel children.
+        order, edges = etylearn.bfs_bidirectional(self.conn, 1, 40, 400)
+        self.assertEqual(set(order), {1, 2} | self.allowed_ids)
+        # From an excluded-rel child (compound): the hub IS reached going
+        # up (compound kept upward), oriented parent->child in the output.
+        cid = 20 + self.EXCLUDED.index('compound')
+        order, edges = etylearn.bfs_bidirectional(self.conn, cid, 40, 400)
+        self.assertIn(1, order)
+        self.assertIn((1, cid, 'compound'), edges)
+
+
 class FormOfWebappDirectionTests(unittest.TestCase):
     """Webapp bidirectional graph: form_of visible above the root only."""
 
@@ -2988,6 +3063,49 @@ class FormOfWebappDirectionTests(unittest.TestCase):
                 data = webapp.ancestry_data('wódr̥', 'ine-pro')
                 self.assertNotIn('form_of', data['mmd'])
                 self.assertNotIn('wédōr', data['mmd'])
+            finally:
+                webapp.DB_PATH = old_db_path
+
+
+class DownwardAllowlistWebappTests(unittest.TestCase):
+    """Webapp bidirectional graph: compound edges visible above the root
+    only, never below (DOWNWARD_ALLOWED_RELS, user spec 2026-12-30)."""
+
+    def _write_dump(self, path, entries):
+        import json
+        with open(path, 'w', encoding='utf-8') as f:
+            for e in entries:
+                f.write(json.dumps(e, ensure_ascii=False) + '\n')
+
+    def test_compound_down_excluded_up_kept_in_webapp_graph(self):
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            self._write_dump(dump, [
+                {'word': 'motherfucker', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun', 'etymology_templates': [
+                     {'name': 'com', 'args': {'1': 'en', '2': 'mother',
+                                              '3': 'fucker'}}]},
+                {'word': 'mother', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun', 'etymology_templates': []},
+                {'word': 'fucker', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun', 'etymology_templates': []},
+            ])
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            old_db_path = webapp.DB_PATH
+            webapp.DB_PATH = db
+            try:
+                # From the component: the compound word would be a
+                # descendant via 'compound' — excluded going down.
+                data = webapp.ancestry_data('mother', 'en')
+                self.assertNotIn('compound', data['mmd'])
+                self.assertNotIn('motherfucker', data['mmd'])
+                # From the compound word itself: the component IS an
+                # ancestor via 'compound' — kept going up.
+                data = webapp.ancestry_data('motherfucker', 'en')
+                self.assertIn('compound', data['mmd'])
+                self.assertIn('mother', data['mmd'])
             finally:
                 webapp.DB_PATH = old_db_path
 

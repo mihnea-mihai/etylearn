@@ -104,6 +104,19 @@ graph index + CLI + webapp.
   bfs_bidirectional inherits this for its down half — lemma pages no
   longer drown in inflected forms. Query-time only (no rebuild; webapp
   restart needed to load). get_children/get_parents/cmd_info stay raw.
+  SUPERSEDED by the DOWNWARD_ALLOWED_RELS allowlist below (the form_of
+  skip is subsumed — form_of is simply not an allowed downward rel).
+- **Downward rel allowlist** (user spec 2026-12-30): bfs_descendants
+  follows ONLY DOWNWARD_ALLOWED_RELS = {inherited, derived, borrowed,
+  learned borrowing, semi-learned borrowing, root, back-formation,
+  calque, partial calque} — "inh/bor/der and similar, and ety/etymon;
+  no affix family, no compound, etc". Bare ety/etymon edges are stored
+  as rel 'derived' (ETY_DEFAULT_REL) so they are covered; ety:af /
+  ety:com edges carry affix/compound rels and are excluded like all
+  affix/compound edges (user chose rel-allowlist over tracking source
+  templates). Upward (bfs_ancestry) keeps ALL rels; exclude_rels
+  applies on top; get_children/get_parents/cmd_info stay raw.
+  Query-time only, no rebuild.
 - **Lite sync skips triggers with unknown langs** (user spec
   2026-12-30): make_lite._resolve_trigger_lang warns + returns None;
   compute_closure + write_examples skip such triggers (symmetric with
@@ -144,6 +157,31 @@ graph index + CLI + webapp.
 - `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
 - `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
+
+## Current state (2026-12-30 evening, downward rel allowlist shipped)
+- **DOWNWARD_ALLOWED_RELS allowlist shipped** (this session):
+  bfs_descendants follows only {inherited, derived, borrowed, learned
+  borrowing, semi-learned borrowing, root, back-formation, calque,
+  partial calque}; everything else (form_of, affix family incl. -base
+  variants, compound, surface analysis, blend, clipping) is not
+  followed going down. Subsumes the form_of always-skip — folded into
+  one rule as coordinated with the merge session. Upward unchanged;
+  webapp lower half inherits via bfs_bidirectional. Query-time only —
+  no rebuild; **webapp restart needed to load**.
+- **Verified on the rebuilt full DB**: en:water (noun, source_id
+  4258121) downward depth 3 went from 180 nodes / 186 edges (97
+  compound, 41 affix-base, 18 suffix-base, 7 prefix-base, 5 blend,
+  1 surface analysis, 9 derived, 8 borrowed) to **8 nodes / 10 edges
+  (6 derived, 4 borrowed)**. Upward unchanged (22 edges incl.
+  inherited/root/affix/form_of); CLI `ancestry water --lang en`
+  renders the full chain incl. *wédōr.
+- **Tests**: suite **225, 0 failures** (was 220; +5:
+  DownwardAllowlistTests x4 — allowed rels followed down, excluded
+  rels kept up, exclude_rels on top of allowlist, bidirectional
+  down-filtered/up-kept; DownwardAllowlistWebappTests x1 — compound
+  visible above the root only in the webapp graph).
+  IntegerIdSchemaTests' compound-edge BFS expectations updated to the
+  allowlist semantics (motherfucker no longer reached downward).
 
 ## Current state (2026-12-30 evening, MERGE: form_of line + secondary-affix suppression line integrated)
 - **Merge in progress → completed this session** (user decision: "merge
