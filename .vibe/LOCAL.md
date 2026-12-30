@@ -141,3 +141,19 @@ test coverage:
 webapp uses them via `bfs_bidirectional()`. Consider adding:
 - `etylearn.py descendants <word> --lang <lang>` CLI subcommand
 - `etylearn.py graph <word> --lang <lang>` for the combined bidirectional view
+
+## Local session note (2026-12-30, webapp-TRIGGERS feature session)
+
+- Re-applied the webapp→TRIGGERS auto-append feature on the integer-ids
+  code (marker in make_lite.py TRIGGERS + webapp.record_queried_trigger +
+  WebAppRecordTriggerTests, 8 tests). Verified: full suite 203 tests,
+  38 failing = exactly the pre-existing old-schema set measured at
+  baseline (195 tests, 6 failures + 32 errors) — zero new failures;
+  make_lite.py md5 identical before/after the suite (HTTP-test pollution
+  guards in WebAppRebuildWarningTests/WebAppAncestryPageTests).
+- Tasks 1/2/4/5 above remain OPEN (test rewrite, full build, bidirectional
+  webapp tests, descendants CLI). Measured baseline for task 1: 38 failing
+  tests, not ~32.
+- Local input/etym.db is a stale pre-integer-ids build; rebuild only after
+  task 1. Backup of the superseded local line (5-field node refactor +
+  earlier feature version): branch vibe/5field-node-identity (local only).

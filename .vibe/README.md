@@ -29,8 +29,8 @@ graph index + CLI + webapp.
   time. Each dump line is a separate graph node (no more shared
   (lang,word,etym_id) nodes). `get_parents`/`get_children`/`bfs_ancestry`/
   `bfs_descendants` all take source_id(s). See `.vibe/LOCAL.md` for the
-  test rewrite needed. **Unmerged — do not build full DB until tests are
-  updated and this is merged to main.**
+  test rewrite needed. **Merged to main as 967005b (2026-12-30); do not
+  build the full DB until the `.vibe/LOCAL.md` test rewrite is done.**
 - **Star-style edges + query-time recursion.** Templates repeat the entry lang
   as arg 1; direct edges stored, true chain reconstructed at query time via
   BFS + transitive reduction. Tree JSON parsing was dropped (~40% malformed).
@@ -57,6 +57,29 @@ graph index + CLI + webapp.
   pruned dump; webapp fetches original JSON via seek+readline (~0.1 ms).
   Replaces the old entry_json text store.
 - **Cognate templates excluded** (cog/ncog/doublet/dbt) — not ancestry.
+
+## Session note (2026-12-30, local session: webapp→TRIGGERS feature)
+- **Feature (re-applied on integer-ids main)**: every `/ancestry` and
+  `/api/ancestry` query attempt (successful, ambiguous, or failed) appends
+  its (word, lang) pair to `TRIGGERS` in `make_lite.py`, below the marker
+  `# --- webapp-queried (auto-appended below this line; do not edit) ---`.
+  `webapp.record_queried_trigger()` — thread-safe lock, regex dedup (both
+  quote styles), Python-escaped insert, failures logged not raised.
+  `('modren', 'enm')` kept below the marker per user decision.
+- **Verified**: 8/8 `WebAppRecordTriggerTests`; both HTTP test classes pass
+  with `MAKE_LITE_PATH` temp-copy guards (make_lite.py md5 identical
+  before/after the full suite — no test pollution). Full suite: 203 tests,
+  same 38 pre-existing old-schema failures as baseline, zero new.
+- **Divergence handled**: this feature + the vindr session's 5-field node
+  refactor were first built on the old schema (local line); when the cloud
+  integer-ids refactor reached origin/main first, the user chose "remote
+  wins". The old line is preserved on local branch
+  `vibe/5field-node-identity` (43215d4, not pushed). The feature was
+  re-implemented on the integer-ids code in this session.
+- **Stale local DB**: `input/etym.db` on this machine is still an old-schema
+  build — incompatible with current code. Do not run webapp/CLI against it;
+  rebuild per `.vibe/LOCAL.md` after the test rewrite. No lite sync was run
+  (it reads the main DB).
 
 ## File organization
 - Root: pipeline scripts + `etylearn.py` (core engine) + `webapp.py` +

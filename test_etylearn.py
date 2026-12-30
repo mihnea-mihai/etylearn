@@ -1925,9 +1925,17 @@ class WebAppRebuildWarningTests(unittest.TestCase):
         self.old_db_path = webapp.DB_PATH
         webapp.DB_PATH = self.db
         self.sentinel = etylearn.rebuild_sentinel_path(self.db)
+        # Handler-level HTTP tests trigger record_queried_trigger; point
+        # MAKE_LITE_PATH at a temp copy so tests never mutate the real
+        # make_lite.py TRIGGERS.
+        self.old_make_lite_path = webapp.MAKE_LITE_PATH
+        self.fake_make_lite = os.path.join(self.tempdir.name, 'make_lite.py')
+        shutil.copyfile(webapp.MAKE_LITE_PATH, self.fake_make_lite)
+        webapp.MAKE_LITE_PATH = self.fake_make_lite
 
     def tearDown(self):
         webapp.DB_PATH = self.old_db_path
+        webapp.MAKE_LITE_PATH = self.old_make_lite_path
         self.tempdir.cleanup()
 
     def test_no_sentinel_means_no_rebuild(self):
@@ -2121,6 +2129,13 @@ class WebAppAncestryPageTests(unittest.TestCase):
         etylearn.cmd_build(SimpleNamespace(dump=self.dump, db=self.db, limit=0))
         self.old_db_path = webapp.DB_PATH
         webapp.DB_PATH = self.db
+        # Handler-level HTTP tests trigger record_queried_trigger; point
+        # MAKE_LITE_PATH at a temp copy so tests never mutate the real
+        # make_lite.py TRIGGERS.
+        self.old_make_lite_path = webapp.MAKE_LITE_PATH
+        self.fake_make_lite = os.path.join(self.tempdir.name, 'make_lite.py')
+        shutil.copyfile(webapp.MAKE_LITE_PATH, self.fake_make_lite)
+        webapp.MAKE_LITE_PATH = self.fake_make_lite
         self.server = webapp.ThreadingHTTPServer(('127.0.0.1', 0), webapp.Handler)
         self.port = self.server.server_address[1]
         self.thread = threading.Thread(target=self.server.serve_forever,
@@ -2132,6 +2147,7 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.server.server_close()
         self.thread.join(timeout=10)
         webapp.DB_PATH = self.old_db_path
+        webapp.MAKE_LITE_PATH = self.old_make_lite_path
         self.tempdir.cleanup()
 
     def get(self, path):
@@ -2588,6 +2604,93 @@ class TwoPassBuildTests(unittest.TestCase):
             self.assertEqual(parent_info['word'], 'moder')
             self.assertEqual(row['rel'], 'inherited')
             conn.close()
+
+
+class WebAppRecordTriggerTests(unittest.TestCase):
+    """record_queried_trigger appends (word, lang) to make_lite.py TRIGGERS."""
+
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.fake_make_lite = os.path.join(self.tempdir.name, 'make_lite.py')
+        self.old_path = webapp.MAKE_LITE_PATH
+        webapp.MAKE_LITE_PATH = self.fake_make_lite
+        self._write(
+            'TRIGGERS = [\n'
+            "    ('mother', 'en'),\n"
+            "    ('Zeit', 'de'),\n"
+            '    # --- webapp-queried (auto-appended below this line; do not edit) ---\n'
+            ']\n')
+
+    def tearDown(self):
+        webapp.MAKE_LITE_PATH = self.old_path
+        self.tempdir.cleanup()
+
+    def _write(self, content):
+        with open(self.fake_make_lite, 'w', encoding='utf-8', newline='') as f:
+            f.write(content)
+
+    def _read(self):
+        with open(self.fake_make_lite, 'r', encoding='utf-8') as f:
+            return f.read()
+
+    def test_appends_new_pair_after_marker(self):
+        webapp.record_queried_trigger('hello', 'en')
+        content = self._read()
+        self.assertIn("('hello', 'en'),", content)
+        # inserted after the marker, before the closing bracket
+        marker_pos = content.index(webapp.TRIGGERS_MARKER)
+        pair_pos = content.index("('hello', 'en')")
+        self.assertGreater(pair_pos, marker_pos)
+        self.assertLess(pair_pos, content.index(']'))
+
+    def test_existing_pair_not_duplicated(self):
+        webapp.record_queried_trigger('mother', 'en')
+        content = self._read()
+        self.assertEqual(content.count("('mother', 'en')"), 1)
+
+    def test_already_appended_pair_not_duplicated(self):
+        webapp.record_queried_trigger('hello', 'en')
+        webapp.record_queried_trigger('hello', 'en')
+        content = self._read()
+        self.assertEqual(content.count("('hello', 'en')"), 1)
+
+    def test_empty_word_or_lang_skipped(self):
+        webapp.record_queried_trigger('', 'en')
+        webapp.record_queried_trigger('word', '')
+        webapp.record_queried_trigger('', '')
+        content = self._read()
+        # only the original two pairs remain
+        self.assertEqual(content.count("('"), 2)
+
+    def test_special_characters_escaped(self):
+        webapp.record_queried_trigger("l'amour", 'fr')
+        content = self._read()
+        self.assertIn("('l\\'amour', 'fr'),", content)
+        # the file must still be valid Python
+        import ast
+        ast.parse(content)
+
+    def test_missing_marker_logs_warning_no_crash(self):
+        self._write('TRIGGERS = [\n    (\'mother\', \'en\'),\n]\n')
+        # should not raise
+        webapp.record_queried_trigger('hello', 'en')
+        content = self._read()
+        self.assertNotIn('hello', content)
+
+    def test_missing_file_no_crash(self):
+        webapp.MAKE_LITE_PATH = os.path.join(self.tempdir.name, 'nonexistent.py')
+        # should not raise
+        webapp.record_queried_trigger('hello', 'en')
+
+    def test_double_quoted_existing_pair_detected(self):
+        self._write(
+            'TRIGGERS = [\n'
+            '    ("mother", "en"),\n'
+            '    # --- webapp-queried (auto-appended below this line; do not edit) ---\n'
+            ']\n')
+        webapp.record_queried_trigger('mother', 'en')
+        content = self._read()
+        self.assertEqual(content.count('mother'), 1)
 
 
 if __name__ == '__main__':

@@ -176,6 +176,8 @@ TRIGGERS = [
     ('ver', 'es'),
     ('bueno', 'es'),
     ('grande', 'es'),
+    # --- webapp-queried (auto-appended below this line; do not edit) ---
+    ('modren', 'enm'),
 ]
 
 # The lite dump keeps the source (pruned) lines byte-identically; no field
