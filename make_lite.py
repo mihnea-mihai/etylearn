@@ -177,6 +177,7 @@ TRIGGERS = [
     ('bueno', 'es'),
     ('grande', 'es'),
     # --- webapp-queried (auto-appended below this line; do not edit) ---
+    ('vind', 'nn'),
     ('modren', 'enm'),
 ]
 
@@ -192,17 +193,38 @@ DEFAULT_LITE_DB = os.path.join('input', 'etym.lite.db')
 DEFAULT_EXAMPLES_DIR = 'examples'
 
 
+def _resolve_trigger_lang(conn, langs, lang_arg, word, log):
+    """Resolve a trigger's language code; warn and return None when unknown.
+
+    Webapp-queried triggers can name languages absent from the DB being
+    synced (e.g. test fixture DBs built from the lite dump); skip those
+    triggers instead of crashing the whole sync — symmetric with the
+    existing unknown-word skip (user spec 2026-12-30: adding a trigger
+    must never break the sync or the tests).
+    """
+    try:
+        return etylearn.resolve_lang(conn, langs, lang_arg)
+    except SystemExit:
+        log.warning('trigger %r (%s): language not in this DB; skipped',
+                    word, lang_arg)
+        return None
+
+
 def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
     """Union valid entry nodes, optionally retaining each trigger's raw graph.
 
     Returns a set of (lang, word) pairs (the closure words for scan_dump).
     When graphs is provided, stores {trigger: (order, edges)} where order
     is [source_id, ...] and edges is [(child_id, parent_id, rel), ...].
+    Triggers whose language or word is not in the DB are skipped with a
+    warning.
     """
     langs = etylearn.load_langs(conn)
     nodes = set()
     for word, lang_arg in triggers:
-        code = etylearn.resolve_lang(conn, langs, lang_arg)
+        code = _resolve_trigger_lang(conn, langs, lang_arg, word, log)
+        if code is None:
+            continue
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word.strip())
         entry_word = etylearn.resolve_entry_word(conn, code, w)
         if entry_word is None:
@@ -377,14 +399,17 @@ def write_examples(conn, triggers, out_dir, log):
     with the root entries' pruned dump JSON.
     Stale .md files and all legacy .mmd files in out_dir are removed, so the
     dedicated folder only contains examples for current lite-dump triggers.
-    Returns the list of written file names.
+    Triggers whose language or word is not in the DB are skipped with a
+    warning. Returns the list of written file names.
     """
     langs = etylearn.load_langs(conn)
     os.makedirs(out_dir, exist_ok=True)
     expected = set()
     written = []
     for word, lang_arg in triggers:
-        code = etylearn.resolve_lang(conn, langs, lang_arg)
+        code = _resolve_trigger_lang(conn, langs, lang_arg, word, log)
+        if code is None:
+            continue
         w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word.strip())
         fname = '%s_%s.md' % (sanitize_filename(word), code)
         expected.add(fname)

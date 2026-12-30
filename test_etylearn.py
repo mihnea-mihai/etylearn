@@ -1559,14 +1559,41 @@ class LiteSyncTests(unittest.TestCase):
         finally:
             conn.close()
 
+    def resolvable_triggers(self, db_path):
+        """Triggers whose lang AND word resolve in the given DB.
+
+        Mirrors the production skip semantics (make_lite skips triggers
+        whose language or word is absent from the DB being synced), so
+        webapp-auto-appended triggers outside the fixture dump never
+        break these tests.
+        """
+        conn = etylearn.open_db(db_path)
+        try:
+            langs = etylearn.load_langs(conn)
+            out = []
+            for word, lang_arg in make_lite.TRIGGERS:
+                try:
+                    code = etylearn.resolve_lang(conn, langs, lang_arg)
+                except SystemExit:
+                    continue
+                w, _ = etylearn.norm_node_word(
+                    etylearn.clean_term(word) or word.strip())
+                if etylearn.resolve_entry_word(conn, code, w) is None:
+                    continue
+                out.append((word, lang_arg))
+            return out
+        finally:
+            conn.close()
+
     def test_full_build_publishes_matching_lite_db_and_examples(self):
         self.build_main()
         for path in (os.path.join('input', 'data.lite.jsonl'),
                      os.path.join('input', 'etym.lite.db'), 'examples'):
             self.assertTrue(os.path.exists(path), path)
-        self.assertEqual(len(os.listdir('examples')), len(make_lite.TRIGGERS))
+        triggers = self.resolvable_triggers(os.path.join('input', 'etym.db'))
+        self.assertEqual(len(os.listdir('examples')), len(triggers))
 
-        for word, lang in make_lite.TRIGGERS:
+        for word, lang in triggers:
             main_mmd, code = self.graph(os.path.join('input', 'etym.db'), word, lang)
             lite_mmd, _ = self.graph(
                 os.path.join('input', 'etym.lite.db'), word, lang)
@@ -2779,6 +2806,54 @@ class FormOfWebappDirectionTests(unittest.TestCase):
                 self.assertNotIn('wédōr', data['mmd'])
             finally:
                 webapp.DB_PATH = old_db_path
+
+
+class UnknownLangTriggerTests(unittest.TestCase):
+    """Sync skips triggers whose lang is absent from the DB (warns, no
+    crash) — user spec 2026-12-30: adding a webapp-queried trigger must
+    never break the sync or the tests."""
+
+    def _write_dump(self, path, entries):
+        import json
+        with open(path, 'w', encoding='utf-8') as f:
+            for e in entries:
+                f.write(json.dumps(e, ensure_ascii=False) + '\n')
+
+    def test_closure_and_examples_skip_unknown_lang(self):
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            self._write_dump(dump, [
+                {'word': 'mother', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun', 'etymology_templates': [
+                     {'name': 'inh', 'args': {'1': 'en', '2': 'enm',
+                                              '3': 'moder'}}]},
+                {'word': 'moder', 'lang': 'Middle English',
+                 'lang_code': 'enm', 'pos': 'noun',
+                 'etymology_templates': []},
+            ])
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            conn = etylearn.open_db(db)
+            try:
+                log = logging.getLogger('test')
+                triggers = [('mother', 'en'), ('vind', 'zz-nope')]
+                with self.assertLogs('test', level='WARNING') as captured:
+                    nodes = make_lite.compute_closure(
+                        conn, triggers, 100, 100000, log)
+                self.assertIn(('en', 'mother'), nodes)
+                self.assertIn(('enm', 'moder'), nodes)
+                self.assertTrue(any('zz-nope' in line
+                                    for line in captured.output))
+                out_dir = os.path.join(td, 'examples')
+                with self.assertLogs('test', level='WARNING'):
+                    written = make_lite.write_examples(
+                        conn, triggers, out_dir, log)
+                self.assertEqual(written, ['mother_en.md'])
+                self.assertEqual(sorted(os.listdir(out_dir)),
+                                 ['mother_en.md'])
+            finally:
+                conn.close()
 
 
 if __name__ == '__main__':
