@@ -1225,6 +1225,12 @@ def bfs_descendants(conn, root_source_ids, max_depth, max_nodes,
     root_source_ids: a single source_id or a list of source_ids.
     order: [source_id, ...] in BFS discovery order.
     edges: [(parent_source_id, child_source_id, rel), ...]
+
+    form_of edges are ALWAYS skipped going down (user spec 2026-12-30:
+    form_of is upward-only). form_of points from an inflected/collective
+    form up to its lemma, so following it downward would flood descendant
+    graphs with conjugations and declensions; it is kept going up
+    (bfs_ancestry). Additional rels can be excluded via exclude_rels.
     """
     if isinstance(root_source_ids, int):
         root_source_ids = [root_source_ids]
@@ -1242,7 +1248,7 @@ def bfs_descendants(conn, root_source_ids, max_depth, max_nodes,
         if depth >= max_depth:
             continue
         for child_id, rel, _gloss in get_children(conn, node_id):
-            if rel in exclude_rels:
+            if rel == FORM_OF_REL or rel in exclude_rels:
                 continue
             if child_id == node_id:
                 continue
@@ -1271,6 +1277,8 @@ def bfs_bidirectional(conn, root_source_id, max_depth, max_nodes,
     - edges: [(parent_source_id, child_source_id, rel), ...] — all edges
       oriented parent→child. With flowchart TD this renders ancestors at
       the top, the root in the middle, and descendants at the bottom.
+      The downward half never follows form_of edges (upward-only rel,
+      see bfs_descendants); the upward half keeps them.
     """
     up_order, up_edges = bfs_ancestry(
         conn, root_source_id, max_depth, max_nodes, exclude_rels)

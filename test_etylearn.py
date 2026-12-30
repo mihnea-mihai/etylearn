@@ -2681,5 +2681,105 @@ class FormOfBuildTests(unittest.TestCase):
                 webapp.DB_PATH = old_db_path
 
 
+class FormOfDirectionTests(unittest.TestCase):
+    """form_of is upward-only (user spec 2026-12-30): kept in bfs_ancestry,
+    always skipped in bfs_descendants and the down half of
+    bfs_bidirectional — otherwise lemma pages drown in inflected forms."""
+
+    def setUp(self):
+        # 2 (mice) --form_of--> 1 (mouse); 2 --inherited--> 3 (mous);
+        # 4 (mousehole) --derived--> 1 (mouse)
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'en', 'mouse', 'noun', '', 'A mouse'),
+                (2, 'en', 'mice', 'noun', '', 'Plural of mouse'),
+                (3, 'enm', 'mous', 'noun', '', 'A mouse'),
+                (4, 'en', 'mousehole', 'noun', '', 'A mouse hole'),
+            ],
+            edges=[
+                (2, 1, 'form_of'),
+                (2, 3, 'inherited'),
+                (4, 1, 'derived'),
+            ])
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_ancestry_keeps_form_of(self):
+        order, edges = etylearn.bfs_ancestry(self.conn, 2, 40, 400)
+        self.assertEqual(set(order), {1, 2, 3})
+        self.assertIn((2, 1, 'form_of'), edges)
+        self.assertIn((2, 3, 'inherited'), edges)
+
+    def test_descendants_skip_form_of(self):
+        order, edges = etylearn.bfs_descendants(self.conn, 1, 40, 400)
+        # mouse's inflected form (mice, via form_of) is NOT a descendant;
+        # the derived word (mousehole) still is.
+        self.assertEqual(set(order), {1, 4})
+        self.assertEqual(edges, [(1, 4, 'derived')])
+
+    def test_descendants_keep_other_rels(self):
+        order, edges = etylearn.bfs_descendants(self.conn, 3, 40, 400)
+        self.assertEqual(set(order), {2, 3})
+        self.assertEqual(edges, [(3, 2, 'inherited')])
+
+    def test_descendants_explicit_exclude_still_works(self):
+        order, edges = etylearn.bfs_descendants(
+            self.conn, 1, 40, 400, exclude_rels=frozenset({'derived'}))
+        self.assertEqual(order, [1])
+        self.assertEqual(edges, [])
+
+    def test_bidirectional_form_of_only_upward(self):
+        # From the lemma: the inflected form is not reached going down.
+        order, edges = etylearn.bfs_bidirectional(self.conn, 1, 40, 400)
+        self.assertEqual(set(order), {1, 4})
+        self.assertNotIn(2, order)
+        self.assertFalse(any(r == 'form_of' for _u, _v, r in edges))
+        # From the inflected form: the lemma IS reached going up.
+        order, edges = etylearn.bfs_bidirectional(self.conn, 2, 40, 400)
+        self.assertEqual(set(order), {1, 2, 3})
+        self.assertIn((1, 2, 'form_of'), edges)
+
+
+class FormOfWebappDirectionTests(unittest.TestCase):
+    """Webapp bidirectional graph: form_of visible above the root only."""
+
+    def _write_dump(self, path, entries):
+        import json
+        with open(path, 'w', encoding='utf-8') as f:
+            for e in entries:
+                f.write(json.dumps(e, ensure_ascii=False) + '\n')
+
+    def test_form_of_upward_only_in_webapp_graph(self):
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            self._write_dump(dump, [
+                {'word': 'wédōr', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['collective of *wódr̥'],
+                             'form_of': [{'word': 'wódr̥'}]}]},
+                {'word': 'wódr̥', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['water']}]},
+            ])
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            old_db_path = webapp.DB_PATH
+            webapp.DB_PATH = db
+            try:
+                # From the collective: the lemma is an ancestor (up) — kept.
+                data = webapp.ancestry_data('wédōr', 'ine-pro')
+                self.assertIn('form_of', data['mmd'])
+                self.assertIn('wódr̥', data['mmd'])
+                # From the lemma: the collective would be a descendant
+                # (down) via form_of — excluded.
+                data = webapp.ancestry_data('wódr̥', 'ine-pro')
+                self.assertNotIn('form_of', data['mmd'])
+                self.assertNotIn('wédōr', data['mmd'])
+            finally:
+                webapp.DB_PATH = old_db_path
+
+
 if __name__ == '__main__':
     unittest.main()
