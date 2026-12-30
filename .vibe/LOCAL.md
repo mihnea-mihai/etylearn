@@ -1,5 +1,51 @@
 # Local session tasks
 
+## PARKED (per user 2026-12-30): inh+ primary / subsequent inh secondary suppression analysis
+
+User asked: "what would be lost if subsequent inh edges are made secondary
+after a successful inh+ edge" — clarified via structured question as:
+**inh+ template = primary; after an inh+ edge resolves, suppress subsequent
+plain `inh` templates from the same entry.** User then said "park this for
+now" — analysis only, NO code changes, NO rebuild.
+
+### Key findings (full DB: 11.07M entries / 9.09M edges / 357,563 inherited)
+
+- Current code (`etylearn.py:493`) does `name.rstrip('+')` — `inh` and `inh+`
+  are treated identically, both produce `inherited` edges.
+- In the kaikki dump, `inh+` is typically a **duplicate of the first `inh`**
+  (same parent), and subsequent plain `inh` templates carry the actual chain
+  steps to deeper ancestors.
+- **27,727 entries** have a plain `inh` after an `inh+` template.
+- With the **"successful inh+" constraint** (suppression only when the inh+
+  edge resolves in DB):
+  - 11,877 entries trigger suppression; 15,850 have dangling inh+ (no trigger).
+  - 17,561 suppressed inh edges; 10,913 exist in DB as `inherited`.
+  - **9,539 (87%) redundant** — parent still reachable via kept edges.
+  - **1,374 (13%) LOST** — parent unreachable without the suppressed edge.
+- Without the "successful" constraint (unconditional): **9,407 lost**, incl.
+  8,034 entries that would lose ALL inheritance connections (kept inh+
+  dangles, suppressed inh was the only resolved edge).
+- **Why the 1,374 losses happen:**
+  - 827 (60%): inh+ parent is a dead end in the DB (0 own edges) — the direct
+    inh edge is the ONLY path to that ancestor. E.g. `gl:color`: inh+ →
+    `roa-opt:color` (dead end), suppressed inh → `la:color` (exists).
+  - 545 (40%): the inh+ chain leads to a **different word** than the
+    suppressed inh claims — the intermediate entry's own etymology contradicts
+    the child's. E.g. `fr:son`: chain `fro:son` → `la:suus`, but direct inh →
+    `la:sonus`. `fr:fruit`: chain → `la:fructus`, direct inh → `la:fruitus`.
+    The direct inh edge is often MORE accurate than chain reconstruction.
+- **Conclusion**: direct inh edges from the child often carry more accurate
+  etymological info than BFS through intermediate entries reconstructs.
+
+### Artifacts (committed in scratchpad/)
+
+- `scratchpad/analyze_inh_plus_suppression.py` — unconditional variant
+- `scratchpad/analyze_inh_plus_v2.py` — "successful inh+" constraint variant
+- `scratchpad/investigate_lost_connections.py` — root-cause investigation
+- `scratchpad/investigate_lost_v2.py` — root-cause (successful constraint)
+- `scratchpad/inh_plus_suppression_report.txt` — full unconditional report
+- `scratchpad/inh_plus_suppression_report_v2.txt` — full successful-constraint report
+
 ## PENDING (ON HOLD per user 2026-12-30): etymology_links / m-mention fallback — NOT implemented
 
 Session "No-edge m template fallback" concluded 2026-12-30 evening with NO code
