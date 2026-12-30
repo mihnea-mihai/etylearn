@@ -1,5 +1,21 @@
 # etylearn — project breadcrumbs
 
+## Session conclusion (2026-12-30 evening, "No-edge m template fallback" local session — NO code changes)
+
+**User report (scamnum/la): "if no edges are found, m templates should be taken
+into consideration" — retracted by the user ("my bad").** The report assumed
+`{{m}}` mention templates appear in etymology_templates; kaikki does not
+extract them there — they surface only via **etymology_links**, which the
+prune schema drops entirely. Session was investigation + coordination only;
+nothing implemented, no rebuild run. Verified findings (la:scamnum
+source_id 2608585 has 0 edges — its inh parents *skaβnom/*skabʰ-no-m are not
+in the dump; PIE skabʰ- = source_id 8374034 does exist; 2,871,251 dump lines
+carry etymology_links; cognate-link risk via sa:स्कम्भ) plus the open design
+decisions for a possible future etymology_links fallback are recorded in
+.vibe/LOCAL.md (PENDING ON HOLD section, which supersedes the ossum session's
+assumption that this session would ship the fallback). Survey script committed
+at scratchpad/survey_etym_links.py.
+
 ## Session conclusion (2026-12-30, "la:ossum etymology link" local session — NO code changes)
 
 **User report:** template `{{ety|la|:from<text:variant of>|os<id:bone>|text=+}}` —

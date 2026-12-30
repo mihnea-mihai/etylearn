@@ -1,5 +1,68 @@
 # Local session tasks
 
+## PENDING (ON HOLD per user 2026-12-30): etymology_links / m-mention fallback — NOT implemented
+
+Session "No-edge m template fallback" concluded 2026-12-30 evening with NO code
+changes and NO rebuild. **This supersedes the ossum PENDING section below**,
+which assumed this session would ship the fallback + rebuild — treat the
+la:ossum → la:os(bone) verification as blocked/on-hold as well, and do not
+wait on this session for rebuild coordination.
+
+- **User report retracted.** The report ("if no edges are found, m templates
+  should be taken into consideration", example scamnum/la) rested on the
+  mistaken assumption that `{{m|...}}` mention templates appear in
+  etymology_templates. They do NOT — kaikki does not extract them there
+  (verified: scamnum's etymology_templates = [inh, inh, cog]; 0 'm' templates
+  in the lite dump). The mention surfaces only via **etymology_links**, which
+  the prune schema drops. User: "my bad", then concluded the session.
+- **If the fallback is ever revived, verified findings (Dec 19 dump + etym.db):**
+  - la:scamnum (source_id 2608585) has 0 edges in etym.db: its inh parents
+    itc-pro *skaβnom and ine-pro *skabʰ-no-m are NOT in the dump → both
+    dangle at build. The etymology's final "from *skabʰ-" exists only as
+    etymology_links ["*skabʰ-", "Reconstruction:Proto-Indo-European/skabʰ-"].
+  - PIE skabʰ- IS in the dump/DB: source_id 8374034 (ine-pro, pos root).
+    Reconstruction entry words are stored WITHOUT the leading '*'
+    (norm_node_word strips it; pass 1 stores normalized words; 0/875
+    lite-dump words start with '*').
+  - etymology_links: 2,871,251 lines of data.jsonl carry the field; 0
+    occurrences in data.pruned.jsonl (removed by specs/dump-lite.schema.jsonc,
+    keep-set read dynamically by make_pruned.py). A fallback needs: schema
+    change + data.pruned.jsonl regeneration (~4.45 GB from 26.6 GB) + full DB
+    rebuild, plus relaxing the pass-2 guard (etylearn.py:
+    `if not obj.get('etymology_templates') and not has_form_of(obj): continue`).
+  - la:ossum (source_id 4687781): no templates, etymology_links
+    [["os","os#Latin"]] → edge (la,ossum)->(la,os) has 2 candidates
+    (bone 6116 / mouth 6115); dump links carry no `<id:bone>` → build-time
+    disambiguation case (gloss similarity should pick 'bone').
+  - Cognate risk: etymology_links mixes m-mentions, template renderings and
+    cog links; scamnum's links include ["स्कम्भ","स्कम्भ#Sanskrit"] and an
+    sa:स्कम्भ entry EXISTS → a naive all-links fallback would add a wrong
+    cognate ancestry edge (project convention: cognates excluded).
+  - Link-target shapes seen: "Reconstruction:<Lang>/<word>",
+    "<word>#<Lang>", bare words. Lang name→code mapping can be built from
+    pass-1 langs (code→name) inverted; display texts often carry a leading
+    '*' that norm_node_word strips.
+- **Open design decisions** (asked via structured question, interrupted by the
+  user's conclusion — no answers recorded): (1) trigger — build-time
+  "0 resolved edges after template/form_of resolution" (covers scamnum+ossum)
+  vs extraction-time "no templates at all" (ossum only, NOT scamnum);
+  (2) filtering — skip links matching cognate-template refs
+  (cog/ncog/doublet/dbt) + links duplicating extracted template edges, vs keep
+  all links; (3) rel — new excludable rel (e.g. 'mention', form_of precedent)
+  vs reusing 'derived'; (4) timing — batch prune regen + rebuild with the
+  pending carnem rebuild (below) vs run immediately.
+- **Survey script committed**: scratchpad/survey_etym_links.py (streams
+  data.jsonl with a byte prefilter; counts link-line categories, template-name
+  histogram incl. whether 'm' ever appears, link-target shapes, lang-name
+  histograms, ossum-like samples; logs to logs/etylearn.log). Results land in
+  scratchpad/survey_etym_links_result.json when a run completes (~4-6 min over
+  the 26.6 GB dump). NOTE: the conclusion-time run was STOPPED at ~2.0M of
+  2.87M link lines (session concluded) — no result JSON was written; re-run
+  the script for the numbers.
+- **Unassigned known issue (from the ossum session, still open)**: 149
+  `la-cla:` variety-code refs dangle (la:retundus, data.jsonl 8967123,
+  example); candidate fix = map variety codes to base lang. NOT folded in here.
+
 ## PENDING (from "la:ossum etymology link" session — concluded 2026-12-30, no code changes)
 
 - **Verify la:ossum → la:os(bone) after the etymology_links fallback rebuild.**
