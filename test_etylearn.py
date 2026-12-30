@@ -2501,5 +2501,185 @@ class WebAppRecordTriggerTests(unittest.TestCase):
         self.assertEqual(content.count('mother'), 1)
 
 
+class FormOfEdgeTests(unittest.TestCase):
+    """form_of linkage (sense-level + word-level) captured as rel 'form_of'.
+
+    User spec 2026-12-30: capture ALL form_of edges under their own rel so
+    they can be excluded at query time. Motivating case: ine-pro wédōr ->
+    wódr̥/wédr̥ 'collective of', which exists only as sense-level form_of
+    (the entry has no etymology templates at all).
+    """
+
+    def test_sense_level_collective_no_templates(self):
+        obj = {'word': 'wédōr', 'lang_code': 'ine-pro', 'pos': 'noun',
+               'senses': [{'glosses': ['collective of *wódr̥ or *wédr̥'],
+                           'form_of': [{'word': 'wódr̥'}, {'word': 'wédr̥'}]}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, [])
+        self.assertEqual(edges, [
+            ('ine-pro', 'wédōr', '', 'ine-pro', 'wódr̥', '', 'form_of',
+             'collective of *wódr̥ or *wédr̥'),
+            ('ine-pro', 'wédōr', '', 'ine-pro', 'wédr̥', '', 'form_of',
+             'collective of *wódr̥ or *wédr̥'),
+        ])
+
+    def test_word_level_form_of_uses_entry_gloss(self):
+        obj = {'word': 'om', 'lang_code': 'ro', 'pos': 'verb',
+               'senses': [{'glosses': ['might']}],
+               'form_of': [{'word': 'vrea'}]}
+        _ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(edges, [
+            ('ro', 'om', '', 'ro', 'vrea', '', 'form_of', 'might')])
+
+    def test_templates_and_form_of_coexist(self):
+        obj = {'word': 'x', 'lang_code': 'en', 'etymology_templates': [
+                   {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'y'}}],
+               'senses': [{'glosses': ['plural of y'],
+                           'form_of': [{'word': 'y'}]}]}
+        _ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(sorted(e[6] for e in edges), ['form_of', 'inherited'])
+
+    def test_self_reference_skipped(self):
+        obj = {'word': 'mice', 'lang_code': 'en',
+               'senses': [{'glosses': ['plural of mice'],
+                           'form_of': [{'word': 'mice'}]}]}
+        _ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(edges, [])
+
+    def test_duplicate_targets_deduped_first_gloss_wins(self):
+        obj = {'word': 'x', 'lang_code': 'en',
+               'senses': [{'glosses': ['first'], 'form_of': [{'word': 'y'}]},
+                          {'glosses': ['second'], 'form_of': [{'word': 'y'}]}]}
+        _ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(len(edges), 1)
+        self.assertEqual(edges[0][7], 'first')
+
+    def test_star_and_annotation_cleaned(self):
+        obj = {'word': 'batizô', 'lang_code': 'gem-pro',
+               'senses': [{'glosses': ['comparative degree of *gōdaz'],
+                           'form_of': [{'word': '*gōdaz<id:x>'}]}]}
+        _ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(edges, [
+            ('gem-pro', 'batizô', '', 'gem-pro', 'gōdaz', '', 'form_of',
+             'comparative degree of *gōdaz')])
+
+    def test_plain_string_items_tolerated(self):
+        obj = {'word': 'x', 'lang_code': 'en',
+               'senses': [{'glosses': ['g'], 'form_of': ['y', 42, None]}]}
+        _ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(len(edges), 1)
+        self.assertEqual(edges[0][4], 'y')
+
+    def test_child_id_carries_main_etym_id(self):
+        obj = {'word': 'x', 'lang_code': 'en', 'etymology_templates': [
+                   {'name': 'etymon', 'args': {'1': 'en', 'id': 'eid',
+                                               '2': ':inh', '3': 'enm:y'}}],
+               'senses': [{'glosses': ['g'], 'form_of': [{'word': 'z'}]}]}
+        entry_ids, edges = etylearn.extract_entry(obj)
+        self.assertEqual(entry_ids, ['eid'])
+        fo = [e for e in edges if e[6] == 'form_of']
+        self.assertEqual(len(fo), 1)
+        self.assertEqual(fo[0][2], 'eid')
+
+    def test_has_form_of(self):
+        self.assertTrue(etylearn.has_form_of(
+            {'word': 'x', 'lang_code': 'en', 'form_of': [{'word': 'y'}]}))
+        self.assertTrue(etylearn.has_form_of(
+            {'word': 'x', 'lang_code': 'en',
+             'senses': [{'form_of': [{'word': 'y'}]}]}))
+        self.assertFalse(etylearn.has_form_of(
+            {'word': 'x', 'lang_code': 'en', 'senses': [{'glosses': ['g']}]}))
+        self.assertFalse(etylearn.has_form_of({'word': 'x', 'lang_code': 'en'}))
+
+
+class FormOfBuildTests(unittest.TestCase):
+    """Two-pass build picks up form_of edges on template-less lines, and
+    query-time exclusion (exclude_rels) removes them from BFS + webapp."""
+
+    def _write_dump(self, path, entries):
+        import json
+        with open(path, 'w', encoding='utf-8') as f:
+            for e in entries:
+                f.write(json.dumps(e, ensure_ascii=False) + '\n')
+
+    def _build(self, td, entries):
+        dump = os.path.join(td, 'test.jsonl')
+        db = os.path.join(td, 'test.db')
+        self._write_dump(dump, entries)
+        etylearn.cmd_build(SimpleNamespace(
+            dump=dump, db=db, limit=0, sync_lite=False))
+        return dump, db
+
+    def test_build_captures_form_of_without_templates(self):
+        with tempfile.TemporaryDirectory() as td:
+            _dump, db = self._build(td, [
+                {'word': 'wédōr', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['collective of *wódr̥'],
+                             'form_of': [{'word': 'wódr̥'}]}]},
+                {'word': 'wódr̥', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['water']}]},
+            ])
+            conn = etylearn.open_db(db)
+            rows = list(conn.execute(
+                'SELECT child_source_id, parent_source_id, rel, gloss '
+                'FROM edges'))
+            self.assertEqual(len(rows), 1)
+            row = rows[0]
+            self.assertEqual(row['rel'], 'form_of')
+            self.assertEqual(row['gloss'], 'collective of *wódr̥')
+            child = etylearn.get_entry_info(conn, row['child_source_id'])
+            parent = etylearn.get_entry_info(conn, row['parent_source_id'])
+            self.assertEqual(child['word'], 'wédōr')
+            self.assertEqual(parent['word'], 'wódr̥')
+            # BFS includes the edge by default...
+            _order, bfs_edges = etylearn.bfs_ancestry(
+                conn, row['child_source_id'], 40, 400)
+            self.assertEqual(len(bfs_edges), 1)
+            # ...and exclude_rels removes it at query time
+            _order, bfs_edges = etylearn.bfs_ancestry(
+                conn, row['child_source_id'], 40, 400,
+                exclude_rels=frozenset({'form_of'}))
+            self.assertEqual(bfs_edges, [])
+            conn.close()
+
+    def test_build_skips_dangling_form_of(self):
+        with tempfile.TemporaryDirectory() as td:
+            _dump, db = self._build(td, [
+                {'word': 'wédōr', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['collective of *wódr̥'],
+                             'form_of': [{'word': 'nonexistent'}]}]},
+            ])
+            conn = etylearn.open_db(db)
+            n_edges = conn.execute('SELECT COUNT(*) FROM edges').fetchone()[0]
+            self.assertEqual(n_edges, 0)
+            conn.close()
+
+    def test_webapp_exclude_rels_param(self):
+        with tempfile.TemporaryDirectory() as td:
+            _dump, db = self._build(td, [
+                {'word': 'wédōr', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['collective of *wódr̥'],
+                             'form_of': [{'word': 'wódr̥'}]}]},
+                {'word': 'wódr̥', 'lang': 'Proto-Indo-European',
+                 'lang_code': 'ine-pro', 'pos': 'noun',
+                 'senses': [{'glosses': ['water']}]},
+            ])
+            old_db_path = webapp.DB_PATH
+            webapp.DB_PATH = db
+            try:
+                data = webapp.ancestry_data('wédōr', 'ine-pro')
+                self.assertIn('form_of', data['mmd'])
+                data = webapp.ancestry_data(
+                    'wédōr', 'ine-pro',
+                    exclude_rels=frozenset({'form_of'}))
+                self.assertNotIn('form_of', data['mmd'])
+            finally:
+                webapp.DB_PATH = old_db_path
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -115,6 +115,14 @@ ETY_REL_MAP = {
     'univ': 'derived',
 }
 
+# form_of linkage (senses[].form_of and word-level form_of) is captured as
+# its own relation so it can be excluded at query time (CLI
+# --exclude-rels form_of; webapp ?exclude=form_of): form_of is mostly
+# inflection, not ancestry. User spec 2026-12-30: capture ALL form_of edges
+# (e.g. ine-pro wédōr -> wódr̥/wédr̥ "collective of", which exists only as
+# sense-level form_of, no etymology templates).
+FORM_OF_REL = 'form_of'
+
 AFFIX_BASE_RELS = {
     'affix': 'affix-base',
     'suffix': 'suffix-base',
@@ -398,6 +406,46 @@ def extract_full_gloss(obj):
     return '; '.join(f'{i}. {g}' for i, g in enumerate(glosses, 1))
 
 
+def has_form_of(obj):
+    """True when the entry carries any form_of linkage (word or sense level)."""
+    if obj.get('form_of'):
+        return True
+    for sense in obj.get('senses') or []:
+        if isinstance(sense, dict) and sense.get('form_of'):
+            return True
+    return False
+
+
+def iter_form_of_targets(obj):
+    """Yield (word, gloss) for every form_of linkage in the entry.
+
+    Sense-level form_of carries that sense's glosses as the edge gloss;
+    word-level form_of (rare) carries the entry's full gloss. Linkage items
+    are dicts trimmed to {'word': ...} in the pruned dump; plain strings are
+    tolerated. The parent lang is always the entry's own lang and items
+    carry no etym_id, so parents resolve by (lang, word) alone.
+    """
+    for sense in obj.get('senses') or []:
+        if not isinstance(sense, dict):
+            continue
+        targets = sense.get('form_of')
+        if not targets:
+            continue
+        gloss = '; '.join(g.strip() for g in sense.get('glosses') or []
+                          if isinstance(g, str) and g.strip())
+        for item in targets:
+            word = item.get('word') if isinstance(item, dict) else item
+            if isinstance(word, str) and word.strip():
+                yield word, gloss
+    targets = obj.get('form_of')
+    if targets:
+        gloss = extract_full_gloss(obj)
+        for item in targets:
+            word = item.get('word') if isinstance(item, dict) else item
+            if isinstance(word, str) and word.strip():
+                yield word, gloss
+
+
 def extract_entry(obj):
     """Return (entry IDs, ID-aware edges) for one dump entry.
 
@@ -527,6 +575,21 @@ def extract_entry(obj):
                 continue
             edges.append((entry_lang, entry_word, child_id,
                           plang, pw, parent_id, word_rel, gloss))
+    # form_of linkage (sense-level and word-level): not etymology-template
+    # data, but captured as rel 'form_of' so it can be excluded at query
+    # time. Parent lang is the entry's own lang; items carry no etym_id.
+    # Dedup by normalized parent word (first gloss wins), skip self-refs.
+    seen_form_of = set()
+    for target_word, fo_gloss in iter_form_of_targets(obj):
+        cw = clean_term(target_word)
+        if not cw:
+            continue
+        pw, _star = norm_node_word(cw)
+        if not pw or pw == entry_word or pw in seen_form_of:
+            continue
+        seen_form_of.add(pw)
+        edges.append((entry_lang, entry_word, default_id,
+                      entry_lang, pw, '', FORM_OF_REL, fo_gloss or None))
     return entry_ids, edges
 
 
@@ -751,7 +814,7 @@ def _build_database(args):
                 continue
             w_clean, _ = norm_node_word(w_clean)
             source_id += 1
-            if not obj.get('etymology_templates'):
+            if not obj.get('etymology_templates') and not has_form_of(obj):
                 continue
             _entry_ids, extracted = extract_entry(obj)
             if not extracted:

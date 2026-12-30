@@ -394,7 +394,8 @@ def entry_candidates(conn, lang, word, langs):
     return candidates
 
 
-def ancestry_data(word, lang, source_id=None, etym_id=None):
+def ancestry_data(word, lang, source_id=None, etym_id=None,
+                  exclude_rels=frozenset()):
     """Resolve one entry; return its ancestry + descendants graphs + dump JSON.
 
     Returns a dict with keys: word, lang, lang_name, pos, source_id, etym_id,
@@ -448,7 +449,7 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
 
         # Combined bidirectional graph: ancestors ← root → descendants
         order, edges = etylearn.bfs_bidirectional(
-            conn, root_source_id, 40, 400)
+            conn, root_source_id, 40, 400, exclude_rels)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
             warning = None
@@ -492,9 +493,10 @@ def ancestry_data(word, lang, source_id=None, etym_id=None):
         conn.close()
 
 
-def ancestry_mmd(word, lang, source_id=None, etym_id=None):
+def ancestry_mmd(word, lang, source_id=None, etym_id=None,
+                 exclude_rels=frozenset()):
     """Return (mermaid_text, warning_or_None). Raises ValueError on bad input."""
-    data = ancestry_data(word, lang, source_id, etym_id)
+    data = ancestry_data(word, lang, source_id, etym_id, exclude_rels)
     return data['mmd'], data['warning']
 
 
@@ -517,10 +519,14 @@ class Handler(BaseHTTPRequestHandler):
             lang = qs.get('lang', [''])[0]
             source_id = qs.get('source_id', [None])[0]
             etym_id = qs.get('etym_id', [None])[0]
+            exclude_rels = frozenset(
+                r.strip() for r in qs.get('exclude', [''])[0].split(',')
+                if r.strip())
             record_queried_trigger(word, lang)
             rebuild = rebuild_status()
             try:
-                data = ancestry_data(word, lang, source_id, etym_id)
+                data = ancestry_data(word, lang, source_id, etym_id,
+                                     exclude_rels)
                 self._send(200, render_ancestry_page(data, rebuild),
                            'text/html; charset=utf-8')
             except AmbiguousEntryError as e:
@@ -544,9 +550,13 @@ class Handler(BaseHTTPRequestHandler):
             lang = qs.get('lang', [''])[0]
             source_id = qs.get('source_id', [None])[0]
             etym_id = qs.get('etym_id', [None])[0]
+            exclude_rels = frozenset(
+                r.strip() for r in qs.get('exclude', [''])[0].split(',')
+                if r.strip())
             record_queried_trigger(word, lang)
             try:
-                mmd, warning = ancestry_mmd(word, lang, source_id, etym_id)
+                mmd, warning = ancestry_mmd(word, lang, source_id, etym_id,
+                                            exclude_rels)
                 self._send(200, json.dumps(
                     {'mmd': mmd, 'warning': warning,
                      'rebuilding': rebuild_status()}),

@@ -1,0 +1,62 @@
+total lines scanned: 11121531
+lines with sense-level form_of: 5727349
+lines with word-level form_of: 3491
+ine-pro entry 'wédr̥' exists: True
+ine-pro entry 'wódr̥' exists: True
+'collective of' senses: 12
+
+--- collective of samples ---
+de Mobiliar | collective of Möbel: furniture, (especially) the entire furniture of a dwelling -> ['Möbel']
+ine-pro wédōr | collective of *wódr̥ or *wédr̥ -> ['wódr̥', 'wédr̥']
+xaa طوب | collective of طُوبَة (ṭūba, “a brick”) -> ['طُوبَة']
+xaa طوب | collective of طُوبَة (ṭūba, “a cotton thistle”) -> ['طُوبَة']
+kw abesteleth | collective of abostol -> ['abostol']
+ar كراس | collective of كُرَّاسَة (kurrāsa) -> ['كُرَّاسَة']
+so ilmo | Collective of illin -> ['illin']
+kw blejyow | collective of blejen -> ['blejen']
+kw frûtwëdh | collective of frûtwedhen -> ['frûtwedhen']
+kw frûtwÿdh | collective of frûtwedhen -> ['frûtwedhen']
+ar شتل | collective of شَتْلَة (šatla, “plantling”) -> ['شَتْلَة']
+pt alemoada | collective of German immigrants and their descendants -> ['German immigrants and their descendants']
+
+--- top 40 gloss patterns (first two words) for sense-level form_of ---
+1231886	inflection of
+700865	plural of
+417813	second-person singular
+383609	second-person plural
+335263	third-person plural
+299025	first-person plural
+273857	third-person singular
+221559	first-person singular
+119286	first
+95755	feminine singular
+91586	gerund of
+87540	present participle
+86770	genitive singular
+81060	feminine plural
+77747	dative
+77692	masculine plural
+70020	nominative
+67636	past participle
+65269	definite singular
+65204	infinitive of
+65193	definite genitive
+56101	accusative singular
+56010	indefinite genitive
+55386	definite plural
+54103	simple past
+51757	genitive plural
+47572	indefinite plural
+45825	dative plural
+42223	accusative plural
+42189	dative singular
+41759	instrumental singular
+37464	accusative feminine
+34901	nominative plural
+34412	genitive masculine
+30120	accusative masculine
+29450	diminutive of
+29249	instrumental plural
+26614	verbal noun
+25674	female equivalent
+23329	masculine singular
