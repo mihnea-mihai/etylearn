@@ -215,11 +215,18 @@ graph index + CLI + webapp.
 - **Tests**: +5 FormOfLemmaDisambiguationTests incl. an end-to-end
   two-pass build of the carnem scenario. Suite: **230 tests, 0
   failures**.
-- **PENDING full rebuild** (user decision 2026-12-30: batch later,
-  coordinate with the ossum/scamnum sessions): `input/etym.db` still
-  stores the wrong edge until `python build_db.py` runs. Verify after:
-  carnem 2914940 -> 182590; form_of edge-count delta vs the 9,175,921
-  baseline. Details in `.vibe/LOCAL.md`.
+- **PENDING full rebuild** (user decision 2026-12-30: batch later; the
+  ossum session concluded 2026-12-30 with no code changes — coordinate
+  with the "No-edge m template fallback" session only): `input/etym.db`
+  still stores the wrong edge until `python build_db.py` runs. Verify
+  after: carnem 2914940 -> 182590; form_of edge-count delta vs the
+  9,175,921 baseline. Details in `.vibe/LOCAL.md`.
+- **Session concluded 2026-12-30**: commits 4d199e9 + 753bbe9 are on
+  origin/main (pushed by the ossum session's conclude push,
+  3f2daa5..4f2d471). Uncommitted at conclusion: the webapp-auto-appended
+  TRIGGERS in make_lite.py (carne/os/scaun ro, bʰer- ine-pro) and the
+  inh+ session's scratchpad files — not this session's work, left
+  untouched.
 
 ## Current state (2026-12-30 evening, downward rel allowlist shipped)
 - **DOWNWARD_ALLOWED_RELS allowlist shipped** (this session):
