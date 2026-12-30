@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Concrete demo: build two TEMP dbs from the lite dump with the main parser
 - current rule vs ety/etymon-suppression rule - and diff the ancestry
-Mermaid output for the project's trigger words. Temp dbs only; the main
+Graphviz DOT output for the project's trigger words. Temp dbs only; the main
 DB and dump are never touched."""
 import argparse
 import importlib.util
@@ -57,14 +57,14 @@ def ancestry(db_path, word, lang):
     return res.stdout, res.returncode
 
 
-def nodes_edges(mmd):
+def nodes_edges(dot):
     nodes = set()
     edges = set()
-    for ln in mmd.splitlines():
+    for ln in dot.splitlines():
         ln = ln.strip()
-        if '-->' in ln:
+        if ' -> ' in ln:
             edges.add(ln)
-        elif ln.endswith('[') or ('["' in ln):
+        elif ln.startswith('"') and ' [label=' in ln:
             nodes.add(ln)
     return nodes, edges
 
@@ -77,10 +77,10 @@ def main():
         build(db_cur, suppress=False)
         build(db_new, suppress=True)
         for word, lang in TRIGGERS:
-            mmd_cur, rc1 = ancestry(db_cur, word, lang)
-            mmd_new, rc2 = ancestry(db_new, word, lang)
-            n1, e1 = nodes_edges(mmd_cur)
-            n2, e2 = nodes_edges(mmd_new)
+            dot_cur, rc1 = ancestry(db_cur, word, lang)
+            dot_new, rc2 = ancestry(db_new, word, lang)
+            n1, e1 = nodes_edges(dot_cur)
+            n2, e2 = nodes_edges(dot_new)
             print('=== %s/%s (rc %d/%d)' % (word, lang, rc1, rc2))
             print('  current rule: %d nodes, %d edges'
                   % (len(n1), len(e1)))

@@ -1,5 +1,14 @@
 # Local session tasks
 
+## PENDING local verification (Graphviz migration)
+
+- The cloud checkout has no `input/etym.db`, so the full-DB comparison in
+  `logs/verify_lite.py` could not run. With Graphviz installed, run
+  `python logs/verify_lite.py` from the project root when the full DB is
+  available. No DB rebuild is needed for this rendering-only migration.
+- Run `python check_dot.py architecture.md examples/*.md` after any example
+  regeneration. All 234 cloud tests and lite main/lite artifact comparisons pass.
+
 ## PARKED (per user 2026-12-30): inh+ primary / subsequent inh secondary suppression analysis
 
 User asked: "what would be lost if subsequent inh edges are made secondary

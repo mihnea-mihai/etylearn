@@ -15,7 +15,7 @@ Subcommands:
             Edges are stored as (child_source_id, parent_source_id, rel).
             Full data.pruned.jsonl builds also sync the lite dump, lite DB,
             and examples (disable with --no-sync-lite).
-  ancestry  Print ancestry using valid dump entries only, as Mermaid text.
+  ancestry  Print ancestry using valid dump entries only, as Graphviz DOT.
   info      Show what the dump knows about a word (pos, parents, children).
 
 All activity is logged to logs/etylearn.log.
@@ -26,6 +26,7 @@ import logging
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import time
 import unicodedata
@@ -1366,7 +1367,7 @@ def bfs_bidirectional(conn, root_source_id, max_depth, max_nodes,
     - order: [source_id, ...] with root first, then ancestors, then
       descendants (deduplicated).
     - edges: [(parent_source_id, child_source_id, rel), ...] — all edges
-      oriented parent→child. With flowchart TD this renders ancestors at
+      oriented parent→child. With rankdir=TB this renders ancestors at
       the top, the root in the middle, and descendants at the bottom.
       The downward half follows only DOWNWARD_ALLOWED_RELS (see
       bfs_descendants); the upward half keeps all rels.
@@ -1464,7 +1465,7 @@ def wiktionary_url(lang, word, langs):
 
 
 def sanitize_id(s):
-    """Sanitize a string for use in a Mermaid node ID.
+    """Sanitize a string for use in a Graphviz node ID.
 
     Keeps only alphanumerics and underscores, collapses runs of
     underscores, and strips leading/trailing underscores.
@@ -1475,11 +1476,11 @@ def sanitize_id(s):
 
 
 def format_gloss_for_label(gloss, max_total=50, max_line=25):
-    """Format a gloss for a Mermaid node label.
+    """Format a gloss for a Graphviz node label.
 
     Truncates to max_total chars (at a word boundary, with ellipsis when
     truncated), then word-wraps into lines of at most max_line chars.
-    Returns the text with <br/> line breaks, or '' when gloss is empty.
+    Returns the text with newline line breaks, or '' when gloss is empty.
     """
     if not gloss:
         return ''
@@ -1501,7 +1502,35 @@ def format_gloss_for_label(gloss, max_total=50, max_line=25):
             current = candidate
     if current:
         lines.append(current)
-    return '<br/>'.join(lines)
+    return '\n'.join(lines)
+
+
+def dot_html_escape(value):
+    """Escape text for a Graphviz HTML-like label."""
+    return (str(value).replace('&', '&amp;')
+            .replace('<', '&lt;').replace('>', '&gt;'))
+
+
+def dot_quote(value):
+    """Return a quoted Graphviz string with backslashes and lines escaped."""
+    text = str(value).replace('\\', '\\\\').replace('"', '\\"')
+    text = text.replace('\r\n', '\\n').replace('\r', '\\n').replace('\n', '\\n')
+    return f'"{text}"'
+
+
+def render_dot_svg(dot_source):
+    """Render Graphviz DOT to SVG, raising RuntimeError on failure."""
+    try:
+        result = subprocess.run(
+            ['dot', '-Tsvg'], input=dot_source, capture_output=True,
+            text=True, encoding='utf-8')
+    except FileNotFoundError:
+        raise RuntimeError(
+            "Graphviz 'dot' executable not found; install Graphviz and ensure "
+            'it is on PATH') from None
+    if result.returncode:
+        raise RuntimeError('Graphviz dot failed: ' + result.stderr.strip())
+    return result.stdout
 
 
 def fetch_glosses(conn, order):
@@ -1519,16 +1548,18 @@ def fetch_glosses(conn, order):
     return glosses
 
 
-def emit_mermaid(root_source_id, order, edges, langs, conn=None,
-                 direction='BT', highlight_root=False):
-    """Render the graph as Mermaid text.
+def emit_dot(root_source_id, order, edges, langs, conn=None,
+             direction='BT', highlight_root=False):
+    """Render the graph as Graphviz DOT text.
 
     order: [source_id, ...] in display order.
     edges: [(u_source_id, v_source_id, rel), ...]
-    direction: 'BT' (bottom-to-top), 'TD' (top-to-down), 'LR' (left-to-right).
-    highlight_root: when True, adds a 'root' CSS class to the root node.
+    direction: 'BT', 'TB', 'LR', or 'RL'.
+    highlight_root: when True, gives the root node a thicker border.
     Looks up (lang, word, pos, etym_id, gloss) from entries for each source_id.
     """
+    if direction not in ('BT', 'TB', 'LR', 'RL'):
+        raise ValueError(f'unsupported Graphviz rankdir: {direction!r}')
     display = get_entry_display(conn, order) if conn is not None else {}
     idx = {}
     used_ids = set()
@@ -1553,45 +1584,57 @@ def emit_mermaid(root_source_id, order, edges, langs, conn=None,
     word_counts = Counter(
         (display[sid][0], display[sid][1]) for sid in order if sid in display)
     glosses = fetch_glosses(conn, order) if conn is not None else {}
-    lines = [f'flowchart {direction}']
-    recon_ids = []
+    lines = [
+        'digraph ancestry {',
+        f'    graph [rankdir={direction}, bgcolor="transparent", pad="0.2", '
+        'nodesep="0.35", ranksep="0.5"];',
+        '    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", '
+        'color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];',
+        '    edge [color="#666666", fontname="Helvetica", fontsize=10, '
+        'fontcolor="#333333"];',
+    ]
     for sid in order:
         info = display.get(sid)
         if info is None:
             continue
         lang, word, pos, etym_id, _gloss = info
         disp = ('*' if is_recon(lang) else '') + word
-        lname = langs.get(lang) or lang
-        label = f'{disp}<br/>{lname}'
+        context_parts = [langs.get(lang) or lang]
         if pos:
-            label += f'<br/>{pos}'
+            context_parts.append(pos)
         if word_counts[(lang, word)] > 1:
-            label += f'<br/>id: {etym_id or "(none)"}'
+            context_parts.append(f'id: {etym_id or "(none)"}')
+        context = dot_html_escape(' · '.join(context_parts))
+        lemma = dot_html_escape(disp)
+        label_parts = [
+            f'<FONT POINT-SIZE="10">{context}</FONT>',
+            f'<FONT POINT-SIZE="16"><B>{lemma}</B></FONT>',
+        ]
         gloss = glosses.get(sid)
         if gloss:
-            label += f'<br/>{format_gloss_for_label(gloss)}'
-        label = label.replace('"', "'").replace('\n', ' ')
-        lines.append(f'    {idx[sid]}["{label}"]')
+            formatted = dot_html_escape(format_gloss_for_label(gloss))
+            formatted = formatted.replace('\n', '<BR/>')
+            label_parts.append(
+                f'<FONT POINT-SIZE="8"><I>{formatted}</I></FONT>')
+        url = wiktionary_url(lang, word, langs)
+        label = '<BR/>'.join(label_parts)
+        attrs = [
+            f'label=<{label}>',
+            f'URL={dot_quote(url)}',
+        ]
         if is_recon(lang):
-            recon_ids.append(idx[sid])
+            attrs.append('style="rounded,filled,dashed"')
+        if highlight_root and sid == root_source_id:
+            attrs.extend(('penwidth=3', 'color="#333333"'))
+        lines.append(f'    {dot_quote(idx[sid])} [' + ', '.join(attrs) + '];')
     for u, v, rel in edges:
         if u not in idx or v not in idx:
             continue
-        lbl = rel.replace('|', '/').replace('"', "'")
-        lines.append(f'    {idx[u]} -->|{lbl}| {idx[v]}')
-    for sid in order:
-        info = display.get(sid)
-        if info is None:
-            continue
-        lang, word, _pos, _etym_id, _gloss = info
-        url = wiktionary_url(lang, word, langs)
-        lines.append(f'    click {idx[sid]} "{url}"')
-    if recon_ids:
-        lines.append('    classDef recon stroke-dasharray:4 3;')
-        lines.append('    class ' + ','.join(recon_ids) + ' recon;')
-    if highlight_root and root_source_id in idx:
-        lines.append('    classDef root stroke-width:3px,stroke:#333;')
-        lines.append(f'    class {idx[root_source_id]} root;')
+        label = rel.replace('|', '/')
+        lines.append(
+            f'    {dot_quote(idx[u])} -> {dot_quote(idx[v])} '
+            f'[label={dot_quote(label)}];')
+    lines.append('}')
     return '\n'.join(lines)
 
 
@@ -1630,12 +1673,12 @@ def cmd_ancestry(args):
         log.warning('no etymology edges found for %r (%s)', word, lang)
     if not args.no_reduce and edges:
         edges = transitive_reduction(order, edges)
-    mmd = emit_mermaid(source_ids[0], order, edges, langs, conn=conn)
+    dot_source = emit_dot(source_ids[0], order, edges, langs, conn=conn)
     if args.out:
         with open(args.out, 'w', encoding='utf-8') as f:
-            f.write(mmd + '\n')
+            f.write(dot_source + '\n')
         log.info('wrote %s', args.out)
-    print(mmd)
+    print(dot_source)
     conn.close()
 
 
@@ -1711,7 +1754,7 @@ def main():
     pb.set_defaults(func=cmd_build)
 
     pa = sub.add_parser(
-        'ancestry', help='print Mermaid ancestry using valid entries only')
+        'ancestry', help='print Graphviz DOT ancestry using valid entries only')
     pa.add_argument('word')
     pa.add_argument('--lang', required=True, help='language code or name')
     pa.add_argument('--db', default=DEFAULT_DB)
@@ -1722,7 +1765,7 @@ def main():
     pa.add_argument('--exclude-rels', default='',
                     help='comma-separated relation types to exclude '
                          '(e.g. "affix,surface analysis,clipping,blend")')
-    pa.add_argument('--out', help='also write Mermaid text to this file')
+    pa.add_argument('--out', help='also write Graphviz DOT text to this file')
     pa.set_defaults(func=cmd_ancestry)
 
     pi = sub.add_parser('info', help='show dump knowledge about a word')
