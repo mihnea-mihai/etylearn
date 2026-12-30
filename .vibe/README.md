@@ -29,8 +29,8 @@ graph index + CLI + webapp.
   time. Each dump line is a separate graph node (no more shared
   (lang,word,etym_id) nodes). `get_parents`/`get_children`/`bfs_ancestry`/
   `bfs_descendants` all take source_id(s). See `.vibe/LOCAL.md` for the
-  test rewrite needed. **Merged to main as 967005b (2026-12-30); do not
-  build the full DB until the `.vibe/LOCAL.md` test rewrite is done.**
+  test rewrite needed. **Merged to main as 967005b (2026-12-30); test
+  rewrite + full DB rebuild both completed 2026-12-30 (see Current state).**
 - **Star-style edges + query-time recursion.** Templates repeat the entry lang
   as arg 1; direct edges stored, true chain reconstructed at query time via
   BFS + transitive reduction. Tree JSON parsing was dropped (~40% malformed).
@@ -76,10 +76,10 @@ graph index + CLI + webapp.
   wins". The old line is preserved on local branch
   `vibe/5field-node-identity` (43215d4, not pushed). The feature was
   re-implemented on the integer-ids code in this session.
-- **Stale local DB**: `input/etym.db` on this machine is still an old-schema
-  build — incompatible with current code. Do not run webapp/CLI against it;
-  rebuild per `.vibe/LOCAL.md` after the test rewrite. No lite sync was run
-  (it reads the main DB).
+- **Local DB rebuilt** (2026-12-30 ~11:53): the stale old-schema
+  `input/etym.db` was replaced with an integer-ids build from
+  `data.pruned.jsonl`; lite sync ran automatically. Details in Current
+  state below.
 
 ## File organization
 - Root: pipeline scripts + `etylearn.py` (core engine) + `webapp.py` +
@@ -91,9 +91,43 @@ graph index + CLI + webapp.
 - `examples/`: generated Mermaid + pruned JSON examples for 95 trigger words
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
+## Current state (2026-12-30 midday, test rewrite + full rebuild done)
+- **Test rewrite done** (commit 81d90e1, via sub-session): all 38 broken
+  old-schema tests rewritten to the integer source_id schema or deleted if
+  obsolete (GlossOverrideTests; 5 query-time disambiguate_parent tests —
+  covered by BuildTimeDisambiguationTests). Suite: **193 tests, 0
+  failures** (baseline was 203 tests / 38 failing). Only test_etylearn.py
+  touched; make_lite.py byte-identical after suite (pollution guards hold).
+- **Full DB rebuilt from data.pruned.jsonl** (`python build_db.py`, 309s
+  total: pass 1 131s, pass 2 178s): 5,162 langs / 11,071,367 entries /
+  3,509,333 edges / 10,561,260 entries with gloss. Pass 2 resolved
+  4,795,337 edges, skipped **1,096,598 dangling refs** at build
+  (~18.6% of all parent refs; lite dump was ~14.5%, old query-time drop
+  on full dump was ~26.5%) and disambiguated 1,273,633 multi-match refs
+  at build.
+- **Lite sync auto-ran** after the build: `data.lite.jsonl` 761 lines,
+  544 closure nodes, **96 examples** (95 triggers + webapp-queried
+  modren/enm) — all verified to contain edges. `etym.lite.db` regenerated.
+- **Verified end-to-end on the fresh DB**: CLI `ancestry Zeit --lang de`
+  → 14 nodes / 13 edges (Zeit noun + surname are now separate source_ids
+  177407/177408, both → gmh:zit → goh:zit → *tīdi → *tīdiz → *déh₂itis →
+  ... → *deh₂-); the old root-gloss conflation bug is structurally gone.
+  Suite re-run post-build: 193 OK.
+- **Branch cleanup** (user decision this session): `vibe/5field-node-identity`
+  (the superseded old-schema line) deleted local + remote. All other
+  remote branches were already fully merged into main; origin still carries
+  3 merged branches (add-entry-gloss-8600bf, integer-ids-707d55,
+  list-all-entries-for-reconstruction) — not pruned (needs user OK + push).
+
 ## Active concerns / open items
-- **~26.5% dangling parent refs** (TODO #2, parked): edges point to parents
-  with no entries row; silently dropped at query time.
+- **Dangling parent refs** (TODO #2, parked): measured 2026-12-30 on the
+  integer-ids build — 1,096,598 refs (~18.6% of all parent refs) skipped
+  at build time (was ~26.5% silently dropped at query time on the old
+  schema).
+- **bfs_ancestry/bfs_descendants don't validate edge endpoints** (noted
+  2026-12-30 during the test rewrite): a hand-built DB with dangling
+  edges yields nonexistent source_ids in results. Unreachable via the
+  two-pass build (dangling refs skipped); only affects synthetic DBs.
 - **Trimmed-dump variant undecided**: options A (~3 GB) / B (~1.3 GB) /
   A+glosses / B+glosses. Content examples in `logs/field_examples.md`.
 - **check_mmd.py orphan check can never fire** (root exemption makes it
