@@ -20,6 +20,17 @@ graph index + CLI + webapp.
   JSON at `/ancestry`. Warns when a DB rebuild is in progress (sentinel file).
 
 ## Key technical decisions
+- **Integer source_id graph (2026-12-30, branch `vibe/integer-ids-707d55`).**
+  Schema refactored from text-based nodes to integer source_ids. `entries`
+  has `source_id INTEGER PRIMARY KEY` (merged old `entry_source`); `edges`
+  is `(child_source_id, parent_source_id, rel, gloss)`. Two-pass build:
+  pass 1 builds entries + in-memory lookup, pass 2 resolves parent refs to
+  source_ids with build-time disambiguation. Dangling refs skipped at build
+  time. Each dump line is a separate graph node (no more shared
+  (lang,word,etym_id) nodes). `get_parents`/`get_children`/`bfs_ancestry`/
+  `bfs_descendants` all take source_id(s). See `.vibe/LOCAL.md` for the
+  test rewrite needed. **Unmerged — do not build full DB until tests are
+  updated and this is merged to main.**
 - **Star-style edges + query-time recursion.** Templates repeat the entry lang
   as arg 1; direct edges stored, true chain reconstructed at query time via
   BFS + transitive reduction. Tree JSON parsing was dropped (~40% malformed).

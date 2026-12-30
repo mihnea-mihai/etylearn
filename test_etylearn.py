@@ -2213,5 +2213,333 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.assertIn('required', body)
 
 
+# === Integer source_id schema tests (new) ===
+
+def _make_id_db(entries, edges):
+    """Build an in-memory DB with the new integer source_id schema.
+
+    entries: list of (source_id, lang, word, pos, etym_id, gloss)
+    edges: list of (child_source_id, parent_source_id, rel)
+    """
+    conn = sqlite3.connect(':memory:')
+    conn.row_factory = sqlite3.Row
+    conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+    conn.execute('''CREATE TABLE entries(
+        source_id INTEGER PRIMARY KEY, line_no INTEGER NOT NULL,
+        byte_offset INTEGER NOT NULL, lang TEXT NOT NULL, word TEXT NOT NULL,
+        pos TEXT NOT NULL DEFAULT '', etym_id TEXT NOT NULL DEFAULT '',
+        gloss TEXT NOT NULL DEFAULT '')''')
+    conn.execute('''CREATE TABLE edges(
+        child_source_id INTEGER NOT NULL, parent_source_id INTEGER NOT NULL,
+        rel TEXT NOT NULL, gloss TEXT,
+        PRIMARY KEY(child_source_id, parent_source_id, rel)) WITHOUT ROWID''')
+    conn.execute('CREATE INDEX idx_edges_parent ON edges(parent_source_id)')
+    conn.execute('CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)')
+    for e in entries:
+        sid, lang, word, pos, etym_id, gloss = e
+        conn.execute(
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, '
+            'pos, etym_id, gloss) VALUES (?, 0, 0, ?, ?, ?, ?, ?)',
+            (sid, lang, word, pos, etym_id, gloss))
+    for c, p, r in edges:
+        conn.execute(
+            'INSERT OR IGNORE INTO edges(child_source_id, parent_source_id, rel) '
+            'VALUES (?, ?, ?)', (c, p, r))
+    conn.commit()
+    return conn
+
+
+class IntegerIdSchemaTests(unittest.TestCase):
+    """Tests for the new integer source_id-based schema."""
+
+    def setUp(self):
+        # Chain: 1 (en:mother) -> 2 (enm:moder) -> 3 (ang:modor)
+        #        1 -> 4 (gem-pro:*mōdēr)
+        #        5 (en:motherfucker) -> 1
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'en', 'mother', 'noun', 'female parent', 'A female parent'),
+                (2, 'enm', 'moder', 'noun', 'mother', 'A mother'),
+                (3, 'ang', 'modor', 'noun', 'mother', 'mother'),
+                (4, 'gem-pro', 'mōdēr', 'noun', 'mother', 'mother'),
+                (5, 'en', 'motherfucker', 'noun', '', 'A motherfucker'),
+            ],
+            edges=[
+                (1, 2, 'inherited'),
+                (2, 3, 'inherited'),
+                (1, 4, 'inherited'),
+                (5, 1, 'compound'),
+            ])
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_get_parents(self):
+        parents = etylearn.get_parents(self.conn, 1)
+        self.assertEqual(len(parents), 2)
+        parent_ids = {p[0] for p in parents}
+        self.assertEqual(parent_ids, {2, 4})
+
+    def test_get_children(self):
+        children = etylearn.get_children(self.conn, 1)
+        self.assertEqual(len(children), 1)
+        self.assertEqual(children[0][0], 5)
+        self.assertEqual(children[0][1], 'compound')
+
+    def test_get_parents_empty(self):
+        parents = etylearn.get_parents(self.conn, 3)
+        self.assertEqual(parents, [])
+
+    def test_bfs_ancestry_single_root(self):
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        self.assertEqual(set(order), {1, 2, 3, 4})
+        self.assertEqual(len(edges), 3)
+
+    def test_bfs_ancestry_multiple_roots(self):
+        order, edges = etylearn.bfs_ancestry(self.conn, [1, 5], 40, 400)
+        self.assertEqual(set(order), {1, 2, 3, 4, 5})
+
+    def test_bfs_descendants(self):
+        order, edges = etylearn.bfs_descendants(self.conn, 3, 40, 400)
+        # From ang:modor (3), descendants are: 2 (enm:moder), 1 (en:mother),
+        # 5 (en:motherfucker). Node 4 (gem-pro) is a parent of 1, not child.
+        self.assertIn(3, order)
+        self.assertIn(2, order)
+        self.assertIn(1, order)
+        self.assertIn(5, order)
+
+    def test_bfs_descendants_empty(self):
+        order, edges = etylearn.bfs_descendants(self.conn, 5, 40, 400)
+        self.assertEqual(order, [5])
+        self.assertEqual(edges, [])
+
+    def test_find_entry_source_ids(self):
+        ids = etylearn.find_entry_source_ids(self.conn, 'en', 'mother')
+        self.assertEqual(ids, [1])
+
+    def test_find_entry_source_ids_not_found(self):
+        ids = etylearn.find_entry_source_ids(self.conn, 'en', 'nonexistent')
+        self.assertEqual(ids, [])
+
+    def test_get_entry_info(self):
+        info = etylearn.get_entry_info(self.conn, 1)
+        self.assertIsNotNone(info)
+        self.assertEqual(info['lang'], 'en')
+        self.assertEqual(info['word'], 'mother')
+        self.assertEqual(info['pos'], 'noun')
+        self.assertEqual(info['etym_id'], 'female parent')
+
+    def test_get_entry_info_not_found(self):
+        info = etylearn.get_entry_info(self.conn, 999)
+        self.assertIsNone(info)
+
+    def test_get_entry_display(self):
+        display = etylearn.get_entry_display(self.conn, [1, 2, 3])
+        self.assertEqual(len(display), 3)
+        self.assertEqual(display[1][0], 'en')
+        self.assertEqual(display[1][1], 'mother')
+
+    def test_fetch_glosses(self):
+        glosses = etylearn.fetch_glosses(self.conn, [1, 2, 3])
+        self.assertEqual(glosses[1], 'A female parent')
+        self.assertEqual(glosses[2], 'A mother')
+
+    def test_emit_mermaid_with_conn(self):
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        mmd = etylearn.emit_mermaid(1, order, edges, {}, conn=self.conn)
+        self.assertIn('flowchart BT', mmd)
+        self.assertIn('mother', mmd)
+        self.assertIn('moder', mmd)
+
+    def test_transitive_reduction_with_ids(self):
+        # Add a shortcut edge: 1 -> 3 (direct), in addition to 1 -> 2 -> 3
+        self.conn.execute(
+            'INSERT OR IGNORE INTO edges(child_source_id, parent_source_id, rel) '
+            'VALUES (1, 3, \'inherited\')')
+        self.conn.commit()
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        reduced = etylearn.transitive_reduction(order, edges)
+        # The direct 1->3 edge should be pruned (reachable via 1->2->3)
+        edge_pairs = {(u, v) for u, v, _ in reduced}
+        self.assertNotIn((1, 3), edge_pairs)
+        self.assertIn((1, 2), edge_pairs)
+        self.assertIn((2, 3), edge_pairs)
+
+
+class BuildTimeDisambiguationTests(unittest.TestCase):
+    """Tests for _disambiguate_at_build and _resolve_parent_at_build."""
+
+    def test_resolve_parent_exact_match(self):
+        lookup = {
+            ('enm', 'moder'): [(1, 'noun', 'A mother', 'mother')],
+        }
+        result = etylearn._resolve_parent_at_build(lookup, 'enm', 'moder', '')
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][0], 1)
+
+    def test_resolve_parent_with_etym_id(self):
+        lookup = {
+            ('enm', 'moder'): [
+                (1, 'noun', 'A mother', 'mother'),
+                (2, 'noun', 'Another', 'other'),
+            ],
+        }
+        result = etylearn._resolve_parent_at_build(lookup, 'enm', 'moder', 'mother')
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][0], 1)
+
+    def test_resolve_parent_dangling(self):
+        lookup = {}
+        result = etylearn._resolve_parent_at_build(lookup, 'enm', 'moder', '')
+        self.assertEqual(result, [])
+
+    def test_resolve_parent_diacritic_fallback(self):
+        # Entry stored as 'modor' (stripped), ref is 'mōdor' (with macron)
+        lookup = {
+            ('ang', 'modor'): [(1, 'noun', 'mother', '')],
+        }
+        result = etylearn._resolve_parent_at_build(lookup, 'ang', 'mōdor', '')
+        self.assertEqual(len(result), 1)
+
+    def test_disambiguate_single_candidate(self):
+        candidates = [(1, 'noun', 'A mother', 'mother')]
+        result = etylearn._disambiguate_at_build(
+            candidates, 'child_id', 'child gloss', 'noun', 'edge gloss')
+        self.assertEqual(result, 1)
+
+    def test_disambiguate_etym_id_match(self):
+        candidates = [
+            (1, 'noun', 'Gloss A', 'id_a'),
+            (2, 'noun', 'Gloss B', 'id_b'),
+        ]
+        result = etylearn._disambiguate_at_build(
+            candidates, 'id_b', 'child gloss', 'noun', '')
+        self.assertEqual(result, 2)
+
+    def test_disambiguate_gloss_similarity(self):
+        candidates = [
+            (1, 'noun', 'A female parent', ''),
+            (2, 'noun', 'Something completely different', ''),
+        ]
+        result = etylearn._disambiguate_at_build(
+            candidates, '', 'A female parent who gives birth', 'noun', '')
+        self.assertEqual(result, 1)
+
+    def test_disambiguate_pos_match(self):
+        candidates = [
+            (1, 'verb', 'Same gloss', ''),
+            (2, 'noun', 'Same gloss', ''),
+        ]
+        result = etylearn._disambiguate_at_build(
+            candidates, '', 'Same gloss', 'noun', '')
+        self.assertEqual(result, 2)
+
+    def test_disambiguate_prefer_noun(self):
+        candidates = [
+            (1, 'verb', 'Gloss', ''),
+            (2, 'noun', 'Gloss', ''),
+        ]
+        result = etylearn._disambiguate_at_build(
+            candidates, '', 'Different gloss', 'adj', '')
+        self.assertEqual(result, 2)
+
+    def test_disambiguate_deterministic_fallback(self):
+        candidates = [
+            (3, 'adv', 'Gloss', ''),
+            (1, 'adv', 'Gloss', ''),
+            (2, 'adv', 'Gloss', ''),
+        ]
+        result = etylearn._disambiguate_at_build(
+            candidates, '', 'Different', 'noun', '')
+        self.assertEqual(result, 1)
+
+
+class TwoPassBuildTests(unittest.TestCase):
+    """End-to-end tests for the two-pass build with integer IDs."""
+
+    def _write_dump(self, path, entries):
+        import json
+        with open(path, 'w', encoding='utf-8') as f:
+            for e in entries:
+                f.write(json.dumps(e, ensure_ascii=False) + '\n')
+
+    def test_build_creates_integer_schema(self):
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            self._write_dump(dump, [
+                {'word': 'mother', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun',
+                 'etymology_templates': [
+                     {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'moder'}},
+                 ]},
+                {'word': 'moder', 'lang': 'Middle English', 'lang_code': 'enm',
+                 'pos': 'noun', 'etymology_templates': []},
+            ])
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            conn = etylearn.open_db(db)
+            # Check schema
+            cols = {r['name'] for r in conn.execute('PRAGMA table_info(entries)')}
+            self.assertIn('source_id', cols)
+            self.assertIn('line_no', cols)
+            self.assertIn('byte_offset', cols)
+            edge_cols = {r['name'] for r in conn.execute('PRAGMA table_info(edges)')}
+            self.assertIn('child_source_id', edge_cols)
+            self.assertIn('parent_source_id', edge_cols)
+            self.assertNotIn('child_lang', edge_cols)
+            # Check data
+            n_entries = conn.execute('SELECT COUNT(*) FROM entries').fetchone()[0]
+            self.assertEqual(n_entries, 2)
+            n_edges = conn.execute('SELECT COUNT(*) FROM edges').fetchone()[0]
+            self.assertEqual(n_edges, 1)
+            conn.close()
+
+    def test_build_skips_dangling_refs(self):
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            self._write_dump(dump, [
+                {'word': 'child', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun',
+                 'etymology_templates': [
+                     {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'nonexistent'}},
+                 ]},
+            ])
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            conn = etylearn.open_db(db)
+            n_edges = conn.execute('SELECT COUNT(*) FROM edges').fetchone()[0]
+            self.assertEqual(n_edges, 0)
+            conn.close()
+
+    def test_build_resolves_edges_to_source_ids(self):
+        with tempfile.TemporaryDirectory() as td:
+            dump = os.path.join(td, 'test.jsonl')
+            db = os.path.join(td, 'test.db')
+            self._write_dump(dump, [
+                {'word': 'mother', 'lang': 'English', 'lang_code': 'en',
+                 'pos': 'noun',
+                 'etymology_templates': [
+                     {'name': 'inh', 'args': {'1': 'en', '2': 'enm', '3': 'moder'}},
+                 ]},
+                {'word': 'moder', 'lang': 'Middle English', 'lang_code': 'enm',
+                 'pos': 'noun', 'etymology_templates': []},
+            ])
+            etylearn.cmd_build(SimpleNamespace(
+                dump=dump, db=db, limit=0, sync_lite=False))
+            conn = etylearn.open_db(db)
+            row = conn.execute(
+                'SELECT child_source_id, parent_source_id, rel FROM edges'
+            ).fetchone()
+            self.assertIsNotNone(row)
+            child_info = etylearn.get_entry_info(conn, row['child_source_id'])
+            parent_info = etylearn.get_entry_info(conn, row['parent_source_id'])
+            self.assertEqual(child_info['word'], 'mother')
+            self.assertEqual(parent_info['word'], 'moder')
+            self.assertEqual(row['rel'], 'inherited')
+            conn.close()
+
+
 if __name__ == '__main__':
     unittest.main()
