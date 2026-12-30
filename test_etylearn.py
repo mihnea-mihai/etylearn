@@ -2415,7 +2415,7 @@ class TwoPassBuildTests(unittest.TestCase):
 
 
 class SecondaryAffixSuppressionTests(unittest.TestCase):
-    """Pilot: --drop-secondary-affix skips later affix-family templates.
+    """Build skips later affix-family templates after a primary one.
 
     Once an entry's first affix-family template (af/suffix/prefix/confix,
     including ety :af and friends) stores an edge, edges from its later
@@ -2430,13 +2430,12 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
             for e in entries:
                 f.write(json.dumps(e, ensure_ascii=False) + '\n')
 
-    def _build(self, td, entries, flag):
+    def _build(self, td, entries):
         dump = os.path.join(td, 'test.jsonl')
         db = os.path.join(td, 'test.db')
         self._write_dump(dump, entries)
         etylearn.cmd_build(SimpleNamespace(
-            dump=dump, db=db, limit=0, sync_lite=False,
-            drop_secondary_affix=flag))
+            dump=dump, db=db, limit=0, sync_lite=False))
         conn = etylearn.open_db(db)
         self.addCleanup(conn.close)
         return conn
@@ -2466,31 +2465,16 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
             {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
         ])] + self._parent_entries('base', '-suf', '-altsuf')
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             self.assertEqual(self._parent_rels(conn, 'child'),
                              {('base', 'affix-base'), ('-suf', 'affix')})
-            meta = dict(conn.execute('SELECT key, value FROM meta'))
-            self.assertEqual(meta['drop_secondary_affix'], '1')
-
-    def test_flag_off_keeps_all_affix_templates(self):
-        entries = [self._affix_entry('child', [
-            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
-            {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
-        ])] + self._parent_entries('base', '-suf', '-altsuf')
-        with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, False)
-            self.assertEqual(self._parent_rels(conn, 'child'),
-                             {('base', 'affix-base'), ('-suf', 'affix'),
-                              ('-altsuf', 'affix')})
-            meta = dict(conn.execute('SELECT key, value FROM meta'))
-            self.assertEqual(meta['drop_secondary_affix'], '0')
 
     def test_same_template_multi_edge_all_primary(self):
         entries = [self._affix_entry('child', [
             {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-suf'}},
         ])] + self._parent_entries('base', '-suf')
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             self.assertEqual(self._parent_rels(conn, 'child'),
                              {('base', 'affix-base'), ('-suf', 'affix')})
 
@@ -2501,7 +2485,7 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
             {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
         ])] + self._parent_entries('base', '-suf', '-altsuf')
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             # First template dangles -> second becomes primary, third dropped.
             self.assertEqual(self._parent_rels(conn, 'child'),
                              {('base', 'affix-base'), ('-suf', 'affix')})
@@ -2513,7 +2497,7 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
             {'name': 'prefix', 'args': {'1': 'en', '2': 'pre-', '3': 'base'}},
         ])] + self._parent_entries('base', '-suf', '-altsuf', 'pre-')
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             self.assertEqual(self._parent_rels(conn, 'child'),
                              {('base', 'affix-base'), ('-suf', 'affix')})
 
@@ -2524,7 +2508,7 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
             {'name': 'af', 'args': {'1': 'en', '2': 'base', '3': '-altsuf'}},
         ])] + self._parent_entries('base', '-suf', '-altsuf')
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             self.assertEqual(self._parent_rels(conn, 'child'),
                              {('base', 'affix-base'), ('-suf', 'affix')})
 
@@ -2554,7 +2538,7 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
              'pos': 'noun', 'etymology_templates': []},
         ]
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             self.assertEqual(self._parent_rels(conn, 'child'), {
                 ('base', 'affix-base'), ('-suf', 'affix'),
                 ('ancestor', 'inherited'),
@@ -2579,7 +2563,7 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
              'pos': 'noun', 'etymology_templates': []},
         ]
         with tempfile.TemporaryDirectory() as td:
-            conn = self._build(td, entries, True)
+            conn = self._build(td, entries)
             self.assertEqual(self._parent_rels(conn, 'child'), {
                 ('ancestor', 'inherited'),
                 ('base', 'affix-base'), ('-suf', 'affix'),

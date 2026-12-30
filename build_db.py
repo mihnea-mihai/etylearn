@@ -36,10 +36,6 @@ def main():
                     default=True,
                     help='do not regenerate the lite dump, lite DB, and '
                          'examples after a full build')
-    ap.add_argument('--drop-secondary-affix', action='store_true', default=False,
-                    help='pilot: skip affix-family template edges once an '
-                         'earlier affix-family template of the same entry '
-                         'stored an edge (see etylearn.py build --help)')
     args = ap.parse_args()
 
     for stream in (sys.stdout, sys.stderr):  # log lines may contain non-ASCII

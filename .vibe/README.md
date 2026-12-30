@@ -147,18 +147,16 @@ graph index + CLI + webapp.
   now carries only `main`. All session commits pushed on conclude.
 
 ## Active concerns / open items
-- **Secondary-affix pilot APPLIED (2026-12-30, cloud, pushed to main)**:
-  `build --drop-secondary-affix` skips an entry's later affix-family
-  templates (af/suffix/prefix/confix incl. ety `:af`) once its first
-  affix-family template stored an edge; same-template multi-edges all kept,
-  dangling first template does not trigger, non-affix templates untouched
-  (es:ir keeps 3 origins). Code default still OFF; the committed
-  `etym.lite.db` (1168 edges, was 1192) and `examples/*.md` were rebuilt
-  WITH the flag per user decision. Flag wired through `make_lite.sync_lite`
-  + auto-sync + make_lite CLI. Local session must rebuild the full DB with
-  the flag (see `.vibe/LOCAL.md`) — until then local main/lite graphs
-  differ by design, and a plain local build would overwrite the pilot
-  artifacts with unsuppressed ones.
+- **Secondary-affix suppression ADOPTED as unconditional build behavior
+  (2026-12-30, cloud, pushed to main)**: every build now skips an entry's
+  later affix-family templates (af/suffix/prefix/confix incl. ety `:af`)
+  once its first affix-family template stored an edge; same-template
+  multi-edges all kept, dangling first template does not trigger,
+  non-affix templates untouched (es:ir keeps 3 origins). The
+  `--drop-secondary-affix` flag was removed everywhere. Committed
+  `etym.lite.db` has 1168 edges (was 1192 pre-adoption); examples
+  regenerated. Local session still needs a plain `python build_db.py`
+  full rebuild so the local etym.db matches (see `.vibe/LOCAL.md`).
 - **Dangling parent refs** (TODO #2, parked): measured 2026-12-30 on the
   integer-ids build — 1,096,598 refs (~18.6% of all parent refs) skipped
   at build time (was ~26.5% silently dropped at query time on the old

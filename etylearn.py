@@ -405,8 +405,11 @@ def _extract_entry_impl(obj):
     every edge carries child_id = main_id, so all of a line's edges are found
     through its single entries row. tags[i] = (template_index, is_affix) for
     edges[i]; is_affix marks templates whose base relation belongs to the
-    affix family (affix/suffix/prefix/confix), used by the secondary-affix
-    build pilot.
+    affix family (affix/suffix/prefix/confix). The build uses the tags to
+    keep only the first affix-family template that stores an edge: edges
+    from later affix-family templates of the same entry are skipped, while
+    all edges of the primary template itself and all non-affix templates
+    are kept.
     """
     entry_lang = (obj.get('lang_code') or '').strip()
     entry_word = clean_term(obj.get('word') or '')
@@ -552,8 +555,8 @@ def extract_entry(obj):
 def extract_entry_tagged(obj):
     """Return (entry IDs, edges, tags); tags[i] = (template_index, is_affix).
 
-    Same edges as extract_entry, plus per-edge template metadata for the
-    build-time secondary-affix pilot.
+    Same edges as extract_entry, plus the per-edge template metadata the
+    build needs for secondary affix-family suppression.
     """
     return _extract_entry_impl(obj)
 
@@ -747,7 +750,6 @@ def _build_database(args):
     edges_batch = []
     n_edges = n_dangling = n_disambiguated = 0
     n_affix_suppressed = 0
-    drop_secondary_affix = getattr(args, 'drop_secondary_affix', False)
     t1 = time.time()
 
     def flush_edges():
@@ -793,11 +795,10 @@ def _build_database(args):
             for edge, (tidx, is_affix) in zip(extracted, tags):
                 (child_lang, child_word, _child_id, parent_lang, parent_word,
                  parent_id, rel, edge_gloss) = edge
-                if (drop_secondary_affix and is_affix
-                        and primary_affix_tpl is not None
+                if (is_affix and primary_affix_tpl is not None
                         and tidx != primary_affix_tpl):
-                    # Pilot: an earlier affix-family template of this entry
-                    # already stored an edge; later ones are secondary.
+                    # An earlier affix-family template of this entry already
+                    # stored an edge; later ones are secondary and skipped.
                     n_affix_suppressed += 1
                     continue
                 resolved = _resolve_parent_at_build(
@@ -815,8 +816,7 @@ def _build_database(args):
                 edges_batch.append(
                     (source_id, parent_source_id, rel, edge_gloss))
                 n_edges += 1
-                if (drop_secondary_affix and is_affix
-                        and primary_affix_tpl is None):
+                if is_affix and primary_affix_tpl is None:
                     primary_affix_tpl = tidx
                 if len(edges_batch) >= BATCH:
                     flush_edges()
@@ -834,9 +834,6 @@ def _build_database(args):
                 ('dump_path', dump_path))
     cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
                 ('dump_size', str(dump_size)))
-    cur.execute('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
-                ('drop_secondary_affix',
-                 '1' if drop_secondary_affix else '0'))
     conn.commit()
     for table in ('langs', 'entries', 'edges'):
         c = cur.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
@@ -848,8 +845,7 @@ def _build_database(args):
         log.info('main build complete; synchronizing lite dump, lite DB, and examples')
         from make_lite import sync_lite
         try:
-            stats = sync_lite(db_path=args.db, dump_path=args.dump, log=log,
-                              drop_secondary_affix=drop_secondary_affix)
+            stats = sync_lite(db_path=args.db, dump_path=args.dump, log=log)
         except Exception:
             log.exception('lite sync failed after main build %s', args.db)
             raise
@@ -1594,11 +1590,6 @@ def main():
                     default=True,
                     help='do not regenerate the lite dump, lite DB, and examples '
                          'after a full data.pruned.jsonl build')
-    pb.add_argument('--drop-secondary-affix', action='store_true', default=False,
-                    help='pilot: once an entry\'s first affix-family template '
-                         '(af/suffix/prefix/confix, including ety :af etc.) '
-                         'stores an edge, skip edges from its later '
-                         'affix-family templates; other templates unaffected')
     pb.set_defaults(func=cmd_build)
 
     pa = sub.add_parser(
