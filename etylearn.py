@@ -1198,6 +1198,47 @@ def bfs_descendants(conn, root_source_ids, max_depth, max_nodes,
     return order, edges
 
 
+def bfs_bidirectional(conn, root_source_id, max_depth, max_nodes,
+                      exclude_rels=frozenset()):
+    """BFS both upward (ancestry) and downward (descendants) from one root.
+
+    Returns (order, edges) where:
+    - order: [source_id, ...] with root first, then ancestors, then
+      descendants (deduplicated).
+    - edges: [(parent_source_id, child_source_id, rel), ...] — all edges
+      oriented parent→child. With flowchart TD this renders ancestors at
+      the top, the root in the middle, and descendants at the bottom.
+    """
+    up_order, up_edges = bfs_ancestry(
+        conn, root_source_id, max_depth, max_nodes, exclude_rels)
+    down_order, down_edges = bfs_descendants(
+        conn, root_source_id, max_depth, max_nodes, exclude_rels)
+
+    seen = set()
+    order = []
+    for sid in [root_source_id] + up_order + down_order:
+        if sid not in seen:
+            seen.add(sid)
+            order.append(sid)
+
+    edges = []
+    seen_edges = set()
+    # Ancestry edges come as (child, parent, rel); reverse to (parent, child).
+    for child, parent, rel in up_edges:
+        edge = (parent, child, rel)
+        if edge not in seen_edges:
+            seen_edges.add(edge)
+            edges.append(edge)
+    # Descendants edges are already (parent, child, rel).
+    for parent, child, rel in down_edges:
+        edge = (parent, child, rel)
+        if edge not in seen_edges:
+            seen_edges.add(edge)
+            edges.append(edge)
+
+    return order, edges
+
+
 def transitive_reduction(order, edges):
     """Remove edge (u,v) when v is reachable from u via another path.
     Cycle members are kept. Returns new edge list with merged rel labels."""
@@ -1317,12 +1358,13 @@ def fetch_glosses(conn, order):
 
 
 def emit_mermaid(root_source_id, order, edges, langs, conn=None,
-                 direction='BT'):
+                 direction='BT', highlight_root=False):
     """Render the graph as Mermaid text.
 
     order: [source_id, ...] in display order.
     edges: [(u_source_id, v_source_id, rel), ...]
-    direction: 'BT' (bottom-to-top, ancestry) or 'TD' (top-to-down, descendants).
+    direction: 'BT' (bottom-to-top), 'TD' (top-to-down), 'LR' (left-to-right).
+    highlight_root: when True, adds a 'root' CSS class to the root node.
     Looks up (lang, word, pos, etym_id, gloss) from entries for each source_id.
     """
     display = get_entry_display(conn, order) if conn is not None else {}
@@ -1385,6 +1427,9 @@ def emit_mermaid(root_source_id, order, edges, langs, conn=None,
     if recon_ids:
         lines.append('    classDef recon stroke-dasharray:4 3;')
         lines.append('    class ' + ','.join(recon_ids) + ' recon;')
+    if highlight_root and root_source_id in idx:
+        lines.append('    classDef root stroke-width:3px,stroke:#333;')
+        lines.append(f'    class {idx[root_source_id]} root;')
     return '\n'.join(lines)
 
 

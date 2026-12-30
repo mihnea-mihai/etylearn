@@ -2365,6 +2365,55 @@ class IntegerIdSchemaTests(unittest.TestCase):
         self.assertIn((1, 2), edge_pairs)
         self.assertIn((2, 3), edge_pairs)
 
+    def test_bfs_bidirectional(self):
+        # Chain: 3 (ang:modor) -> 2 (enm:moder) -> 1 (en:mother) -> 5 (en:motherfucker)
+        # Also: 4 (gem-pro:mōdēr) -> 1
+        order, edges = etylearn.bfs_bidirectional(self.conn, 1, 40, 400)
+        # Should include ancestors (2, 3, 4) and descendants (5)
+        self.assertEqual(set(order), {1, 2, 3, 4, 5})
+        # Root should be first
+        self.assertEqual(order[0], 1)
+        # All edges should be oriented parent→child
+        for u, v, _rel in edges:
+            # u is the parent (closer to past), v is the child (closer to present)
+            self.assertIsInstance(u, int)
+            self.assertIsInstance(v, int)
+        # Check specific edge directions: ancestors point TOWARD root,
+        # descendants point AWAY from root
+        edge_pairs = {(u, v) for u, v, _ in edges}
+        # 2 (moder) -> 1 (mother): parent→child ✓
+        self.assertIn((2, 1), edge_pairs)
+        # 3 (modor) -> 2 (moder): parent→child ✓
+        self.assertIn((3, 2), edge_pairs)
+        # 4 (mōdēr) -> 1 (mother): parent→child ✓
+        self.assertIn((4, 1), edge_pairs)
+        # 1 (mother) -> 5 (motherfucker): parent→child ✓
+        self.assertIn((1, 5), edge_pairs)
+
+    def test_bfs_bidirectional_leaf(self):
+        # Node 5 (motherfucker) has no descendants
+        order, edges = etylearn.bfs_bidirectional(self.conn, 5, 40, 400)
+        # Should include 5 and its ancestors (1, 2, 3, 4)
+        self.assertIn(5, order)
+        self.assertIn(1, order)
+        # Root first
+        self.assertEqual(order[0], 5)
+
+    def test_emit_mermaid_highlight_root(self):
+        order, edges = etylearn.bfs_bidirectional(self.conn, 1, 40, 400)
+        mmd = etylearn.emit_mermaid(1, order, edges, {}, conn=self.conn,
+                                    direction='TD', highlight_root=True)
+        self.assertIn('flowchart TD', mmd)
+        self.assertIn('classDef root', mmd)
+        self.assertIn('class ', mmd)
+        self.assertIn(' root;', mmd)
+
+    def test_emit_mermaid_no_highlight(self):
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        mmd = etylearn.emit_mermaid(1, order, edges, {}, conn=self.conn,
+                                    direction='BT', highlight_root=False)
+        self.assertNotIn('classDef root', mmd)
+
 
 class BuildTimeDisambiguationTests(unittest.TestCase):
     """Tests for _disambiguate_at_build and _resolve_parent_at_build."""
