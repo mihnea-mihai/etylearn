@@ -18,34 +18,24 @@ import webapp
 
 class AncestryQueryTests(unittest.TestCase):
     def setUp(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        # Chain: 1 (enm:moder) -> 2 (ang:modor) -> 3 (gmw-pro:mōder).
+        # Dangling parent refs are skipped at BUILD time in the integer-id
+        # schema (see TwoPassBuildTests.test_build_skips_dangling_refs), so
+        # a built graph only contains edges between valid entries.
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'enm', 'moder', 'noun', '', ''),
+                (2, 'ang', 'modor', 'noun', '', ''),
+                (3, 'gmw-pro', 'mōder', 'noun', '', ''),
+            ],
+            edges=[
+                (1, 2, 'inherited'),
+                (2, 3, 'inherited'),
+            ])
         self.conn.executemany(
             'INSERT INTO langs VALUES (?, ?)',
             [('enm', 'Middle English'), ('ang', 'Old English'),
              ('gmw-pro', 'Proto-West Germanic'), ('ine-pro', 'Proto-Indo-European')])
-        self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        self.conn.executemany(
-            'INSERT INTO entries(lang, word, pos) VALUES (?, ?, ?)',
-            [('enm', 'moder', 'noun'), ('ang', 'modor', 'noun'),
-             ('gmw-pro', 'mōder', 'noun')])
-        self.conn.execute(
-            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
-            "gloss TEXT)")
-        self.conn.executemany(
-            'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
-            'VALUES (?, ?, ?, ?, ?)',
-            [
-                ('enm', 'moder', 'ang', 'mōdor', 'inherited'),
-                ('enm', 'moder', 'ine-pro', 'missing', 'inherited'),
-                ('ang', 'modor', 'gmw-pro', 'mōder', 'inherited'),
-                ('ang', 'modor', 'gmw-pro', 'absent', 'inherited'),
-            ])
 
     def tearDown(self):
         self.conn.close()
@@ -181,79 +171,70 @@ class AncestryQueryTests(unittest.TestCase):
 
     def test_exact_entry_spelling_is_preferred(self):
         self.conn.execute(
-            'INSERT INTO entries(lang, word, pos) VALUES (?, ?, ?)', ('ang', 'mōdor', 'noun'))
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
+            "VALUES (4, 0, 0, 'ang', 'mōdor', 'noun')")
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'ang', 'mōdor'), 'mōdor')
 
     def test_bfs_shows_only_valid_entries_with_canonical_labels(self):
-        order, edges = etylearn.bfs_ancestry(
-            self.conn, ('enm', 'moder'), max_depth=40, max_nodes=400)
-        self.assertEqual(order, [
-            ('enm', 'moder', ''),
-            ('ang', 'modor', ''),
-            ('gmw-pro', 'mōder', ''),
-        ])
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        self.assertEqual(order, [1, 2, 3])
         self.assertEqual(edges, [
-            (('enm', 'moder', ''), ('ang', 'modor', ''), 'inherited'),
-            (('ang', 'modor', ''), ('gmw-pro', 'mōder', ''), 'inherited'),
+            (1, 2, 'inherited'),
+            (2, 3, 'inherited'),
         ])
         mmd = etylearn.emit_mermaid(
-            order[0], order, edges, etylearn.load_langs(self.conn), conn=self.conn)
+            1, order, edges, etylearn.load_langs(self.conn), conn=self.conn)
         self.assertIn('modor<br/>Old English', mmd)
         self.assertNotIn('mōdor', mmd)
-        self.assertNotIn('missing', mmd)
-        self.assertNotIn('absent', mmd)
-        self.assertIn('click moder_enm "https://en.wiktionary.org/wiki/moder"', mmd)
-        self.assertIn('click modor_ang "https://en.wiktionary.org/wiki/modor"', mmd)
+        self.assertIn('click moder_enm_noun "https://en.wiktionary.org/wiki/moder"', mmd)
+        self.assertIn('click modor_ang_noun "https://en.wiktionary.org/wiki/modor"', mmd)
         self.assertIn(
-            'click m_der_gmw_pro "https://en.wiktionary.org/wiki/'
+            'click m_der_gmw_pro_noun "https://en.wiktionary.org/wiki/'
             'Reconstruction:Proto-West_Germanic/m%C5%8Dder"', mmd)
 
     def test_bfs_rejects_root_without_an_entry(self):
         self.assertEqual(
-            etylearn.bfs_ancestry(
-                self.conn, ('ang', 'missing'), max_depth=40, max_nodes=400),
+            etylearn.bfs_ancestry(self.conn, 999, 40, 400),
             ([], []))
+        self.assertEqual(
+            etylearn.find_entry_source_ids(self.conn, 'ang', 'missing'),
+            [])
 
     def test_bfs_uses_canonical_root_entry(self):
-        order, _ = etylearn.bfs_ancestry(
-            self.conn, ('ang', 'mōdor'), max_depth=40, max_nodes=400)
-        self.assertEqual(order[0], ('ang', 'modor', ''))
+        # The macron query form falls back to the stored canonical entry.
+        ids = etylearn.find_entry_source_ids(self.conn, 'ang', 'mōdor')
+        self.assertEqual(ids, [2])
+        order, _ = etylearn.bfs_ancestry(self.conn, ids, 40, 400)
+        self.assertEqual(order[0], 2)
+        self.assertEqual(
+            etylearn.get_entry_info(self.conn, order[0])['word'], 'modor')
 
     def test_lite_closure_contains_only_valid_canonical_entries(self):
         nodes = make_lite.compute_closure(
             self.conn, [('moder', 'enm')], 40, 400, logging.getLogger('test'))
         self.assertEqual(nodes, {
-            ('enm', 'moder', ''),
-            ('ang', 'modor', ''),
-            ('gmw-pro', 'mōder', ''),
+            ('enm', 'moder'),
+            ('ang', 'modor'),
+            ('gmw-pro', 'mōder'),
         })
 
 
 class LatinDiacriticsFallbackTests(unittest.TestCase):
-    """ro:aer has an inh edge to la:āēr, but the Latin entry is under aer."""
+    """ro:aer has an inh edge to la:āēr, but the Latin entry is under aer.
+
+    In the integer-id schema the ref is resolved to the stored entry at
+    BUILD time via the diacritic fallback chain; these tests pin the
+    post-build graph plus the query-time lookup fallback.
+    """
 
     def setUp(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
-        self.conn.executemany(
-            'INSERT INTO langs VALUES (?, ?)',
-            [('ro', 'Romanian'), ('la', 'Latin')])
-        self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        self.conn.executemany(
-            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
-            [('ro', 'aer', 'noun', ''), ('la', 'aer', 'noun', 'air')])
-        self.conn.execute(
-            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
-            "gloss TEXT)")
-        self.conn.execute(
-            'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
-            "VALUES ('ro', 'aer', 'la', 'āēr', 'inherited')")
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'ro', 'aer', 'noun', '', ''),
+                (2, 'la', 'aer', 'noun', 'air', ''),
+            ],
+            edges=[(1, 2, 'inherited')])
 
     def tearDown(self):
         self.conn.close()
@@ -263,15 +244,20 @@ class LatinDiacriticsFallbackTests(unittest.TestCase):
             etylearn.resolve_entry_word(self.conn, 'la', 'āēr'), 'aer')
 
     def test_bfs_resolves_inh_link_to_stripped_entry(self):
-        order, edges = etylearn.bfs_ancestry(
-            self.conn, ('ro', 'aer'), max_depth=40, max_nodes=400)
-        self.assertIn(('la', 'aer', 'air'), order)
-        self.assertIn(
-            (('ro', 'aer', ''), ('la', 'aer', 'air'), 'inherited'), edges)
+        # The macron ref resolves to the stripped entry via the fallback chain.
+        ids = etylearn.find_entry_source_ids(self.conn, 'la', 'āēr')
+        self.assertEqual(ids, [2])
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        self.assertIn(2, order)
+        self.assertIn((1, 2, 'inherited'), edges)
+        info = etylearn.get_entry_info(self.conn, 2)
+        self.assertEqual((info['lang'], info['word'], info['etym_id']),
+                         ('la', 'aer', 'air'))
 
     def test_exact_spelling_still_preferred(self):
         self.conn.execute(
-            "INSERT INTO entries(lang, word, pos) VALUES ('la', 'āēr', 'noun')")
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
+            "VALUES (3, 0, 0, 'la', 'āēr', 'noun')")
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'la', 'āēr'), 'āēr')
 
@@ -279,31 +265,16 @@ class LatinDiacriticsFallbackTests(unittest.TestCase):
 class GreekBreathingFallbackTests(unittest.TestCase):
     """la:aer's borrowed parent ref is grc:ᾱ̓ήρ (macron+breathing+tonos),
     but the entry is stored as ἀήρ (breathing+tonos). The breathing-kept
-    fallback variant must bridge the two."""
+    fallback variant bridges the two (at build time for edges, at query
+    time for lookups)."""
 
     def setUp(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
-        self.conn.executemany(
-            'INSERT INTO langs VALUES (?, ?)',
-            [('la', 'Latin'), ('grc', 'Ancient Greek')])
-        self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        self.conn.executemany(
-            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
-            [('la', 'aer', 'noun', 'air'),
-             ('grc', 'ἀήρ', 'noun', 'mist, air')])
-        self.conn.execute(
-            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
-            "gloss TEXT)")
-        self.conn.execute(
-            'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
-            "parent_word, parent_id, rel) VALUES ('la', 'aer', 'air', 'grc', "
-            "'ᾱ̓ήρ', 'mist, air', 'borrowed')")
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'la', 'aer', 'noun', 'air', ''),
+                (2, 'grc', 'ἀήρ', 'noun', 'mist, air', ''),
+            ],
+            edges=[(1, 2, 'borrowed')])
 
     def tearDown(self):
         self.conn.close()
@@ -313,42 +284,31 @@ class GreekBreathingFallbackTests(unittest.TestCase):
             etylearn.resolve_entry_word(self.conn, 'grc', 'ᾱ̓ήρ'), 'ἀήρ')
 
     def test_bfs_reaches_greek_entry_via_breathing_fallback(self):
-        order, edges = etylearn.bfs_ancestry(
-            self.conn, ('la', 'aer'), max_depth=40, max_nodes=400)
-        self.assertIn(('grc', 'ἀήρ', 'mist, air'), order)
-        self.assertIn(
-            (('la', 'aer', 'air'), ('grc', 'ἀήρ', 'mist, air'), 'borrowed'),
-            edges)
+        ids = etylearn.find_entry_source_ids(self.conn, 'grc', 'ᾱ̓ήρ')
+        self.assertEqual(ids, [2])
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        self.assertIn(2, order)
+        self.assertIn((1, 2, 'borrowed'), edges)
+        info = etylearn.get_entry_info(self.conn, 2)
+        self.assertEqual((info['lang'], info['word'], info['etym_id']),
+                         ('grc', 'ἀήρ', 'mist, air'))
 
 
 class GmhKeepUmlautFallbackTests(unittest.TestCase):
     """de:Zeit's inh edge points to gmh:zīt (macron), but the entry is
     stored as gmh:zit. gmh keeps umlauts (contrastive letters) and strips
     other marks, so the fallback bridges zīt -> zit (user spec 2026-12-29).
-    Full stripping was rejected: it conflates umlaut pairs (ruche/rüche)."""
+    Full stripping was rejected: it conflates umlaut pairs (ruche/rüche).
+    Edge refs resolve at build time; lookups use the same chain at query
+    time."""
 
     def setUp(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
-        self.conn.executemany(
-            'INSERT INTO langs VALUES (?, ?)',
-            [('de', 'German'), ('gmh', 'Middle High German')])
-        self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        self.conn.executemany(
-            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
-            [('de', 'Zeit', 'noun', 'time'), ('gmh', 'zit', 'noun', 'time')])
-        self.conn.execute(
-            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
-            "gloss TEXT)")
-        self.conn.execute(
-            'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
-            "parent_word, parent_id, rel) VALUES ('de', 'Zeit', 'time', 'gmh', "
-            "'zīt', 'time', 'inherited')")
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'de', 'Zeit', 'noun', 'time', ''),
+                (2, 'gmh', 'zit', 'noun', 'time', ''),
+            ],
+            edges=[(1, 2, 'inherited')])
 
     def tearDown(self):
         self.conn.close()
@@ -358,25 +318,27 @@ class GmhKeepUmlautFallbackTests(unittest.TestCase):
             etylearn.resolve_entry_word(self.conn, 'gmh', 'zīt'), 'zit')
 
     def test_bfs_reaches_gmh_entry_via_keep_umlaut_fallback(self):
-        order, edges = etylearn.bfs_ancestry(
-            self.conn, ('de', 'Zeit'), max_depth=40, max_nodes=400)
-        self.assertIn(('gmh', 'zit', 'time'), order)
-        self.assertIn(
-            (('de', 'Zeit', 'time'), ('gmh', 'zit', 'time'), 'inherited'),
-            edges)
+        ids = etylearn.find_entry_source_ids(self.conn, 'gmh', 'zīt')
+        self.assertEqual(ids, [2])
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        self.assertIn(2, order)
+        self.assertIn((1, 2, 'inherited'), edges)
+        info = etylearn.get_entry_info(self.conn, 2)
+        self.assertEqual((info['lang'], info['word'], info['etym_id']),
+                         ('gmh', 'zit', 'time'))
 
     def test_exact_macron_spelling_still_preferred(self):
         self.conn.execute(
-            "INSERT INTO entries(lang, word, pos, etym_id) "
-            "VALUES ('gmh', 'zīt', 'noun', 'time')")
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, '
+            "pos, etym_id) VALUES (3, 0, 0, 'gmh', 'zīt', 'noun', 'time')")
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'gmh', 'zīt'), 'zīt')
 
     def test_umlaut_entry_not_conflated_with_plain_form(self):
         # rüche keeps its umlaut: a plain-form ref must not resolve to it
         self.conn.execute(
-            "INSERT INTO entries(lang, word, pos, etym_id) "
-            "VALUES ('gmh', 'rüche', 'verb', '')")
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
+            "VALUES (4, 0, 0, 'gmh', 'rüche', 'verb')")
         self.assertIsNone(
             etylearn.resolve_entry_word(self.conn, 'gmh', 'ruche'))
         self.assertEqual(
@@ -387,33 +349,20 @@ class LetterSubstitutionFallbackTests(unittest.TestCase):
     """de:groß's inh edges point to gmh/goh:grōȥ, but the entries are
     stored as groz: ȥ (U+0225) has no Unicode decomposition (NFD/NFKD
     unchanged), so the per-lang LETTER_SUBSTITUTIONS tier bridges
-    grōȥ -> groȥ -> groz (user spec 2026-12-29)."""
+    grōȥ -> groȥ -> groz (user spec 2026-12-29). Edge refs resolve at
+    build time; lookups use the same chain at query time."""
 
     def setUp(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
-        self.conn.executemany(
-            'INSERT INTO langs VALUES (?, ?)',
-            [('de', 'German'), ('gmh', 'Middle High German'),
-             ('goh', 'Old High German')])
-        self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        self.conn.executemany(
-            'INSERT INTO entries(lang, word, pos, etym_id) VALUES (?, ?, ?, ?)',
-            [('de', 'groß', 'adj', ''), ('gmh', 'groz', 'adj', ''),
-             ('goh', 'groz', 'adj', '')])
-        self.conn.execute(
-            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
-            "gloss TEXT)")
-        self.conn.executemany(
-            'INSERT INTO edges(child_lang, child_word, child_id, parent_lang, '
-            'parent_word, parent_id, rel) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [('de', 'groß', '', 'gmh', 'grōȥ', '', 'inherited'),
-             ('de', 'groß', '', 'goh', 'grōȥ', '', 'inherited')])
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'de', 'groß', 'adj', '', ''),
+                (2, 'gmh', 'groz', 'adj', '', ''),
+                (3, 'goh', 'groz', 'adj', '', ''),
+            ],
+            edges=[
+                (1, 2, 'inherited'),
+                (1, 3, 'inherited'),
+            ])
 
     def tearDown(self):
         self.conn.close()
@@ -425,19 +374,20 @@ class LetterSubstitutionFallbackTests(unittest.TestCase):
             etylearn.resolve_entry_word(self.conn, 'goh', 'grōȥ'), 'groz')
 
     def test_bfs_reaches_entries_via_letter_substitution(self):
-        order, edges = etylearn.bfs_ancestry(
-            self.conn, ('de', 'groß'), max_depth=40, max_nodes=400)
-        self.assertIn(('gmh', 'groz', ''), order)
-        self.assertIn(('goh', 'groz', ''), order)
-        self.assertIn(
-            (('de', 'groß', ''), ('gmh', 'groz', ''), 'inherited'), edges)
-        self.assertIn(
-            (('de', 'groß', ''), ('goh', 'groz', ''), 'inherited'), edges)
+        gmh_ids = etylearn.find_entry_source_ids(self.conn, 'gmh', 'grōȥ')
+        goh_ids = etylearn.find_entry_source_ids(self.conn, 'goh', 'grōȥ')
+        self.assertEqual(gmh_ids, [2])
+        self.assertEqual(goh_ids, [3])
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+        self.assertIn(2, order)
+        self.assertIn(3, order)
+        self.assertIn((1, 2, 'inherited'), edges)
+        self.assertIn((1, 3, 'inherited'), edges)
 
     def test_exact_spelling_still_preferred(self):
         self.conn.execute(
-            "INSERT INTO entries(lang, word, pos, etym_id) "
-            "VALUES ('gmh', 'grōȥ', 'adj', '')")
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
+            "VALUES (4, 0, 0, 'gmh', 'grōȥ', 'adj')")
         self.assertEqual(
             etylearn.resolve_entry_word(self.conn, 'gmh', 'grōȥ'), 'grōȥ')
 
@@ -463,20 +413,32 @@ class SourceAwareAncestryTests(unittest.TestCase):
             "SELECT source_id, pos, etym_id FROM entries "
             "WHERE lang = 'en' AND word = 'mother' ORDER BY source_id"))
         self.assertEqual(len(rows), 4)
-        parents = [etylearn.get_parents(
-            self.conn, 'en', 'mother', row['etym_id'], row['source_id'])
-            for row in rows]
-        self.assertEqual(parents[1], [('enm', 'modren', '', 'inherited', None)])
-        self.assertEqual(parents[2], [('en', 'motherfucker', '', 'clipping', None)])
-        self.assertEqual(parents[3], [])
 
-        root = ('en', 'mother', rows[1]['etym_id'], rows[1]['source_id'])
-        order, edges = etylearn.bfs_ancestry(self.conn, root, 40, 400)
-        root_node = ('en', 'mother', '')
-        self.assertIn(root_node, order)
-        self.assertEqual(
-            [edge for edge in edges if edge[0] == root_node],
-            [(root_node, ('enm', 'modren', ''), 'inherited')])
+        def parent_words(sid):
+            """(lang, word, rel) of each parent, resolved via display lookup."""
+            parents = etylearn.get_parents(self.conn, sid)
+            display = etylearn.get_entry_display(
+                self.conn, [p[0] for p in parents])
+            return [(display[p[0]][0], display[p[0]][1], p[1])
+                    for p in parents]
+
+        # Each dump line is its own node: rows sharing (lang, word) with a
+        # blank etym_id keep their own distinct parent edges.
+        self.assertEqual(parent_words(rows[1]['source_id']),
+                         [('enm', 'modren', 'inherited')])
+        self.assertEqual(parent_words(rows[2]['source_id']),
+                         [('en', 'motherfucker', 'clipping')])
+        self.assertEqual(parent_words(rows[3]['source_id']), [])
+
+        root_sid = rows[1]['source_id']
+        order, edges = etylearn.bfs_ancestry(self.conn, root_sid, 40, 400)
+        self.assertIn(root_sid, order)
+        root_edges = [edge for edge in edges if edge[0] == root_sid]
+        self.assertEqual(len(root_edges), 1)
+        _child, parent_sid, rel = root_edges[0]
+        info = etylearn.get_entry_info(self.conn, parent_sid)
+        self.assertEqual((info['lang'], info['word'], rel),
+                         ('enm', 'modren', 'inherited'))
 
 
 class WebAppDisambiguationTests(unittest.TestCase):
@@ -522,12 +484,34 @@ class WebAppDisambiguationTests(unittest.TestCase):
         self.assertIn('motherfucker', mmd)
 
     def test_selected_source_without_edges_returns_its_warning(self):
-        candidates = self.ambiguous_candidates()
-        mmd, warning = webapp.ancestry_mmd(
-            'mother', 'en', candidates[3]['source_id'], candidates[3]['etym_id'])
-        self.assertIn('mother', mmd)
+        # The webapp renders one combined bidirectional graph, so a source
+        # with no ancestry edges of its own can still show descendants
+        # (every 'mother' candidate has edges in some direction now). The
+        # warning fires only when the selected source has no edges in
+        # EITHER direction; pick such an entry from the built DB.
+        conn = etylearn.open_db(self.db)
+        try:
+            row = None
+            for r in conn.execute(
+                    'SELECT source_id, lang, word, etym_id FROM entries '
+                    'ORDER BY source_id'):
+                sid = r['source_id']
+                if (not etylearn.get_parents(conn, sid)
+                        and not etylearn.get_children(conn, sid)):
+                    row = r
+                    break
+            self.assertIsNotNone(row, 'lite dump has no edgeless entry')
+            word, lang = row['word'], row['lang']
+            sid, etym_id = row['source_id'], row['etym_id']
+        finally:
+            conn.close()
+        mmd, warning = webapp.ancestry_mmd(word, lang, sid, etym_id)
+        self.assertIn('flowchart TD', mmd)
+        self.assertIn(word, mmd)
         self.assertNotIn('-->', mmd)
-        self.assertEqual(warning, "no etymology edges found for 'mother' (en)")
+        w, _ = etylearn.norm_node_word(etylearn.clean_term(word) or word)
+        self.assertEqual(
+            warning, f"no etymology edges found for {w!r} ({lang})")
 
     def test_invalid_selection_is_rejected(self):
         candidates = self.ambiguous_candidates()
@@ -539,7 +523,7 @@ class WebAppDisambiguationTests(unittest.TestCase):
 
     def test_single_source_lookup_does_not_require_selection(self):
         mmd, _warning = webapp.ancestry_mmd('modren', 'enm')
-        self.assertIn('flowchart BT', mmd)
+        self.assertIn('flowchart TD', mmd)
         self.assertIn('modren', mmd)
 
 
@@ -1050,8 +1034,9 @@ class EtymologyIdTests(unittest.TestCase):
                 '1': 'gem-pro', '2': 'ine-pro', '3': '*-éyeti'}}]}
         entry_ids, edges = etylearn.extract_entry(obj)
         self.assertEqual(entry_ids, ['denominative'])
-        self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges),
-                         ['denominative'])
+        # One dump line -> one entries row; all edges carry the main ID
+        # (entry_storage_ids was removed with the integer-id schema; the
+        # child_id on every edge is the storage-level behavior now).
         self.assertEqual([edge[2] for edge in edges],
                          ['denominative', 'denominative', 'denominative'])
         self.assertEqual([edge[5] for edge in edges],
@@ -1071,7 +1056,6 @@ class EtymologyIdTests(unittest.TestCase):
             {'name': 'etymon', 'args': {'1': 'en', '2': ':inh', '3': 'enm:y'}}]}
         entry_ids, edges = etylearn.extract_entry(obj)
         self.assertEqual(entry_ids, [])
-        self.assertEqual(etylearn.entry_storage_ids(entry_ids, edges), [''])
         self.assertEqual([edge[2] for edge in edges], [''])
 
     def test_main_id_first_template_wins_like_own_section(self):
@@ -1094,25 +1078,26 @@ class EtymologyIdTests(unittest.TestCase):
             etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
             conn = etylearn.open_db(db)
             try:
-                order, edges = etylearn.bfs_ancestry(
-                    conn, ('enm', 'modren'), max_depth=40, max_nodes=400)
+                ids = etylearn.find_entry_source_ids(conn, 'enm', 'modren')
+                order, edges = etylearn.bfs_ancestry(conn, ids, 40, 400)
+                display = etylearn.get_entry_display(conn, order)
             finally:
                 conn.close()
-        self.assertEqual(
-            [node for node in order if node[:2] == ('enm', '-en')],
-            [('enm', '-en', 'noun plural')])
-        self.assertEqual(
-            [node for node in order if node[:2] == ('ang', '-an')],
-            [('ang', '-an', 'n-stem')])
-        self.assertIn(
-            (('enm', 'modren', ''), ('enm', 'moder', 'mother'), 'affix-base'),
-            edges)
-        self.assertIn(
-            (('enm', 'modren', ''), ('enm', '-en', 'noun plural'), 'affix'),
-            edges)
-        self.assertIn(
-            (('enm', '-en', 'noun plural'), ('ang', '-an', 'n-stem'), 'inherited'),
-            edges)
+        # display: source_id -> (lang, word, pos, etym_id, gloss)
+        modren_sid = ids[0]
+        en_nodes = [s for s in order if display[s][:2] == ('enm', '-en')]
+        an_nodes = [s for s in order if display[s][:2] == ('ang', '-an')]
+        # Only the referenced suffix etymologies are reachable, one node each.
+        self.assertEqual([display[s][:4] for s in en_nodes],
+                         [('enm', '-en', 'suffix', 'noun plural')])
+        self.assertEqual([display[s][:4] for s in an_nodes],
+                         [('ang', '-an', 'suffix', 'n-stem')])
+        en_sid, an_sid = en_nodes[0], an_nodes[0]
+        moder_sid = next(s for s in order
+                         if display[s][:2] == ('enm', 'moder'))
+        self.assertIn((modren_sid, moder_sid, 'affix-base'), edges)
+        self.assertIn((modren_sid, en_sid, 'affix'), edges)
+        self.assertIn((en_sid, an_sid, 'inherited'), edges)
 
 
 class FullGlossTests(unittest.TestCase):
@@ -1221,148 +1206,62 @@ class MermaidGlossTests(unittest.TestCase):
         self.assertIn('<br/>', result)
 
     def test_emit_mermaid_without_conn_no_gloss(self):
-        order = [('en', 'sky', '')]
-        edges = []
-        langs = {'en': 'English'}
-        mmd = etylearn.emit_mermaid(order[0], order, edges, langs)
-        self.assertIn('sky<br/>English', mmd)
-        # No gloss lines since no conn passed
-        lines = [l for l in mmd.split('\n') if 'sky' in l and l.strip().startswith('sky')]
-        self.assertEqual(len(lines), 1)
+        # emit_mermaid looks up display info + glosses via conn; without a
+        # conn no node labels are rendered at all (hence no glosses).
+        mmd = etylearn.emit_mermaid(1, [1], [], {'en': 'English'})
+        self.assertIn('flowchart BT', mmd)
+        self.assertNotIn('<br/>', mmd)
 
     def test_emit_mermaid_with_conn_shows_gloss(self):
-        conn = sqlite3.connect(':memory:')
-        conn.row_factory = sqlite3.Row
-        conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
-        conn.execute("INSERT INTO langs VALUES ('en', 'English')")
-        conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos, gloss) VALUES "
-            "('en', 'sky', 'noun', 'the atmosphere above the earth')")
-        order = [('en', 'sky', '')]
-        edges = []
-        langs = {'en': 'English'}
-        mmd = etylearn.emit_mermaid(order[0], order, edges, langs, conn=conn)
+        conn = _make_id_db(
+            entries=[(1, 'en', 'sky', 'noun', '',
+                      'the atmosphere above the earth')],
+            edges=[])
+        mmd = etylearn.emit_mermaid(1, [1], [], {'en': 'English'}, conn=conn)
         conn.close()
-        self.assertIn('sky<br/>English<br/>the atmosphere above the<br/>earth', mmd)
+        self.assertIn('sky<br/>English<br/>noun<br/>the atmosphere above the<br/>earth',
+                      mmd)
 
     def test_emit_mermaid_gloss_truncated_and_wrapped(self):
-        conn = sqlite3.connect(':memory:')
-        conn.row_factory = sqlite3.Row
-        conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
-        conn.execute("INSERT INTO langs VALUES ('en', 'English')")
-        conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
         long_gloss = ('The atmosphere above a given point, especially as '
                       'visible from the surface of the Earth')
-        conn.execute(
-            'INSERT INTO entries(lang, word, pos, gloss) VALUES (?, ?, ?, ?)',
-            ('en', 'sky', 'noun', long_gloss))
-        order = [('en', 'sky', '')]
-        edges = []
-        langs = {'en': 'English'}
-        mmd = etylearn.emit_mermaid(order[0], order, edges, langs, conn=conn)
+        conn = _make_id_db(
+            entries=[(1, 'en', 'sky', 'noun', '', long_gloss)],
+            edges=[])
+        mmd = etylearn.emit_mermaid(1, [1], [], {'en': 'English'}, conn=conn)
         conn.close()
         # The node line should contain <br/> for the wrapped gloss
         node_line = [l for l in mmd.split('\n') if l.strip().startswith('sky_')]
         self.assertEqual(len(node_line), 1)
         self.assertIn('<br/>', node_line[0])
-        # Each gloss segment between <br/> should be <= 25 chars
+        self.assertIn('…', node_line[0])  # truncated at 50 chars
         label = node_line[0].split('["', 1)[1].rsplit('"]', 1)[0]
         parts = label.split('<br/>')
-        # parts[0]=word, parts[1]=lang, rest=gloss lines
-        for gloss_line in parts[2:]:
+        # parts[0]=word, parts[1]=lang, parts[2]=pos, rest=gloss lines
+        for gloss_line in parts[3:]:
             self.assertLessEqual(len(gloss_line), 26,  # 25 + possible ellipsis
                                  f'gloss line too long: {gloss_line!r}')
 
     def test_fetch_glosses_returns_glosses(self):
-        conn = sqlite3.connect(':memory:')
-        conn.row_factory = sqlite3.Row
-        conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos, gloss) VALUES "
-            "('en', 'sky', 'noun', 'the sky above')")
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos, gloss) VALUES "
-            "('en', 'dog', 'noun', '')")
-        order = [('en', 'sky', ''), ('en', 'dog', ''), ('en', 'cat', '')]
-        result = etylearn.fetch_glosses(conn, order)
+        conn = _make_id_db(
+            entries=[
+                (1, 'en', 'sky', 'noun', '', 'the sky above'),
+                (2, 'en', 'dog', 'noun', '', ''),
+            ],
+            edges=[])
+        result = etylearn.fetch_glosses(conn, [1, 2, 3])
         conn.close()
-        self.assertEqual(result, {('en', 'sky', ''): 'the sky above'})
-        # dog has empty gloss -> not included; cat doesn't exist -> not included
-
-
-class GlossOverrideTests(unittest.TestCase):
-    """fetch_glosses/emit_mermaid gloss overrides: the exact source row's
-    gloss wins when several rows share a node's (lang, word, etym_id)."""
-
-    def _conn_with_shared_node(self):
-        conn = sqlite3.connect(':memory:')
-        conn.row_factory = sqlite3.Row
-        conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        # de:Zeit noun vs surname: same (lang, word, etym_id), different rows.
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos, etym_id, gloss) VALUES "
-            "('de', 'Zeit', 'noun', 'time', 'time (as a concept)')")
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos, etym_id, gloss) VALUES "
-            "('de', 'Zeit', 'name', 'time', 'a surname')")
-        return conn
-
-    def test_plain_lookup_picks_one_arbitrary_row(self):
-        conn = self._conn_with_shared_node()
-        result = etylearn.fetch_glosses(conn, [('de', 'Zeit', 'time')])
-        conn.close()
-        # Whichever row wins, the lookup cannot know which entry was meant.
-        self.assertIn(result[('de', 'Zeit', 'time')],
-                      ('time (as a concept)', 'a surname'))
-
-    def test_override_picks_the_selected_rows_gloss(self):
-        conn = self._conn_with_shared_node()
-        node = ('de', 'Zeit', 'time')
-        for gloss in ('time (as a concept)', 'a surname'):
-            result = etylearn.fetch_glosses(conn, [node], {node: gloss})
-            self.assertEqual(result, {node: gloss})
-        conn.close()
-
-    def test_empty_override_suppresses_gloss(self):
-        conn = self._conn_with_shared_node()
-        node = ('de', 'Zeit', 'time')
-        result = etylearn.fetch_glosses(conn, [node], {node: ''})
-        conn.close()
-        self.assertEqual(result, {})
-
-    def test_override_does_not_affect_other_nodes(self):
-        conn = self._conn_with_shared_node()
-        conn.execute(
-            "INSERT INTO entries(lang, word, pos, etym_id, gloss) VALUES "
-            "('gmh', 'zit', 'noun', 'time', 'time')")
-        node = ('de', 'Zeit', 'time')
-        other = ('gmh', 'zit', 'time')
-        result = etylearn.fetch_glosses(conn, [node, other], {node: 'a surname'})
-        conn.close()
-        self.assertEqual(result, {node: 'a surname', other: 'time'})
-
-    def test_emit_mermaid_uses_override_gloss(self):
-        conn = self._conn_with_shared_node()
-        node = ('de', 'Zeit', 'time')
-        langs = {'de': 'German'}
-        mmd = etylearn.emit_mermaid(node, [node], [], langs, conn=conn,
-                                    gloss_overrides={node: 'a surname'})
-        conn.close()
-        self.assertIn('Zeit<br/>German<br/>a surname', mmd)
-        self.assertNotIn('time (as a concept)', mmd)
+        self.assertEqual(result, {1: 'the sky above'})
+        # dog has empty gloss -> not included; 3 doesn't exist -> not included
 
 
 class DisambiguationTests(unittest.TestCase):
-    """gloss_similarity and disambiguate_parent."""
+    """gloss_similarity units + build-time disambiguation end-to-end.
+
+    Query-time disambiguate_parent() was removed in the integer-id schema;
+    disambiguation now happens at build time (_disambiguate_at_build, covered
+    by BuildTimeDisambiguationTests).
+    """
 
     def test_gloss_similarity_identical(self):
         self.assertEqual(
@@ -1400,114 +1299,38 @@ class DisambiguationTests(unittest.TestCase):
         self.assertEqual(etylearn.gloss_similarity('hello', ''), 0.0)
         self.assertEqual(etylearn.gloss_similarity('', ''), 0.0)
 
-    def _make_conn(self, entries):
-        """Create in-memory DB with entries: list of (lang, word, pos, etym_id, gloss)."""
-        conn = sqlite3.connect(':memory:')
-        conn.row_factory = sqlite3.Row
-        conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        conn.executemany(
-            'INSERT INTO entries(lang, word, pos, etym_id, gloss) '
-            'VALUES (?, ?, ?, ?, ?)', entries)
-        return conn
-
-    def test_disambiguate_single_candidate(self):
-        conn = self._make_conn([
-            ('ine-pro', 'sek-', 'root', 'cut', 'to cut'),
-        ])
-        candidates = [('ine-pro', 'sek-', 'cut')]
-        result = etylearn.disambiguate_parent(
-            conn, ('ine-pro', 'kh₂eyd-', 'to cut'), None, candidates)
-        conn.close()
-        self.assertEqual(result, candidates)
-
-    def test_disambiguate_etym_id_match(self):
-        conn = self._make_conn([
-            ('ine-pro', 'h₂ewsér', 'adv', 'dawn', 'in the direction of dawn'),
-            ('ine-pro', 'h₂ews-', 'root', 'dawn', 'to become light; to dawn'),
-            ('ine-pro', 'h₂ews-', 'root', 'draw', 'to draw water, scoop up'),
-        ])
-        candidates = [('ine-pro', 'h₂ews-', 'dawn'), ('ine-pro', 'h₂ews-', 'draw')]
-        # Child has etym_id='dawn' which matches first candidate
-        result = etylearn.disambiguate_parent(
-            conn, ('ine-pro', 'h₂ewsér', 'dawn'), None, candidates)
-        conn.close()
-        self.assertEqual(result, [('ine-pro', 'h₂ews-', 'dawn')])
-
-    def test_disambiguate_gloss_similarity_child(self):
-        conn = self._make_conn([
-            ('de', 'Sonne', 'noun', '', 'the Sun'),
-            ('goh', 'sunna', 'noun', '', 'an excuse; justification; law'),
-            ('goh', 'sunna', 'noun', 'Sun', 'sun'),
-        ])
-        candidates = [('goh', 'sunna', ''), ('goh', 'sunna', 'Sun')]
-        result = etylearn.disambiguate_parent(
-            conn, ('de', 'Sonne', ''), None, candidates)
-        conn.close()
-        self.assertEqual(result, [('goh', 'sunna', 'Sun')])
-
     def test_disambiguate_gloss_similarity_edge(self):
-        conn = self._make_conn([
-            ('la', 'focus', 'noun', '', 'fireplace; hearth; firepan'),
-            ('ine-pro', 'bʰeh₂-', 'root', 'shine', 'to shine, glow light'),
-            ('ine-pro', 'bʰeh₂-', 'root', 'speak', 'to speak; to say'),
-        ])
-        candidates = [('ine-pro', 'bʰeh₂-', 'shine'), ('ine-pro', 'bʰeh₂-', 'speak')]
-        # Child gloss doesn't help, but edge gloss 'to shine' matches 'shine'
-        result = etylearn.disambiguate_parent(
-            conn, ('la', 'focus', ''), 'to shine', candidates)
-        conn.close()
-        self.assertEqual(result, [('ine-pro', 'bʰeh₂-', 'shine')])
-
-    def test_disambiguate_pos_fallback(self):
-        conn = self._make_conn([
-            ('gem-pro', 'sunnô', 'noun', 'Sun', 'the sun'),
-            ('gem-pro', '-ô', 'adv', 'adverb', '-ly. Creates adverbs of manner.'),
-            ('gem-pro', '-ô', 'noun', 'agent', '-er. Forms agent nouns.'),
-        ])
-        candidates = [('gem-pro', '-ô', 'adverb'), ('gem-pro', '-ô', 'agent')]
-        # No gloss overlap; child is noun -> prefer noun candidate
-        result = etylearn.disambiguate_parent(
-            conn, ('gem-pro', 'sunnô', 'Sun'), 'sunny', candidates)
-        conn.close()
-        self.assertEqual(result, [('gem-pro', '-ô', 'agent')])
-
-    def test_disambiguate_deterministic_fallback(self):
-        conn = self._make_conn([
-            ('ine-pro', 'bʰréh₂tēr', 'noun', '', 'brother'),
-            ('ine-pro', '-éh₂', 'suffix', 'collective nouns', 'Creates collective nouns.'),
-            ('ine-pro', '-éh₂', 'suffix', 'o-grade', 'Creates action nouns.'),
-            ('ine-pro', '-éh₂', 'suffix', 'zero-grade', 'Creates action nouns.'),
-        ])
+        # Ported to build-time disambiguation: the edge gloss (not the
+        # child gloss) decides between candidates. The other old
+        # query-time disambiguate_parent scenarios are covered by
+        # BuildTimeDisambiguationTests.
         candidates = [
-            ('ine-pro', '-éh₂', 'collective nouns'),
-            ('ine-pro', '-éh₂', 'o-grade'),
-            ('ine-pro', '-éh₂', 'zero-grade'),
+            (1, 'root', 'to shine, glow light', 'shine'),
+            (2, 'root', 'to speak; to say', 'speak'),
         ]
-        # Child gloss 'brother' has no overlap; all candidates are suffix (not noun)
-        # -> deterministic fallback: first by etym_id
-        result = etylearn.disambiguate_parent(
-            conn, ('ine-pro', 'bʰréh₂tēr', ''), 'to carry', candidates)
-        conn.close()
-        self.assertEqual(len(result), 1)
-        self.assertEqual(result[0][2], 'collective nouns')
+        # Child gloss doesn't help, but edge gloss 'to shine' matches 'shine'
+        result = etylearn._disambiguate_at_build(
+            candidates, '', 'fireplace; hearth; firepan', 'noun', 'to shine')
+        self.assertEqual(result, 1)
 
     def test_bfs_ancestry_disambiguates(self):
-        """End-to-end: BFS should create only one edge for ambiguous parents."""
+        """End-to-end: build-time disambiguation creates only one edge for
+        ambiguous parents."""
         dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
         with tempfile.TemporaryDirectory() as directory:
             db = os.path.join(directory, 'etym.db')
             etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
             conn = etylearn.open_db(db)
             try:
-                order, edges = etylearn.bfs_ancestry(
-                    conn, ('ine-pro', 'bʰréh₂tēr'), max_depth=3, max_nodes=400)
+                ids = etylearn.find_entry_source_ids(conn, 'ine-pro', 'bʰréh₂tēr')
+                order, edges = etylearn.bfs_ancestry(conn, ids, 3, 400)
+                display = etylearn.get_entry_display(conn, order)
             finally:
                 conn.close()
         # Count edges from bʰréh₂tēr to -éh₂ variants
+        root_sids = set(ids)
         eh2_edges = [e for e in edges
-                     if e[0][1] == 'bʰréh₂tēr' and 'éh₂' in e[1][1]]
+                     if e[0] in root_sids and 'éh₂' in display[e[1]][1]]
         self.assertEqual(len(eh2_edges), 1,
                          f'Expected 1 edge to -éh₂, got {len(eh2_edges)}: {eh2_edges}')
 
@@ -1516,27 +1339,15 @@ class ExampleWriteTests(unittest.TestCase):
     """make_lite.write_examples: Markdown/Mermaid files + stale cleanup."""
 
     def setUp(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute('CREATE TABLE langs(code TEXT PRIMARY KEY, name TEXT)')
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'enm', 'moder', 'noun', '', ''),
+                (2, 'ang', 'modor', 'noun', '', ''),
+            ],
+            edges=[(1, 2, 'inherited')])
         self.conn.executemany(
             'INSERT INTO langs VALUES (?, ?)',
             [('enm', 'Middle English'), ('ang', 'Old English')])
-        self.conn.execute(
-            'CREATE TABLE entries(lang TEXT, word TEXT, pos TEXT, '
-            "etym_id TEXT NOT NULL DEFAULT '', gloss TEXT NOT NULL DEFAULT '')")
-        self.conn.executemany(
-            'INSERT INTO entries(lang, word, pos) VALUES (?, ?, ?)',
-            [('enm', 'moder', 'noun'), ('ang', 'modor', 'noun')])
-        self.conn.execute(
-            'CREATE TABLE edges(child_lang TEXT, child_word TEXT, '
-            "child_id TEXT NOT NULL DEFAULT '', parent_lang TEXT, "
-            "parent_word TEXT, parent_id TEXT NOT NULL DEFAULT '', rel TEXT, "
-            "gloss TEXT)")
-        self.conn.execute(
-            'INSERT INTO edges(child_lang, child_word, parent_lang, parent_word, rel) '
-            'VALUES (?, ?, ?, ?, ?)',
-            ('enm', 'moder', 'ang', 'modor', 'inherited'))
 
     def tearDown(self):
         self.conn.close()
@@ -1544,27 +1355,24 @@ class ExampleWriteTests(unittest.TestCase):
     def _add_source_lines(self, lines):
         """Back the in-memory DB with a temp dump of the given (source_id, obj) lines.
 
-        Creates entry_source + meta tables whose offsets point into the temp
-        dump file; returns the TemporaryDirectory (caller must clean up).
+        Points entries.line_no/byte_offset at the temp dump and records meta
+        dump_path/dump_size; returns the TemporaryDirectory (caller must
+        clean up).
         """
-        import tempfile
         d = tempfile.TemporaryDirectory()
         dump = os.path.join(d.name, 'data.pruned.jsonl')
-        rows = []
         with open(dump, 'wb') as f:
             for line_no, (source_id, obj) in enumerate(lines, 1):
-                rows.append((source_id, line_no, f.tell()))
+                offset = f.tell()
                 f.write(json.dumps(obj, ensure_ascii=False).encode('utf-8') + b'\n')
-        self.conn.execute(
-            'CREATE TABLE entry_source(source_id INTEGER PRIMARY KEY, '
-            'line_no INTEGER NOT NULL, byte_offset INTEGER NOT NULL)')
-        self.conn.executemany(
-            'INSERT INTO entry_source VALUES (?, ?, ?)', rows)
-        self.conn.execute('CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)')
+                self.conn.execute(
+                    'UPDATE entries SET line_no = ?, byte_offset = ? '
+                    'WHERE source_id = ?', (line_no, offset, source_id))
         self.conn.execute('INSERT INTO meta VALUES (?, ?)',
                           ('dump_path', os.path.abspath(dump)))
         self.conn.execute('INSERT INTO meta VALUES (?, ?)',
                           ('dump_size', str(os.path.getsize(dump))))
+        self.conn.commit()
         return d
 
     def test_write_examples_and_stale_removal(self):
@@ -1611,21 +1419,17 @@ class ExampleWriteTests(unittest.TestCase):
         # Two root rows for 'moder' (noun + verb) and one for the parent
         # 'modor'; the parent's line must not appear in the example.
         self.conn.execute(
-            'ALTER TABLE entries ADD COLUMN source_id INTEGER NOT NULL DEFAULT 0')
-        self.conn.execute("UPDATE entries SET source_id = 1 WHERE word = 'moder'")
-        self.conn.execute(
-            "INSERT INTO entries(lang, word, pos, source_id) "
-            "VALUES ('enm', 'moder', 'verb', 2)")
-        self.conn.execute("UPDATE entries SET source_id = 3 WHERE word = 'modor'")
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
+            "VALUES (3, 0, 0, 'enm', 'moder', 'verb')")
         objs = {
             1: {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun',
                 'senses': [{'glosses': ['man']}]},
-            2: {'word': 'moder', 'lang_code': 'enm', 'pos': 'verb',
+            3: {'word': 'moder', 'lang_code': 'enm', 'pos': 'verb',
                 'senses': [{'glosses': ['to moderate']}]},
-            3: {'word': 'modor', 'lang_code': 'ang', 'pos': 'noun'},
+            2: {'word': 'modor', 'lang_code': 'ang', 'pos': 'noun'},
         }
         d = self._add_source_lines(
-            [(1, objs[1]), (2, objs[2]), (3, objs[3])])
+            [(1, objs[1]), (3, objs[3]), (2, objs[2])])
         try:
             import tempfile
             with tempfile.TemporaryDirectory() as out:
@@ -1638,24 +1442,20 @@ class ExampleWriteTests(unittest.TestCase):
             m = re.search(r'```json\n(.*?)\n```', content, re.S)
             self.assertIsNotNone(m)
             # Two root rows -> a JSON array ordered by source_id; the parent
-            # 'modor' line (source_id 3) must not appear.
+            # 'modor' line (source_id 2) must not appear.
             payload = json.loads(m.group(1))
-            self.assertEqual(payload, [objs[1], objs[2]])
+            self.assertEqual(payload, [objs[1], objs[3]])
             self.assertTrue(content.endswith('```\n'))
         finally:
             d.cleanup()
 
     def test_write_examples_single_root_entry_renders_bare_object(self):
         import os
-        self.conn.execute(
-            'ALTER TABLE entries ADD COLUMN source_id INTEGER NOT NULL DEFAULT 0')
-        self.conn.execute("UPDATE entries SET source_id = 1 WHERE word = 'moder'")
-        self.conn.execute("UPDATE entries SET source_id = 3 WHERE word = 'modor'")
         obj = {'word': 'moder', 'lang_code': 'enm', 'pos': 'noun',
                'etymology_templates': [{'name': 'inh', 'args': {'1': 'enm'},
                                         'expansion': 'Inherited from modor'}]}
         d = self._add_source_lines(
-            [(1, obj), (3, {'word': 'modor', 'lang_code': 'ang'})])
+            [(1, obj), (2, {'word': 'modor', 'lang_code': 'ang'})])
         try:
             import tempfile
             with tempfile.TemporaryDirectory() as out:
@@ -1739,6 +1539,7 @@ class LiteSyncTests(unittest.TestCase):
         etylearn.cmd_build(args)
 
     def graph(self, db_path, word, lang_arg):
+        """Same query path as make_lite.write_examples (new integer-id API)."""
         conn = etylearn.open_db(db_path)
         try:
             langs = etylearn.load_langs(conn)
@@ -1746,13 +1547,14 @@ class LiteSyncTests(unittest.TestCase):
             word, _ = etylearn.norm_node_word(
                 etylearn.clean_term(word) or word.strip())
             entry_word = etylearn.resolve_entry_word(conn, code, word)
+            source_ids = etylearn.find_entry_source_ids(conn, code, entry_word)
             order, edges = etylearn.bfs_ancestry(
-                conn, (code, entry_word), make_lite.EXAMPLE_DEPTH,
+                conn, source_ids, make_lite.EXAMPLE_DEPTH,
                 make_lite.EXAMPLE_MAX_NODES)
             if edges:
                 edges = etylearn.transitive_reduction(order, edges)
             mmd = etylearn.emit_mermaid(
-                (code, entry_word), order, edges, langs, conn=conn)
+                source_ids[0], order, edges, langs, conn=conn)
             return mmd, code
         finally:
             conn.close()
@@ -2011,17 +1813,18 @@ class EntrySourceTests(unittest.TestCase):
         lines = self.dump_lines()
         conn = etylearn.open_db(self.db)
         try:
+            # entry_source was merged into entries (line_no + byte_offset).
             rows = list(conn.execute(
-                'SELECT lang, word, pos, etym_id, source_id FROM entries'))
+                'SELECT lang, word, pos, etym_id, source_id, line_no '
+                'FROM entries'))
             self.assertTrue(rows)
-            count = conn.execute(
-                'SELECT COUNT(*) FROM entry_source').fetchone()[0]
-            self.assertEqual(len(rows), count)
             for row in rows:
+                self.assertGreater(row['line_no'], 0)
                 fetched = etylearn.fetch_dump_line(conn, row['source_id'])
                 self.assertNotIn('error', fetched)
                 # fetched text is byte-identical to the dump line at the
                 # recorded line number
+                self.assertEqual(fetched['line_no'], row['line_no'])
                 self.assertEqual(fetched['text'].encode('utf-8'),
                                  lines[fetched['line_no'] - 1])
                 obj = json.loads(fetched['text'])
@@ -2039,8 +1842,10 @@ class EntrySourceTests(unittest.TestCase):
                 pos += len(line)
         conn = etylearn.open_db(self.db)
         try:
-            for row in conn.execute(
-                    'SELECT line_no, byte_offset FROM entry_source'):
+            rows = list(conn.execute(
+                'SELECT line_no, byte_offset FROM entries'))
+            self.assertTrue(rows)
+            for row in rows:
                 self.assertEqual(row['byte_offset'],
                                  offsets[row['line_no'] - 1])
         finally:
@@ -2061,7 +1866,7 @@ class EntrySourceTests(unittest.TestCase):
         conn = etylearn.open_db(self.db)
         try:
             row = conn.execute(
-                'SELECT source_id FROM entry_source LIMIT 1').fetchone()
+                'SELECT source_id FROM entries LIMIT 1').fetchone()
             fetched = etylearn.fetch_dump_line(conn, row['source_id'])
             self.assertNotIn('error', fetched)
             trim = etylearn.trim_entry(json.loads(fetched['text']))
@@ -2085,11 +1890,14 @@ class EntrySourceTests(unittest.TestCase):
     def test_missing_table_returns_error(self):
         conn = etylearn.open_db(self.db)
         try:
-            conn.execute('DROP TABLE entry_source')
+            row = conn.execute(
+                'SELECT source_id FROM entries LIMIT 1').fetchone()
+            # Simulate a pre-integer-id database: no entries table with
+            # line_no/byte_offset for fetch_dump_line to query.
+            conn.execute('DROP TABLE entries')
             conn.commit()
-            row = conn.execute('SELECT source_id FROM entries LIMIT 1').fetchone()
             fetched = etylearn.fetch_dump_line(conn, row['source_id'])
-            self.assertIn('predates', fetched['error'])
+            self.assertIn('old schema', fetched['error'])
         finally:
             conn.close()
 
