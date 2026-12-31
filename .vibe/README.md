@@ -1,42 +1,50 @@
 # etylearn — project breadcrumbs
 
-## Session note (2026-12-31, cloud: triggers.json refactor — committed, not pushed)
+## Session note (2026-12-31, cloud: triggers.json refactor + example audit — committed, not pushed)
 
-- **TRIGGERS moved out of make_lite.py into `triggers.json`** (repo root,
-  committed). Format: list of `{"word": ..., "lang": ..., "render": ...,
-  "reason": ...}` objects (user spec: JSON, objects, per-entry render flag,
-  then a free-form reason field). All 99 previous (word, lang) pairs
-  preserved byte-exact (verified by AST-diff against HEAD); every entry
-  currently has render=true and reason="" (user chose no backfill), so
-  generated artifacts are unchanged. `reason` defaults to "" in
-  `load_triggers`; webapp auto-appends set reason="webapp-queried"
-  (`webapp.TRIGGER_AUTO_REASON`), restoring the curated vs. auto-appended
-  distinction the old marker comment carried. Dedup never overwrites an
-  existing entry's render/reason.
+- **TRIGGERS moved out of make_lite.py into `triggers.json`** (repo root).
+  Format: list of `{"word": ..., "lang": ..., "render": ...,
+  "reason": ...}` objects. The initial refactor preserved all 99
+  (word, lang) pairs byte-exact with render=true/reason=""; the follow-up
+  audit now marks 26 OK entries render=false/reason="all good" and keeps 73
+  BAD entries render=true with specific evidence-backed reasons. `reason`
+  defaults to "" in `load_triggers`; webapp auto-appends set
+  reason="webapp-queried" (`webapp.TRIGGER_AUTO_REASON`) and render=true.
+  Dedup never overwrites an existing entry's render/reason.
 - **render semantics (user spec)**: render=false skips example .md/SVG
   generation only — the trigger still contributes its full ascendant closure
   to the lite dump (compute_closure ignores the flag). Any pre-existing
   example file for a render=false trigger is removed as stale on the next
-  sync. Webapp auto-appended entries get render=true (same as today).
+  sync.
 - **Mechanism changes**: `make_lite.load_triggers(path)` reads the JSON
-  (render defaults to true when missing); module-level `TRIGGERS` is now a
-  list of dicts, so all iteration sites were updated (make_lite
-  compute_closure/write_examples, test resolvable_triggers, logs/verify_lite.py,
-  scratchpad/preflight_triggers.py). `webapp.MAKE_LITE_PATH` +
-  `TRIGGERS_MARKER` + `_py_str` removed; replaced by `webapp.TRIGGERS_PATH`
-  (points at triggers.json) and a JSON parse/append/re-serialize
-  `record_queried_trigger` (dedup on word+lang regardless of render flag,
-  ensure_ascii=False, indent=2). The old marker comment in the trigger list
-  is gone — the curated/auto-appended distinction now lives only in git
-  history.
-- **Verification**: 239 tests OK (234 baseline + 5 new: TriggerFileTests x2,
-  render=false closure + write_examples tests, net WebAppRecordTriggerTests
-  8→9) with user-local Graphviz 2.42.4 (procedure below); check_dot.py clean
-  on all examples + architecture.md; webapp append smoke test against a temp
-  copy of the real triggers.json OK. Suite run leaves the real
-  triggers.json/artifacts untouched (HTTP tests copy it to temp dirs).
-- **Optional local follow-up** (in LOCAL.md): full-DB sync to confirm
-  byte-identical artifacts post-refactor; cloud verified at lite scale only.
+  (render defaults to true when missing); module-level `TRIGGERS` is a list
+  of dicts, with iteration sites updated in make_lite, tests,
+  logs/verify_lite.py, and scratchpad/preflight_triggers.py. Webapp uses
+  `webapp.TRIGGERS_PATH` and JSON parse/append/re-serialize with dedup on
+  word+lang (ensure_ascii=False, indent=2).
+- **Example audit (current)**: all 99 graphs were compared with root and
+  ancestor `etymology_text`, raw/reduced edges, and terminal templates.
+  Result: **26 OK / 73 BAD**. Full table, evidence, recurring root causes,
+  and judgment calls are in `scratchpad/example_audit.md`;
+  `scratchpad/audit_examples.py` regenerates raw evidence and
+  `scratchpad/review_examples.py` validates/applies the exact classification.
+  Direct root shortcuts supported by source templates and uncertainty alone
+  were not treated as failures; concrete contradictions and unresolved
+  explicit ancestry were.
+- **Artifacts**: committed `examples/*.md` were intentionally NOT regenerated
+  in this cloud session. The next lite sync will remove the 26 OK examples
+  and retain the 73 BAD examples; all 99 triggers still contribute closure.
+- **Verification**: 239 tests OK after the audit with user-local Graphviz
+  2.42.4; raw audit regeneration covered 99 triggers with 0 errors; JSON
+  validation confirmed unchanged pair order, 26 `all good`, and 73 nonempty
+  BAD reasons. check_dot.py passed all 99 existing examples + architecture.md.
+  Webapp append/dedup smoke tests passed.
+- **Scope**: audit metadata only; no graph construction or parser code was
+  changed. The original de:groß wrong-parent issue is documented as BAD but
+  NOT fixed.
+- **Optional local follow-up** (in LOCAL.md): full-DB `logs/verify_lite.py`
+  and sync/regeneration. Example deletions for the 26 OK entries are
+  intentional; parser fixes for the documented BAD classes remain open.
 
 ## Cloud session: Graphviz setup without root (2026-12-31, verified working)
 

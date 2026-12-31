@@ -1,17 +1,29 @@
 # Local session tasks
 
-## OPTIONAL local verification (cloud session 2026-12-31: triggers.json refactor)
+## OPTIONAL local verification/sync (cloud session 2026-12-31: triggers.json refactor + example audit)
 
 The trigger list moved from make_lite.py to `triggers.json` (objects with
-word/lang/render; all 99 entries render=true, content unchanged). Cloud
-verified at lite scale: 239 tests OK incl. LiteSyncTests byte-identity,
-check_dot.py clean. Optional local confirmation that the full-DB pipeline is
-unaffected: run `python make_lite.py` against the existing `input/etym.db`
-(or a plain `python build_db.py`) and check `git status` shows no changes to
-`input/data.lite.jsonl`, `input/etym.lite.db`, or `examples/`. No rebuild is
-required — the refactor does not change extraction or edges. Note for future
-editing: triggers are now edited in `triggers.json`, and webapp queries
-auto-append there (render=true).
+word/lang/render/reason). The initial refactor preserved all 99 pairs with
+render=true/reason=""; the follow-up audit now marks **26 OK** entries
+render=false/reason="all good" and keeps **73 BAD** entries render=true with
+specific reasons. Full evidence and judgment calls: `scratchpad/example_audit.md`;
+raw evidence generator: `scratchpad/audit_examples.py`; repeatable classifier:
+`scratchpad/review_examples.py`.
+
+Cloud verified after the audit: 239 tests OK, raw audit regeneration covered
+99 triggers with 0 errors, check_dot.py passed all existing examples, and JSON
+validation confirmed unchanged pair order plus the exact 26/73 split. Existing
+`examples/*.md` were intentionally NOT regenerated in the cloud session.
+
+When the full DB is available, run `python logs/verify_lite.py` and optionally
+`python make_lite.py` against the existing `input/etym.db` (or plain
+`python build_db.py`). The next sync will **intentionally remove the 26 OK
+example .md/SVG files and retain the 73 BAD examples**; all 99 triggers still
+contribute their ascendant closure to the lite dump. Review those expected
+deletions rather than expecting byte-identical examples. No extraction/edge
+code changed in the refactor or audit. Parser/graph fixes for the documented
+BAD classes remain open, including de:groß's wrong MHG verb parent; the audit
+did not implement the previously discussed disambiguation fix.
 
 ## DONE (cloud session 2026-12-31, pushed to main as 4817823): example regeneration
 

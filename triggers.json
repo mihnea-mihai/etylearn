@@ -3,594 +3,594 @@
     "word": "mother",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "The ‘dregs’ branch derives en:mother directly from gem-pro:*muþraz, skipping Middle Dutch modder; the text says the proposal is doubtful and modder is not known in this meaning."
   },
   {
     "word": "father",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "brother",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "PIE *bʰréh₂tēr is decomposed into *bʰer- + *-éh₂ as fact, although the node text says none of the origin proposals is convincing."
   },
   {
     "word": "sister",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "en:sister has inherited parent enm:sistren, a plural/alternative form of suster, not an ancestor; the main text gives enm:suster."
   },
   {
     "word": "water",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "fire",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "earth",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "The PIE parent is *h₁er- ‘root’ although the root and gem-pro:*erþō texts give *h₁érteh₂ ‘earth’."
   },
   {
     "word": "air",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "The graph skips Proto-Hellenic *auhḗr between grc:ἀήρ and PIE *h₂ewsér, although the etymology tree and grc:ἀήρ text include it."
   },
   {
     "word": "daughter",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "son",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "sun",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*sunnô derives directly from *sóh₂wl̥, omitting the oblique *sh₂wen- stem explicitly given in the text."
   },
   {
     "word": "moon",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "sky",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*skiwją links directly to PIE *(s)kewH-, skipping *skiwô although its own text says ‘From *skiwô’."
   },
   {
     "word": "Mutter",
     "lang": "de",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "Vater",
     "lang": "de",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "Bruder",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "PIE *bʰréh₂tēr is decomposed into *bʰer- + *-éh₂ as fact, although the node text says none of the origin proposals is convincing."
   },
   {
     "word": "Schwester",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The text gives MHG swëster → OHG swëster; the graph links de:Schwester directly to goh:swester, omitting MHG swëster."
   },
   {
     "word": "Wasser",
     "lang": "de",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "Feuer",
     "lang": "de",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "Erde",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The graph omits MHG ërde and derives gem-pro:*erþō from *h₁er- instead of the text’s *h₁érteh₂."
   },
   {
     "word": "Luft",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The graph links de:Luft directly to gmw-pro:*luftu, omitting MHG and OHG luft; gem-pro:*luftuz also dead-ends before its stated PIE *lubʰ-tu-s ancestry."
   },
   {
     "word": "Sonne",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*sunnô derives directly from *sóh₂wl̥, omitting the oblique *sh̥₂uén- stem explicitly given in the text."
   },
   {
     "word": "Mond",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The text gives MHG māne → OHG māno; the graph links de:Mond directly to goh:mano, omitting MHG māne."
   },
   {
     "word": "Himmel",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*himinaz is explicitly uncertain; the niche/rejected *ḱey- proposal receives the same inherited status as dominant *h₂éḱmō."
   },
   {
     "word": "mamă",
     "lang": "ro",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "tată",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "The graph skips Proto-Italic *tata between la:tata and PIE *tata-; the root text gives PIE *tatás, not *tata-."
   },
   {
     "word": "frate",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "ro:frate links directly to itc-pro:*frātēr while la:frater dead-ends, bypassing the stated Latin frāter → Proto-Italic chain; la:frater has a malformed/unresolved template."
   },
   {
     "word": "soră",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "la:soror dead-ends although its own text continues through Proto-Italic *swezōr to PIE *swésōr; its parent template is malformed/unresolved."
   },
   {
     "word": "apă",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "la:aqua links directly to PIE *h₂ékʷeh₂, skipping Proto-Italic *akʷā stated in la:aqua’s own text."
   },
   {
     "word": "foc",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "Two uncertain PIE alternatives are shown as definite derivations from *bʰeh₂- and *dʰegʷʰ-, dropping the -der forms shown in the root etymology tree."
   },
   {
     "word": "pământ",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "la:-mentum dead-ends despite explicit inheritance from Proto-Italic *-məntom and PIE *-mn̥tom, extended from *-mn̥."
   },
   {
     "word": "aer",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "The graph skips Proto-Hellenic *auhḗr between grc:ἀήρ and PIE *h₂ewsér, although the etymology tree and grc:ἀήρ text include it."
   },
   {
     "word": "soare",
     "lang": "ro",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "lună",
     "lang": "ro",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "cer",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "The PIE parent resolves to *kéh₂ilos [adj] although the root and itc-pro:*kailom texts give *kéh₂ilom / *kéh₂i-lom ‘whole’."
   },
   {
     "word": "time",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "The graph stops at gem-pro:*tīmô, omitting PWG *tīmō and PIE *dih₂-mon- / *deh₂y- stated in the root and *tīmô texts."
   },
   {
     "word": "people",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "en:people has form_of parent en:person [verb] ‘to personify/to man’ (source_id 41), not the noun ‘person’, pulling in unrelated persona/persono branches."
   },
   {
     "word": "year",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "way",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "day",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "work",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "A direct inherited edge selects gmw-pro:*werk ‘rope/rope material’ (source_id 810) and gem-pro:*werką ‘rope/cord’ (source_id 577), adding a rope branch alongside the correct ‘work’ chain (source_id 809/576)."
   },
   {
     "word": "make",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "The graph stops at gem-pro:*makaz and omits the stated PIE origins (*meh₂ǵ-, *meh₂ḱ-, or *meg-); *makaz itself calls its origin uncertain and only tentatively derives *meg-."
   },
   {
     "word": "go",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "enm:gon has derived parent ang:wendan, presenting the suppletive past-tense supplier as an ancestor and pulling in the windaną/wendʰ- chain."
   },
   {
     "word": "good",
     "lang": "en",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "new",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "en:new has inherited parents enm:neowe and ang:neowe whose glosses are ‘alternative form of …’; these variants dead-end instead of forming the stated ME→OE chain."
   },
   {
     "word": "Zeit",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The graph skips PIE *dih₂tís between *tīdiz and *déh₂itis and omits *-tis from *déh₂itis = *deh₂y- + *-tis."
   },
   {
     "word": "Jahr",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The text gives MHG jār → OHG jār; the graph links de:Jahr directly to goh:jar, omitting MHG jār."
   },
   {
     "word": "Mensch",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The graph omits MHG mensche/mensch and PWG *mannisk, linking de:Mensch → goh:mennisko → gem-pro:*manniskaz directly."
   },
   {
     "word": "Tag",
     "lang": "de",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "Land",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*landą has an explicit *lendʰ- + *-om decomposition, but the graph keeps only *lendʰ- and omits *-om."
   },
   {
     "word": "machen",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The graph stops at gem-pro:*makaz and omits the stated PIE *mag- origin; *makaz itself calls its origin uncertain and only tentatively derives *meg-."
   },
   {
     "word": "gehen",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "gmh:gan gets goh:gangan as a derived/inherited parent although the text says the -ng- past forms are suppleted from gangan, not that gān descends from it."
   },
   {
     "word": "sehen",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The text gives MHG sëhen → OHG sëhan; the graph links de:sehen directly to goh:sehan, omitting MHG sëhen."
   },
   {
     "word": "gut",
     "lang": "de",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "groß",
     "lang": "de",
     "render": true,
-    "reason": ""
+    "reason": "The MHG parent resolves to gmh:groz [verb] (source_id 441), preterite of grieȥen ‘to grind’, not adjective grōȥ ‘great’, adding an unrelated grind branch."
   },
   {
     "word": "timp",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "The shared la:tempus chain routes through itc-pro:*tempos to *ten-/*temh₁-, omitting the stated direct PIE *tempos parent and resolving the *temp- extension as *ten-; two proposed origins are presented as definite."
   },
   {
     "word": "an",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "la:annus and itc-pro:*atnos both continue to PIE *h₂et-nó-s / *h₂et-, but the graph stops at itc-pro:*atnos."
   },
   {
     "word": "om",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "The chain reaches ine-pro:*dʰéǵʰōm, which dead-ends despite its explicit *dʰeǵʰ- + *-ōm text/template."
   },
   {
     "word": "zi",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "ro:zi links directly to PIE *dyḗws, skipping Classical Latin diēs/diem and Proto-Italic *djēm/*djous."
   },
   {
     "word": "viață",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "Historical Vulgar Latin *vīvitia is unresolved/omitted; only the synchronic viu + -eață split is rendered."
   },
   {
     "word": "face",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "la:facio links directly to PIE *dʰeh₁- while itc-pro:*fakjō dead-ends, instead of continuing through *fakjō to PIE *dʰh₁k-yé-ti."
   },
   {
     "word": "merge",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "la:mergo links directly to PIE *mésgeti, skipping Proto-Italic *mezgō stated in la:mergo’s own text."
   },
   {
     "word": "vedea",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "itc-pro:*widēō dead-ends instead of continuing to PIE *widéh₁yeti; la:video also has a direct *weyd- shortcut."
   },
   {
     "word": "bun",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "ro:bun selects la:bonus [noun] ‘a good man/gentleman’ (source_id 198) instead of la:bonus [adj] ‘good’; the graph also skips explicitly stated Old Latin duenos and later duonus."
   },
   {
     "word": "mare",
     "lang": "ro",
     "render": true,
-    "reason": ""
+    "reason": "The main text derives ro:mare from la:maiorem through Common Romanian *maure, which is omitted; the less likely la:marem theory is shown as an equal direct parent."
   },
   {
     "word": "ár",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "The root and Proto-Norse texts give PIE *yeh₁r-, but the graph continues through *yóh₁r̥ to *(H)yeh₁- and omits the direct *yeh₁r- derivation."
   },
   {
     "word": "tími",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "The graph stops at gem-pro:*tīmô, omitting root-text *tī- / *dī- and the *tīmô node’s own *dih₂-mon- / *deh₂y- chain."
   },
   {
     "word": "maður",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "The alternative *ǵʰmṓ branch reaches ine-pro:*dʰéǵʰōm, which dead-ends despite its explicit *dʰeǵʰ- + *-ōm decomposition."
   },
   {
     "word": "dagur",
     "lang": "is",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "land",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*landą has an explicit *lendʰ- + *-om decomposition, but the graph keeps only *lendʰ- and omits *-om."
   },
   {
     "word": "gera",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*garwijaną is explicitly *garwaz + *-janą, but the graph keeps only *garwaz and omits *-janą."
   },
   {
     "word": "fara",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "gem-pro:*faraną gets two PIE *per- parents, including source_id 626 ‘before, in front; first’; the fare template should select one root, and the root text writes *por-."
   },
   {
     "word": "sjá",
     "lang": "is",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "góður",
     "lang": "is",
     "render": true,
-    "reason": ""
+    "reason": "non:góðr resolves to gem-pro:*batizô ‘better’ instead of the text’s *gōdaz ‘good’, adding comparative *bataz/*batiz branches."
   },
   {
     "word": "stór",
     "lang": "is",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "temps",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "The shared la:tempus chain omits the stated direct PIE *tempos parent, resolves the *temp- extension as *ten-, and presents two proposed origins as definite."
   },
   {
     "word": "an",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "la:annus and itc-pro:*atnos both continue to PIE *h₂et-nó-s / *h₂et-, but the graph stops at itc-pro:*atnos."
   },
   {
     "word": "jour",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "fro:jor dead-ends instead of inheriting Late Latin diurnum; the la-lat:diurnum reference is unresolved."
   },
   {
     "word": "homme",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "The chain reaches ine-pro:*dʰéǵʰōm, which dead-ends despite its explicit *dʰeǵʰ- + *-ōm decomposition."
   },
   {
     "word": "vie",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "The graph omits older Old French viḍe and Vulgar Latin *vītam, linking fro:vie directly to la:vita instead of following the stated chain."
   },
   {
     "word": "faire",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "la:facio links directly to PIE *dʰeh₁- while itc-pro:*fakjō dead-ends, instead of continuing through *fakjō to PIE *dʰh₁k-yé-ti."
   },
   {
     "word": "aller",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "fro:aler dead-ends before Early Medieval Latin alāre (la-eme reference unresolved), while suppletive la:eo and la:vado are attached as direct parents of fr:aller."
   },
   {
     "word": "voir",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "The graph omits earlier Old French vedeir; itc-pro:*widēō dead-ends before PIE *widéh₁yeti and la:video has a direct *weyd- shortcut."
   },
   {
     "word": "bon",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "The graph links la:bonus directly to itc-pro:*dwenos, skipping explicitly stated Old Latin duenos and later duonus; the PIE roots are only possibilities in la:bonus’s text."
   },
   {
     "word": "grand",
     "lang": "fr",
     "render": true,
-    "reason": ""
+    "reason": "la:grandis dead-ends before its stated Proto-Italic *grandis parent and shows two speculative PIE derivations as definite although its origin is left open."
   },
   {
     "word": "tiempo",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "The root tree gives direct PIE *tempos and *temp- + *h₁es-, but the graph routes through itc-pro:*tempos to *ten-/*temh₁-, omitting *tempos and resolving *temp- as *ten-."
   },
   {
     "word": "año",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "The root tree gives PIE *h₂et-nó-s → *h₂et-nom- and *h₂et-, but the graph stops at itc-pro:*atnos."
   },
   {
     "word": "día",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "osp:dia links directly to itc-pro:*djous, omitting Vulgar Latin *dia and the Classical Latin diēs reshaping stated in the text."
   },
   {
     "word": "hombre",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "The chain reaches ine-pro:*dʰéǵʰōm, which dead-ends despite its explicit *dʰeǵʰ- + *-ōm decomposition."
   },
   {
     "word": "vida",
     "lang": "es",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "hacer",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "la:facio links directly to PIE *dʰeh₁- while itc-pro:*fakjō dead-ends; the tree also omits *dʰeh₁k-, *-yéti, *dʰh₁kyéti, and *θakjō."
   },
   {
     "word": "ir",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "Suppletive la:sum and la:vado are direct inherited parents of es:ir; the /b/ branch uses la:vado ‘to ford’ (source_id 394) instead of ‘to go’ (source_id 393), and ser/andar suppletion is not represented."
   },
   {
     "word": "ver",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "itc-pro:*widēō dead-ends before PIE *widéh₁yeti; la:video has a direct *weyd- shortcut and the tree omits the stated suffix chain."
   },
   {
     "word": "bueno",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "The graph links la:bonus directly to itc-pro:*dwenos, skipping explicitly stated Old Latin duenos and later duonus; the PIE roots are only possibilities in la:bonus’s text."
   },
   {
     "word": "grande",
     "lang": "es",
     "render": true,
-    "reason": ""
+    "reason": "The root text explicitly says ‘ultimately of unknown origin’, but the graph shows definite *gʰer-/*gʷʰrendʰ- derivations and omits Proto-Italic *grandis."
   },
   {
     "word": "barn",
     "lang": "is",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "window",
     "lang": "en",
     "render": true,
-    "reason": ""
+    "reason": "The modern compound branch selects en:wind [verb], treats plural enm:eyen as an ancestor of en:eye, and the Old Norse wind branch falls into a verb/adjective form_of cycle instead of noun vindr."
   },
   {
     "word": "vind",
     "lang": "nn",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   },
   {
     "word": "modren",
     "lang": "enm",
-    "render": true,
-    "reason": ""
+    "render": false,
+    "reason": "all good"
   }
 ]
