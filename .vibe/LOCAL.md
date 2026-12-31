@@ -1,28 +1,36 @@
 # Local session tasks
 
-## PENDING local work (ancestor→descendant arrows, cloud session 2026-12-31)
+## PENDING local work (ancestor→descendant arrows + single-root, cloud sessions 2026-12-31)
 
-Code + tests are done and committed (cloud session "graph-arrow-direction"):
+Two cloud sessions landed query-time changes that both require example
+regeneration locally:
+
+**1. Ancestor→descendant arrows** (cloud session "graph-arrow-direction"):
 `bfs_ancestry` now returns edges as (parent, child, rel), `emit_dot` defaults
 to rankdir=TB, `bfs_bidirectional` no longer reverses the upward half. Webapp
 DOT output verified byte-identical before/after; CLI DOT differs only by
 rankdir BT→TB plus swapped edge endpoints (verified by normalized diff).
-225/234 tests pass in cloud; the 9 failures are all pre-existing Graphviz-
-missing issues (no `dot` on PATH, cannot install without root).
+
+**2. Single-root example generation** (this session): example generation now
+uses only the first entry (by line_no) as BFS root — `find_first_entry_source_id`
+in etylearn.py, used by `make_lite.compute_closure`, `make_lite.write_examples`,
+and `make_lite.root_entry_lines`. Words with multiple entries (e.g. en:go has
+verb/noun/adj/game) now generate examples from only the first entry, so wrong
+disambiguated edges from secondary entries (e.g. en:go noun/adj → enm:gon noun
+"alternative form of gunne") no longer appear.
+
+Both are query-time only — **no full DB rebuild needed**.
 
 Local session must:
-- Regenerate the 99 checked-in examples (`examples/*.md` + `examples/data/*.svg`)
-  so their DOT blocks/SVGs show ancestor→descendant arrows with rankdir=TB.
-  They are generated output — do NOT hand-edit; regenerate via the normal
-  sync (`make_lite.write_examples` against the full DB during `cmd_build`,
-  or the lite-DB + `input/data.lite.jsonl` trick from .vibe/README.md).
-  Requires Graphviz on PATH. A normalized diff confirmed the new DOT is the
-  old DOT with only rankdir and edge endpoints flipped, so regeneration
-  should produce no other changes.
+- Regenerate the checked-in examples (`examples/*.md` + `examples/data/*.svg`)
+  via the normal sync (`make_lite.write_examples` against the full DB during
+  `cmd_build`, or the lite-DB + `input/data.lite.jsonl` trick from
+  .vibe/README.md). Requires Graphviz on PATH (cloud sessions can now install
+  it user-locally — see .vibe/README.md "Cloud session: Graphviz setup").
+  Example graphs will shrink for multi-entry trigger words (single-root
+  change) and show ancestor→descendant arrows with rankdir=TB (arrow change).
 - Run `python check_dot.py architecture.md examples/*.md` afterwards.
-- Run the full test suite with Graphviz on PATH (the 9 cloud-skipped tests:
-  GraphvizGlossTests SVG ones, ExampleWriteTests, LiteSyncTests,
-  UnknownLangTriggerTests.test_closure_and_examples_skip_unknown_lang).
+- Run the full test suite with Graphviz on PATH.
 - Older pending item below (full-DB `logs/verify_lite.py`) still applies.
 
 ## PENDING local verification (Graphviz migration)
