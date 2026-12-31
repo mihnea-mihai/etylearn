@@ -1,5 +1,47 @@
 # etylearn — project breadcrumbs
 
+## Cloud session: Graphviz setup without root (2026-12-31, verified working)
+
+Cloud sandboxes lack Graphviz. This procedure installs it user-locally via
+`apt download` + `dpkg -x` (no root needed). Verified: **all 234 tests pass**
+including LiteSyncTests byte-identity and ExampleWriteTests.
+
+```bash
+# 1. Set up user-writable apt directories
+mkdir -p /tmp/apt/lists/partial /tmp/apt/cache/archives/partial
+APT_OPTS="-o Dir::State::Lists=/tmp/apt/lists -o Dir::Cache=/tmp/apt/cache"
+
+# 2. Update package lists and download graphviz + ALL recursive deps (~72MB, ~102 packages)
+apt $APT_OPTS update
+cd /tmp && apt $APT_OPTS download $(apt $APT_OPTS depends graphviz \
+  --recurse --no-recommends --no-suggests --no-conflicts --no-breaks \
+  --no-replaces --no-enhances 2>/dev/null | grep '^\w' | sort -u)
+
+# 3. Extract all .deb files
+mkdir -p /tmp/graphviz-local
+for f in /tmp/*.deb; do dpkg -x "$f" /tmp/graphviz-local/; done
+
+# 4. Generate the plugin config (critical step — without it, "Format: svg not recognized")
+export LD_LIBRARY_PATH=/tmp/graphviz-local/usr/lib/x86_64-linux-gnu:/tmp/graphviz-local/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+cd /tmp/graphviz-local/usr/lib/x86_64-linux-gnu/graphviz && /tmp/graphviz-local/usr/bin/dot -c
+cp config6a config6
+
+# 5. Put dot on PATH
+export PATH=/tmp/graphviz-local/usr/bin:$PATH
+
+# 6. Verify
+dot -V  # should print "dot - graphviz version 2.42.4 (0)"
+echo 'digraph { a -> b; }' | dot -Tsvg | head -5  # should output SVG
+```
+
+**Known limitation**: SVGs render ~39% wider than committed artifacts (956pt vs
+688pt for go_en) because the sandbox lacks Helvetica/s proper fonts. The
+byte-identity tests still pass (main and lite DBs render consistently with
+the same font metrics). The committed SVGs were generated on a machine with
+proper fonts. viz.js via npm (`npm install @viz-js/viz` in a local dir) is an
+alternative that bundles its own font metrics (~5% width difference) but
+requires modifying `render_dot_svg` to shell out to a Node wrapper.
+
 ## Current state (Graphviz migration)
 - **Edge orientation (user spec 2026-12-31)**: all BFS functions return edges
   as `(parent_source_id, child_source_id, rel)` — arrows point from ancestor
