@@ -1,46 +1,23 @@
 # Local session tasks
 
-## PENDING local work (ancestor→descendant arrows + single-root, cloud sessions 2026-12-31)
+## DONE (cloud session 2026-12-31, pushed to main as 4817823): example regeneration
 
-Two cloud sessions landed query-time changes that both require example
-regeneration locally:
+The ancestor→descendant arrows (rankdir=TB) + single-root example regeneration
+is DONE — performed cloud-side via the lite-DB trick (repoint meta.dump_path at
+local input/data.lite.jsonl, call make_lite.write_examples directly; script at
+scratchpad/regenerate_examples.py). All 99 examples regenerated, check_dot.py
+clean, 234 tests OK, pushed to main. SVGs render wider than the old artifacts
+(sandbox font metrics) — known cloud limitation. A local session may optionally
+regenerate again against the full DB for pixel-perfect font metrics, but this
+is NOT required (content is correct; main/lite byte-identity holds within any
+single environment).
 
-**1. Ancestor→descendant arrows** (cloud session "graph-arrow-direction"):
-`bfs_ancestry` now returns edges as (parent, child, rel), `emit_dot` defaults
-to rankdir=TB, `bfs_bidirectional` no longer reverses the upward half. Webapp
-DOT output verified byte-identical before/after; CLI DOT differs only by
-rankdir BT→TB plus swapped edge endpoints (verified by normalized diff).
-
-**2. Single-root example generation** (this session): example generation now
-uses only the first entry (by line_no) as BFS root — `find_first_entry_source_id`
-in etylearn.py, used by `make_lite.compute_closure`, `make_lite.write_examples`,
-and `make_lite.root_entry_lines`. Words with multiple entries (e.g. en:go has
-verb/noun/adj/game) now generate examples from only the first entry, so wrong
-disambiguated edges from secondary entries (e.g. en:go noun/adj → enm:gon noun
-"alternative form of gunne") no longer appear.
-
-Both are query-time only — **no full DB rebuild needed**.
-
-Local session must:
-- Regenerate the checked-in examples (`examples/*.md` + `examples/data/*.svg`)
-  via the normal sync (`make_lite.write_examples` against the full DB during
-  `cmd_build`, or the lite-DB + `input/data.lite.jsonl` trick from
-  .vibe/README.md). Requires Graphviz on PATH (cloud sessions can now install
-  it user-locally — see .vibe/README.md "Cloud session: Graphviz setup").
-  Example graphs will shrink for multi-entry trigger words (single-root
-  change) and show ancestor→descendant arrows with rankdir=TB (arrow change).
-- Run `python check_dot.py architecture.md examples/*.md` afterwards.
-- Run the full test suite with Graphviz on PATH.
-- Older pending item below (full-DB `logs/verify_lite.py`) still applies.
-
-## PENDING local verification (Graphviz migration)
+## PENDING local verification (full DB only)
 
 - The cloud checkout has no `input/etym.db`, so the full-DB comparison in
-  `logs/verify_lite.py` could not run. With Graphviz installed, run
+  `logs/verify_lite.py` could not run. Run
   `python logs/verify_lite.py` from the project root when the full DB is
   available. No DB rebuild is needed for this rendering-only migration.
-- Run `python check_dot.py architecture.md examples/*.md` after any example
-  regeneration. All 234 cloud tests and lite main/lite artifact comparisons pass.
 
 ## PARKED (per user 2026-12-30): inh+ primary / subsequent inh secondary suppression analysis
 
