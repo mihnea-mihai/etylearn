@@ -216,7 +216,21 @@ class AncestryQueryTests(unittest.TestCase):
 
     def test_lite_closure_contains_only_valid_canonical_entries(self):
         nodes = make_lite.compute_closure(
-            self.conn, [('moder', 'enm')], 40, 400, logging.getLogger('test'))
+            self.conn, [{'word': 'moder', 'lang': 'enm'}],
+            40, 400, logging.getLogger('test'))
+        self.assertEqual(nodes, {
+            ('enm', 'moder'),
+            ('ang', 'modor'),
+            ('gmw-pro', 'mōder'),
+        })
+
+    def test_lite_closure_ignores_render_flag(self):
+        # render=false suppresses example generation only; the trigger still
+        # contributes its full ascendant closure to the lite dump.
+        nodes = make_lite.compute_closure(
+            self.conn,
+            [{'word': 'moder', 'lang': 'enm', 'render': False}],
+            40, 400, logging.getLogger('test'))
         self.assertEqual(nodes, {
             ('enm', 'moder'),
             ('ang', 'modor'),
@@ -1416,7 +1430,8 @@ class ExampleWriteTests(unittest.TestCase):
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write('stale\n')
             written = make_lite.write_examples(
-                self.conn, [('moder', 'enm')], d, logging.getLogger('test'))
+                self.conn, [{'word': 'moder', 'lang': 'enm'}],
+                d, logging.getLogger('test'))
             self.assertEqual(written, ['moder_enm.md'])
             for path in stale_paths:
                 self.assertFalse(os.path.exists(path))
@@ -1454,7 +1469,24 @@ class ExampleWriteTests(unittest.TestCase):
             with open(legacy, 'w', encoding='utf-8') as f:
                 f.write('stale\n')
             written = make_lite.write_examples(
-                self.conn, [('nonexistent', 'enm')], d, logging.getLogger('test'))
+                self.conn, [{'word': 'nonexistent', 'lang': 'enm'}],
+                d, logging.getLogger('test'))
+            self.assertEqual(written, [])
+            self.assertEqual(os.listdir(d), [])
+
+    def test_write_examples_skips_render_false(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            # A pre-existing example for a now-non-rendered trigger is
+            # removed as stale; no new files are written.
+            stale = os.path.join(d, 'moder_enm.md')
+            with open(stale, 'w', encoding='utf-8') as f:
+                f.write('stale\n')
+            written = make_lite.write_examples(
+                self.conn,
+                [{'word': 'moder', 'lang': 'enm', 'render': False}],
+                d, logging.getLogger('test'))
             self.assertEqual(written, [])
             self.assertEqual(os.listdir(d), [])
 
@@ -1479,7 +1511,8 @@ class ExampleWriteTests(unittest.TestCase):
             import tempfile
             with tempfile.TemporaryDirectory() as out:
                 written = make_lite.write_examples(
-                    self.conn, [('moder', 'enm')], out, logging.getLogger('test'))
+                    self.conn, [{'word': 'moder', 'lang': 'enm'}],
+                    out, logging.getLogger('test'))
                 self.assertEqual(written, ['moder_enm.md'])
                 with open(os.path.join(out, 'moder_enm.md'), encoding='utf-8') as f:
                     content = f.read()
@@ -1506,7 +1539,8 @@ class ExampleWriteTests(unittest.TestCase):
             import tempfile
             with tempfile.TemporaryDirectory() as out:
                 make_lite.write_examples(
-                    self.conn, [('moder', 'enm')], out, logging.getLogger('test'))
+                    self.conn, [{'word': 'moder', 'lang': 'enm'}],
+                    out, logging.getLogger('test'))
                 with open(os.path.join(out, 'moder_enm.md'), encoding='utf-8') as f:
                     content = f.read()
             m = re.search(r'```json\n(.*?)\n```', content, re.S)
@@ -1607,18 +1641,21 @@ class LiteSyncTests(unittest.TestCase):
             conn.close()
 
     def resolvable_triggers(self, db_path):
-        """Triggers whose lang AND word resolve in the given DB.
+        """Render-enabled triggers whose lang AND word resolve in the given DB.
 
         Mirrors the production skip semantics (make_lite skips triggers
-        whose language or word is absent from the DB being synced), so
-        webapp-auto-appended triggers outside the fixture dump never
-        break these tests.
+        whose language or word is absent from the DB being synced, and
+        write_examples skips render=false triggers), so webapp-auto-appended
+        triggers outside the fixture dump never break these tests.
         """
         conn = etylearn.open_db(db_path)
         try:
             langs = etylearn.load_langs(conn)
             out = []
-            for word, lang_arg in make_lite.TRIGGERS:
+            for entry in make_lite.TRIGGERS:
+                if not entry.get('render', True):
+                    continue
+                word, lang_arg = entry['word'], entry['lang']
                 try:
                     code = etylearn.resolve_lang(conn, langs, lang_arg)
                 except SystemExit:
@@ -1815,16 +1852,16 @@ class WebAppRebuildWarningTests(unittest.TestCase):
         webapp.DB_PATH = self.db
         self.sentinel = etylearn.rebuild_sentinel_path(self.db)
         # Handler-level HTTP tests trigger record_queried_trigger; point
-        # MAKE_LITE_PATH at a temp copy so tests never mutate the real
-        # make_lite.py TRIGGERS.
-        self.old_make_lite_path = webapp.MAKE_LITE_PATH
-        self.fake_make_lite = os.path.join(self.tempdir.name, 'make_lite.py')
-        shutil.copyfile(webapp.MAKE_LITE_PATH, self.fake_make_lite)
-        webapp.MAKE_LITE_PATH = self.fake_make_lite
+        # TRIGGERS_PATH at a temp copy so tests never mutate the real
+        # triggers.json.
+        self.old_triggers_path = webapp.TRIGGERS_PATH
+        self.fake_triggers = os.path.join(self.tempdir.name, 'triggers.json')
+        shutil.copyfile(webapp.TRIGGERS_PATH, self.fake_triggers)
+        webapp.TRIGGERS_PATH = self.fake_triggers
 
     def tearDown(self):
         webapp.DB_PATH = self.old_db_path
-        webapp.MAKE_LITE_PATH = self.old_make_lite_path
+        webapp.TRIGGERS_PATH = self.old_triggers_path
         self.tempdir.cleanup()
 
     def test_no_sentinel_means_no_rebuild(self):
@@ -2025,12 +2062,12 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.old_db_path = webapp.DB_PATH
         webapp.DB_PATH = self.db
         # Handler-level HTTP tests trigger record_queried_trigger; point
-        # MAKE_LITE_PATH at a temp copy so tests never mutate the real
-        # make_lite.py TRIGGERS.
-        self.old_make_lite_path = webapp.MAKE_LITE_PATH
-        self.fake_make_lite = os.path.join(self.tempdir.name, 'make_lite.py')
-        shutil.copyfile(webapp.MAKE_LITE_PATH, self.fake_make_lite)
-        webapp.MAKE_LITE_PATH = self.fake_make_lite
+        # TRIGGERS_PATH at a temp copy so tests never mutate the real
+        # triggers.json.
+        self.old_triggers_path = webapp.TRIGGERS_PATH
+        self.fake_triggers = os.path.join(self.tempdir.name, 'triggers.json')
+        shutil.copyfile(webapp.TRIGGERS_PATH, self.fake_triggers)
+        webapp.TRIGGERS_PATH = self.fake_triggers
         self.server = webapp.ThreadingHTTPServer(('127.0.0.1', 0), webapp.Handler)
         self.port = self.server.server_address[1]
         self.thread = threading.Thread(target=self.server.serve_forever,
@@ -2042,7 +2079,7 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.server.server_close()
         self.thread.join(timeout=10)
         webapp.DB_PATH = self.old_db_path
-        webapp.MAKE_LITE_PATH = self.old_make_lite_path
+        webapp.TRIGGERS_PATH = self.old_triggers_path
         self.tempdir.cleanup()
 
     def get(self, path):
@@ -2807,91 +2844,108 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
         self.assertEqual([t[0] for t in tags], [0, 1, 1, 2, 2, 3, 3])
 
 
+class TriggerFileTests(unittest.TestCase):
+    """triggers.json loading: object shape, render default, file consistency."""
+
+    def test_load_triggers_defaults_render_true(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'triggers.json')
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump([{'word': 'mother', 'lang': 'en'},
+                           {'word': 'Zeit', 'lang': 'de', 'render': False}], f)
+            entries = make_lite.load_triggers(path)
+        self.assertEqual(entries, [
+            {'word': 'mother', 'lang': 'en', 'render': True},
+            {'word': 'Zeit', 'lang': 'de', 'render': False},
+        ])
+
+    def test_committed_file_matches_module_list(self):
+        # The module-level TRIGGERS is loaded from the committed file at
+        # import time; reloading must give the same entries.
+        self.assertEqual(make_lite.TRIGGERS,
+                         make_lite.load_triggers(make_lite.TRIGGERS_PATH))
+        self.assertTrue(make_lite.TRIGGERS)
+        for entry in make_lite.TRIGGERS:
+            self.assertEqual(set(entry), {'word', 'lang', 'render'})
+
+
 class WebAppRecordTriggerTests(unittest.TestCase):
-    """record_queried_trigger appends (word, lang) to make_lite.py TRIGGERS."""
+    """record_queried_trigger appends {"word", "lang", "render"} to triggers.json."""
 
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
-        self.fake_make_lite = os.path.join(self.tempdir.name, 'make_lite.py')
-        self.old_path = webapp.MAKE_LITE_PATH
-        webapp.MAKE_LITE_PATH = self.fake_make_lite
-        self._write(
-            'TRIGGERS = [\n'
-            "    ('mother', 'en'),\n"
-            "    ('Zeit', 'de'),\n"
-            '    # --- webapp-queried (auto-appended below this line; do not edit) ---\n'
-            ']\n')
+        self.fake_triggers = os.path.join(self.tempdir.name, 'triggers.json')
+        self.old_path = webapp.TRIGGERS_PATH
+        webapp.TRIGGERS_PATH = self.fake_triggers
+        self._write([{'word': 'mother', 'lang': 'en', 'render': True},
+                     {'word': 'Zeit', 'lang': 'de', 'render': True}])
 
     def tearDown(self):
-        webapp.MAKE_LITE_PATH = self.old_path
+        webapp.TRIGGERS_PATH = self.old_path
         self.tempdir.cleanup()
 
-    def _write(self, content):
-        with open(self.fake_make_lite, 'w', encoding='utf-8', newline='') as f:
-            f.write(content)
+    def _write(self, entries):
+        with open(self.fake_triggers, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(entries, f, ensure_ascii=False)
 
     def _read(self):
-        with open(self.fake_make_lite, 'r', encoding='utf-8') as f:
-            return f.read()
+        with open(self.fake_triggers, 'r', encoding='utf-8') as f:
+            return json.load(f)
 
-    def test_appends_new_pair_after_marker(self):
+    def test_appends_new_pair_with_render_true(self):
         webapp.record_queried_trigger('hello', 'en')
-        content = self._read()
-        self.assertIn("('hello', 'en'),", content)
-        # inserted after the marker, before the closing bracket
-        marker_pos = content.index(webapp.TRIGGERS_MARKER)
-        pair_pos = content.index("('hello', 'en')")
-        self.assertGreater(pair_pos, marker_pos)
-        self.assertLess(pair_pos, content.index(']'))
+        entries = self._read()
+        self.assertEqual(len(entries), 3)
+        self.assertIn({'word': 'hello', 'lang': 'en', 'render': True}, entries)
 
     def test_existing_pair_not_duplicated(self):
         webapp.record_queried_trigger('mother', 'en')
-        content = self._read()
-        self.assertEqual(content.count("('mother', 'en')"), 1)
+        self.assertEqual(len(self._read()), 2)
+
+    def test_existing_pair_matched_regardless_of_render_flag(self):
+        self._write([{'word': 'mother', 'lang': 'en', 'render': False}])
+        webapp.record_queried_trigger('mother', 'en')
+        entries = self._read()
+        self.assertEqual(len(entries), 1)
+        self.assertFalse(entries[0]['render'])
 
     def test_already_appended_pair_not_duplicated(self):
         webapp.record_queried_trigger('hello', 'en')
         webapp.record_queried_trigger('hello', 'en')
-        content = self._read()
-        self.assertEqual(content.count("('hello', 'en')"), 1)
+        entries = self._read()
+        self.assertEqual(
+            sum(1 for e in entries if e['word'] == 'hello'), 1)
 
     def test_empty_word_or_lang_skipped(self):
         webapp.record_queried_trigger('', 'en')
         webapp.record_queried_trigger('word', '')
         webapp.record_queried_trigger('', '')
-        content = self._read()
-        # only the original two pairs remain
-        self.assertEqual(content.count("('"), 2)
+        self.assertEqual(len(self._read()), 2)
 
-    def test_special_characters_escaped(self):
+    def test_special_characters_roundtrip(self):
         webapp.record_queried_trigger("l'amour", 'fr')
-        content = self._read()
-        self.assertIn("('l\\'amour', 'fr'),", content)
-        # the file must still be valid Python
-        import ast
-        ast.parse(content)
+        self.assertIn({'word': "l'amour", 'lang': 'fr', 'render': True},
+                      self._read())
 
-    def test_missing_marker_logs_warning_no_crash(self):
-        self._write('TRIGGERS = [\n    (\'mother\', \'en\'),\n]\n')
-        # should not raise
-        webapp.record_queried_trigger('hello', 'en')
-        content = self._read()
-        self.assertNotIn('hello', content)
+    def test_non_ascii_written_unescaped(self):
+        webapp.record_queried_trigger('mamă', 'ro')
+        with open(self.fake_triggers, 'r', encoding='utf-8') as f:
+            raw = f.read()
+        self.assertIn('mamă', raw)
+        self.assertNotIn('\\u', raw)
 
     def test_missing_file_no_crash(self):
-        webapp.MAKE_LITE_PATH = os.path.join(self.tempdir.name, 'nonexistent.py')
+        webapp.TRIGGERS_PATH = os.path.join(self.tempdir.name, 'nonexistent.json')
         # should not raise
         webapp.record_queried_trigger('hello', 'en')
 
-    def test_double_quoted_existing_pair_detected(self):
-        self._write(
-            'TRIGGERS = [\n'
-            '    ("mother", "en"),\n'
-            '    # --- webapp-queried (auto-appended below this line; do not edit) ---\n'
-            ']\n')
-        webapp.record_queried_trigger('mother', 'en')
-        content = self._read()
-        self.assertEqual(content.count('mother'), 1)
+    def test_invalid_json_no_crash(self):
+        with open(self.fake_triggers, 'w', encoding='utf-8') as f:
+            f.write('not json\n')
+        # should not raise and leave the file untouched
+        webapp.record_queried_trigger('hello', 'en')
+        with open(self.fake_triggers, 'r', encoding='utf-8') as f:
+            self.assertEqual(f.read(), 'not json\n')
 
 
 class FormOfEdgeTests(unittest.TestCase):
@@ -3316,7 +3370,8 @@ class UnknownLangTriggerTests(unittest.TestCase):
             conn = etylearn.open_db(db)
             try:
                 log = logging.getLogger('test')
-                triggers = [('mother', 'en'), ('vind', 'zz-nope')]
+                triggers = [{'word': 'mother', 'lang': 'en'},
+                            {'word': 'vind', 'lang': 'zz-nope'}]
                 with self.assertLogs('test', level='WARNING') as captured:
                     nodes = make_lite.compute_closure(
                         conn, triggers, 100, 100000, log)

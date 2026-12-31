@@ -1,0 +1,497 @@
+[
+  {
+    "word": "mother",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "father",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "brother",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "sister",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "water",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "fire",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "earth",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "air",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "daughter",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "son",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "sun",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "moon",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "sky",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "Mutter",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Vater",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Bruder",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Schwester",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Wasser",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Feuer",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Erde",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Luft",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Sonne",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Mond",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Himmel",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "mamă",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "tată",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "frate",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "soră",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "apă",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "foc",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "pământ",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "aer",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "soare",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "lună",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "cer",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "time",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "people",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "year",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "way",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "day",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "work",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "make",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "go",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "good",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "new",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "Zeit",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Jahr",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Mensch",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Tag",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "Land",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "machen",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "gehen",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "sehen",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "gut",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "groß",
+    "lang": "de",
+    "render": true
+  },
+  {
+    "word": "timp",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "an",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "om",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "zi",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "viață",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "face",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "merge",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "vedea",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "bun",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "mare",
+    "lang": "ro",
+    "render": true
+  },
+  {
+    "word": "ár",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "tími",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "maður",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "dagur",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "land",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "gera",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "fara",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "sjá",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "góður",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "stór",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "temps",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "an",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "jour",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "homme",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "vie",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "faire",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "aller",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "voir",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "bon",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "grand",
+    "lang": "fr",
+    "render": true
+  },
+  {
+    "word": "tiempo",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "año",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "día",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "hombre",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "vida",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "hacer",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "ir",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "ver",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "bueno",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "grande",
+    "lang": "es",
+    "render": true
+  },
+  {
+    "word": "barn",
+    "lang": "is",
+    "render": true
+  },
+  {
+    "word": "window",
+    "lang": "en",
+    "render": true
+  },
+  {
+    "word": "vind",
+    "lang": "nn",
+    "render": true
+  },
+  {
+    "word": "modren",
+    "lang": "enm",
+    "render": true
+  }
+]

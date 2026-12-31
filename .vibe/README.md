@@ -1,5 +1,38 @@
 # etylearn — project breadcrumbs
 
+## Session note (2026-12-31, cloud: triggers.json refactor — committed, not pushed)
+
+- **TRIGGERS moved out of make_lite.py into `triggers.json`** (repo root,
+  committed). Format: list of `{"word": ..., "lang": ..., "render": ...}`
+  objects (user spec: JSON, objects, per-entry render flag). All 99 previous
+  (word, lang) pairs preserved byte-exact (verified by AST-diff against
+  HEAD); every entry currently has render=true, so generated artifacts are
+  unchanged.
+- **render semantics (user spec)**: render=false skips example .md/SVG
+  generation only — the trigger still contributes its full ascendant closure
+  to the lite dump (compute_closure ignores the flag). Any pre-existing
+  example file for a render=false trigger is removed as stale on the next
+  sync. Webapp auto-appended entries get render=true (same as today).
+- **Mechanism changes**: `make_lite.load_triggers(path)` reads the JSON
+  (render defaults to true when missing); module-level `TRIGGERS` is now a
+  list of dicts, so all iteration sites were updated (make_lite
+  compute_closure/write_examples, test resolvable_triggers, logs/verify_lite.py,
+  scratchpad/preflight_triggers.py). `webapp.MAKE_LITE_PATH` +
+  `TRIGGERS_MARKER` + `_py_str` removed; replaced by `webapp.TRIGGERS_PATH`
+  (points at triggers.json) and a JSON parse/append/re-serialize
+  `record_queried_trigger` (dedup on word+lang regardless of render flag,
+  ensure_ascii=False, indent=2). The old marker comment in the trigger list
+  is gone — the curated/auto-appended distinction now lives only in git
+  history.
+- **Verification**: 239 tests OK (234 baseline + 5 new: TriggerFileTests x2,
+  render=false closure + write_examples tests, net WebAppRecordTriggerTests
+  8→9) with user-local Graphviz 2.42.4 (procedure below); check_dot.py clean
+  on all examples + architecture.md; webapp append smoke test against a temp
+  copy of the real triggers.json OK. Suite run leaves the real
+  triggers.json/artifacts untouched (HTTP tests copy it to temp dirs).
+- **Optional local follow-up** (in LOCAL.md): full-DB sync to confirm
+  byte-identical artifacts post-refactor; cloud verified at lite scale only.
+
 ## Cloud session: Graphviz setup without root (2026-12-31, verified working)
 
 Cloud sandboxes lack Graphviz. This procedure installs it user-locally via
@@ -249,11 +282,10 @@ SQLite graph index + CLI + webapp.
 ## Session note (2026-12-30, local session: webapp→TRIGGERS feature)
 - **Feature (re-applied on integer-ids main)**: every `/ancestry` and
   `/api/ancestry` query attempt (successful, ambiguous, or failed) appends
-  its (word, lang) pair to `TRIGGERS` in `make_lite.py`, below the marker
-  `# --- webapp-queried (auto-appended below this line; do not edit) ---`.
-  `webapp.record_queried_trigger()` — thread-safe lock, regex dedup (both
-  quote styles), Python-escaped insert, failures logged not raised.
-  `('modren', 'enm')` kept below the marker per user decision.
+  its (word, lang) pair to the trigger list. SUPERSEDED 2026-12-31: the list
+  now lives in `triggers.json` (see session note at top); appends go there
+  as `{"word", "lang", "render": true}` objects via JSON
+  parse/append/re-serialize, dedup on word+lang.
 - **Verified**: 8/8 `WebAppRecordTriggerTests`; both HTTP test classes pass
   with `MAKE_LITE_PATH` temp-copy guards (make_lite.py md5 identical
   before/after the full suite — no test pollution). Full suite: 203 tests,

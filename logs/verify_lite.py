@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Verify the regenerated lite dump/db against the full DB.
 
-For every make_lite.TRIGGERS pair:
+For every make_lite.TRIGGERS entry:
   1. Compute the ancestry Graphviz DOT from the FULL db (input/etym.db).
   2. Compute the same from the LITE db (input/etym.lite.db).
   3. Compare byte-identical.
-  4. Compare both against the DOT fence in examples/<file>.md.
+  4. For render=true entries, compare both against the DOT fence in
+     examples/<file>.md (render=false entries generate no example file).
 
 Read-only. Exit 1 on any mismatch.
 """
@@ -58,7 +59,9 @@ def main():
     try:
         langs_full = etylearn.load_langs(conn_full)
         langs_lite = etylearn.load_langs(conn_lite)
-        for word, lang_arg in make_lite.TRIGGERS:
+        for entry in make_lite.TRIGGERS:
+            word, lang_arg = entry['word'], entry['lang']
+            render = entry.get('render', True)
             code, dot_full, n_full, e_full = ancestry_dot(
                 conn_full, langs_full, word, lang_arg)
             code2, dot_lite, n_lite, e_lite = ancestry_dot(
@@ -66,14 +69,18 @@ def main():
             stem = '%s_%s' % (make_lite.sanitize_filename(word), code)
             example = example_dot(os.path.join(EXAMPLES_DIR, stem + '.md'))
             ok = (dot_full is not None and dot_full == dot_lite
-                  and dot_full == example)
+                  and (not render or dot_full == example))
             status = 'PASS' if ok else 'FAIL'
             if not ok:
                 failures += 1
+            if not render:
+                file_status = 'skip(render=false)'
+            else:
+                file_status = ('match' if example == dot_full else
+                               ('MISSING' if example is None else 'DIFF'))
             print('%s %-12s %-4s full=%d n/%d e lite=%d n/%d e file=%s'
                   % (status, word, code, n_full, e_full, n_lite, e_lite,
-                     'match' if example == dot_full else
-                     ('MISSING' if example is None else 'DIFF')))
+                     file_status))
             if dot_full is None:
                 print('     full-db root not found')
             elif dot_lite is None:

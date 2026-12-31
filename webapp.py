@@ -30,7 +30,6 @@ import html
 import json
 import logging
 import os
-import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlencode, urlparse
@@ -40,13 +39,10 @@ import logsetup
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'input', 'etym.db')
-MAKE_LITE_PATH = os.path.join(BASE_DIR, 'make_lite.py')
+TRIGGERS_PATH = os.path.join(BASE_DIR, 'triggers.json')
 
-# Serializes writes to make_lite.py's TRIGGERS list (ThreadingHTTPServer).
+# Serializes writes to triggers.json (ThreadingHTTPServer).
 _triggers_lock = threading.Lock()
-
-# Marks the line in make_lite.py after which auto-appended triggers go.
-TRIGGERS_MARKER = '# --- webapp-queried (auto-appended below this line; do not edit) ---'
 
 # Pretty-printed dump JSON longer than this is truncated in the /ancestry
 # page (the full line stays in the source dump file).
@@ -70,20 +66,16 @@ def rebuild_status():
     return {'since': since}
 
 
-def _py_str(s):
-    """Return a Python string literal (single-quoted) for embedding in source."""
-    return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
-
-
 def record_queried_trigger(word, lang):
-    """Append (word, lang) to TRIGGERS in make_lite.py if not already present.
+    """Append a {"word", "lang", "render": true} entry to triggers.json.
 
     Called for every /ancestry query attempt (successful or not) so that
     words the user actually looks up become example roots on the next
-    make_lite.py run.  Pairs already in the list are skipped.  Uses a
-    process-local lock since ThreadingHTTPServer handles requests in
-    parallel threads.  Failures are logged but never raised -- recording
-    must not break the request path.
+    make_lite.py run.  Entries whose (word, lang) pair is already present
+    are skipped.  New entries get render=true, matching the curated
+    entries' default.  Uses a process-local lock since ThreadingHTTPServer
+    handles requests in parallel threads.  Failures are logged but never
+    raised -- recording must not break the request path.
     """
     word = (word or '').strip()
     lang = (lang or '').strip()
@@ -92,44 +84,22 @@ def record_queried_trigger(word, lang):
     log = logging.getLogger('webapp')
     with _triggers_lock:
         try:
-            with open(MAKE_LITE_PATH, 'r', encoding='utf-8') as f:
-                content = f.read()
-        except OSError as e:
-            log.warning('cannot read make_lite.py to record trigger: %s', e)
+            with open(TRIGGERS_PATH, 'r', encoding='utf-8') as f:
+                triggers = json.load(f)
+        except (OSError, ValueError) as e:
+            log.warning('cannot read triggers.json to record trigger: %s', e)
             return
-        # Skip if this (word, lang) pair already appears as a tuple anywhere
-        # in the file (covers both the curated list and prior auto-appends).
-        pattern = re.compile(
-            r"\(\s*" + re.escape(_py_str(word)) + r"\s*,\s*"
-            + re.escape(_py_str(lang)) + r"\s*\)")
-        # Also try double-quoted variant in case the file was edited by hand.
-        pattern2 = re.compile(
-            r'\(\s*"' + re.escape(word) + r'"\s*,\s*"'
-            + re.escape(lang) + r'"\s*\)')
-        if pattern.search(content) or pattern2.search(content):
+        if any(isinstance(t, dict) and t.get('word') == word
+               and t.get('lang') == lang for t in triggers):
             return
-        lines = content.splitlines(keepends=True)
-        marker_idx = None
-        for i, line in enumerate(lines):
-            if TRIGGERS_MARKER in line:
-                marker_idx = i
-                break
-        if marker_idx is None:
-            log.warning('TRIGGERS marker not found in make_lite.py; '
-                        'not recording %r (%s)', word, lang)
-            return
-        # Insert right after the marker line, preserving line endings.
-        newline = '\r\n' if lines[marker_idx].endswith('\r\n') else '\n'
-        indent = '    '
-        new_line = indent + '(' + _py_str(word) + ', ' + _py_str(lang) + '),' + newline
-        lines.insert(marker_idx + 1, new_line)
+        triggers.append({'word': word, 'lang': lang, 'render': True})
         try:
-            with open(MAKE_LITE_PATH, 'w', encoding='utf-8', newline='') as f:
-                f.writelines(lines)
-            log.info('appended trigger %r (%s) to make_lite.py TRIGGERS',
-                     word, lang)
+            with open(TRIGGERS_PATH, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(triggers, f, ensure_ascii=False, indent=2)
+                f.write('\n')
+            log.info('appended trigger %r (%s) to triggers.json', word, lang)
         except OSError as e:
-            log.warning('cannot write make_lite.py to record trigger: %s', e)
+            log.warning('cannot write triggers.json to record trigger: %s', e)
 
 
 STYLE = """

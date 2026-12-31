@@ -1,5 +1,18 @@
 # Local session tasks
 
+## OPTIONAL local verification (cloud session 2026-12-31: triggers.json refactor)
+
+The trigger list moved from make_lite.py to `triggers.json` (objects with
+word/lang/render; all 99 entries render=true, content unchanged). Cloud
+verified at lite scale: 239 tests OK incl. LiteSyncTests byte-identity,
+check_dot.py clean. Optional local confirmation that the full-DB pipeline is
+unaffected: run `python make_lite.py` against the existing `input/etym.db`
+(or a plain `python build_db.py`) and check `git status` shows no changes to
+`input/data.lite.jsonl`, `input/etym.lite.db`, or `examples/`. No rebuild is
+required — the refactor does not change extraction or edges. Note for future
+editing: triggers are now edited in `triggers.json`, and webapp queries
+auto-append there (render=true).
+
 ## DONE (cloud session 2026-12-31, pushed to main as 4817823): example regeneration
 
 The ancestor→descendant arrows (rankdir=TB) + single-root example regeneration

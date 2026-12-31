@@ -31,7 +31,8 @@ def main():
         langs = etylearn.load_langs(conn)
         ok = missing = 0
         total_nodes = None  # closure BFS needs gloss column (old DB)
-        for word, lang_arg in make_lite.TRIGGERS:
+        for entry in make_lite.TRIGGERS:
+            word, lang_arg = entry['word'], entry['lang']
             code = etylearn.resolve_lang(conn, langs, lang_arg)
             if code is None:
                 log.error('LANG UNRESOLVED: %r (%r)', word, lang_arg)

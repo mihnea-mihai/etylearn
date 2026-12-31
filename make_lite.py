@@ -7,7 +7,7 @@ recreated in a fresh checkout (e.g. a Vibe cloud session).  This script
 produces a small subset dump that CAN be committed (pipeline: full
 data.jsonl -> pruned data.pruned.jsonl -> lite data.lite.jsonl):
 
-  1. For every trigger word in TRIGGERS, compute its ascendant closure of
+  1. For every trigger word in triggers.json, compute its ascendant closure of
      valid entries (all ancestors with entries rows, recursively) from the
      SQLite index - the same BFS that `etylearn.py ancestry` uses.
   2. Stream the PRUNED dump once; keep only the lines whose
@@ -26,11 +26,12 @@ The same sync runs automatically after a full `etylearn.py build` of
 data.pruned.jsonl (unless --no-sync-lite is passed). Limited runs are
 dry-runs and never publish partial artifacts.
 
-To cover more words, add (word, lang) pairs to TRIGGERS below and re-run;
-the lite dump then covers the union of all their ascendant closures.
+To cover more words, add entries to triggers.json and re-run; the lite dump
+then covers the union of all their ascendant closures.
 
 Examples: during a successful full sync, one Markdown ancestry file per
-trigger is generated independently from the main and lite DBs using the same
+render-enabled trigger is generated independently from the main and lite DBs
+using the same
 query defaults as `etylearn.py ancestry`. SVG renderings are written under
 `data/`. The two sets must be byte-identical before anything is published to
 --examples-dir (default: examples/). Each .md file contains an absolute
@@ -69,122 +70,26 @@ import logsetup
 
 # --- configuration -----------------------------------------------------------
 
-# Trigger words: (word, lang).  lang may be a code or a name, resolved the
-# same way as `etylearn.py ancestry --lang`.  Add more pairs here to widen
-# the lite dump; it will cover the union of their ascendant closures.
-TRIGGERS = [
-    ('mother', 'en'),
-    ('father', 'en'),
-    ('brother', 'en'),
-    ('sister', 'en'),
-    # EN: elements, family, sky (added 2026-12-28)
-    ('water', 'en'),
-    ('fire', 'en'),
-    ('earth', 'en'),
-    ('air', 'en'),
-    ('daughter', 'en'),
-    ('son', 'en'),
-    ('sun', 'en'),
-    ('moon', 'en'),
-    ('sky', 'en'),
-    # DE: family, elements, sky (added 2026-12-28)
-    ('Mutter', 'de'),
-    ('Vater', 'de'),
-    ('Bruder', 'de'),
-    ('Schwester', 'de'),
-    ('Wasser', 'de'),
-    ('Feuer', 'de'),
-    ('Erde', 'de'),
-    ('Luft', 'de'),
-    ('Sonne', 'de'),
-    ('Mond', 'de'),
-    ('Himmel', 'de'),
-    # RO: family, elements, sky (added 2026-12-28)
-    ('mamă', 'ro'),
-    ('tată', 'ro'),
-    ('frate', 'ro'),
-    ('soră', 'ro'),
-    ('apă', 'ro'),
-    ('foc', 'ro'),
-    ('pământ', 'ro'),
-    ('aer', 'ro'),
-    ('soare', 'ro'),
-    ('lună', 'ro'),
-    ('cer', 'ro'),
-    # Most-used content words (nouns/verbs/adjectives only, no function
-    # words), 10 per language (added 2026-12-29, list confirmed by user).
-    # EN: 5 nouns, 3 verbs, 2 adjectives
-    ('time', 'en'),
-    ('people', 'en'),
-    ('year', 'en'),
-    ('way', 'en'),
-    ('day', 'en'),
-    ('work', 'en'),
-    ('make', 'en'),
-    ('go', 'en'),
-    ('good', 'en'),
-    ('new', 'en'),
-    # DE
-    ('Zeit', 'de'),
-    ('Jahr', 'de'),
-    ('Mensch', 'de'),
-    ('Tag', 'de'),
-    ('Land', 'de'),
-    ('machen', 'de'),
-    ('gehen', 'de'),
-    ('sehen', 'de'),
-    ('gut', 'de'),
-    ('groß', 'de'),
-    # RO
-    ('timp', 'ro'),
-    ('an', 'ro'),
-    ('om', 'ro'),
-    ('zi', 'ro'),
-    ('viață', 'ro'),
-    ('face', 'ro'),
-    ('merge', 'ro'),
-    ('vedea', 'ro'),
-    ('bun', 'ro'),
-    ('mare', 'ro'),
-    # IS
-    ('ár', 'is'),
-    ('tími', 'is'),
-    ('maður', 'is'),
-    ('dagur', 'is'),
-    ('land', 'is'),
-    ('gera', 'is'),
-    ('fara', 'is'),
-    ('sjá', 'is'),
-    ('góður', 'is'),
-    ('stór', 'is'),
-    # FR
-    ('temps', 'fr'),
-    ('an', 'fr'),
-    ('jour', 'fr'),
-    ('homme', 'fr'),
-    ('vie', 'fr'),
-    ('faire', 'fr'),
-    ('aller', 'fr'),
-    ('voir', 'fr'),
-    ('bon', 'fr'),
-    ('grand', 'fr'),
-    # ES
-    ('tiempo', 'es'),
-    ('año', 'es'),
-    ('día', 'es'),
-    ('hombre', 'es'),
-    ('vida', 'es'),
-    ('hacer', 'es'),
-    ('ir', 'es'),
-    ('ver', 'es'),
-    ('bueno', 'es'),
-    ('grande', 'es'),
-    # --- webapp-queried (auto-appended below this line; do not edit) ---
-    ('barn', 'is'),
-    ('window', 'en'),
-    ('vind', 'nn'),
-    ('modren', 'enm'),
-]
+# Trigger words live in triggers.json (next to this script) as a list of
+# {"word": ..., "lang": ..., "render": ...} objects.  lang may be a code or
+# a name, resolved the same way as `etylearn.py ancestry --lang`.  render
+# (default true) controls whether an example Markdown/SVG is generated for
+# the trigger; every trigger still contributes its ascendant closure to the
+# lite dump.  Add more entries in triggers.json to widen the lite dump; it
+# covers the union of their ascendant closures.
+TRIGGERS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'triggers.json')
+
+
+def load_triggers(path=TRIGGERS_PATH):
+    """Load trigger entries from a JSON file; render defaults to True."""
+    with open(path, 'r', encoding='utf-8') as f:
+        raw = json.load(f)
+    return [{'word': e['word'], 'lang': e['lang'],
+             'render': bool(e.get('render', True))} for e in raw]
+
+
+TRIGGERS = load_triggers()
 
 # The lite dump keeps the source (pruned) lines byte-identically; no field
 # list is applied here anymore. etylearn.KEEP_FIELDS / etylearn.trim_entry
@@ -218,6 +123,9 @@ def _resolve_trigger_lang(conn, langs, lang_arg, word, log):
 def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
     """Union valid entry nodes, optionally retaining each trigger's raw graph.
 
+    triggers is a list of {"word", "lang", "render"} dicts (see
+    load_triggers); the render flag is ignored here — every trigger
+    contributes to the closure regardless of example rendering.
     Returns a set of (lang, word) pairs (the closure words for scan_dump).
     When graphs is provided, stores {trigger: (order, edges)} where order
     is [source_id, ...] and edges is [(parent_id, child_id, rel), ...].
@@ -227,7 +135,8 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
     """
     langs = etylearn.load_langs(conn)
     nodes = set()
-    for word, lang_arg in triggers:
+    for entry in triggers:
+        word, lang_arg = entry['word'], entry['lang']
         code = _resolve_trigger_lang(conn, langs, lang_arg, word, log)
         if code is None:
             continue
@@ -401,7 +310,10 @@ def write_examples(conn, triggers, out_dir, log):
     entry (by line_no) is used as the BFS root. Stale generated files are
     removed so the folder only contains current lite-dump triggers.
     Triggers whose language or word is not in the DB are skipped with a
-    warning. Returns the list of written Markdown file names.
+    warning, as are triggers with render=false (their existing example
+    files are removed as stale; they still count toward the lite dump
+    closure via compute_closure). Returns the list of written Markdown
+    file names.
     """
     langs = etylearn.load_langs(conn)
     os.makedirs(out_dir, exist_ok=True)
@@ -409,7 +321,12 @@ def write_examples(conn, triggers, out_dir, log):
     expected = set()
     expected_svg = set()
     written = []
-    for word, lang_arg in triggers:
+    for entry in triggers:
+        if not entry.get('render', True):
+            log.info('example %r (%s): render=false; skipped',
+                     entry['word'], entry['lang'])
+            continue
+        word, lang_arg = entry['word'], entry['lang']
         code = _resolve_trigger_lang(conn, langs, lang_arg, word, log)
         if code is None:
             continue
