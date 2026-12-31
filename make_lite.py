@@ -221,8 +221,9 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
     Returns a set of (lang, word) pairs (the closure words for scan_dump).
     When graphs is provided, stores {trigger: (order, edges)} where order
     is [source_id, ...] and edges is [(parent_id, child_id, rel), ...].
-    Triggers whose language or word is not in the DB are skipped with a
-    warning.
+    Only the first entry (by line_no) of each trigger word is used as the
+    BFS root. Triggers whose language or word is not in the DB are skipped
+    with a warning.
     """
     langs = etylearn.load_langs(conn)
     nodes = set()
@@ -235,12 +236,12 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
         if entry_word is None:
             log.warning('trigger %r (%s): not in entries table', word, code)
             continue
-        source_ids = etylearn.find_entry_source_ids(conn, code, entry_word)
-        if not source_ids:
+        source_id = etylearn.find_first_entry_source_id(conn, code, entry_word)
+        if source_id is None:
             log.warning('trigger %r (%s): no source_ids found', word, code)
             continue
         order, edges = etylearn.bfs_ancestry(
-            conn, source_ids, max_depth, max_nodes)
+            conn, source_id, max_depth, max_nodes)
         if graphs is not None:
             graphs[(word, lang_arg)] = (order, edges)
         log.info('trigger %r (%s): %d nodes, %d raw edges',
@@ -346,51 +347,45 @@ def sanitize_filename(s):
 
 
 def root_entry_lines(conn, code, entry_word):
-    """Fetched source dump lines of every entries row of the root word.
+    """Fetched source dump line of the first entries row of the root word.
 
-    Returns a list of parsed JSON objects ordered by source_id.
-    Rows whose source line cannot be fetched (dump file missing/changed)
-    are skipped.
+    Returns a list with at most one parsed JSON object — the entry with the
+    lowest line_no. Returns [] when the source line cannot be fetched
+    (dump file missing/changed).
     """
-    rows = list(conn.execute(
+    row = conn.execute(
         'SELECT source_id FROM entries WHERE lang = ? AND word = ? '
-        'ORDER BY source_id', (code, entry_word)))
-    objs = []
-    for row in rows:
-        fetched = etylearn.fetch_dump_line(conn, row[0])
-        if 'error' in fetched:
-            continue
-        try:
-            objs.append(json.loads(fetched['text']))
-        except Exception:
-            continue
-    return objs
+        'ORDER BY line_no LIMIT 1', (code, entry_word)).fetchone()
+    if row is None:
+        return []
+    fetched = etylearn.fetch_dump_line(conn, row[0])
+    if 'error' in fetched:
+        return []
+    try:
+        return [json.loads(fetched['text'])]
+    except Exception:
+        return []
 
 
 def root_json_section(objs):
-    """Markdown section with the root entries' pruned dump JSON in one fence.
+    """Markdown section with the root entry's pruned dump JSON in one fence.
 
-    A single root entry renders as a bare JSON object (mirroring what
-    /ancestry shows for that word); several root entries render as an array.
-    The prose names no dump file or line numbers: those legitimately differ
-    between the main and lite DBs, and the sync requires the two generated
-    example sets to be byte-identical.
+    Renders a bare JSON object (mirroring what /ancestry shows for that
+    word). The prose names no dump file or line numbers: those legitimately
+    differ between the main and lite DBs, and the sync requires the two
+    generated example sets to be byte-identical.
     """
     if not objs:
         return ''
-    if len(objs) == 1:
-        payload, phrase = objs[0], 'root entry'
-    else:
-        payload, phrase = objs, f'{len(objs)} root entries'
     return (
         '\n## Root entry JSON\n\n'
-        f'Pruned dump JSON of the {phrase} (fields per '
+        'Pruned dump JSON of the root entry (fields per '
         'specs/dump-lite.schema.jsonc), fetched on demand from the source '
         'dump via the DB\'s stored line numbers + byte offsets - the same '
         'per-entry data the webapp\'s /ancestry page renders (which also '
         'shows the source line number).\n\n'
         '```json\n'
-        + json.dumps(payload, ensure_ascii=False, indent=2)
+        + json.dumps(objs[0], ensure_ascii=False, indent=2)
         + '\n```\n'
     )
 
@@ -402,8 +397,9 @@ def write_examples(conn, triggers, out_dir, log):
     the given (source) DB connection; the lite DB built from the resulting
     dump reproduces these byte-identically. Each Markdown file links to its
     absolute main-branch SVG URL, contains a fenced Graphviz DOT block, and
-    includes the root entries' pruned dump JSON when available. Stale generated
-    files are removed so the folder only contains current lite-dump triggers.
+    includes the root entry's pruned dump JSON when available. Only the first
+    entry (by line_no) is used as the BFS root. Stale generated files are
+    removed so the folder only contains current lite-dump triggers.
     Triggers whose language or word is not in the DB are skipped with a
     warning. Returns the list of written Markdown file names.
     """
@@ -431,18 +427,18 @@ def write_examples(conn, triggers, out_dir, log):
             if os.path.exists(path):
                 os.remove(path)
             continue
-        source_ids = etylearn.find_entry_source_ids(conn, code, entry_word)
-        if not source_ids:
+        source_id = etylearn.find_first_entry_source_id(conn, code, entry_word)
+        if source_id is None:
             log.warning('example %r (%s): no source_ids; skipped', word, code)
             if os.path.exists(path):
                 os.remove(path)
             continue
         order, edges = etylearn.bfs_ancestry(
-            conn, source_ids, EXAMPLE_DEPTH, EXAMPLE_MAX_NODES)
+            conn, source_id, EXAMPLE_DEPTH, EXAMPLE_MAX_NODES)
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
         dot_source = etylearn.emit_dot(
-            source_ids[0], order, edges, langs, conn=conn)
+            source_id, order, edges, langs, conn=conn)
         svg_source = etylearn.render_dot_svg(dot_source)
         os.makedirs(data_dir, exist_ok=True)
         with open(svg_path, 'w', encoding='utf-8', newline='\n') as f:

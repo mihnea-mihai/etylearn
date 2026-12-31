@@ -1180,6 +1180,21 @@ def find_entry_source_ids(conn, lang, word, etym_id=None):
     return []
 
 
+def find_first_entry_source_id(conn, lang, word):
+    """Return the source_id of the first entry matching (lang, word) by line_no.
+
+    Applies the query_word_variants fallback chain. First variant with
+    a match wins. Returns None when no entry matches.
+    """
+    for query_word in query_word_variants(lang, word):
+        row = conn.execute(
+            'SELECT source_id FROM entries WHERE lang = ? AND word = ? '
+            'ORDER BY line_no LIMIT 1', (lang, query_word)).fetchone()
+        if row:
+            return row['source_id']
+    return None
+
+
 def get_entry_info(conn, source_id):
     """Return {source_id, lang, word, pos, etym_id, gloss} for one entry."""
     row = conn.execute(

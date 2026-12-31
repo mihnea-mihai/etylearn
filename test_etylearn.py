@@ -1461,7 +1461,8 @@ class ExampleWriteTests(unittest.TestCase):
     def test_write_examples_includes_root_dump_json(self):
         import os
         # Two root rows for 'moder' (noun + verb) and one for the parent
-        # 'modor'; the parent's line must not appear in the example.
+        # 'modor'; only the first root by line_no appears in the example,
+        # and the parent's line must not appear either.
         self.conn.execute(
             'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
             "VALUES (3, 0, 0, 'enm', 'moder', 'verb')")
@@ -1485,10 +1486,11 @@ class ExampleWriteTests(unittest.TestCase):
             self.assertIn('## Root entry JSON', content)
             m = re.search(r'```json\n(.*?)\n```', content, re.S)
             self.assertIsNotNone(m)
-            # Two root rows -> a JSON array ordered by source_id; the parent
-            # 'modor' line (source_id 2) must not appear.
+            # Only the first root by line_no (source_id 1, the noun) appears
+            # as a bare JSON object; the second root (source_id 3) and the
+            # parent 'modor' line (source_id 2) must not appear.
             payload = json.loads(m.group(1))
-            self.assertEqual(payload, [objs[1], objs[3]])
+            self.assertEqual(payload, objs[1])
             self.assertTrue(content.endswith('```\n'))
         finally:
             d.cleanup()
@@ -1591,14 +1593,15 @@ class LiteSyncTests(unittest.TestCase):
             word, _ = etylearn.norm_node_word(
                 etylearn.clean_term(word) or word.strip())
             entry_word = etylearn.resolve_entry_word(conn, code, word)
-            source_ids = etylearn.find_entry_source_ids(conn, code, entry_word)
+            source_id = etylearn.find_first_entry_source_id(
+                conn, code, entry_word)
             order, edges = etylearn.bfs_ancestry(
-                conn, source_ids, make_lite.EXAMPLE_DEPTH,
+                conn, source_id, make_lite.EXAMPLE_DEPTH,
                 make_lite.EXAMPLE_MAX_NODES)
             if edges:
                 edges = etylearn.transitive_reduction(order, edges)
             dot = etylearn.emit_dot(
-                source_ids[0], order, edges, langs, conn=conn)
+                source_id, order, edges, langs, conn=conn)
             return dot, code
         finally:
             conn.close()
