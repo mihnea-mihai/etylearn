@@ -71,22 +71,29 @@ import logsetup
 # --- configuration -----------------------------------------------------------
 
 # Trigger words live in triggers.json (next to this script) as a list of
-# {"word": ..., "lang": ..., "render": ...} objects.  lang may be a code or
-# a name, resolved the same way as `etylearn.py ancestry --lang`.  render
-# (default true) controls whether an example Markdown/SVG is generated for
-# the trigger; every trigger still contributes its ascendant closure to the
-# lite dump.  Add more entries in triggers.json to widen the lite dump; it
-# covers the union of their ascendant closures.
+# {"word": ..., "lang": ..., "render": ..., "reason": ...} objects.  lang may
+# be a code or a name, resolved the same way as `etylearn.py ancestry --lang`.
+# render (default true) controls whether an example Markdown/SVG is generated
+# for the trigger; every trigger still contributes its ascendant closure to
+# the lite dump.  reason is free-form documentation (default ""), e.g. why
+# the trigger was added; webapp auto-appends use "webapp-queried".  Add more
+# entries in triggers.json to widen the lite dump; it covers the union of
+# their ascendant closures.
 TRIGGERS_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), 'triggers.json')
 
 
 def load_triggers(path=TRIGGERS_PATH):
-    """Load trigger entries from a JSON file; render defaults to True."""
+    """Load trigger entries from a JSON file.
+
+    render defaults to True and reason to "" when absent, so hand-edited
+    entries may omit either field.
+    """
     with open(path, 'r', encoding='utf-8') as f:
         raw = json.load(f)
     return [{'word': e['word'], 'lang': e['lang'],
-             'render': bool(e.get('render', True))} for e in raw]
+             'render': bool(e.get('render', True)),
+             'reason': e.get('reason', '')} for e in raw]
 
 
 TRIGGERS = load_triggers()
@@ -123,7 +130,7 @@ def _resolve_trigger_lang(conn, langs, lang_arg, word, log):
 def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
     """Union valid entry nodes, optionally retaining each trigger's raw graph.
 
-    triggers is a list of {"word", "lang", "render"} dicts (see
+    triggers is a list of {"word", "lang", "render", "reason"} dicts (see
     load_triggers); the render flag is ignored here — every trigger
     contributes to the closure regardless of example rendering.
     Returns a set of (lang, word) pairs (the closure words for scan_dump).

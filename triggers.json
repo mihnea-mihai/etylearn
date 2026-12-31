@@ -2,496 +2,595 @@
   {
     "word": "mother",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "father",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "brother",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "sister",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "water",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "fire",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "earth",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "air",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "daughter",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "son",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "sun",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "moon",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "sky",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Mutter",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Vater",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Bruder",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Schwester",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Wasser",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Feuer",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Erde",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Luft",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Sonne",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Mond",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Himmel",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "mamă",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "tată",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "frate",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "soră",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "apă",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "foc",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "pământ",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "aer",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "soare",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "lună",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "cer",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "time",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "people",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "year",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "way",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "day",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "work",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "make",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "go",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "good",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "new",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Zeit",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Jahr",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Mensch",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Tag",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "Land",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "machen",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "gehen",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "sehen",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "gut",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "groß",
     "lang": "de",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "timp",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "an",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "om",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "zi",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "viață",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "face",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "merge",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "vedea",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "bun",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "mare",
     "lang": "ro",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "ár",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "tími",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "maður",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "dagur",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "land",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "gera",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "fara",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "sjá",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "góður",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "stór",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "temps",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "an",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "jour",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "homme",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "vie",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "faire",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "aller",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "voir",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "bon",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "grand",
     "lang": "fr",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "tiempo",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "año",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "día",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "hombre",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "vida",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "hacer",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "ir",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "ver",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "bueno",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "grande",
     "lang": "es",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "barn",
     "lang": "is",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "window",
     "lang": "en",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "vind",
     "lang": "nn",
-    "render": true
+    "render": true,
+    "reason": ""
   },
   {
     "word": "modren",
     "lang": "enm",
-    "render": true
+    "render": true,
+    "reason": ""
   }
 ]

@@ -3,11 +3,16 @@
 ## Session note (2026-12-31, cloud: triggers.json refactor — committed, not pushed)
 
 - **TRIGGERS moved out of make_lite.py into `triggers.json`** (repo root,
-  committed). Format: list of `{"word": ..., "lang": ..., "render": ...}`
-  objects (user spec: JSON, objects, per-entry render flag). All 99 previous
-  (word, lang) pairs preserved byte-exact (verified by AST-diff against
-  HEAD); every entry currently has render=true, so generated artifacts are
-  unchanged.
+  committed). Format: list of `{"word": ..., "lang": ..., "render": ...,
+  "reason": ...}` objects (user spec: JSON, objects, per-entry render flag,
+  then a free-form reason field). All 99 previous (word, lang) pairs
+  preserved byte-exact (verified by AST-diff against HEAD); every entry
+  currently has render=true and reason="" (user chose no backfill), so
+  generated artifacts are unchanged. `reason` defaults to "" in
+  `load_triggers`; webapp auto-appends set reason="webapp-queried"
+  (`webapp.TRIGGER_AUTO_REASON`), restoring the curated vs. auto-appended
+  distinction the old marker comment carried. Dedup never overwrites an
+  existing entry's render/reason.
 - **render semantics (user spec)**: render=false skips example .md/SVG
   generation only — the trigger still contributes its full ascendant closure
   to the lite dump (compute_closure ignores the flag). Any pre-existing

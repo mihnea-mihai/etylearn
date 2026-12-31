@@ -41,6 +41,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'input', 'etym.db')
 TRIGGERS_PATH = os.path.join(BASE_DIR, 'triggers.json')
 
+# reason recorded for auto-appended entries; preserves the curated vs.
+# webapp-queried distinction the old make_lite.py marker comment carried.
+TRIGGER_AUTO_REASON = 'webapp-queried'
+
 # Serializes writes to triggers.json (ThreadingHTTPServer).
 _triggers_lock = threading.Lock()
 
@@ -67,15 +71,16 @@ def rebuild_status():
 
 
 def record_queried_trigger(word, lang):
-    """Append a {"word", "lang", "render": true} entry to triggers.json.
+    """Append a trigger entry to triggers.json if not already present.
 
     Called for every /ancestry query attempt (successful or not) so that
     words the user actually looks up become example roots on the next
     make_lite.py run.  Entries whose (word, lang) pair is already present
-    are skipped.  New entries get render=true, matching the curated
-    entries' default.  Uses a process-local lock since ThreadingHTTPServer
-    handles requests in parallel threads.  Failures are logged but never
-    raised -- recording must not break the request path.
+    are skipped (their existing render/reason values are left untouched).
+    New entries get render=true and reason=TRIGGER_AUTO_REASON.  Uses a
+    process-local lock since ThreadingHTTPServer handles requests in
+    parallel threads.  Failures are logged but never raised -- recording
+    must not break the request path.
     """
     word = (word or '').strip()
     lang = (lang or '').strip()
@@ -92,7 +97,8 @@ def record_queried_trigger(word, lang):
         if any(isinstance(t, dict) and t.get('word') == word
                and t.get('lang') == lang for t in triggers):
             return
-        triggers.append({'word': word, 'lang': lang, 'render': True})
+        triggers.append({'word': word, 'lang': lang, 'render': True,
+                         'reason': TRIGGER_AUTO_REASON})
         try:
             with open(TRIGGERS_PATH, 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(triggers, f, ensure_ascii=False, indent=2)

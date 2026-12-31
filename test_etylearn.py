@@ -2845,18 +2845,20 @@ class SecondaryAffixSuppressionTests(unittest.TestCase):
 
 
 class TriggerFileTests(unittest.TestCase):
-    """triggers.json loading: object shape, render default, file consistency."""
+    """triggers.json loading: object shape, field defaults, file consistency."""
 
-    def test_load_triggers_defaults_render_true(self):
+    def test_load_triggers_defaults(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, 'triggers.json')
             with open(path, 'w', encoding='utf-8') as f:
                 json.dump([{'word': 'mother', 'lang': 'en'},
-                           {'word': 'Zeit', 'lang': 'de', 'render': False}], f)
+                           {'word': 'Zeit', 'lang': 'de', 'render': False,
+                            'reason': 'core word'}], f)
             entries = make_lite.load_triggers(path)
         self.assertEqual(entries, [
-            {'word': 'mother', 'lang': 'en', 'render': True},
-            {'word': 'Zeit', 'lang': 'de', 'render': False},
+            {'word': 'mother', 'lang': 'en', 'render': True, 'reason': ''},
+            {'word': 'Zeit', 'lang': 'de', 'render': False,
+             'reason': 'core word'},
         ])
 
     def test_committed_file_matches_module_list(self):
@@ -2866,11 +2868,11 @@ class TriggerFileTests(unittest.TestCase):
                          make_lite.load_triggers(make_lite.TRIGGERS_PATH))
         self.assertTrue(make_lite.TRIGGERS)
         for entry in make_lite.TRIGGERS:
-            self.assertEqual(set(entry), {'word', 'lang', 'render'})
+            self.assertEqual(set(entry), {'word', 'lang', 'render', 'reason'})
 
 
 class WebAppRecordTriggerTests(unittest.TestCase):
-    """record_queried_trigger appends {"word", "lang", "render"} to triggers.json."""
+    """record_queried_trigger appends word/lang/render/reason to triggers.json."""
 
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
@@ -2892,22 +2894,25 @@ class WebAppRecordTriggerTests(unittest.TestCase):
         with open(self.fake_triggers, 'r', encoding='utf-8') as f:
             return json.load(f)
 
-    def test_appends_new_pair_with_render_true(self):
+    def test_appends_new_pair_with_defaults(self):
         webapp.record_queried_trigger('hello', 'en')
         entries = self._read()
         self.assertEqual(len(entries), 3)
-        self.assertIn({'word': 'hello', 'lang': 'en', 'render': True}, entries)
+        self.assertIn({'word': 'hello', 'lang': 'en', 'render': True,
+                       'reason': 'webapp-queried'}, entries)
 
     def test_existing_pair_not_duplicated(self):
         webapp.record_queried_trigger('mother', 'en')
         self.assertEqual(len(self._read()), 2)
 
-    def test_existing_pair_matched_regardless_of_render_flag(self):
-        self._write([{'word': 'mother', 'lang': 'en', 'render': False}])
+    def test_existing_pair_keeps_render_and_reason_untouched(self):
+        self._write([{'word': 'mother', 'lang': 'en', 'render': False,
+                      'reason': 'curated'}])
         webapp.record_queried_trigger('mother', 'en')
         entries = self._read()
         self.assertEqual(len(entries), 1)
         self.assertFalse(entries[0]['render'])
+        self.assertEqual(entries[0]['reason'], 'curated')
 
     def test_already_appended_pair_not_duplicated(self):
         webapp.record_queried_trigger('hello', 'en')
@@ -2924,8 +2929,8 @@ class WebAppRecordTriggerTests(unittest.TestCase):
 
     def test_special_characters_roundtrip(self):
         webapp.record_queried_trigger("l'amour", 'fr')
-        self.assertIn({'word': "l'amour", 'lang': 'fr', 'render': True},
-                      self._read())
+        self.assertIn({'word': "l'amour", 'lang': 'fr', 'render': True,
+                       'reason': 'webapp-queried'}, self._read())
 
     def test_non_ascii_written_unescaped(self):
         webapp.record_queried_trigger('mamă', 'ro')
