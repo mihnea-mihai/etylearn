@@ -1270,7 +1270,9 @@ def bfs_ancestry(conn, root_source_ids, max_depth, max_nodes,
 
     root_source_ids: a single source_id or a list of source_ids.
     order: [source_id, ...] in BFS discovery order.
-    edges: [(child_source_id, parent_source_id, rel), ...]
+    edges: [(parent_source_id, child_source_id, rel), ...] — oriented
+    ancestor→descendant, same convention as bfs_descendants, so rendered
+    arrows point from ancestor to descendant (user spec 2026-12-31).
     """
     if isinstance(root_source_ids, int):
         root_source_ids = [root_source_ids]
@@ -1292,7 +1294,7 @@ def bfs_ancestry(conn, root_source_ids, max_depth, max_nodes,
                 continue
             if parent_id == node_id:
                 continue
-            edge = (node_id, parent_id, rel)
+            edge = (parent_id, node_id, rel)
             if edge not in seen_edges:
                 edges.append(edge)
                 seen_edges.add(edge)
@@ -1386,14 +1388,8 @@ def bfs_bidirectional(conn, root_source_id, max_depth, max_nodes,
 
     edges = []
     seen_edges = set()
-    # Ancestry edges come as (child, parent, rel); reverse to (parent, child).
-    for child, parent, rel in up_edges:
-        edge = (parent, child, rel)
-        if edge not in seen_edges:
-            seen_edges.add(edge)
-            edges.append(edge)
-    # Descendants edges are already (parent, child, rel).
-    for parent, child, rel in down_edges:
+    # Both halves come as (parent, child, rel) — ancestor→descendant.
+    for parent, child, rel in up_edges + down_edges:
         edge = (parent, child, rel)
         if edge not in seen_edges:
             seen_edges.add(edge)
@@ -1549,12 +1545,14 @@ def fetch_glosses(conn, order):
 
 
 def emit_dot(root_source_id, order, edges, langs, conn=None,
-             direction='BT', highlight_root=False):
+             direction='TB', highlight_root=False):
     """Render the graph as Graphviz DOT text.
 
     order: [source_id, ...] in display order.
-    edges: [(u_source_id, v_source_id, rel), ...]
-    direction: 'BT', 'TB', 'LR', or 'RL'.
+    edges: [(ancestor_source_id, descendant_source_id, rel), ...] —
+    arrows point from ancestor to descendant.
+    direction: 'TB', 'BT', 'LR', or 'RL' (default 'TB' puts ancestors on
+    top, arrows pointing down to descendants).
     highlight_root: when True, gives the root node a thicker border.
     Looks up (lang, word, pos, etym_id, gloss) from entries for each source_id.
     """

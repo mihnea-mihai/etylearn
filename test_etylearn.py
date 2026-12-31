@@ -181,8 +181,8 @@ class AncestryQueryTests(unittest.TestCase):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         self.assertEqual(order, [1, 2, 3])
         self.assertEqual(edges, [
-            (1, 2, 'inherited'),
-            (2, 3, 'inherited'),
+            (2, 1, 'inherited'),
+            (3, 2, 'inherited'),
         ])
         dot = etylearn.emit_dot(
             1, order, edges, etylearn.load_langs(self.conn), conn=self.conn)
@@ -253,7 +253,7 @@ class LatinDiacriticsFallbackTests(unittest.TestCase):
         self.assertEqual(ids, [2])
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         self.assertIn(2, order)
-        self.assertIn((1, 2, 'inherited'), edges)
+        self.assertIn((2, 1, 'inherited'), edges)
         info = etylearn.get_entry_info(self.conn, 2)
         self.assertEqual((info['lang'], info['word'], info['etym_id']),
                          ('la', 'aer', 'air'))
@@ -292,7 +292,7 @@ class GreekBreathingFallbackTests(unittest.TestCase):
         self.assertEqual(ids, [2])
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         self.assertIn(2, order)
-        self.assertIn((1, 2, 'borrowed'), edges)
+        self.assertIn((2, 1, 'borrowed'), edges)
         info = etylearn.get_entry_info(self.conn, 2)
         self.assertEqual((info['lang'], info['word'], info['etym_id']),
                          ('grc', 'ἀήρ', 'mist, air'))
@@ -326,7 +326,7 @@ class GmhKeepUmlautFallbackTests(unittest.TestCase):
         self.assertEqual(ids, [2])
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         self.assertIn(2, order)
-        self.assertIn((1, 2, 'inherited'), edges)
+        self.assertIn((2, 1, 'inherited'), edges)
         info = etylearn.get_entry_info(self.conn, 2)
         self.assertEqual((info['lang'], info['word'], info['etym_id']),
                          ('gmh', 'zit', 'time'))
@@ -385,8 +385,8 @@ class LetterSubstitutionFallbackTests(unittest.TestCase):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         self.assertIn(2, order)
         self.assertIn(3, order)
-        self.assertIn((1, 2, 'inherited'), edges)
-        self.assertIn((1, 3, 'inherited'), edges)
+        self.assertIn((2, 1, 'inherited'), edges)
+        self.assertIn((3, 1, 'inherited'), edges)
 
     def test_exact_spelling_still_preferred(self):
         self.conn.execute(
@@ -437,9 +437,9 @@ class SourceAwareAncestryTests(unittest.TestCase):
         root_sid = rows[1]['source_id']
         order, edges = etylearn.bfs_ancestry(self.conn, root_sid, 40, 400)
         self.assertIn(root_sid, order)
-        root_edges = [edge for edge in edges if edge[0] == root_sid]
+        root_edges = [edge for edge in edges if edge[1] == root_sid]
         self.assertEqual(len(root_edges), 1)
-        _child, parent_sid, rel = root_edges[0]
+        parent_sid, _child, rel = root_edges[0]
         info = etylearn.get_entry_info(self.conn, parent_sid)
         self.assertEqual((info['lang'], info['word'], rel),
                          ('enm', 'modren', 'inherited'))
@@ -1099,9 +1099,9 @@ class EtymologyIdTests(unittest.TestCase):
         en_sid, an_sid = en_nodes[0], an_nodes[0]
         moder_sid = next(s for s in order
                          if display[s][:2] == ('enm', 'moder'))
-        self.assertIn((modren_sid, moder_sid, 'affix-base'), edges)
-        self.assertIn((modren_sid, en_sid, 'affix'), edges)
-        self.assertIn((en_sid, an_sid, 'inherited'), edges)
+        self.assertIn((moder_sid, modren_sid, 'affix-base'), edges)
+        self.assertIn((en_sid, modren_sid, 'affix'), edges)
+        self.assertIn((an_sid, en_sid, 'inherited'), edges)
 
 
 class FullGlossTests(unittest.TestCase):
@@ -1211,7 +1211,7 @@ class GraphvizGlossTests(unittest.TestCase):
     def test_emit_dot_without_conn_no_gloss(self):
         dot = etylearn.emit_dot(1, [1], [], {'en': 'English'})
         self.assertIn('digraph ancestry {', dot)
-        self.assertIn('rankdir=BT', dot)
+        self.assertIn('rankdir=TB', dot)
         self.assertNotIn('label=', dot)
 
     def test_emit_dot_with_conn_shows_gloss(self):
@@ -1355,10 +1355,10 @@ class DisambiguationTests(unittest.TestCase):
                 display = etylearn.get_entry_display(conn, order)
             finally:
                 conn.close()
-        # Count edges from bʰréh₂tēr to -éh₂ variants
+        # Count edges linking bʰréh₂tēr to -éh₂ variants
         root_sids = set(ids)
         eh2_edges = [e for e in edges
-                     if e[0] in root_sids and 'éh₂' in display[e[1]][1]]
+                     if e[1] in root_sids and 'éh₂' in display[e[0]][1]]
         self.assertEqual(len(eh2_edges), 1,
                          f'Expected 1 edge to -éh₂, got {len(eh2_edges)}: {eh2_edges}')
 
@@ -1435,7 +1435,7 @@ class ExampleWriteTests(unittest.TestCase):
                        'etylearn/main/examples/data/moder_enm.svg')
             self.assertIn(f'![Ancestry graph]({svg_url})', content)
             self.assertIn('```dot\ndigraph ancestry {\n', content)
-            self.assertIn('rankdir=BT', content)
+            self.assertIn('rankdir=TB', content)
             self.assertIn('moder', content)
             self.assertIn('modor', content)
             self.assertIn(
@@ -2261,7 +2261,7 @@ class IntegerIdSchemaTests(unittest.TestCase):
     def test_emit_dot_with_conn(self):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn)
-        self.assertIn('rankdir=BT', dot)
+        self.assertIn('rankdir=TB', dot)
         self.assertIn('mother', dot)
         self.assertIn('moder', dot)
 
@@ -2273,11 +2273,11 @@ class IntegerIdSchemaTests(unittest.TestCase):
         self.conn.commit()
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         reduced = etylearn.transitive_reduction(order, edges)
-        # The direct 1->3 edge should be pruned (reachable via 1->2->3)
+        # The direct 3->1 edge should be pruned (reachable via 3->2->1)
         edge_pairs = {(u, v) for u, v, _ in reduced}
-        self.assertNotIn((1, 3), edge_pairs)
-        self.assertIn((1, 2), edge_pairs)
-        self.assertIn((2, 3), edge_pairs)
+        self.assertNotIn((3, 1), edge_pairs)
+        self.assertIn((2, 1), edge_pairs)
+        self.assertIn((3, 2), edge_pairs)
 
     def test_bfs_bidirectional(self):
         # Chain: 3 (ang:modor) -> 2 (enm:moder) -> 1 (en:mother)
@@ -3100,8 +3100,8 @@ class FormOfDirectionTests(unittest.TestCase):
     def test_ancestry_keeps_form_of(self):
         order, edges = etylearn.bfs_ancestry(self.conn, 2, 40, 400)
         self.assertEqual(set(order), {1, 2, 3})
-        self.assertIn((2, 1, 'form_of'), edges)
-        self.assertIn((2, 3, 'inherited'), edges)
+        self.assertIn((1, 2, 'form_of'), edges)
+        self.assertIn((3, 2, 'inherited'), edges)
 
     def test_descendants_skip_form_of(self):
         order, edges = etylearn.bfs_descendants(self.conn, 1, 40, 400)
@@ -3179,7 +3179,7 @@ class DownwardAllowlistTests(unittest.TestCase):
             sid = 20 + i
             order, edges = etylearn.bfs_ancestry(self.conn, sid, 40, 400)
             self.assertIn(1, order, rel)
-            self.assertIn((sid, 1, rel), edges, rel)
+            self.assertIn((1, sid, rel), edges, rel)
 
     def test_exclude_rels_applies_on_top_of_allowlist(self):
         order, edges = etylearn.bfs_descendants(

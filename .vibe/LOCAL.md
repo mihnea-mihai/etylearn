@@ -1,5 +1,30 @@
 # Local session tasks
 
+## PENDING local work (ancestor→descendant arrows, cloud session 2026-12-31)
+
+Code + tests are done and committed (cloud session "graph-arrow-direction"):
+`bfs_ancestry` now returns edges as (parent, child, rel), `emit_dot` defaults
+to rankdir=TB, `bfs_bidirectional` no longer reverses the upward half. Webapp
+DOT output verified byte-identical before/after; CLI DOT differs only by
+rankdir BT→TB plus swapped edge endpoints (verified by normalized diff).
+225/234 tests pass in cloud; the 9 failures are all pre-existing Graphviz-
+missing issues (no `dot` on PATH, cannot install without root).
+
+Local session must:
+- Regenerate the 99 checked-in examples (`examples/*.md` + `examples/data/*.svg`)
+  so their DOT blocks/SVGs show ancestor→descendant arrows with rankdir=TB.
+  They are generated output — do NOT hand-edit; regenerate via the normal
+  sync (`make_lite.write_examples` against the full DB during `cmd_build`,
+  or the lite-DB + `input/data.lite.jsonl` trick from .vibe/README.md).
+  Requires Graphviz on PATH. A normalized diff confirmed the new DOT is the
+  old DOT with only rankdir and edge endpoints flipped, so regeneration
+  should produce no other changes.
+- Run `python check_dot.py architecture.md examples/*.md` afterwards.
+- Run the full test suite with Graphviz on PATH (the 9 cloud-skipped tests:
+  GraphvizGlossTests SVG ones, ExampleWriteTests, LiteSyncTests,
+  UnknownLangTriggerTests.test_closure_and_examples_skip_unknown_lang).
+- Older pending item below (full-DB `logs/verify_lite.py`) still applies.
+
 ## PENDING local verification (Graphviz migration)
 
 - The cloud checkout has no `input/etym.db`, so the full-DB comparison in

@@ -220,7 +220,7 @@ def compute_closure(conn, triggers, max_depth, max_nodes, log, graphs=None):
 
     Returns a set of (lang, word) pairs (the closure words for scan_dump).
     When graphs is provided, stores {trigger: (order, edges)} where order
-    is [source_id, ...] and edges is [(child_id, parent_id, rel), ...].
+    is [source_id, ...] and edges is [(parent_id, child_id, rel), ...].
     Triggers whose language or word is not in the DB are skipped with a
     warning.
     """

@@ -1,6 +1,12 @@
 # etylearn — project breadcrumbs
 
 ## Current state (Graphviz migration)
+- **Edge orientation (user spec 2026-12-31)**: all BFS functions return edges
+  as `(parent_source_id, child_source_id, rel)` — arrows point from ancestor
+  to descendant. `emit_dot` defaults to `rankdir=TB` (ancestors on top).
+  The DB `edges` table still stores `(child_source_id, parent_source_id, rel)`;
+  only query-time/rendering orientation changed. Webapp output unchanged
+  (it already used this convention via `bfs_bidirectional`).
 - **Rendering changed from Mermaid to Graphviz**: `emit_dot()` produces DOT;
   the CLI and webapp API expose `dot` instead of `mmd`; the webapp renders
   through pinned Viz.js; `render_dot_svg()` uses the Graphviz `dot` executable.
