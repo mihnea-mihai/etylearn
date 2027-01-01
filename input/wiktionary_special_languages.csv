@@ -1,0 +1,743 @@
+code,canonical_name,other_names,parent_name,parent_code
+aae,Arbëresh Albanian,"Arbëreshë, Arbëresh",Tosk Albanian,als
+aat,Arvanitika Albanian,Arvanitika,Tosk Albanian,als
+abr,Abron,"Brong, Bono, Bono Twi",Twi Akan,tw
+acm-khu,Khuzestani Arabic,,Iraqi Arabic,
+act,Achterhoeks,"Achterhoek, Achterhooks",Dutch Low Saxon,"nds-NL, nds-nl"
+adx,Amdo Tibetan,,Tibetan,
+ae-old,Old Avestan,Gathic Avestan,Avestan,
+ae-yng,Younger Avestan,Young Avestan,Old Avestan,ae-old
+ain-hok,Hokkaido Ainu,Hokkaidō Ainu,Ainu,ain
+ain-kur,Kuril Ainu,,Ainu,ain
+ain-sak,Sakhalin Ainu,,Ainu,ain
+akk-lbb,Late Babylonian,,Akkadian,
+akk-mas,Middle Assyrian,,Akkadian,
+akk-mbb,Middle Babylonian,,Akkadian,
+akk-nas,Neo-Assyrian,,Akkadian,
+akk-nbb,Neo-Babylonian,,Akkadian,
+akk-oas,Old Assyrian,,Akkadian,
+akk-obb,Old Babylonian,,Akkadian,
+akk-old,Old Akkadian,,Akkadian,
+akk-stb,Standard Babylonian,,Akkadian,
+aln,Gheg Albanian,Gheg,Albanian,sq
+als,Tosk Albanian,Tosk,Albanian,sq
+alv-kro,Kromanti,,Maroon Spirit Language,
+ang-ang,Anglian Old English,,Old English,ang
+ang-ken,Kentish Old English,,Old English,ang
+ang-mer,Mercian Old English,,Anglian Old English,ang-ang
+ang-nor,Northumbrian Old English,,Anglian Old English,ang-ang
+ang-wsx,West Saxon Old English,,Old English,ang
+apc-ale,Aleppine North Levantine Arabic,"Aleppo Arabic, Aleppine Arabic",Syrian North Levantine Arabic,apc-syr
+apc-dam,Damascene North Levantine Arabic,"Damascus Arabic, Damascene Arabic",Syrian North Levantine Arabic,apc-syr
+apc-leb,Lebanese North Levantine Arabic,Lebanese Arabic,North Levantine Arabic,
+apc-nle,North Lebanese North Levantine Arabic,North Lebanese Arabic,North Levantine Arabic,
+apc-sle,South Lebanese North Levantine Arabic,South Lebanese Arabic,North Levantine Arabic,
+apc-syr,Syrian North Levantine Arabic,Syrian Arabic,North Levantine Arabic,
+arc-bib,Biblical Aramaic,,Aramaic,
+arc-cpa,Christian Palestinian Aramaic,"Melkite Aramaic, Palestinian Syriac, Syropalestinian Aramaic",Aramaic,
+arc-hat,Hatran Aramaic,,Aramaic,
+arc-imp,Imperial Aramaic,Official Aramaic,Aramaic,
+arc-jla,Jewish Literary Aramaic,,Aramaic,
+arc-nab,Nabataean Aramaic,,Aramaic,
+arc-old,Old Aramaic,,Aramaic,
+arc-pal,Palmyrene Aramaic,,Aramaic,
+as-bkm,Barpetia Kamrupi Assamese,,Assamese,
+as-nkm,Nalbaria Kamrupi Assamese,,Assamese,
+as-pkm,Palasbaria Kamrupi Assamese,,Assamese,
+atn,Ashtiani,,Tafreshi,
+az-cls,Classical Azerbaijani,Classical Azeri,Azerbaijani,az
+bat-dni,Dnieper Baltic,"Dniepr Baltic, Dnieper-Oka Baltic, Dniepr-Oka Baltic",Proto-Baltic,bat-pro
+bat-gol,Golyad,"Eastern Galindian, East Galindian",Dnieper Baltic,bat-dni
+bat-pro,Proto-Baltic,,Proto-Balto-Slavic,ine-bsl-pro
+bcc,Southern Balochi,Southern Baluchi,Baluchi,
+bew-kot,Betawi Kota,Urban Betawi,Betawi,
+bgn,Western Balochi,Western Baluchi,Baluchi,
+bgp,Eastern Balochi,Eastern Baluchi,Baluchi,
+bn-dvn,Dhakaiya Vaṅga Bengali,,Bengali,
+bn-nvn,Noakhailla Vaṅga Bengali,,Bengali,
+bnt-cmn,Common Bantu,,Proto-Bantu,bnt-pro
+bra-old,Old Braj,,Braj,
+bry-ear,Early Brythonic,,Proto-Brythonic,cel-bry-pro
+bry-lat,Late Brythonic,,Proto-Brythonic,cel-bry-pro
+bsg-ban,Bandari,,Bashkardi,
+bsg-hor,Hormozi,,Bashkardi,
+bsg-min,Minabi,,Bashkardi,
+bsh-kat,Kativiri,Katə́viri,Kamkata-viri,
+bsh-mum,Mumviri,Mumvíri,Kamkata-viri,
+ca-val,Valencian,,Catalan,ca
+cjy-nsh,Northern Shaanxi Jin,,Jin,cjy
+ckm,Chakavian Serbo-Croatian,Čakavian,Serbo-Croatian,sh
+"cls, sa-cls",Classical Sanskrit,,Sanskrit,sa
+cmn-MY,Malaysian Mandarin,,Mandarin,cmn
+cmn-PH,Philippine Mandarin,,Mandarin,cmn
+cmn-SG,Singapore Mandarin,,Mandarin,cmn
+cmn-TW,Taiwanese Mandarin,,Mandarin,cmn
+cmn-bec,Beijingic Mandarin,,Mandarin,cmn
+cmn-bei,Beijing Mandarin,,Beijingic Mandarin,cmn-bec
+cmn-cep,Central Plains Mandarin,Zhongyuan Mandarin,Mandarin,cmn
+cmn-ear,Early Mandarin,,Mandarin,cmn
+cmn-gua,Guanzhong Mandarin,,Central Plains Mandarin,cmn-cep
+cmn-gui,Guilin Mandarin,,Southwestern Mandarin,cmn-sow
+cmn-jhu,Jianghuai Mandarin,Lower Yangtze Mandarin,Mandarin,cmn
+cmn-lan,Lanyin Mandarin,,Mandarin,cmn
+cmn-nan,Nanjing Mandarin,,Jianghuai Mandarin,cmn-jhu
+cmn-noe,Northeastern Mandarin,,Mandarin,cmn
+cmn-palladius,Palladius,Palladius system,Mandarin,cmn
+cmn-pinyin,Hanyu Pinyin,Pinyin,Mandarin,cmn
+cmn-sow,Southwestern Mandarin,,Mandarin,cmn
+cmn-tia,Tianjin Mandarin,,Mandarin,cmn
+cmn-tongyong,Tongyong Pinyin,,Mandarin,cmn
+cmn-wadegiles,Wade–Giles,"Wade-Giles, Wade Giles",Mandarin,cmn
+cmn-wuh,Wuhan Mandarin,Wuhanese,Southwestern Mandarin,cmn-sow
+cmn-wvc,Written vernacular Mandarin,,Mandarin,cmn
+cmn-xin,Xining Mandarin,,Lanyin Mandarin,cmn-lan
+cmn-yan,Yangzhou Mandarin,,Jianghuai Mandarin,cmn-jhu
+cop-akh,Akhmimic Coptic,Akhmimic,Coptic,cop
+cop-boh,Bohairic Coptic,"Bohairic, Memphitic Coptic, Memphitic",Coptic,cop
+cop-fay,Fayyumic Coptic,"Fayyumic, Faiyumic Coptic, Faiyumic, Fayumic Coptic, Fayumic, Bashmuric Coptic, Bashmuric",Coptic,cop
+cop-ggg,Coptic Dialect G,"Dialect G, Mansuric Coptic, Mansuric",Coptic,cop
+cop-her,Hermopolitan Coptic,"Hermopolitan, Coptic Dialect H, Ashmuninic, Ashmuninic Coptic",Coptic,cop
+cop-jjj,Coptic Dialect J,,Coptic,cop
+cop-kkk,Coptic Dialect K,,Coptic,cop
+cop-lyc,Lycopolitan Coptic,"Lycopolitan, Assiutic Coptic, Asyutic Coptic, Assiutic, Asyutic, Lyco-Diospolitan Coptic, Lyco-Diospolitan, Subakhmimic Coptic, Subakhmimic",Coptic,cop
+cop-old,Old Coptic,,Coptic,cop
+cop-oxy,Oxyrhynchite Coptic,"Oxyrhynchite, Mesokemic Coptic, Mesokemic, Middle Egyptian Coptic",Coptic,cop
+cop-ply,Proto-Lycopolitan Coptic,"Coptic Dialect i, Proto-Lyco-Diospolitan Coptic",Coptic,cop
+cop-ppp,Coptic Dialect P,"Proto-Theban Coptic, Palaeo-Theban Coptic",Coptic,cop
+cop-sah,Sahidic Coptic,"Sahidic, Saidic Coptic, Saidic, Thebaic Coptic, Thebaic",Coptic,cop
+crh-dbj,Dobrujan Tatar,Romanian Tatar,Crimean Tatar,crh
+cs-ear,Early Modern Czech,,Czech,cs
+csp-nan,Nanning Pinghua,,Southern Pinghua,csp
+csp-tug,Tuguaihua,"Tuguai, Tuguai Pinghua",Southern Pinghua,csp
+cu-bgm,Middle Bulgarian,,Old Church Slavonic,
+cv-ana,Anatri Chuvash,"Anatri, Lower Chuvash",Chuvash,cv
+cv-mid,Middle Chuvash,,Chuvash,cv
+cv-old,Old Chuvash,,Chuvash,cv
+cv-vir,Viryal Chuvash,"Viryal, Upper Chuvash",Chuvash,cv
+cy-nor,North Wales Welsh,"North Walian Welsh, Northern Welsh",Welsh,cy
+cy-sou,South Wales Welsh,"South Walian Welsh, Southern Welsh",Welsh,cy
+de-AT,Austrian German,,German,de
+de-AT-vie,Viennese German,,Austrian German,de-AT
+de-CH,Switzerland German,"Schweizer Hochdeutsch, Swiss Standard German, Swiss High German",German,de
+de-bal,Baltic German,,German,de
+de-ear,Early New High German,Early Modern High German,German,de
+drt,Drents,"Drèents, Dreins, Dreints, Drints",Dutch Low Saxon,"nds-NL, nds-nl"
+dv-add,Addu Dhivehi,"Addu Divehi, Addu Bas",Dhivehi,
+dv-huv,Huvadhu Dhivehi,"Huvadhu Divehi, Huvadhu Bas",Dhivehi,
+dv-mul,Mulaku Dhivehi,"Mulaku Divehi, Mulaku Bas",Dhivehi,
+dv-old,Old Dhivehi,,Dhivehi,
+egl-old,Old Emilian,,Emilian,
+egy-lat,Late Egyptian,,Egyptian,egy
+egy-mid,Middle Egyptian,Classical Egyptian,Egyptian,egy
+egy-nmi,Neo-Middle Egyptian,"Égyptien de tradition, Traditional Egyptian",Egyptian,egy
+egy-old,Old Egyptian,,Egyptian,egy
+el-crt,Cretan Greek,,Greek,
+el-cyp,Cypriot Greek,Cypriotic Greek,Greek,
+el-kal,Kaliarda,,Greek,
+el-kth,Katharevousa,Katharevousa Greek,Greek,
+el-pap,Paphian Greek,,Greek,
+elx-ach,Achaemenid Elamite,,Elamite,
+elx-mid,Middle Elamite,,Elamite,
+elx-neo,Neo-Elamite,,Elamite,
+elx-old,Old Elamite,,Elamite,
+en-AU,Australian English,,English,en
+en-CA,Canadian English,,American English,en-US
+en-GB,British English,,English,en
+en-GB-NIR,Northern Irish English,,Ulster English,en-uls
+en-GB-SCT,Scottish English,,British English,en-GB
+en-GB-WLS,Welsh English,,British English,en-GB
+en-HK,Hong Kong English,,English,en
+en-IE,Irish English,,English,en
+en-IM,Manx English,,British English,en-GB
+en-IN,Indian English,,English,en
+en-NNN,North American English,,English,en
+en-NZ,New Zealand English,,English,en
+en-US,American English,,North American English,en-NNN
+en-US-CA,California English,,American English,en-US
+en-ZA,South African English,,English,en
+en-aae,Australian Aboriginal English,,Australian English,en-AU
+en-ear,Early Modern English,Early New English,English,en
+en-geo,Geordie,,English,en
+en-uls,Ulster English,,Irish English,en-IE
+enm-emi,East Midland Middle English,,Middle English,enm
+enm-esc,Early Scots,"Old Scots, Scottish Middle English",Middle English,enm
+enm-ken,Kentish Middle English,,Middle English,enm
+enm-nor,Northern Middle English,,Middle English,enm
+enm-sou,Southern Middle English,,Middle English,enm
+enm-wmi,West Midland Middle English,,Middle English,enm
+es-AR,Rioplatense Spanish,,Spanish,es
+es-BO,Bolivian Spanish,,Spanish,es
+es-CL,Chilean Spanish,,Spanish,es
+es-CO,Colombian Spanish,,Spanish,es
+es-CU,Cuban Spanish,,Spanish,es
+es-MX,Mexican Spanish,,Spanish,es
+es-PE,Peruvian Spanish,,Spanish,es
+es-PH,Philippine Spanish,,Spanish,es
+es-PR,Puerto Rican Spanish,,Spanish,es
+es-US,United States Spanish,US Spanish,Spanish,es
+es-VE,Venezuelan Spanish,,Spanish,es
+es-ear,Early Modern Spanish,,Spanish,es
+es-lun,Lunfardo,,Spanish,es
+esi,North Alaskan Inupiatun,,Inupiaq,ik
+esk,Northwest Alaskan Inupiatun,,Inupiaq,ik
+fa-cls,Classical Persian,,Persian,
+fa-ear,Early New Persian,,Persian,
+fa-ira,Iranian Persian,"Modern Persian, Western Persian",Persian,
+fat,Fante Akan,"Fante, Fanti, Fantse, Mfantse",Akan,
+fay-bsh,Bushehri,,Southwestern Fars,
+fay-bur,Burenjani,,Southwestern Fars,
+fay-dav,Davani,,Southwestern Fars,
+fay-dsh,Dashtaki,,Southwestern Fars,
+fay-eze,Emamzada Esmaili,,Southwestern Fars,
+fay-gav,Gavkoshaki,,Southwestern Fars,
+fay-kar,Khargi,,Southwestern Fars,
+fay-kho,Khollari,,Southwestern Fars,
+fay-kon,Kondazi,,Southwestern Fars,
+fay-kzo,Old Kazeruni,,Southwestern Fars,
+fay-mas,Masarami,,Southwestern Fars,
+fay-pap,Papuni,,Southwestern Fars,
+fay-sam,Samghani,,Southwestern Fars,
+fay-sho,Old Shirazi,,Southwestern Fars,
+fay-shr,Shirazi,,Southwestern Fars,
+fay-sor,Sorkhi,,Southwestern Fars,
+ffm,Maasina Fulfulde,,Fula,
+fiu-pro,Proto-Finno-Ugric,,Proto-Uralic,urj-pro
+fr-CA,Canadian French,,French,fr
+fr-CH,Swiss French,,French,fr
+fr-aca,Acadian French,,French,fr
+fr-lou,Louisiana French,,French,fr
+fr-mis,Missouri French,,French,fr
+frc,Cajun French,,Louisiana French,fr-lou
+frk,Frankish,Old Frankish,Proto-West Germanic,gmw-pro
+fro-nor,Old Northern French,"Old Norman, Old Norman French",Old French,fro
+fro-pic,Picard Old French,,Old French,fro
+frp-old,Old Franco-Provençal,,Franco-Provençal,frp
+frr-amr,Amrum North Frisian,"Amrum Frisian, Amrum, Öömrang",Föhr-Amrum North Frisian,frr-fam
+frr-fam,Föhr-Amrum North Frisian,,Insular North Frisian,frr-ins
+frr-foh,Föhr North Frisian,"Föhr Frisian, Fering, Ferring, Aasdring, Weesdring",Föhr-Amrum North Frisian,frr-fam
+frr-goe,Goesharde North Frisian,"Norder-Mittelgoesharde North Frisian, Norder-Mittelgoesharde Frisian, Norder-Mittelgoesharde, Goesharde Frisian, Goesharde, Gooshiirder",Mainland North Frisian,frr-mai
+frr-hal,Halligen North Frisian,"Halligen Frisian, Halifreesk, Hallingen Frisian, Hallingen North Frisian, Hallingen",Mainland North Frisian,frr-mai
+frr-hel,Heligoland North Frisian,"Heligoland Frisian, Halunder, Heligolandic Frisian, Heligolandic North Frisian, Helgoland Frisian, Helgoland North Frisian, Helgoland",Insular North Frisian,frr-ins
+frr-ins,Insular North Frisian,,North Frisian,
+frr-kar,Karrharde North Frisian,"Karrharde Frisian, Karrharder",Mainland North Frisian,frr-mai
+frr-mai,Mainland North Frisian,,North Frisian,
+frr-moo,Mooring North Frisian,"Bökingharde North Frisian, Bökingharde Frisian, Böökinghiirder frasch, Mooring, Moring, East Mooring, Ostermooring, West Mooring, Westermooring",Mainland North Frisian,frr-mai
+frr-syl,Sylt North Frisian,"Sylt Frisian, Söl'ring, Sölreng",Insular North Frisian,frr-ins
+frr-wie,Wiedingharde North Frisian,"Wiedingharde Frisian, Wiedingharde, Wiringhiirder freesk",Mainland North Frisian,frr-mai
+frs,East Frisian Low German,"East Frisian, East Frisian Low Saxon",German Low German,"nds-DE, nds-de"
+fub,Adamawa Fulfulde,,Fula,
+fuc,Pulaar,,Fula,
+fue,Borgu Fulfulde,,Fula,
+fuf,Pular,,Fula,
+fuh,Western Niger Fulfulde,,Fula,
+fui,Bagirmi Fulfulde,,Fula,
+fuq,Central-Eastern Niger Fulfulde,,Fula,
+fur-old,Old Friulian,,Friulian,
+fuv,Nigerian Fulfulde,,Fula,
+gax,Borana,Southern Oromo,Oromo,
+gbz,Zoroastrian Dari,"Behdināni, Gabri, Gavrŭni, Gabrōni",Kermanic,
+gem-sue,Suevic,Suebian,Proto-West Germanic,gmw-pro
+gkm,Medieval Greek,Byzantine Greek,Ancient Greek,
+gmq-osw-lat,Late Old Swedish,,Old Swedish,
+gmw-afr-pro,Proto-Anglo-Frisian,,Proto-North Sea Germanic,gmw-nsg-pro
+gmw-nsg-pro,Proto-North Sea Germanic,Proto-Ingvaeonic,Proto-West Germanic,gmw-pro
+gos,Gronings,"Grunnegs, Grönnegs",Dutch Low Saxon,"nds-NL, nds-nl"
+grc-aeo,Aeolic Greek,"Lesbic Greek, Lesbian Greek, Aeolian Greek",Ancient Greek,
+grc-arc,Arcadian Greek,,Arcadocypriot Greek,grc-arp
+grc-arp,Arcadocypriot Greek,,Ancient Greek,
+grc-att,Attic Greek,,Ancient Greek,
+grc-boi,Boeotian Greek,,Aeolic Greek,grc-aeo
+grc-cyp,Cypriot Ancient Greek,,Arcadocypriot Greek,grc-arp
+grc-dor,Doric Greek,,Ancient Greek,
+grc-ela,Elean Greek,,Ancient Greek,
+"grc-epc, grc-epi",Epic Greek,Homeric Greek,Ancient Greek,
+grc-ion,Ionic Greek,,Ancient Greek,
+grc-koi,Koine Greek,Hellenistic Greek,Ancient Greek,
+grc-kre,Cretan Ancient Greek,,Doric Greek,grc-dor
+grc-opl,Opuntian Locrian,,Ancient Greek,
+grc-ozl,Ozolian Locrian,,Ancient Greek,
+grc-pam,Pamphylian Greek,,Ancient Greek,
+grc-ths,Thessalian Greek,,Aeolic Greek,grc-aeo
+gsw-FR-als,Alsatian Alemannic German,,Low Alemannic German,gsw-low
+gsw-hig,High Alemannic German,,Alemannic German,
+gsw-hst,Highest Alemannic German,,Alemannic German,
+gsw-low,Low Alemannic German,,Alemannic German,
+gu-kat,Kathiyawadi,"Kathiyawadi Gujarati, Kathiawadi",Gujarati,
+gu-lda,Lisan ud-Dawat Gujarati,"Lisan ud-Dawat, LDA",Gujarati,
+gzi,Gazi,,Kermanic,
+hae,Harar Oromo,Eastern Oromo,Oromo,
+hak-HK,Hong Kong Hakka,,Hakka,hak
+hak-MY,Malaysian Hakka,,Hakka,hak
+hak-TW,Taiwanese Hakka,,Hakka,hak
+hak-dab,Dabu Hakka,,Hakka,hak
+hak-eam,Early Modern Hakka,,Hakka,hak
+hak-hai,Hailu Hakka,,Hakka,hak
+hak-hui,Huiyang Hakka,,Hakka,hak
+hak-hui-MY,Malaysian Huiyang Hakka,,Huiyang Hakka,hak-hui
+hak-mei,Meixian Hakka,"Moiyan Hakka, Meizhou Hakka",Hakka,hak
+hak-six,Sixian Hakka,,Taiwanese Hakka,hak-TW
+hak-zha,Zhao'an Hakka,Zhangzhou Hakka,Hakka,hak
+haz,Hazaragi,,Dari,prs
+hbo,Biblical Hebrew,Classical Hebrew,Hebrew,
+he-IL,Israeli Hebrew,,Hebrew,
+he-med,Medieval Hebrew,,Hebrew,
+he-mis,Mishnaic Hebrew,,Hebrew,
+hi-mid,Middle Hindi,,Old Hindi,
+hi-mum,Bombay Hindi,"Mumbai Hindi, Bambaiyya Hindi",Hindi,
+hsn-hya,Hengyang Xiang,,Hengzhou Xiang,hsn-hzh
+hsn-hzh,Hengzhou Xiang,,Xiang,hsn
+hsn-lou,Loudi Xiang,,Old Xiang,hsn-old
+hsn-new,New Xiang,Chang-Yi,Xiang,hsn
+hsn-old,Old Xiang,Lou-Shao,Xiang,hsn
+ht-sdm,Saint Dominican Creole French,,Haitian Creole,ht
+htx,Middle Hittite,,Hittite,
+hye,Eastern Armenian,,Armenian,hy
+hyw,Western Armenian,,Armenian,hy
+inc-aav,Avahattha,Abahattha,Apabhramsa,
+inc-agu,Gurjara Apabhramsa,,Apabhramsa,
+inc-aka,Kasmiri Apabhramsa,,Apabhramsa,
+inc-ama,Maharastri Apabhramsa,,Apabhramsa,
+inc-asa,Sauraseni Apabhramsa,,Apabhramsa,
+inc-ash-pro,Proto-Middle Indo-Aryan,,Ashokan Prakrit,
+inc-ata,Takka Apabhramsa,,Apabhramsa,
+inc-avr,Vracada Apabhramsa,,Apabhramsa,
+inc-khr-par,Parnadiya Khortha,,Khortha,
+inc-mit,Mitanni,,Proto-Indo-Aryan,inc-pro
+iro-ohu,Old Wendat,,Wendat,
+iro-omo,Old Mohawk,,Mohawk,
+iro-oon,Old Onondaga,,Onondaga,
+it-CH,Switzerland Italian,,Italian,it
+itc-ala,Archaic Latin,,Latin,la
+itc-lan,Lanuvian,Lanuvine,Latin,la
+itc-ola,Old Latin,,Latin,la
+itc-pra,Praenestine,Praenestinian,Latin,la
+ja-cla,Classical Japanese,,Japanese,ja
+ja-ear,Early Modern Japanese,,Japanese,ja
+ja-mid,Middle Japanese,,Old Japanese,ojp
+ja-mid-ear,Early Middle Japanese,,Middle Japanese,ja-mid
+ja-mid-lat,Late Middle Japanese,,Middle Japanese,ja-mid
+jpa,Jewish Palestinian Aramaic,Galilean Aramaic,Aramaic,
+jrb,Judeo-Arabic,,Arabic,
+ka-mid,Middle Georgian,,Georgian,
+kbg,Khamba,,Tibetan,
+kea-alu,ALUPEC Kabuverdianu,"ALUPEC, Alfabeto Unificado para a Escrita do Cabo-Verdiano",Kabuverdianu,
+kea-bar,Barlavento Kabuverdianu,"Barlavento, Barlavento Creole, Sampadjudu",Kabuverdianu,
+kea-bra,Brava Kabuverdianu,Brava Creole,Sotavento Kabuverdianu,kea-sot
+kea-bvi,Boa Vista Kabuverdianu,Boa Vista Creole,Barlavento Kabuverdianu,kea-bar
+kea-fog,Fogo Kabuverdianu,Fogo Creole,Sotavento Kabuverdianu,kea-sot
+kea-mai,Maio Kabuverdianu,Maio Creole,Sotavento Kabuverdianu,kea-sot
+kea-saa,Santo Antão Kabuverdianu,Santo Antão Creole,Barlavento Kabuverdianu,kea-bar
+kea-sal,Sal Kabuverdianu,Sal Creole,Barlavento Kabuverdianu,kea-bar
+kea-san,Santiago Kabuverdianu,Santiago Creole,Sotavento Kabuverdianu,kea-sot
+kea-sni,São Nicolau Kabuverdianu,São Nicolau Creole,Barlavento Kabuverdianu,kea-bar
+kea-sot,Sotavento Kabuverdianu,"Sotavento, Sotavento Creole, Badiu",Kabuverdianu,
+kea-svi,São Vicente Kabuverdianu,São Vicente Creole,Barlavento Kabuverdianu,kea-bar
+kfm,Khunsari,,Kermanic,
+khg,Khams Tibetan,,Tibetan,
+kho-lat,Late Khotanese,,Old Khotanese,kho-old
+kho-old,Old Khotanese,,Khotanese,
+kjh-fyu,Fuyu Kyrgyz,"Fuyu Kirgiz, Fuyu Kirghiz, Manchurian Kyrgyz, Manchurian Kirgiz, Manchurian Kirghiz",Khakas,
+kjv,Kajkavian Serbo-Croatian,,Serbo-Croatian,sh
+klj-arg,Arghu,,Khalaj,
+kn-hav,Havigannada,,Kannada,
+kn-kun,Kundagannada,,Kannada,
+ko-KP,North Korean standard,"North Korean, Munhwa'eo, Munhwa'ŏ",Korean,
+ko-KR,South Korean standard,"South Korean, Pyojuneo, P'yojunŏ",Korean,
+ko-cen,Central Korean,,Korean,
+ko-chu,Chungcheong Korean,Hoseo Korean,Central Korean,ko-cen
+ko-gan,Gangwon Korean,Yeongdong Korean,Central Korean,ko-cen
+ko-gyg,Gyeonggi Korean,Seoul Korean,Central Korean,ko-cen
+ko-gys,Gyeongsang Korean,Southeastern Korean,Korean,
+ko-ham,Hamgyong Korean,Northeastern Korean,Korean,
+ko-hwa,Hwanghae Korean,,Central Korean,ko-cen
+ko-jeo,Jeolla Korean,Southwestern Korean,Korean,
+ko-pyo,Pyongan Korean,Northwestern Korean,Korean,
+ko-yuk,Yukjin Korean,"Yukchin Korean, Ryukjin Korean, Ryukchin Korean",Korean,
+kok-mid,Middle Konkani,Medieval Konkani,Konkani,
+kok-old,Old Konkani,Early Konkani,Konkani,
+krl-nor,North Karelian,,Karelian,krl
+krl-sou,South Karelian,,Karelian,krl
+ksh,Kölsch,,Central Franconian,
+kze,Kosena,,Auyana,
+la-afr,African Romance,,Proto-Romance,roa-pro
+la-cla,Classical Latin,,Latin,la
+la-con,Contemporary Latin,,New Latin,la-new
+la-ecc,Ecclesiastical Latin,"Church Latin, Liturgical Latin",Latin,la
+la-eme,Early Medieval Latin,,Medieval Latin,la-med
+la-lat,Late Latin,,Latin,la
+la-med,Medieval Latin,,Latin,la
+la-new,New Latin,Modern Latin,Latin,la
+la-ren,Renaissance Latin,,Latin,la
+la-vul,Vulgar Latin,,Classical Latin,la-cla
+lij-old,Old Ligurian,Old Genoese,Ligurian,
+lld-amp,Ampezan Ladin,"Anpezan, Ampezan, Ampezzan, Ampezzano",Ladin,
+lld-bad,Badiot Ladin,"Badiot, Badioto, Badiotto",Ladin,
+lld-cad,Cadorino Ladin,Cadorino,Ladin,
+lld-fas,Fascian Ladin,"Fascian, Fassano",Ladin,
+lld-fod,Fodom Ladin,"Fodom, Livinallese",Ladin,
+lld-for,Fornes Ladin,Fornes,Ladin,
+lld-ghe,Gherdëina Ladin,"Gherdëina, Gardenese, Val Gardena",Ladin,
+lld-non,Nones Ladin,"Nones, Noneso",Ladin,
+lmo-old,Old Lombard,,Lombard,
+lng,Lombardic,,Old High German,
+ltc-ear,Early Middle Chinese,,Middle Chinese,ltc
+ltc-lat,Late Middle Chinese,,Middle Chinese,ltc
+lut-nor,Northern Lushootseed,Northern Puget Sound Salish,Lushootseed,
+lzh-KO,Korean Classical Chinese,,Classical Chinese,lzh
+lzh-VI,Vietnamese Classical Chinese,,Classical Chinese,lzh
+lzh-cii,Ci,,Classical Chinese,lzh
+lzh-cmn,Classical Mandarin,,Classical Chinese,lzh
+lzh-cmn-TW,Classical Taiwanese Mandarin,,Classical Mandarin,lzh-cmn
+lzh-lit,Literary Chinese,,Classical Chinese,lzh
+lzh-pre,Pre-Classical Chinese,,Classical Chinese,lzh
+lzh-shi,Traditional Chinese poetry,,Classical Chinese,lzh
+lzh-tai,Classical Taishanese,,Classical Chinese,lzh
+lzh-yue,Classical Cantonese,,Classical Chinese,lzh
+mn-cha,Chakhar Mongolian,Chakhar,Mongolian,mn
+mn-kha,Khalkha Mongolian,Khalkha,Mongolian,mn
+mn-khr,Khorchin Mongolian,Khorchin,Mongolian,mn
+mn-ord,Ordos Mongolian,Ordos,Mongolian,mn
+mns-eas,Eastern Mansi,,Central Mansi,
+mns-wes,Western Mansi,,Central Mansi,
+ms-cla,Classical Malay,,Malay,
+ms-old,Old Malay,,Malay,
+mul-tax,taxonomic name,,Translingual,mul
+nan-anx,Anxi Hokkien,,Quanzhou Hokkien,nan-qua
+nan-cha,Changtai Hokkien,,Zhangzhou Hokkien,nan-zha
+nan-hbl-PH,Philippine Hokkien,,Quanzhou Hokkien,nan-qua
+nan-hbl-SG,Singapore Hokkien,,Hokkien,nan-hbl
+nan-hbl-TW,Taiwanese Hokkien,,Hokkien,nan-hbl
+nan-hou,Houlu Min,,Datian Min,nan-dat
+nan-hui,Hui'an Hokkien,,Quanzhou Hokkien,nan-qua
+nan-jin,Jinjiang Hokkien,,Quanzhou Hokkien,nan-qua
+nan-kin,Kinmenese Hokkien,Kinmen Hokkien,Xiamen Hokkien,nan-xia
+nan-med,Medan Hokkien,,Zhangzhou Hokkien,nan-zha
+nan-pen,Penang Hokkien,,Zhangzhou Hokkien,nan-zha
+nan-qia,Qianlu Min,,Datian Min,nan-dat
+nan-qua,Quanzhou Hokkien,"Chinchew, Choanchew",Hokkien,nan-hbl
+nan-spm,Southern Malaysian Hokkien,"Southern Malaysia Hokkien, Southern Peninsular Malaysian Hokkien, Southern Peninsular Malaysia Hokkien",Quanzhou Hokkien,nan-qua
+nan-ton,Tong'an Hokkien,,Xiamen Hokkien,nan-xia
+nan-xia,Xiamen Hokkien,"Amoy, Amoyese, Amoynese, Xiamenese",Hokkien,nan-hbl
+nan-yon,Yongchun Hokkien,,Quanzhou Hokkien,nan-qua
+nan-zha,Zhangzhou Hokkien,"Changchew, Chiangchew, Changchow",Hokkien,nan-hbl
+nan-zho,Zhao'an Hokkien,"Zhao'an, Chawan, Chawan Hokkien",Zhangzhou Hokkien,nan-zha
+nan-zhp,Zhangping Hokkien,,Zhangzhou Hokkien,nan-zha
+nap-old,Old Neapolitan,,Neapolitan,
+ncb-cam,Camorta,Kamorta,Central Nicobarese,
+ncb-kat,Katchal,Tehnu,Central Nicobarese,
+ncb-nan,Nancowry,Nankwari,Central Nicobarese,
+"nds-DE, nds-de",German Low German,,Low German,
+nds-lpr,Low Prussian,,German Low German,"nds-DE, nds-de"
+"nds-NL, nds-nl",Dutch Low Saxon,,Low German,
+nei,Neo-Hittite,New Hittite,Hittite,
+nl-BE,Belgian Dutch,"Flemish, Flemish Dutch, Southern Dutch",Dutch,nl
+non-grn,Greenlandic Norse,,Old West Norse,non-own
+non-oen,Old East Norse,,Old Norse,
+non-own,Old West Norse,,Old Norse,
+nrf-grn,Guernsey Norman,Guernsey,Norman,nrf
+nrf-jer,Jersey Norman,Jersey,Norman,nrf
+ntz,Natanzi,,Kermanic,
+nyq,Nayini,,Kermanic,
+oc-ara,Aranese,,Gascon,oc-gas
+oc-auv,Auvergnat,"Auvernhat, Auvergnese",Occitan,oc
+oc-gas,Gascon,,Occitan,oc
+oc-jud,Shuadit,"Chouhadite, Chouhadit, Chouadite, Chouadit, Shuhadit, Judeo-Occitan, Judæo-Occitan, Judaeo-Occitan, Judeo-Provençal, Judæo-Provençal, Judaeo-Provençal, Judeo-Provencal, Judaeo-Provencal, Judeo-Comtadin, Judæo-Comtadin, Judaeo-Comtadin",Occitan,oc
+oc-lan,Languedocien,Lengadocian,Occitan,oc
+oc-lim,Limousin,,Occitan,oc
+oc-pro,Provençal,Provencal,Occitan,oc
+oc-pro-old,Old Provençal,,Old Occitan,pro
+oc-viv,Vivaro-Alpine,,Occitan,oc
+och-ear,Early Old Chinese,,Old Chinese,och
+och-lat,Late Old Chinese,,Old Chinese,och
+oht,Old Hittite,,Hittite,
+ojp-eas,Eastern Old Japanese,,Old Japanese,ojp
+okm-ear,Early Middle Korean,,Middle Korean,okm
+oko-lat,Late Old Korean,,Old Korean,
+okz-ang,Angkorian Old Khmer,,Old Khmer,
+okz-pre,Pre-Angkorian Old Khmer,,Old Khmer,
+ont,Ontenu,Ontena,Gadsup,
+oos,Old Ossetic,,Alanic,
+oos-ear,Early Old Ossetic,,Old Ossetic,oos
+oos-lat,Late Old Ossetic,,Old Ossetic,oos
+orc,Orma,,Oromo,
+oru-kan,Kaniguram,,Ormuri,
+oru-log,Logar,,Ormuri,
+os-dig,Digor Ossetian,"Digoron, Digor",Ossetian,os
+os-iro,Iron Ossetian,Iron,Ossetian,os
+osc-luc,Lucanian,,Oscan,osc
+osc-sam,Samnite,,Oscan,osc
+otk-kir,Old Kirghiz,"Yenisei Turkic, Yenisei Kyrgyz",Old Turkic,
+otk-ork,Orkhon Turkic,,Old Turkic,
+pal-ear,Early Middle Persian,,Middle Persian,
+pal-lat,Late Middle Persian,,Middle Persian,
+peo-ear,Early Old Persian,,Old Persian,
+peo-lat,Late Old Persian,,Old Persian,
+pfl,Palatine German,"Pfälzisch, Pälzisch, Palatinate German",Rhine Franconian,
+pl-gor,Goral,,Polish,pl
+pl-gre,Greater Polish,,Polish,pl
+pl-les,Lesser Polish,,Polish,pl
+pl-mas,Masovian Polish,,Polish,pl
+pld,Polari,,English,en
+pms-old,Old Piedmontese,Old Piemontese,Piedmontese,
+pnb,Western Punjabi,,Punjabi,
+pra-abh,Abhiri,Abhiri Prakrit,Prakrit,
+pra-ard,Ardhamagadhi Prakrit,Ardhamagadhi,Prakrit,
+pra-ava,Avanti,Avanti Prakrit,Prakrit,
+pra-bah,Bahliki,Bahliki Prakrit,Prakrit,
+pra-can,Candali,Candali Prakrit,Prakrit,
+pra-dak,Daksinatya,Daksinatya Prakrit,Prakrit,
+pra-dra,Dramili,Dramili Prakrit,Prakrit,
+pra-hel,Helu Prakrit,"Elu, Elu Prakrit, Helu",Prakrit,
+pra-kha,Khasa Prakrit,Khasa,Prakrit,
+pra-mag,Magadhi Prakrit,Magadhi,Prakrit,
+pra-mah,Maharastri Prakrit,"Maharashtri Prakrit, Maharastri, Maharashtri",Prakrit,
+pra-odr,Odri,Odri Prakrit,Prakrit,
+pra-pai,Paisaci Prakrit,"Paisaci, Paisachi",Sauraseni Prakrit,pra-sau
+pra-pra,Pracya,Pracya Prakrit,Prakrit,
+pra-pro,Proto-New Indo-Aryan,,Prakrit,
+pra-sab,Sabari,Sabari Prakrit,Prakrit,
+pra-sak,Sakari,Sakari Prakrit,Prakrit,
+pra-sau,Sauraseni Prakrit,"Sauraseni, Shauraseni",Prakrit,
+prs,Dari,"Dari Persian, Central Persian, Eastern Persian, Afghan Persian",Persian,
+ps-afr,Afridi,,Northeastern Pashto,ps-nea
+ps-ban,Bannu,,Southeastern Pashto,ps-sea
+ps-bng,Bangash,,Northeastern Pashto,ps-nea
+ps-cgi,Central Ghilzay,,Northwestern Pashto,ps-nwe
+ps-jad,Jadrani,,Pashto,
+ps-kak,Kakari,,Southeastern Pashto,ps-sea
+ps-kan,Kandahari,,Southwestern Pashto,ps-swe
+ps-mah,Mahsudi,,Northwestern Pashto,ps-nwe
+ps-nea,Northeastern Pashto,,Pashto,
+ps-nwe,Northwestern Pashto,,Pashto,
+ps-pes,Peshawari,,Northeastern Pashto,ps-nea
+ps-sea,Southeastern Pashto,,Pashto,
+ps-ser,Sher,,Southeastern Pashto,ps-sea
+ps-swe,Southwestern Pashto,,Pashto,
+ps-waz,Waziri,,Southeastern Pashto,ps-sea
+ps-xat,Khatak,,Northeastern Pashto,ps-nea
+pse-bsm,Besemah,,Central Malay,
+pt-BR,Brazilian Portuguese,,Portuguese,pt
+pt-PT,European Portuguese,,Portuguese,pt
+qfa-yke-pro,Proto-Ketic,,Proto-Yeniseian,qfa-yen-pro
+qfa-yko-pro,Proto-Kottic,,Proto-Yeniseian,qfa-yen-pro
+qfa-ypm-pro,Proto-Pumpokolic,,Proto-Yeniseian,qfa-yen-pro
+qfa-yrn-pro,Proto-Arinic,,Proto-Yeniseian,qfa-yen-pro
+qsb-bal,Paleo-Balkan,"Palaeo-Balkan, Paleobalkan, Palaeobalkan",Undetermined,und
+qsb-bma,the BMAC substrate,"the Bactria-Margiana substrate, the Bactria-Margiana Archaeological Complex substrate",Undetermined,und
+qsb-grc,Pre-Greek,,Undetermined,und
+qsb-ibe,Paleo-Hispanic,"Palaeo-Hispanic, Paleohispanic, Palaeohispanic, Paleo-Iberian, Palaeo-Iberian",Undetermined,und
+qwm-arm,Armeno-Kipchak,"Xıpçaχ tili, Tatarça",Kipchak,
+qwm-cum,Cuman,"Kuman, Polovtsian, Polovcian",Kipchak,
+qwm-mam,Mamluk-Kipchak,Mameluk-Kipchak,Kipchak,
+qxq,Qashqai,"Qaşqay, Qashqayi, Kashkai, Kashkay",Azerbaijani,az
+rdb-jir,Jirofti,,Rudbari,
+rdb-kah,Kahnuji,,Rudbari,
+rgn-old,Old Romagnol,,Romagnol,
+rm-gri,Rumantsch Grischun,rm-rumgr,Romansh,rm
+rm-old,Old Romansh,,Romansh,rm
+rm-put,Puter Romansh,"Puter, Putèr, Upper Engadine, rm-puter",Romansh,rm
+rm-srm,Surmiran Romansh,"Surmiran, rm-surmiran, Surmiran-Albula",Romansh,rm
+rm-srs,Sursilvan Romansh,"Sursilvan, rm-sursilv",Romansh,rm
+rm-sut,Sutsilvan Romansh,"Sutsilvan, rm-sutsilv, Scharans Sutsilvan",Romansh,rm
+rm-val,Vallader Romansh,"Vallader, Putèr, Lower Engadine, rm-vallader",Romansh,rm
+ro-MD,Moldovan,Moldavian,Romanian,ro
+roa-oit,Old Italian,,Italian,it
+roa-pro,Proto-Romance,,Late Latin,la-lat
+rw-kin,Kinyarwanda,Rwanda,Rwanda-Rundi,
+rw-run,Kirundi,Rundi,Rwanda-Rundi,
+sa-bhs,Buddhist Hybrid Sanskrit,,Sanskrit,sa
+sa-bra,Brahmanic Sanskrit,,Vedic Sanskrit,vsn
+sa-epi,Epic Sanskrit,,Classical Sanskrit,"cls, sa-cls"
+sa-neo,New Sanskrit,,Sanskrit,sa
+sa-rig,Rigvedic Sanskrit,,Vedic Sanskrit,vsn
+sc-nuo,Nuorese,Nuorese Sardinian,Logudorese,sc-src
+sc-old,Old Sardinian,,Sardinian,
+sc-src,Logudorese,Logudorese Sardinian,Sardinian,
+sc-sro,Campidanese,Campidanese Sardinian,Sardinian,
+scn-old,Old Sicilian,,Sicilian,
+sco-ins,Insular Scots,,Scots,
+sco-nor,Northern Scots,,Scots,
+sco-sou,Southern Scots,"South Scots, Borders Scots",Scots,
+sco-uls,Ulster Scots,,Scots,
+sdz,Sallands,"Sallaans, Sallaands",Dutch Low Saxon,"nds-NL, nds-nl"
+sgh-baj,Bajui,Bajuvi,Khughni-Bajui,sgh-xgb
+sgh-bar,Bartangi,,Bartangi-Oroshori,sgh-bro
+sgh-bro,Bartangi-Oroshori,,Shughni,
+sgh-oro,Oroshori,Roshorvi,Bartangi-Oroshori,sgh-bro
+sgh-ros,Roshani,"Rushani, Rōšāni",Roshani-Khufi,sgh-rsx
+sgh-rsx,Roshani-Khufi,,Shughni,
+sgh-xgb,Khughni-Bajui,,Shughni,
+sgh-xuf,Khufi,"Xufi, Xūfī",Roshani-Khufi,sgh-rsx
+sgh-xug,Khughni,,Khughni-Bajui,sgh-xgb
+sh-tor,Torlakian Serbo-Croatian,Torlak,Serbo-Croatian,sh
+shi-med,Medieval Tashelhit,,Tashelhit,
+si-med,Medieval Sinhala,Medieval Sinhalese,Sinhala,
+ska,Skagit,,Northern Lushootseed,lut-nor
+sl-pre,Prekmurje Slovene,Prekmurian,Slovene,sl
+sl-res,Resian,,Slovene,sl
+slh,Southern Lushootseed,"Southern Puget Sound Salish, Twulshootseed, Whulshootseed",Lushootseed,
+sli,Silesian East Central German,Silesian,East Central German,
+sno,Snohomish,,Northern Lushootseed,lut-nor
+sog-ear,Early Sogdian,,Sogdian,
+sog-lat,Late Sogdian,,Early Sogdian,sog-ear
+soj,Soi,Sohi,Kermanic,
+ssn,Waata,,Oromo,
+stl,Stellingwerfs,Stellingwarfs,Dutch Low Saxon,"nds-NL, nds-nl"
+sxu,Upper Saxon German,,East Central German,
+ta-mid,Middle Tamil,,Tamil,
+tai-shz,Shangsi Zhuang,,Zhuang,za
+taq,Tamasheq,,Tuareg,
+tbq-pro,Proto-Tibeto-Burman,,Proto-Sino-Tibetan,sit-pro
+th-ayu,Ayutthaya Old Thai,Ayutthaya Siamese,Old Thai,th-old
+th-old,Old Thai,,Thai,th
+th-suk,Sukhothai Old Thai,Sukhothai Siamese,Old Thai,th-old
+thv,Tamahaq,,Tuareg,
+thv-ght,Ghat,,Tamahaq,thv
+thz,Tayert,,Tuareg,
+tks-cal,Chali Tati,Chāli,Ramandi,
+tks-dan,Danesfani,,Ramandi,
+tks-ebr,Ebrahimabadi,,Ramandi,
+tks-esf,Esfarvarini,,Ramandi,
+tks-sag,Sagzabadi,,Ramandi,
+tks-tak,Takestani,,Ramandi,
+tks-xia,Khiaraji,,Ramandi,
+tks-xoz,Khoznini,,Ramandi,
+tl-cls,Classical Tagalog,,Tagalog,tl
+tl-old,Old Tagalog,,Tagalog,tl
+tly-anb,Anbarani,,Northern Talysh,tly-nor
+tly-asa,Asalemi,,Central Talysh,tly-cen
+tly-aze,Azerbaijani Talysh,,Northern Talysh,tly-nor
+tly-cen,Central Talysh,,Talysh,
+tly-fum,Fumani,,Southern Talysh,tly-sou
+tly-kar,Karganrudi,,Central Talysh,tly-cen
+tly-msa,Masali,,Southern Talysh,tly-sou
+tly-msu,Masulei,,Southern Talysh,tly-sou
+tly-nor,Northern Talysh,,Talysh,
+tly-san,Shandarmani,,Southern Talysh,tly-sou
+tly-sou,Southern Talysh,,Talysh,
+tly-tal,Taleshdulabi,,Central Talysh,tly-cen
+tly-tul,Tularudi,,Central Talysh,tly-cen
+tmr,Jewish Babylonian Aramaic,,Aramaic,
+tpw-lga,Língua Geral Amazônica,Língua Geral,Old Tupi,
+tpw-lgp,Língua Geral Paulista,,Old Tupi,
+tr-CY,Cypriot Turkish,,Turkish,tr
+trk-bul-pro,Proto-Bulgar,,Proto-Oghur,trk-ogr-pro
+trk-cmn-pro,Proto-Common Turkic,,Proto-Turkic,trk-pro
+trk-ogr-pro,Proto-Oghur,,Proto-Turkic,trk-pro
+trk-ogz-pro,Proto-Oghuz,Southwestern Common Turkic,Proto-Turkic,trk-pro
+tsk,Tseku,,Tibetan,
+ttq,Tawellemmet,,Tuareg,
+tw,Twi Akan,Twi,Akan,
+tw-aku,Akuapem Twi,"Akuapem, Akuapim, Akwapem Twi, Akwapi",Twi Akan,tw
+tw-asa,Asante Twi,"Asante, Ashanti, Ashante",Twi Akan,tw
+twd,Twents,Tweants,Dutch Low Saxon,"nds-NL, nds-nl"
+uk-CA,Canadian Ukrainian,,Ukrainian,uk
+urj-fpr-pro,Proto-Finno-Permic,,Proto-Uralic,urj-pro
+uz-afg,Afghan Uzbek,Southern Uzbek,Uzbek,uz
+vaf,Vafsi,,Tafreshi,
+vec-old,Old Venetan,Old Venetian,Venetan,
+vel,Veluws,,Dutch Low Saxon,"nds-NL, nds-nl"
+vsn,Vedic Sanskrit,,Sanskrit,sa
+wae,Walser German,,Highest Alemannic German,gsw-hst
+wep,Westphalian,"Westfalish, Westphalien",German Low German,"nds-DE, nds-de"
+wss,Wasa,,Akan,
+wuu-cha,Changzhounese,,Northern Wu,wuu-nor
+wuu-chm,Shadi Wu,,Northern Wu,wuu-nor
+wuu-hai,Haining Wu,,Northern Wu,wuu-nor
+wuu-han,Hangzhounese,,Wu,wuu
+wuu-hay,Haiyan Wu,,Northern Wu,wuu-nor
+wuu-jia,Jiaxing Wu,,Northern Wu,wuu-nor
+wuu-jin,Jinhuanese,,Wu,wuu
+wuu-nin,Ningbonese,,Wu,wuu
+wuu-nor,Northern Wu,Taihu Wu,Wu,wuu
+wuu-sha,Shanghainese,,Northern Wu,wuu-nor
+wuu-shx,Shaoxing Wu,,Northern Wu,wuu-nor
+wuu-sub,Suburban Shanghainese,,Shanghainese,wuu-sha
+wuu-suz,Suzhounese,,Northern Wu,wuu-nor
+wuu-tai,Taizhou Wu,Taizhounese,Wu,wuu
+wuu-ton,Tongxiang Wu,,Northern Wu,wuu-nor
+wuu-wen,Wenzhounese,,Wu,wuu
+wuu-wvc,Written vernacular Wu,,Wu,wuu
+xaq,Aquitanian,,Proto-Basque,euq-pro
+xbo-dan,Danube Bulgar,,Bulgar,
+xbo-vol,Volga Bulgar,,Bulgar,
+xcg,Cisalpine Gaulish,,Gaulish,cel-gau
+xfa-cap,Capenate,,Faliscan,xfa
+xh-bha,Bhaca,"isiBhaca, IsiBhaca",Xhosa,
+xme-aby,Abyanehi,,Kermanic,
+xme-abz,Abuzeydabadi,,Kermanic,
+xme-amo,Amorehi,,Tafreshi,
+xme-ana,Anaraki,,Kermanic,
+xme-ard,Ardestani,,Kermanic,
+xme-azr,Old Azari,"Old Azeri, Azari, Azeri, Āḏarī, Adari, Adhari",Old Tati,
+xme-bdr,Badrudi,,Kermanic,
+xme-bid,Bidhandi,,Kermanic,
+xme-bij,Bijagani,,Kermanic,
+xme-bor,Borujerdi,,Tafreshi,
+xme-cim,Chimehi,,Kermanic,
+xme-del,Delijani,,Kermanic,
+xme-far,Farizandi,,Kermanic,
+xme-ham,Hamadani,,Tafreshi,
+xme-han,Hanjani,,Kermanic,
+xme-isf,Isfahani,,Kermanic,
+xme-jow,Jowshaqani,,Kermanic,
+xme-kaf,Kafroni,,Kermanic,
+xme-kah,Kahaki,,Tafreshi,
+xme-kas,Kashani,,Kermanic,
+xme-kes,Kesehi,,Kermanic,
+xme-kom,Komjani,,Kermanic,
+xme-krm,Kermani,,Kermanic,
+xme-mah,Mahallati,,Kermanic,
+xme-mey,Meymehi,,Kermanic,
+xme-nar,Naraqi,,Kermanic,
+xme-nas,Nashalji,,Kermanic,
+xme-nus,Nushabadi,,Kermanic,
+xme-qal,Qalhari,,Kermanic,
+xme-qoh,Qohrudi,,Kermanic,
+xme-sed,Sedehi,,Kermanic,
+xme-tar,Tari,,Kermanic,
+xme-trh,Tarehi,,Kermanic,
+xme-ttc-cen,Central Tati,,Old Tati,
+xme-ttc-eas,Eastern Tati,,Old Tati,
+xme-ttc-nor,Northern Tati,,Old Tati,
+xme-ttc-sou,Southern Tati,,Old Tati,
+xme-ttc-wes,Western Tati,,Old Tati,
+xme-val,Valujerdi,,Kermanic,
+xme-var,Varani,,Kermanic,
+xme-von,Vonishuni,,Kermanic,
+xme-vrz,Varzenehi,,Kermanic,
+xme-xur,Khuri,,Kermanic,
+xme-yar,Yarandi,,Kermanic,
+xme-yaz,Yazdi,,Kermanic,
+xme-zef,Zefrehi,,Kermanic,
+xme-zor,Zori,,Kermanic,
+xmn,Manichaean Middle Persian,,Late Middle Persian,pal-lat
+xng-ear,Early Middle Mongol,,Middle Mongol,xng
+xng-lat,Late Middle Mongol,,Middle Mongol,xng
+xnn,Northern Kankanaey,"Northern Kankanay, Northern Kankana-ey",Kankanaey,kne
+xno,Anglo-Norman,,Old Northern French,fro-nor
+xno-law,Law French,,Anglo-Norman,xno
+xtg,Transalpine Gaulish,,Gaulish,cel-gau
+xvi,Kamviri,Kamvíri,Kamkata-viri,
+yue-HK,Hong Kong Cantonese,,Cantonese,yue
+yue-MO,Macau Cantonese,,Cantonese,yue
+yue-MY,Malaysian Cantonese,,Cantonese,yue
+yue-don,Dongguan Cantonese,,Cantonese,yue
+yue-gua,Guangzhou Cantonese,,Cantonese,yue
+yue-lia,Lianzhou Yue,,Cantonese,yue
+yue-lit,Literary Cantonese,,Cantonese,yue
+yue-wvc,Written vernacular Cantonese,,Cantonese,yue
+yue-yan,Yangjiang Yue,,Cantonese,yue
+yue-yul,Yulin Yue,,Cantonese,yue
+zh-postal,Postal Romanization,,Chinese,zh
+zhx-dan,Danzhou Chinese,,Chinese,zh
+zhx-tai-wvc,Written vernacular Taishanese,,Taishanese,zhx-tai
+zhx-zho,Zhongshan Min,,Chinese,zh
+zle-mbe,Middle Belarusian,,Old Ruthenian,
+zle-mru,Middle Russian,,Russian,ru
+zle-muk,Middle Ukrainian,,Old Ruthenian,
+zle-ops,Old Pskovian,,Old Novgorodian,
+zls-chs-ru,Russian Church Slavonic,"Synodal Church Slavonic, New Moscow Church Slavonic, Novomoskovsk Church Slavonic",Church Slavonic,
+zls-chs-uk,Ukrainian Church Slavonic,"Rusyn Church Slavonic, Belarusian Church Slavonic",Church Slavonic,
+zlw-mpl,Middle Polish,,Polish,pl
+zrp,Zarphatic,Judeo-French,Old French,fro

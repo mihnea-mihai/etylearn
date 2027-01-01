@@ -221,6 +221,60 @@ def apply_letter_substitutions(word, subs):
     for src, dst in subs.items():
         word = word.replace(src, dst)
     return word
+
+
+# --- Language code aliases ----------------------------------------------------
+# Wiktionary "special" language codes (e.g. la-lat "Late Latin", en-US
+# "American English") are varieties of a parent language. When a parent ref
+# points to a special code but the dump only has entries under the parent
+# code, lookup should fall back: la-lat:sēra -> la:sēra.
+#
+# Source: https://en.wiktionary.org/wiki/Wiktionary:List_of_languages/special
+# CSV: input/lang_code_aliases.csv (code, parent_code), generated from the
+# page's special-languages table. Only resolved parent codes are included.
+#
+# The fallback chain is transitive (la-eme -> la-med -> la) and used at both
+# build time (_resolve_parent_at_build) and query time (resolve_entry_word,
+# find_entry_source_ids, find_first_entry_source_id). The original lang code
+# is always tried first; fallbacks only kick in when the primary lookup
+# returns no rows, so existing resolutions are never reordered.
+
+def _load_lang_aliases():
+    """Load {code: parent_code} from input/lang_code_aliases.csv."""
+    import csv
+    path = os.path.join('input', 'lang_code_aliases.csv')
+    aliases = {}
+    if not os.path.exists(path):
+        return aliases
+    with open(path, 'r', encoding='utf-8', newline='') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            code = (row.get('code') or '').strip()
+            parent = (row.get('parent_code') or '').strip()
+            if code and parent and code != parent:
+                aliases[code] = parent
+    return aliases
+
+LANG_ALIASES = _load_lang_aliases()
+
+
+def lang_fallback_chain(lang):
+    """Return [lang, parent, grandparent, ...] following LANG_ALIASES.
+
+    Cycle-safe: stops if a code repeats. The input lang is always first.
+    """
+    chain = [lang]
+    seen = {lang}
+    current = lang
+    while current in LANG_ALIASES:
+        current = LANG_ALIASES[current]
+        if current in seen:
+            break
+        chain.append(current)
+        seen.add(current)
+    return chain
+
+
 # TONOS_ONLY_LANGS: NFD, keep only the tonos (combining acute U+0301),
 # drop every other mark, compose back (NFC) — the primary form under
 # which Greek refs fallback-match entries (user spec 2026-12-29).
@@ -965,17 +1019,18 @@ def _resolve_parent_at_build(lookup, parent_lang, parent_word, parent_id):
     if not pw:
         return []
     pid = clean_id(parent_id)
-    for variant in query_word_variants(plang, pw):
-        key = (plang, variant)
-        if key not in lookup:
-            continue
-        candidates = lookup[key]
-        if pid:
-            filtered = [c for c in candidates if c[3] == pid]
-            if filtered:
-                return filtered
-        else:
-            return candidates
+    for lang in lang_fallback_chain(plang):
+        for variant in query_word_variants(lang, pw):
+            key = (lang, variant)
+            if key not in lookup:
+                continue
+            candidates = lookup[key]
+            if pid:
+                filtered = [c for c in candidates if c[3] == pid]
+                if filtered:
+                    return filtered
+            else:
+                return candidates
     return []
 
 
@@ -1152,46 +1207,51 @@ def resolve_lang(conn, langs, lang_arg):
 
 def resolve_entry_word(conn, lang, word):
     """Return the canonical word form as stored in entries, or None."""
-    for query_word in query_word_variants(lang, word):
-        row = conn.execute(
-            'SELECT word FROM entries WHERE lang = ? AND word = ? LIMIT 1',
-            (lang, query_word)).fetchone()
-        if row:
-            return row['word']
+    for fallback_lang in lang_fallback_chain(lang):
+        for query_word in query_word_variants(fallback_lang, word):
+            row = conn.execute(
+                'SELECT word FROM entries WHERE lang = ? AND word = ? LIMIT 1',
+                (fallback_lang, query_word)).fetchone()
+            if row:
+                return row['word']
     return None
 
 
 def find_entry_source_ids(conn, lang, word, etym_id=None):
     """Return source_ids of entries matching (lang, word[, etym_id]).
 
-    Applies the query_word_variants fallback chain. First variant with
-    matches wins. Returns [] when no entry matches.
+    Applies the query_word_variants fallback chain, then lang_fallback_chain
+    for special lang codes (la-lat -> la). First variant with matches wins.
+    Returns [] when no entry matches.
     """
-    for query_word in query_word_variants(lang, word):
-        sql = ('SELECT source_id FROM entries WHERE lang = ? AND word = ?')
-        params = [lang, query_word]
-        if etym_id is not None:
-            sql += ' AND etym_id = ?'
-            params.append(etym_id)
-        sql += ' ORDER BY source_id'
-        rows = list(conn.execute(sql, params))
-        if rows:
-            return [r['source_id'] for r in rows]
+    for fallback_lang in lang_fallback_chain(lang):
+        for query_word in query_word_variants(fallback_lang, word):
+            sql = ('SELECT source_id FROM entries WHERE lang = ? AND word = ?')
+            params = [fallback_lang, query_word]
+            if etym_id is not None:
+                sql += ' AND etym_id = ?'
+                params.append(etym_id)
+            sql += ' ORDER BY source_id'
+            rows = list(conn.execute(sql, params))
+            if rows:
+                return [r['source_id'] for r in rows]
     return []
 
 
 def find_first_entry_source_id(conn, lang, word):
     """Return the source_id of the first entry matching (lang, word) by line_no.
 
-    Applies the query_word_variants fallback chain. First variant with
-    a match wins. Returns None when no entry matches.
+    Applies the query_word_variants fallback chain, then lang_fallback_chain
+    for special lang codes (la-lat -> la). First variant with a match wins.
+    Returns None when no entry matches.
     """
-    for query_word in query_word_variants(lang, word):
-        row = conn.execute(
-            'SELECT source_id FROM entries WHERE lang = ? AND word = ? '
-            'ORDER BY line_no LIMIT 1', (lang, query_word)).fetchone()
-        if row:
-            return row['source_id']
+    for fallback_lang in lang_fallback_chain(lang):
+        for query_word in query_word_variants(fallback_lang, word):
+            row = conn.execute(
+                'SELECT source_id FROM entries WHERE lang = ? AND word = ? '
+                'ORDER BY line_no LIMIT 1', (fallback_lang, query_word)).fetchone()
+            if row:
+                return row['source_id']
     return None
 
 
