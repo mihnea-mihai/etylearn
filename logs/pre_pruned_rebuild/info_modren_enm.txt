@@ -1,7 +1,0 @@
-== modren (Middle English / enm) ==
-pos: noun
-direct parents (2):
-  - affix: -en [id: noun plural] (Middle English / enm)
-  - affix-base: moder (Middle English / enm)
-direct children (1, showing up to 50):
-  - inherited: mother (English)
