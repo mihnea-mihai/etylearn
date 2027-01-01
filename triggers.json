@@ -598,5 +598,11 @@
     "lang": "ro",
     "render": true,
     "reason": "webapp-queried"
+  },
+  {
+    "word": "ploaie",
+    "lang": "ro",
+    "render": true,
+    "reason": "webapp-queried"
   }
 ]
