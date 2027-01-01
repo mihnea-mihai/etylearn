@@ -1,5 +1,23 @@
 # etylearn — project breadcrumbs
 
+## Session note (2027-01-02, local: Wiktionary special lang code aliases — committed, pushed)
+
+- Fetched https://en.wiktionary.org/wiki/Wiktionary:List_of_languages/special,
+  parsed 742 special language codes (la-lat, en-US, de-AT, etc.) with their
+  parent languages. Saved full table as `input/wiktionary_special_languages.csv`
+  and 411 resolved code→parent_code aliases as `input/lang_code_aliases.csv`.
+- Added `LANG_ALIASES` dict + `lang_fallback_chain()` to etylearn.py. Fallback
+  is transitive (la-eme → la-med → la) and cycle-safe. Original lang always
+  tried first; fallbacks only kick in on zero results.
+- Integrated into `_resolve_parent_at_build` (build time) and `resolve_entry_word`,
+  `find_entry_source_ids`, `find_first_entry_source_id` (query time).
+- All 239 tests pass. Commit e0f052b.
+- **ro:seară → la:sera disambiguation NOT fixed** (user decision: leave as is).
+  The correct Late Latin sēra noun entry doesn't exist in the dump; the 3 la:sera
+  candidates are noun "bar/bolt" (from serō), adj "inflection of sērus", adj
+  "ablative of sērus". POS-match tier picks the noun (wrong). Fixing would need
+  etymology_text mining for disambiguation hints (e.g. "sērus" in child's text).
+
 ## Session note (2027-01-01, local: full DB rebuild + lite sync — committed, not pushed)
 
 - Rebuilt `input/etym.db` from `input/data.pruned.jsonl`: 11,121,531 lines,
