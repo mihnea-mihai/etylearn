@@ -414,12 +414,37 @@ class LetterSubstitutionFallbackTests(unittest.TestCase):
             etylearn.resolve_entry_word(self.conn, 'de', 'grōȥ'))
 
 
+def _build_source_aware_lite_db(db_path, tempdir):
+    """Build the lite dump plus parents required by source-aware tests.
+
+    Single-root lite closure intentionally omits parents of non-first root
+    entries. In particular, en:motherfucker is no longer guaranteed to be
+    present even though a non-first en:mother entry names it as a clipping
+    parent. Append that synthetic parent to the temporary test dump so these
+    tests keep exercising per-source edges instead of depending on the old
+    multi-root closure size.
+    """
+    source = os.path.join(
+        os.path.dirname(__file__), 'input', 'data.lite.jsonl')
+    dump = os.path.join(tempdir, 'source_aware_lite.jsonl')
+    parent = {
+        'word': 'motherfucker', 'lang': 'English', 'lang_code': 'en',
+        'pos': 'noun',
+        'senses': [{'glosses': ['an extremely contemptible person']}],
+        'etymology_templates': [],
+    }
+    with open(source, 'rb') as src, open(dump, 'wb') as dst:
+        shutil.copyfileobj(src, dst)
+        dst.write((json.dumps(parent, ensure_ascii=False) + '\n').encode('utf-8'))
+    etylearn.cmd_build(SimpleNamespace(
+        dump=dump, db=db_path, limit=0, sync_lite=False))
+
+
 class SourceAwareAncestryTests(unittest.TestCase):
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
         db = os.path.join(self.tempdir.name, 'etym.db')
-        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
-        etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
+        _build_source_aware_lite_db(db, self.tempdir.name)
         self.conn = etylearn.open_db(db)
 
     def tearDown(self):
@@ -463,8 +488,7 @@ class WebAppDisambiguationTests(unittest.TestCase):
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
         self.db = os.path.join(self.tempdir.name, 'etym.db')
-        dump = os.path.join(os.path.dirname(__file__), 'input', 'data.lite.jsonl')
-        etylearn.cmd_build(SimpleNamespace(dump=dump, db=self.db, limit=0))
+        _build_source_aware_lite_db(self.db, self.tempdir.name)
         self.old_db_path = webapp.DB_PATH
         webapp.DB_PATH = self.db
 
