@@ -161,6 +161,46 @@ class AncestryQueryTests(unittest.TestCase):
         self.assertEqual(etylearn.query_word_variants('de', 'æther'),
                          ('æther',))
 
+    def test_paren_strip_variants_exact_first_then_unwrap_then_dropgroup(self):
+        # user spec 2027-01-02 (gem-pro:stunōną): ref ine-pro:*(s)ten- has
+        # no exact entry; unwrap ((s)ten- -> sten-) is tried before
+        # drop-group ((s)ten- -> ten-)
+        self.assertEqual(
+            etylearn.query_word_variants('ine-pro', '(s)ten-'),
+            ('(s)ten-', 'sten-', 'ten-'))
+
+    def test_paren_strip_variants_no_parens_unchanged(self):
+        self.assertEqual(etylearn.query_word_variants('de', 'Haus'),
+                         ('Haus',))
+        self.assertEqual(etylearn.query_word_variants('ine-pro', 'sten-'),
+                         ('sten-',))
+        # existing tiers keep their order for paren-free words
+        self.assertEqual(etylearn.query_word_variants('gmh', 'grōȥ'),
+                         ('grōȥ', 'groȥ', 'grōz', 'groz'))
+
+    def test_paren_strip_variants_compose_on_earlier_tiers(self):
+        # gmh keeps umlauts but drops the macron; paren strips compose on
+        # both the exact and the normalized tier
+        self.assertEqual(
+            etylearn.query_word_variants('gmh', '(zīt)'),
+            ('(zīt)', '(zit)', 'zīt', 'zit'))
+
+    def test_paren_strip_variants_collapse_whitespace(self):
+        self.assertEqual(
+            etylearn.query_word_variants('en', 'foo  (bar)'),
+            ('foo  (bar)', 'foo bar', 'foo'))
+
+    def test_paren_strip_variants_degenerate_inputs(self):
+        # unbalanced parens: no strip variant
+        self.assertEqual(etylearn.query_word_variants('en', 'foo (bar'),
+                         ('foo (bar',))
+        # empty group: unwrap == drop-group, deduped; empty result skipped
+        self.assertEqual(etylearn.query_word_variants('en', 'foo ()'),
+                         ('foo ()', 'foo'))
+        # word that is only a group: drop-group yields empty, skipped
+        self.assertEqual(etylearn.query_word_variants('ine-pro', '(s)'),
+                         ('(s)', 's'))
+
     def test_other_languages_keep_diacritics(self):
         self.assertEqual(etylearn.normalize_query_word('gmw-pro', 'mōder'), 'mōder')
         # unsafe for any stripping (contrastive letters, see scratchpad/scan_diacritic_risk.py)
@@ -412,6 +452,71 @@ class LetterSubstitutionFallbackTests(unittest.TestCase):
     def test_substitution_does_not_leak_to_other_langs(self):
         self.assertIsNone(
             etylearn.resolve_entry_word(self.conn, 'de', 'grōȥ'))
+
+
+class ParenStripFallbackTests(unittest.TestCase):
+    """gem-pro:stunōną's der template points to ine-pro:*(s)ten-, but no
+    entry exists under that spelling (user spec 2027-01-02): the parent ref
+    dangles at build time and the word page shows no parents. The
+    paren-strip tiers of query_word_variants let the ref fall back to
+    ine-pro:sten- (unwrap) or ine-pro:ten- (drop-group) — last tiers, so
+    exact spellings always win."""
+
+    def setUp(self):
+        self.conn = _make_id_db(
+            entries=[
+                (1, 'gem-pro', 'stunōną', 'verb', '', 'to thunder, groan'),
+                (2, 'ine-pro', 'sten-', 'root', '', 'to groan'),
+                (3, 'ine-pro', 'ten-', 'root', '', 'to stretch, extend'),
+            ],
+            edges=[])
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_resolve_entry_word_falls_back_to_unwrap(self):
+        # unwrap (sten-) is tried before drop-group (ten-)
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'ine-pro', '(s)ten-'),
+            'sten-')
+
+    def test_find_entry_source_ids_falls_back_to_unwrap(self):
+        self.assertEqual(
+            etylearn.find_entry_source_ids(self.conn, 'ine-pro', '(s)ten-'),
+            [2])
+
+    def test_dropgroup_used_when_unwrap_has_no_entry(self):
+        self.conn.execute(
+            'DELETE FROM entries WHERE source_id = 2')
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'ine-pro', '(s)ten-'),
+            'ten-')
+
+    def test_exact_spelling_still_preferred(self):
+        self.conn.execute(
+            'INSERT INTO entries(source_id, line_no, byte_offset, lang, word, pos) '
+            "VALUES (4, 0, 0, 'ine-pro', '(s)ten-', 'root')")
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'ine-pro', '(s)ten-'),
+            '(s)ten-')
+        self.assertEqual(
+            etylearn.find_entry_source_ids(self.conn, 'ine-pro', '(s)ten-'),
+            [4])
+
+    def test_starred_ref_resolves_like_build_time(self):
+        # build-time refs carry the reconstruction star; norm_node_word
+        # strips it before the variant chain (webapp queries do the same)
+        w, _ = etylearn.norm_node_word(etylearn.clean_term('*(s)ten-'))
+        self.assertEqual(w, '(s)ten-')
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'ine-pro', w), 'sten-')
+
+    def test_paren_free_queries_unaffected(self):
+        self.assertEqual(
+            etylearn.resolve_entry_word(self.conn, 'ine-pro', 'sten-'),
+            'sten-')
+        self.assertIsNone(
+            etylearn.resolve_entry_word(self.conn, 'ine-pro', 'missing'))
 
 
 def _build_source_aware_lite_db(db_path, tempdir):
@@ -2536,6 +2641,37 @@ class BuildTimeDisambiguationTests(unittest.TestCase):
         }
         result = etylearn._resolve_parent_at_build(lookup, 'ang', 'mōdor', '')
         self.assertEqual(len(result), 1)
+
+    def test_resolve_parent_paren_unwrap_fallback(self):
+        # stunōną case (user spec 2027-01-02): ref ine-pro:*(s)ten- has no
+        # exact entry; the unwrap tier reaches the ine-pro:sten- entry
+        lookup = {
+            ('ine-pro', 'sten-'): [(1, 'root', 'to groan', '')],
+        }
+        result = etylearn._resolve_parent_at_build(
+            lookup, 'ine-pro', '*(s)ten-', '')
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][0], 1)
+
+    def test_resolve_parent_paren_exact_preferred(self):
+        lookup = {
+            ('ine-pro', '(s)ten-'): [(1, 'root', 'to thunder', '')],
+            ('ine-pro', 'sten-'): [(2, 'root', 'to groan', '')],
+            ('ine-pro', 'ten-'): [(3, 'root', 'to stretch', '')],
+        }
+        result = etylearn._resolve_parent_at_build(
+            lookup, 'ine-pro', '*(s)ten-', '')
+        self.assertEqual([c[0] for c in result], [1])
+
+    def test_resolve_parent_paren_dropgroup_fallback(self):
+        # no unwrap entry: the drop-group tier reaches ine-pro:ten-
+        lookup = {
+            ('ine-pro', 'ten-'): [(1, 'root', 'to stretch', '')],
+        }
+        result = etylearn._resolve_parent_at_build(
+            lookup, 'ine-pro', '*(s)ten-', '')
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][0], 1)
 
     def test_disambiguate_single_candidate(self):
         candidates = [(1, 'noun', 'A mother', 'mother')]

@@ -345,11 +345,50 @@ def normalize_query_word(lang, word):
     return _drop_marks(word, None)
 
 
+# PAREN-STRIP fallback tiers (user spec 2027-01-02, gem-pro:stunōną case):
+# parent refs and user queries sometimes carry Wiktionary's optional-letter
+# notation — ine-pro:*(s)ten- — while no entry exists under that exact
+# spelling (the entries are ine-pro:sten- 'to groan', ine-pro:ten- 'to
+# stretch', ine-pro:(s)tenh₂- 'to thunder'), so the ref dangles and no
+# parent edge is built. query_word_variants appends two LAST tiers,
+# composed on every earlier variant: unwrap the parens ((s)ten- -> sten-)
+# then drop the parenthesized groups ((s)ten- -> ten-). First variant with
+# rows still wins, so exact/normalized/substitution matches are never
+# reordered and only previously-dangling refs and queries change.
+# Measured on the full dump 2027-01-02 (scratchpad/scan_paren_refs.py):
+# 8,952 distinct paren refs / 22,514 edge occurrences; 547 distinct already
+# resolve exactly (untouched). Of the dangling occurrences: drop-group
+# fixes 6,359, unwrap 337, both forms exist for 282 (152 distinct refs —
+# tier order decides those; unwrap first because it risks landing on
+# alt-form entries that form_of-chain to the right lemma, while
+# drop-group-first risks unrelated lexemes, e.g. (s)ten- -> ten- 'stretch'
+# instead of sten- 'groan'; examples in scratchpad/scan_paren_both_report.txt),
+# and 8,447 still dangle (neither form exists). Reverse direction (entry
+# carries the parens, ref does not — e.g. poz-pro ref aku vs entry
+# (i-)aku): 519 occurrences query-side stripping cannot fix; that would
+# need entry-side aliasing at build time.
+PAREN_UNWRAP_RE = re.compile(r'\(([^()]*)\)')
+PAREN_DROP_RE = re.compile(r'\([^()]*\)')
+
+
+def paren_strip_variants(word):
+    """Fallback forms of a paren-containing word: unwrap the parentheses
+    (keep the content) and drop the parenthesized groups entirely.
+    Whitespace-collapsed, non-empty, deduped; the original is excluded."""
+    out = []
+    for v in (PAREN_UNWRAP_RE.sub(r'\1', word), PAREN_DROP_RE.sub('', word)):
+        v = re.sub(r'\s+', ' ', v).strip()
+        if v and v != word and v not in out:
+            out.append(v)
+    return out
+
+
 def query_word_variants(lang, word):
     """Ordered lookup forms: exact word, then per-lang normalized fallbacks,
     then per-lang letter substitutions composed on top of every earlier
-    tier. First variant with rows wins, so later tiers never reorder
-    earlier ones."""
+    tier, then paren-strip fallbacks (unwrap, drop-group) composed on every
+    earlier tier. First variant with rows wins, so later tiers never
+    reorder earlier ones."""
     variants = [word]
     normalized = normalize_query_word(lang, word)
     if normalized != word:
@@ -364,6 +403,11 @@ def query_word_variants(lang, word):
             substituted = apply_letter_substitutions(base, subs)
             if substituted not in variants:
                 variants.append(substituted)
+    if any('(' in v for v in variants):
+        for base in list(variants):
+            for stripped in paren_strip_variants(base):
+                if stripped not in variants:
+                    variants.append(stripped)
     return tuple(variants)
 
 

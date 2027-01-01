@@ -127,6 +127,22 @@ flowchart TB
   marks EXCEPT umlaut U+0308), LETTER_SUBSTITUTIONS (gmh/goh: ȥ→z, Ȥ→Z —
   extendable per-lang dict). grc keeps tonos+breathings. Unsafe langs pinned
   in tests: ar sh lt ro yo sa.
+- **Paren-strip lookup fallback (user spec 2027-01-02).** Last tiers of
+  `query_word_variants`, composed on every earlier tier: unwrap parens
+  (`(s)ten-` → `sten-`) then drop parenthesized groups (`(s)ten-` →
+  `ten-`). Exact/normalized/substitution matches always win first, so only
+  previously-dangling refs and queries change. Case: gem-pro:stunōną
+  (source_id 4541549) whose der template refs ine-pro:*(s)ten- — no exact
+  entry, so no parent edge; now resolves to ine-pro:sten- 'to groan' (the
+  ideal ine-pro:(s)tenh₂- 'to thunder' is unreachable — the ref itself
+  lacks the h₂). Measured on the full dump (scratchpad/scan_paren_refs.py):
+  8,952 distinct paren refs / 22,514 edge occurrences, 547 distinct already
+  resolve exactly; of the dangling occurrences drop-group fixes 6,359,
+  unwrap 337, both forms exist for 282 (152 distinct refs — unwrap tried
+  first, see the etylearn.py comment), 8,447 still dangle. Reverse
+  direction (entry carries the parens, ref does not — e.g. poz-pro ref
+  `aku` vs entry `(i-)aku`): 519 occurrences query-side stripping cannot
+  fix; would need entry-side aliasing at build time.
 - **Language code aliases.** `LANG_ALIASES` dict + `lang_fallback_chain()`
   handle Wiktionary special codes (la-lat, en-US, de-AT, etc.). Fallback is
   transitive (la-eme → la-med → la) and cycle-safe. Original lang always
