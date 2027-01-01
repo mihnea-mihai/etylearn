@@ -8,11 +8,9 @@ trimming each object to only the fields shown in the JSONC sketch
 specs/dump-lite.schema.jsonc, recursively.
 
 The keep-set is read dynamically from the sketch at runtime - no field name
-is hardcoded here - so editing the sketch (or regenerating it with
-make_jsonc.py after a schema change) changes what gets kept.
+is hardcoded here - so editing the sketch changes what gets kept.
 
-Sketch conventions relied on (all emitted by make_jsonc.py and documented in
-the sketch header):
+Sketch conventions relied on (documented in the sketch header):
 - // line comments; leaf values are "" placeholders (consts shown as-is)
 - arrays show one example item: [""] for string items, [["", ""]] for pairs,
   [{...}] for object items

@@ -168,11 +168,10 @@ flowchart TB
 ## File organization
 - Root: pipeline scripts + `etylearn.py` (core engine) + `webapp.py` +
   `logsetup.py` (shared logging) + `test_etylearn.py` + `check_dot.py`
-  + schema tools (`make_lite_schema.py`, `validate_lite_schema.py`, `make_jsonc.py`)
   + `triggers.json`
 - `scratchpad/`: one-off analysis/scan/bench scripts (not part of the flow)
 - `logs/`: log output + `verify_lite.py` / `verify_fetch.py` (reusable verifiers)
-- `specs/`: JSON schemas + JSONC sketches (dump.schema, dump-lite.schema)
+- `specs/`: JSONC sketches (dump.schema.jsonc, dump-lite.schema.jsonc)
 - `examples/`: Markdown with absolute SVG URLs, fenced DOT, pruned JSON, and `data/*.svg`
 - `input/`: gitignored except `data.lite.jsonl`, `lang_code_aliases.csv`,
   `wiktionary_special_languages.csv`, and `.gitkeep`
