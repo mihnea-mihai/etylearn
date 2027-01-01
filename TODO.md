@@ -9,10 +9,9 @@
   formats, and `check_dot.py` validates the DOT and local SVG files.
 - Node labels use normal-size language + POS, large bold lemmas, and small
   italic glosses.
-- Example regeneration requires the Graphviz `dot` executable on `PATH`;
-  see `architecture.md` for rendering and installation details.
-- Verification: 234 tests pass, all 99 examples plus the architecture diagram
-  pass `check_dot.py`, and CLI/Viz.js SVG rendering smoke tests pass.
+- Example regeneration requires the Graphviz `dot` executable on `PATH`.
+- Verification: 234 tests pass, all 99 examples pass `check_dot.py`, and
+  CLI/Viz.js SVG rendering smoke tests pass.
 
 ## Done (2026-12-28)
 

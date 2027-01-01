@@ -5,19 +5,74 @@ Derive etymological relationships + full word ancestry from the Wiktionary
 dump (kaikki.org JSONL) and render ancestry as Graphviz DOT/SVG diagrams.
 SQLite graph index + CLI + webapp.
 
-## Pipeline (see architecture.md for diagram)
-`unzip_dump.py` → `make_pruned.py` → `build_db.py` → `make_lite.py`
-- **unzip**: raw .gz → `input/data.jsonl` (~26.6 GB, gitignored)
-- **prune**: `data.jsonl` → `input/data.pruned.jsonl` (~4.15 GiB, gitignored).
-  Fields kept are driven dynamically by `specs/dump-lite.schema.jsonc`.
-- **build**: `data.pruned.jsonl` → `input/etym.db` (~1.07 GB, gitignored).
-  `build_db.py` is a thin wrapper over `etylearn.py build`.
-- **lite**: computes ascendant closure of triggers (100 word/lang pairs in
-  `triggers.json`), copies matching lines byte-identically →
-  `input/data.lite.jsonl` (committed, 793 lines). Builds `etym.lite.db` +
-  `examples/*.md`. Auto-syncs after full builds unless `--no-sync-lite`.
-- **webapp**: `webapp.py` queries `etym.db`, serves ancestry graphs + pruned
-  JSON at `/ancestry`. Warns when a DB rebuild is in progress (sentinel file).
+## Architecture
+
+Pipeline from the raw kaikki.org Wiktextract dump down to the committable
+lite artifacts, plus the webapp that queries the index:
+
+```mmd
+flowchart TB
+    raw_gz["raw-wiktextract-data.jsonl.gz"] --> unzip_dump["unzip_dump.py"]
+    unzip_dump --> data_jsonl["data.jsonl"]
+    data_jsonl --> make_pruned["make_pruned.py"]
+    make_pruned --> data_pruned["data.pruned.jsonl"]
+    data_pruned --> build_db["build_db.py"]
+    build_db --> etym_db[("etym.db")]
+    data_pruned --> make_lite["make_lite.py"]
+    etym_db --> make_lite
+    make_lite --> data_lite["data.lite.jsonl"]
+    make_lite --> examples["examples/"]
+    data_lite --> build_lite["etylearn.py"]
+    build_lite --> etym_lite_db[("etym.lite.db")]
+    etym_db <--> webapp["webapp.py"]
+```
+
+- **Dashed border** (in the original Graphviz) = gitignored (too big to
+  commit). Only `data.lite.jsonl` and `etym.lite.db` are committed.
+- **Cylinders** are SQLite databases; **`examples/`** is a folder.
+- Scripts: `unzip_dump.py`, `make_pruned.py`, `build_db.py`, `make_lite.py`,
+  `etylearn.py` (build_lite), `webapp.py`.
+
+### Steps
+
+1. **unzip** — `unzip_dump.py` streams `raw-wiktextract-data.jsonl.gz`
+   (downloaded manually from <https://kaikki.org>) to `input/data.jsonl`
+   (~26.6 GB, gitignored), refusing to overwrite an existing output unless
+   `--force`.
+2. **prune** — `make_pruned.py` streams `data.jsonl` and writes
+   `input/data.pruned.jsonl` (~4.15 GiB, gitignored): every line is kept,
+   but each object is trimmed (recursively) to the fields shown in
+   `specs/dump-lite.schema.jsonc`.
+3. **build** — `build_db.py` (thin wrapper over `etylearn.py build`)
+   streams `data.pruned.jsonl` into `input/etym.db` (~1.07 GB, gitignored),
+   the SQLite graph index (`langs`, `entries`, `edges`, `entry_source`,
+   `meta`).
+4. **lite** — `make_lite.py` computes the ascendant closure of triggers
+   (100 word/lang pairs in `triggers.json`) from `etym.db`, scans
+   `data.pruned.jsonl` once and copies the closure lines byte-identically
+   into `input/data.lite.jsonl` (committed, 793 lines); it then runs
+   `etylearn.py build` on the lite dump to produce `etym.lite.db`, verifies
+   that main/lite ancestry graphs, Markdown examples, and their `data/` SVG
+   renderings are byte-identical, and only then publishes both files plus
+   `examples/*`. The same sync runs automatically after a full `build_db.py`
+   / `etylearn.py build` of `data.pruned.jsonl` (unless `--no-sync-lite` is
+   passed).
+5. **webapp** — `webapp.py` queries `etym.db`, serves ancestry graphs +
+   pruned JSON at `/ancestry`. Warns when a DB rebuild is in progress
+   (sentinel file).
+
+### Graphviz rendering
+
+- `etylearn.py ancestry` emits Graphviz DOT. Use `dot -Tsvg graph.dot -o
+  graph.svg` to render locally.
+- `make_lite.py` requires the Graphviz `dot` executable on `PATH` and writes
+  one `.md` file per example with an absolute `main`-branch image URL and
+  fenced DOT. SVG renderings are written to `examples/data/`.
+- The webapp renders DOT in the browser with Viz.js (Graphviz compiled to
+  WebAssembly) from a pinned CDN URL, so browser rendering needs internet
+  access but the web server does not need Graphviz installed.
+- `check_dot.py` compiles fenced DOT sources with Graphviz and validates
+  inline SVG or the local `data/` SVG referenced by each Markdown page.
 
 ## Key technical decisions
 - **Integer source_id graph.** `entries.source_id INTEGER PRIMARY KEY`;
@@ -36,7 +91,7 @@ SQLite graph index + CLI + webapp.
   `render_dot_svg()` uses the Graphviz `dot` executable. Examples publish one
   `.md` per trigger with absolute `raw.githubusercontent.com/.../main/examples/data/`
   image URL and a fenced DOT block. SVGs live under `examples/data/`.
-  `check_dot.py` validates all examples + `architecture.md`.
+  `check_dot.py` validates all examples.
 - **Node labels**: language + POS are 10pt, lemmas are 16pt bold, glosses are
   8pt italic using Graphviz HTML-like labels.
 - **Star-style edges + query-time recursion.** Templates repeat the entry lang
@@ -106,7 +161,7 @@ SQLite graph index + CLI + webapp.
   1,206 lite edges. 100 triggers (74 render=true, 26 render=false).
   74 Markdown + 74 SVG examples.
 - **Verification**: `logs/verify_lite.py` 100/100 PASS; `check_dot.py`
-  75/75 OK (74 examples + architecture.md).
+  74/74 OK (74 examples).
 - **Graphviz**: 16.1.3 at `C:\Program Files\Graphviz\bin` (local). Cloud
   sessions need user-local install (see below).
 
