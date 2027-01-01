@@ -5,3 +5,7 @@ input/etym.db
 input/raw-wiktextract-data.jsonl.gz
 logs/*.log
 __pycache__/
+logs/
+!logs/.gitkeep
+scratchpad/
+!scratchpad/.gitkeep
