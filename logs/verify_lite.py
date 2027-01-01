@@ -30,13 +30,17 @@ def ancestry_dot(conn, langs, word, lang_arg):
     entry = etylearn.resolve_entry_word(conn, code, w)
     if entry is None:
         return code, None, 0, 0
-    source_ids = etylearn.find_entry_source_ids(conn, code, entry)
+    # Match make_lite.compute_closure/write_examples: examples use only the
+    # first root entry by line_no, not every entry sharing the root word.
+    source_id = etylearn.find_first_entry_source_id(conn, code, entry)
+    if source_id is None:
+        return code, None, 0, 0
     order, edges = etylearn.bfs_ancestry(
-        conn, source_ids, make_lite.EXAMPLE_DEPTH, make_lite.EXAMPLE_MAX_NODES)
+        conn, source_id, make_lite.EXAMPLE_DEPTH, make_lite.EXAMPLE_MAX_NODES)
     if edges:
         edges = etylearn.transitive_reduction(order, edges)
     dot_source = etylearn.emit_dot(
-        source_ids[0], order, edges, langs, conn=conn)
+        source_id, order, edges, langs, conn=conn)
     return code, dot_source, len(order), len(edges)
 
 
