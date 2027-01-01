@@ -10,7 +10,7 @@ SQLite graph index + CLI + webapp.
 Pipeline from the raw kaikki.org Wiktextract dump down to the committable
 lite artifacts, plus the webapp that queries the index:
 
-```mmd
+```mermaid
 flowchart TB
     raw_gz["raw-wiktextract-data.jsonl.gz"] --> unzip_dump["unzip_dump.py"]
     unzip_dump --> data_jsonl["data.jsonl"]
@@ -59,7 +59,8 @@ flowchart TB
    passed).
 5. **webapp** — `webapp.py` queries `etym.db`, serves ancestry graphs +
    pruned JSON at `/ancestry`. Warns when a DB rebuild is in progress
-   (sentinel file).
+   (sentinel file). PDF export available at `/api/ancestry/pdf` (same
+   params; server-side `dot -Tpdf`, requires Graphviz on server PATH).
 
 ### Graphviz rendering
 
@@ -71,6 +72,8 @@ flowchart TB
 - The webapp renders DOT in the browser with Viz.js (Graphviz compiled to
   WebAssembly) from a pinned CDN URL, so browser rendering needs internet
   access but the web server does not need Graphviz installed.
+- The webapp also offers PDF download at `/api/ancestry/pdf` — rendered
+  server-side via `dot -Tpdf` (requires Graphviz on the server's PATH).
 - `check_dot.py` compiles fenced DOT sources with Graphviz and validates
   inline SVG or the local `data/` SVG referenced by each Markdown page.
 
@@ -152,7 +155,7 @@ flowchart TB
   render/reason.
 
 ## Current state
-- **Tests**: 239 pass, 0 failures.
+- **Tests**: 246 pass, 0 failures.
 - **Full DB** (`input/etym.db`): 5,162 langs, 11,071,367 entries,
   9,093,444 edges (5,666,588 form_of). Pass 2: 9,409,783 resolved,
   1,112,918 dangling skipped, 1,636,260 disambiguated, 1,120,576

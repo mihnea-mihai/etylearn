@@ -1604,6 +1604,22 @@ def render_dot_svg(dot_source):
     return result.stdout
 
 
+def render_dot_pdf(dot_source):
+    """Render Graphviz DOT to PDF bytes, raising RuntimeError on failure."""
+    try:
+        result = subprocess.run(
+            ['dot', '-Tpdf'], input=dot_source.encode('utf-8'),
+            capture_output=True)
+    except FileNotFoundError:
+        raise RuntimeError(
+            "Graphviz 'dot' executable not found; install Graphviz and ensure "
+            'it is on PATH') from None
+    if result.returncode:
+        raise RuntimeError('Graphviz dot failed: '
+                           + result.stderr.decode('utf-8', errors='replace').strip())
+    return result.stdout
+
+
 def fetch_glosses(conn, order):
     """Return {source_id: gloss} for source_ids in order."""
     glosses = {}

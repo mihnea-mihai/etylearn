@@ -1308,6 +1308,17 @@ class GraphvizGlossTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'Graphviz dot failed'):
             etylearn.render_dot_svg('digraph { a -> }')
 
+    def test_render_dot_pdf_returns_pdf_bytes(self):
+        dot = 'digraph { a -> b; }'
+        pdf = etylearn.render_dot_pdf(dot)
+        self.assertIsInstance(pdf, bytes)
+        self.assertTrue(pdf.startswith(b'%PDF-'),
+                        f'expected PDF magic bytes, got {pdf[:20]!r}')
+
+    def test_render_dot_pdf_rejects_invalid_dot(self):
+        with self.assertRaisesRegex(RuntimeError, 'Graphviz dot failed'):
+            etylearn.render_dot_pdf('digraph { a -> }')
+
     def test_fetch_glosses_returns_glosses(self):
         conn = _make_id_db(
             entries=[
@@ -2185,6 +2196,49 @@ class WebAppAncestryPageTests(unittest.TestCase):
         status, body = self.get('/ancestry')
         self.assertEqual(status, 400)
         self.assertIn('required', body)
+
+    def get_bytes(self, path):
+        import urllib.error
+        import urllib.request
+        url = 'http://127.0.0.1:' + str(self.port) + path
+        try:
+            with urllib.request.urlopen(url, timeout=10) as res:
+                return res.status, res.read(), dict(res.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, e.read(), dict(e.headers)
+
+    def test_ancestry_page_has_pdf_download_link(self):
+        status, body = self.get('/ancestry?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        self.assertIn('/api/ancestry/pdf?', body)
+        self.assertIn('Download PDF', body)
+
+    def test_ancestry_pdf_returns_pdf_bytes(self):
+        status, body, headers = self.get_bytes(
+            '/api/ancestry/pdf?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get('Content-Type'), 'application/pdf')
+        self.assertTrue(body.startswith(b'%PDF-'),
+                        f'expected PDF magic bytes, got {body[:20]!r}')
+        self.assertIn('attachment', headers.get('Content-Disposition', ''))
+        self.assertIn('.pdf', headers.get('Content-Disposition', ''))
+
+    def test_ancestry_pdf_unknown_word_returns_400(self):
+        status, body, _ = self.get_bytes(
+            '/api/ancestry/pdf?word=qqqzzz&lang=en')
+        self.assertEqual(status, 400)
+        self.assertIn(b'not found', body)
+
+    def test_ancestry_pdf_missing_params_returns_400(self):
+        status, body, _ = self.get_bytes('/api/ancestry/pdf')
+        self.assertEqual(status, 400)
+        self.assertIn(b'required', body)
+
+    def test_ancestry_pdf_ambiguous_returns_400(self):
+        status, body, _ = self.get_bytes(
+            '/api/ancestry/pdf?word=mother&lang=en')
+        self.assertEqual(status, 400)
+        self.assertIn(b'ambiguous', body)
 
 
 # === Integer source_id schema tests (new) ===

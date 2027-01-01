@@ -15,6 +15,9 @@ Serves two pages:
                  Viz.js from a CDN, so the browser needs internet access.
 
 JSON API: GET /api/status, GET /api/ancestry.
+PDF export: GET /api/ancestry/pdf (same params as /ancestry; returns
+application/pdf via server-side Graphviz dot -Tpdf; requires Graphviz on
+PATH on the server).
 
 Usage:
     python webapp.py [--port 8000]
@@ -32,7 +35,7 @@ import logging
 import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlencode, urlparse
+from urllib.parse import parse_qs, quote, urlencode, urlparse
 
 import etylearn
 import logsetup
@@ -249,6 +252,19 @@ def render_ancestry_page(data, rebuild):
                      ' nodes, ' + str(data['edges']) +
                      ' edges — ancestors above, descendants below</p>\n')
     parts.append('<div id="graph">Loading graph...</div>\n')
+
+    # PDF download link (preserves current query params)
+    pdf_params = [('word', data['word']), ('lang', data['lang'])]
+    if data.get('source_id') is not None:
+        pdf_params.append(('source_id', str(data['source_id'])))
+    if data.get('etym_id'):
+        pdf_params.append(('etym_id', data['etym_id']))
+    if data.get('exclude_rels'):
+        pdf_params.append(('exclude', ','.join(data['exclude_rels'])))
+    pdf_qs = '&'.join(f'{k}={quote(str(v))}' for k, v in pdf_params)
+    parts.append(f'<p><a href="/api/ancestry/pdf?{pdf_qs}">'
+                 'Download PDF</a></p>\n')
+
     parts.append('<details id="src"><summary>Graphviz DOT source</summary><pre>' +
                  html.escape(data['dot']) + '</pre></details>\n')
 
@@ -459,6 +475,7 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
             'entry_line_no': entry_line_no,
             'entry_dump': entry_dump,
             'entry_error': entry_error,
+            'exclude_rels': sorted(exclude_rels),
         }
     finally:
         conn.close()
@@ -477,6 +494,15 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_bytes(self, code, data, ctype, extra_headers=None):
+        self.send_response(code)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(data)))
+        for k, v in (extra_headers or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
 
@@ -543,6 +569,49 @@ class Handler(BaseHTTPRequestHandler):
                     'application/json; charset=utf-8')
             except Exception as e:
                 logging.getLogger('webapp').exception('ancestry failed')
+                self._send(500, json.dumps(
+                    {'error': f'internal error: {e}',
+                     'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
+        elif parsed.path == '/api/ancestry/pdf':
+            qs = parse_qs(parsed.query, keep_blank_values=True)
+            word = qs.get('word', [''])[0]
+            lang = qs.get('lang', [''])[0]
+            source_id = qs.get('source_id', [None])[0]
+            etym_id = qs.get('etym_id', [None])[0]
+            exclude_rels = frozenset(
+                r.strip() for r in qs.get('exclude', [''])[0].split(',')
+                if r.strip())
+            try:
+                dot_source, warning = ancestry_dot(
+                    word, lang, source_id, etym_id, exclude_rels)
+                if warning:
+                    self._send(400, json.dumps(
+                        {'error': warning,
+                         'rebuilding': rebuild_status()}),
+                        'application/json; charset=utf-8')
+                    return
+                pdf_bytes = etylearn.render_dot_pdf(dot_source)
+                filename = f'{word}_{lang}.pdf'.replace(' ', '_')
+                self._send_bytes(200, pdf_bytes, 'application/pdf',
+                                 {'Content-Disposition':
+                                  f'attachment; filename="{filename}"'})
+            except AmbiguousEntryError as e:
+                self._send(400, json.dumps(
+                    {'error': 'ambiguous entry; specify source_id',
+                     'candidates': e.candidates,
+                     'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
+            except ValueError as e:
+                self._send(400, json.dumps(
+                    {'error': str(e), 'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
+            except RuntimeError as e:
+                self._send(500, json.dumps(
+                    {'error': str(e), 'rebuilding': rebuild_status()}),
+                    'application/json; charset=utf-8')
+            except Exception as e:
+                logging.getLogger('webapp').exception('ancestry PDF failed')
                 self._send(500, json.dumps(
                     {'error': f'internal error: {e}',
                      'rebuilding': rebuild_status()}),
