@@ -1636,7 +1636,7 @@ def fetch_glosses(conn, order):
 
 
 def emit_dot(root_source_id, order, edges, langs, conn=None,
-             direction='TB', highlight_root=False):
+             direction='TB', highlight_root=False, node_url_func=None):
     """Render the graph as Graphviz DOT text.
 
     order: [source_id, ...] in display order.
@@ -1645,6 +1645,9 @@ def emit_dot(root_source_id, order, edges, langs, conn=None,
     direction: 'TB', 'BT', 'LR', or 'RL' (default 'TB' puts ancestors on
     top, arrows pointing down to descendants).
     highlight_root: when True, gives the root node a thicker border.
+    node_url_func: optional callable (source_id, lang, word, pos, etym_id)
+    returning the URL attached to each node; defaults to the node's
+    English Wiktionary page.
     Looks up (lang, word, pos, etym_id, gloss) from entries for each source_id.
     """
     if direction not in ('BT', 'TB', 'LR', 'RL'):
@@ -1705,7 +1708,10 @@ def emit_dot(root_source_id, order, edges, langs, conn=None,
             formatted = formatted.replace('\n', '<BR/>')
             label_parts.append(
                 f'<FONT POINT-SIZE="8"><I>{formatted}</I></FONT>')
-        url = wiktionary_url(lang, word, langs)
+        if node_url_func is not None:
+            url = node_url_func(sid, lang, word, pos, etym_id)
+        else:
+            url = wiktionary_url(lang, word, langs)
         label = '<BR/>'.join(label_parts)
         attrs = [
             f'label=<{label}>',

@@ -3,16 +3,25 @@
 
 Serves two pages:
   GET /          search form (word + language); submits GET to /ancestry
-  GET /ancestry  the ancestry page for one specific entry: the Graphviz
-                 ancestry graph plus a collapsible section with the entry's
-                 pruned dump JSON, fetched on demand from the source dump
-                 (default input/data.pruned.jsonl) via the line number +
-                 byte offset stored at build time in the db's entry_source
+  GET /ancestry  the ancestry page for one specific entry: the entry's
+                 metadata (source_id, pos, etymology ID, dump line
+                 number), a link to its Wiktionary page, the Graphviz
+                 ancestry graph (ancestors + descendants) rendered
+                 server-side to inline SVG, plus a collapsible section
+                 with the entry's full pruned dump JSON, fetched on
+                 demand from the source dump (default
+                 input/data.pruned.jsonl) via the line number + byte
+                 offset stored at build time in the db's entry_source
                  table. URL params: word, lang, plus optional
                  source_id and etym_id to pick one entry when several
                  match (ambiguous lookups render a choice list linking to
-                 the per-entry URLs). Graphviz renders in the browser via
-                 Viz.js from a CDN, so the browser needs internet access.
+                 the per-entry URLs). Graph nodes link to this webapp's
+                 own /ancestry pages (relative URLs), so clicking a node
+                 navigates to that entry's page. The SVG is rendered
+                 server-side via Graphviz dot; when Graphviz is not
+                 installed on the server the page falls back to
+                 client-side Viz.js rendering from a CDN (which needs
+                 internet access in the browser).
 
 JSON API: GET /api/status, GET /api/ancestry.
 PDF export: GET /api/ancestry/pdf (same params as /ancestry; returns
@@ -51,9 +60,18 @@ TRIGGER_AUTO_REASON = 'webapp-queried'
 # Serializes writes to triggers.json (ThreadingHTTPServer).
 _triggers_lock = threading.Lock()
 
-# Pretty-printed dump JSON longer than this is truncated in the /ancestry
-# page (the full line stays in the source dump file).
-ENTRY_JSON_DISPLAY_CAP = 2000000
+# Pretty-printed dump JSON is shown in full on the /ancestry page (the
+# pruned dump lines are already trimmed, so no display cap is applied).
+
+
+def _inline_svg(svg_text):
+    """Strip the XML prolog/DOCTYPE so Graphviz SVG can be inlined in HTML.
+
+    Returns the text starting at the first '<svg' tag; node links inside
+    keep working because they are host-relative (/ancestry?...).
+    """
+    start = svg_text.find('<svg')
+    return svg_text[start:] if start != -1 else svg_text
 
 
 def rebuild_status():
@@ -229,9 +247,21 @@ def render_ancestry_page(data, rebuild):
     """HTML for GET /ancestry once the entry resolved.
 
     Shows a single combined bidirectional graph (ancestors ← root →
-    descendants) plus the source dump JSON.
+    descendants) plus the source dump JSON.  The graph is rendered
+    server-side to SVG via Graphviz when available (nodes link to this
+    webapp's own /ancestry pages); when Graphviz is missing on the
+    server the page falls back to client-side Viz.js rendering.
     """
-    parts = [page_head('etylearn ancestry: ' + data['word'], graphviz=True),
+    # Server-side SVG render; fall back to Viz.js when Graphviz is absent.
+    try:
+        graph_svg = _inline_svg(etylearn.render_dot_svg(data['dot']))
+        graphviz_failed = None
+    except RuntimeError as e:
+        graph_svg = None
+        graphviz_failed = str(e)
+
+    parts = [page_head('etylearn ancestry: ' + data['word'],
+                       graphviz=graph_svg is None),
              '<h1>etylearn ancestry</h1>\n',
              _rebuild_banner(rebuild),
              '<p><a href="/">&#8592; new search</a></p>\n',
@@ -242,7 +272,13 @@ def render_ancestry_page(data, rebuild):
         meta += ' · ' + data['pos']
     if data['etym_id']:
         meta += ' · etymology ID: ' + data['etym_id']
+    if data['entry_line_no'] is not None:
+        meta += ' · dump line ' + str(data['entry_line_no'])
     parts.append('<p class="meta">' + html.escape(meta) + '</p>\n')
+    if data.get('wiktionary_url'):
+        parts.append('<p class="meta"><a href="' +
+                     html.escape(data['wiktionary_url'], quote=True) +
+                     '">View on Wiktionary</a></p>\n')
 
     if data['warning']:
         parts.append('<div id="warn">' + html.escape(data['warning']) +
@@ -251,7 +287,15 @@ def render_ancestry_page(data, rebuild):
         parts.append('<p class="note">' + str(data['nodes']) +
                      ' nodes, ' + str(data['edges']) +
                      ' edges — ancestors above, descendants below</p>\n')
-    parts.append('<div id="graph">Loading graph...</div>\n')
+    if graph_svg is not None:
+        parts.append('<div id="graph">' + graph_svg + '</div>\n')
+    else:
+        parts.append('<div id="graph">Loading graph...</div>\n')
+        if graphviz_failed:
+            parts.append('<p class="note">Server-side Graphviz rendering '
+                         'unavailable (' + html.escape(graphviz_failed) +
+                         '); rendering in the browser via Viz.js instead.'
+                         '</p>\n')
 
     # PDF download link (preserves current query params)
     pdf_params = [('word', data['word']), ('lang', data['lang'])]
@@ -268,7 +312,7 @@ def render_ancestry_page(data, rebuild):
     parts.append('<details id="src"><summary>Graphviz DOT source</summary><pre>' +
                  html.escape(data['dot']) + '</pre></details>\n')
 
-    # --- Dump JSON ---
+    # --- Dump JSON (full pruned dump line, never truncated) ---
     entry = data['entry']
     if entry is None:
         parts.append('<p class="note">Dump JSON unavailable: ' +
@@ -276,29 +320,25 @@ def render_ancestry_page(data, rebuild):
                      '</p>\n')
     else:
         pretty = json.dumps(entry, ensure_ascii=False, indent=2)
-        truncated = len(pretty) > ENTRY_JSON_DISPLAY_CAP
-        if truncated:
-            pretty = pretty[:ENTRY_JSON_DISPLAY_CAP]
-        summary = 'Dump JSON (%s, line %d%s)' % (
-            data['entry_dump'], data['entry_line_no'],
-            '; truncated for display' if truncated else '')
+        summary = 'Dump JSON (%s, line %d)' % (
+            data['entry_dump'], data['entry_line_no'])
         parts.append('<details id="entry-json"><summary>' +
                      html.escape(summary) + '</summary><pre>' +
                      html.escape(pretty) +
-                     ('\n... (truncated for display; the full line is in ' +
-                      data['entry_dump'] + ')' if truncated else '') +
                      '</pre></details>\n')
 
-    parts.append('<script>\n'
-                 'const dotSource = ' + _js_string(data['dot']) + ';\n'
-                 'Viz.instance().then((viz) => {\n'
-                 '  const svg = viz.renderSVGElement(dotSource);\n'
-                 "  document.getElementById('graph').replaceChildren(svg);\n"
-                 '}).catch((ex) => {\n'
-                 "  document.getElementById('graph').textContent =\n"
-                 "    'Graphviz render failed: ' + ex;\n"
-                 '});\n'
-                 '</script>\n</body>\n</html>\n')
+    if graph_svg is None:
+        parts.append('<script>\n'
+                     'const dotSource = ' + _js_string(data['dot']) + ';\n'
+                     'Viz.instance().then((viz) => {\n'
+                     '  const svg = viz.renderSVGElement(dotSource);\n'
+                     "  document.getElementById('graph').replaceChildren(svg);\n"
+                     '}).catch((ex) => {\n'
+                     "  document.getElementById('graph').textContent =\n"
+                     "    'Graphviz render failed: ' + ex;\n"
+                     '});\n'
+                     '</script>\n')
+    parts.append('</body>\n</html>\n')
     return ''.join(parts)
 
 
@@ -384,6 +424,20 @@ def entry_candidates(conn, lang, word, langs):
     return candidates
 
 
+def _ancestry_node_url(source_id, lang, word, pos, etym_id):
+    """Relative URL of this webapp's own page for a graph node.
+
+    Graph nodes link to /ancestry pages on this server (not to
+    Wiktionary), so clicking a node in the rendered graph navigates to
+    that entry's own ancestry page.  source_id pins the exact entry;
+    word+lang are required by /ancestry's lookup.
+    """
+    params = {'word': word, 'lang': lang, 'source_id': source_id}
+    if etym_id:
+        params['etym_id'] = etym_id
+    return '/ancestry?' + urlencode(params)
+
+
 def ancestry_data(word, lang, source_id=None, etym_id=None,
                   exclude_rels=frozenset()):
     """Resolve one entry; return its ancestry + descendants graphs + dump JSON.
@@ -444,7 +498,8 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
             warning = f'no etymology edges found for {w!r} ({code})'
         dot_source = etylearn.emit_dot(
             root_source_id, order, edges, langs,
-            conn=conn, direction='TB', highlight_root=True)
+            conn=conn, direction='TB', highlight_root=True,
+            node_url_func=_ancestry_node_url)
 
         fetched = etylearn.fetch_dump_line(conn, selected['source_id'])
         entry = None
@@ -467,6 +522,7 @@ def ancestry_data(word, lang, source_id=None, etym_id=None,
             'pos': selected['pos'],
             'source_id': selected['source_id'],
             'etym_id': selected['etym_id'],
+            'wiktionary_url': etylearn.wiktionary_url(code, entry_word, langs),
             'dot': dot_source,
             'warning': warning,
             'nodes': len(order),

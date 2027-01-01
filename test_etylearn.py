@@ -2141,16 +2141,56 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn('modren', body)
         self.assertIn('id="graph"', body)
+        # server-rendered inline SVG graph (Graphviz is on PATH in the
+        # test environment; the Viz.js fallback is tested separately)
+        self.assertIn('<svg', body)
         self.assertIn('<details id="entry-json">', body)
         self.assertIn('etymology_templates', body)
-        self.assertIn('@viz-js/viz', body)
         self.assertIn('Graphviz DOT source', body)
-        self.assertIn('viz.renderSVGElement(dotSource)', body)
         data = webapp.ancestry_data('modren', 'enm')
         self.assertIsNotNone(data['entry'])
         self.assertIsInstance(data['entry_line_no'], int)
         pretty = json.dumps(data['entry'], ensure_ascii=False, indent=2)
         self.assertIn(html_module.escape(pretty), body)
+        # the full pruned dump JSON is shown; nothing is truncated
+        self.assertNotIn('truncated', body)
+
+    def test_ancestry_page_shows_dump_line_no(self):
+        status, body = self.get('/ancestry?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        data = webapp.ancestry_data('modren', 'enm')
+        self.assertIn('dump line ' + str(data['entry_line_no']), body)
+
+    def test_ancestry_page_has_wiktionary_link(self):
+        status, body = self.get('/ancestry?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        data = webapp.ancestry_data('modren', 'enm')
+        self.assertEqual(data['wiktionary_url'],
+                         'https://en.wiktionary.org/wiki/modren')
+        self.assertIn('View on Wiktionary', body)
+        self.assertIn('https://en.wiktionary.org/wiki/modren', body)
+
+    def test_ancestry_graph_nodes_link_to_webapp_not_wiktionary(self):
+        dot, warning = webapp.ancestry_dot('modren', 'enm')
+        self.assertIsNone(warning)
+        self.assertIn('URL="/ancestry?word=', dot)
+        self.assertIn('lang=enm', dot)
+        self.assertIn('source_id=', dot)
+        self.assertNotIn('en.wiktionary.org', dot)
+        # graph node links survive into the server-rendered SVG
+        status, body = self.get('/ancestry?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        self.assertIn('/ancestry?word=', body)
+
+    def test_ancestry_page_falls_back_to_vizjs_without_graphviz(self):
+        import unittest.mock as mock
+        with mock.patch.object(etylearn, 'render_dot_svg',
+                               side_effect=RuntimeError('no dot')):
+            status, body = self.get('/ancestry?word=modren&lang=enm')
+        self.assertEqual(status, 200)
+        self.assertIn('@viz-js/viz', body)
+        self.assertIn('viz.renderSVGElement(dotSource)', body)
+        self.assertIn('id="graph"', body)
 
     def test_ancestry_entry_matches_dump_line(self):
         data = webapp.ancestry_data('modren', 'enm')
@@ -2445,6 +2485,21 @@ class IntegerIdSchemaTests(unittest.TestCase):
         dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn,
                                 direction='BT', highlight_root=False)
         self.assertNotIn('penwidth=3', dot)
+
+    def test_emit_dot_node_url_func_overrides_wiktionary(self):
+        order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
+
+        def fake_url(source_id, lang, word, pos, etym_id):
+            return f'/ancestry?word={word}&lang={lang}&source_id={source_id}'
+
+        dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn,
+                                node_url_func=fake_url)
+        self.assertIn('URL="/ancestry?word=mother&lang=en&source_id=1"', dot)
+        self.assertNotIn('en.wiktionary.org', dot)
+        # default (no node_url_func) keeps Wiktionary URLs
+        dot_default = etylearn.emit_dot(1, order, edges, {}, conn=self.conn)
+        self.assertIn('URL="https://en.wiktionary.org/wiki/mother"',
+                      dot_default)
 
 
 class BuildTimeDisambiguationTests(unittest.TestCase):

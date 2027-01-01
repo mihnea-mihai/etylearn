@@ -58,9 +58,13 @@ flowchart TB
    / `etylearn.py build` of `data.pruned.jsonl` (unless `--no-sync-lite` is
    passed).
 5. **webapp** — `webapp.py` queries `etym.db`, serves ancestry graphs +
-   pruned JSON at `/ancestry`. Warns when a DB rebuild is in progress
-   (sentinel file). PDF export available at `/api/ancestry/pdf` (same
-   params; server-side `dot -Tpdf`, requires Graphviz on server PATH).
+   pruned JSON at `/ancestry`. The word page shows source_id/pos/
+   etymology ID/dump line number, a Wiktionary link, the server-rendered
+   inline SVG graph (nodes link to this webapp's own `/ancestry` pages
+   via relative URLs), and the entry's full pruned dump JSON. Warns when
+   a DB rebuild is in progress (sentinel file). PDF export available at
+   `/api/ancestry/pdf` (same params; server-side `dot -Tpdf`, requires
+   Graphviz on server PATH).
 
 ### Graphviz rendering
 
@@ -69,9 +73,13 @@ flowchart TB
 - `make_lite.py` requires the Graphviz `dot` executable on `PATH` and writes
   one `.md` file per example with an absolute `main`-branch image URL and
   fenced DOT. SVG renderings are written to `examples/data/`.
-- The webapp renders DOT in the browser with Viz.js (Graphviz compiled to
-  WebAssembly) from a pinned CDN URL, so browser rendering needs internet
-  access but the web server does not need Graphviz installed.
+- The webapp renders the graph server-side to inline SVG via `dot -Tsvg`
+  (no browser internet needed); when Graphviz is missing on the server it
+  falls back to browser rendering with Viz.js (Graphviz compiled to
+  WebAssembly) from a pinned CDN URL. Graph node URLs are relative
+  `/ancestry?word=..&lang=..&source_id=..` links (via `emit_dot`'s
+  `node_url_func`), so clicking a node opens that entry's own page;
+  CLI/examples keep absolute Wiktionary node URLs.
 - The webapp also offers PDF download at `/api/ancestry/pdf` — rendered
   server-side via `dot -Tpdf` (requires Graphviz on the server's PATH).
 - `check_dot.py` compiles fenced DOT sources with Graphviz and validates
@@ -90,8 +98,9 @@ flowchart TB
   `edges` table stores `(child_source_id, parent_source_id, rel)`; only
   query-time/rendering orientation changed.
 - **Rendering**: Graphviz DOT/SVG (replaced Mermaid). `emit_dot()` produces
-  DOT; CLI and webapp API expose `dot`; webapp renders through pinned Viz.js;
-  `render_dot_svg()` uses the Graphviz `dot` executable. Examples publish one
+  DOT; CLI and webapp API expose `dot`; the webapp page inlines
+  server-rendered SVG (Viz.js CDN fallback); `render_dot_svg()` uses the
+  Graphviz `dot` executable. Examples publish one
   `.md` per trigger with absolute `raw.githubusercontent.com/.../main/examples/data/`
   image URL and a fenced DOT block. SVGs live under `examples/data/`.
   `check_dot.py` validates all examples.
