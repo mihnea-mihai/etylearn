@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>jour_fr_day_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/jour" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;jour&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. day; 2. daylight,&lt;BR/&gt;light; 3. opening,&lt;BR/&gt;aperture&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M82,-58C82,-58 25.5,-58 25.5,-58 19.5,-58 13.5,-52 13.5,-46 13.5,-46 13.5,-12 13.5,-12 13.5,-6 19.5,0 25.5,0 25.5,0 82,0 82,0 88,0 94,-6 94,-12 94,-12 94,-46 94,-46 94,-52 88,-58 82,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M82,-58C82,-58 25.5,-58 25.5,-58 19.5,-58 13.5,-52 13.5,-46 13.5,-46 13.5,-12 13.5,-12 13.5,-6 19.5,0 25.5,0 25.5,0 82,0 82,0 88,0 94,-6 94,-12 94,-12 94,-46 94,-46 94,-52 88,-58 82,-58"/>
 <text xml:space="preserve" text-anchor="start" x="23.75" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="38.75" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">jour</text>
 <text xml:space="preserve" text-anchor="start" x="21.5" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. day; 2. daylight,</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>jour_frm_day_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/jour" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;jour&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. daylight; 2. opening;&lt;BR/&gt;3. day&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M95.5,-156C95.5,-156 12,-156 12,-156 6,-156 0,-150 0,-144 0,-144 0,-118 0,-118 0,-112 6,-106 12,-106 12,-106 95.5,-106 95.5,-106 101.5,-106 107.5,-112 107.5,-118 107.5,-118 107.5,-144 107.5,-144 107.5,-150 101.5,-156 95.5,-156"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="38.75" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">jour</text>
 <text xml:space="preserve" text-anchor="start" x="13.62" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. daylight; 2. opening;</text>
@@ -36,15 +35,14 @@
 <!-- jour_frm_day_noun&#45;&gt;jour_fr_day_noun -->
 <g id="edge1" class="edge">
 <title>jour_frm_day_noun&#45;&gt;jour_fr_day_noun</title>
-<path fill="none" stroke="#666666" d="M53.75,-105.54C53.75,-94.76 53.75,-81.81 53.75,-69.71"/>
-<polygon fill="#666666" stroke="#666666" points="57.25,-69.98 53.75,-59.98 50.25,-69.98 57.25,-69.98"/>
+<path fill="none" stroke="#666666" d="M53.75,-106.05C53.75,-95.45 53.75,-82.69 53.75,-70.67"/>
+<polygon fill="#666666" stroke="#666666" points="57.25,-70.99 53.75,-60.99 50.25,-70.99 57.25,-70.99"/>
 <text xml:space="preserve" text-anchor="middle" x="72.12" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- jor_fro_day_noun -->
 <g id="node3" class="node">
 <title>jor_fro_day_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/jor" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;jor&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;day (24&#45;hour period)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M88.75,-246C88.75,-246 18.75,-246 18.75,-246 12.75,-246 6.75,-240 6.75,-234 6.75,-234 6.75,-216 6.75,-216 6.75,-210 12.75,-204 18.75,-204 18.75,-204 88.75,-204 88.75,-204 94.75,-204 100.75,-210 100.75,-216 100.75,-216 100.75,-234 100.75,-234 100.75,-240 94.75,-246 88.75,-246"/>
 <text xml:space="preserve" text-anchor="start" x="14.75" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="43.62" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">jor</text>
 <text xml:space="preserve" text-anchor="start" x="16.62" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">day (24&#45;hour period)</text>
@@ -54,8 +52,8 @@
 <!-- jor_fro_day_noun&#45;&gt;jour_frm_day_noun -->
 <g id="edge2" class="edge">
 <title>jor_fro_day_noun&#45;&gt;jour_frm_day_noun</title>
-<path fill="none" stroke="#666666" d="M53.75,-203.58C53.75,-192.99 53.75,-179.75 53.75,-167.54"/>
-<polygon fill="#666666" stroke="#666666" points="57.25,-167.79 53.75,-157.79 50.25,-167.79 57.25,-167.79"/>
+<path fill="none" stroke="#666666" d="M53.75,-204.04C53.75,-193.3 53.75,-179.75 53.75,-167.3"/>
+<polygon fill="#666666" stroke="#666666" points="57.25,-167.35 53.75,-157.35 50.25,-167.35 57.25,-167.35"/>
 <text xml:space="preserve" text-anchor="middle" x="72.12" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

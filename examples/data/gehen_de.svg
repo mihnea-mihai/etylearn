@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>gehen_de_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/gehen" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;gehen&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to go, to walk; 2. to&lt;BR/&gt;leave; 3. to leave, to…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M339.12,-50C339.12,-50 267.62,-50 267.62,-50 261.62,-50 255.62,-44 255.62,-38 255.62,-38 255.62,-12 255.62,-12 255.62,-6 261.62,0 267.62,0 267.62,0 339.12,0 339.12,0 345.12,0 351.12,-6 351.12,-12 351.12,-12 351.12,-38 351.12,-38 351.12,-44 345.12,-50 339.12,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M339.12,-50C339.12,-50 267.62,-50 267.62,-50 261.62,-50 255.62,-44 255.62,-38 255.62,-38 255.62,-12 255.62,-12 255.62,-6 261.62,0 267.62,0 267.62,0 339.12,0 339.12,0 345.12,0 351.12,-6 351.12,-12 351.12,-12 351.12,-38 351.12,-38 351.12,-44 345.12,-50 339.12,-50"/>
 <text xml:space="preserve" text-anchor="start" x="272.25" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="279.75" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">gehen</text>
 <text xml:space="preserve" text-anchor="start" x="265.12" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to go, to walk; 2. to</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>gan_gmh_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/gan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;gan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M357.88,-140C357.88,-140 248.88,-140 248.88,-140 242.88,-140 236.88,-134 236.88,-128 236.88,-128 236.88,-110 236.88,-110 236.88,-104 242.88,-98 248.88,-98 248.88,-98 357.88,-98 357.88,-98 363.88,-98 369.88,-104 369.88,-110 369.88,-110 369.88,-128 369.88,-128 369.88,-134 363.88,-140 357.88,-140"/>
 <text xml:space="preserve" text-anchor="start" x="244.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="289.12" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">gan</text>
 <text xml:space="preserve" text-anchor="start" x="294.38" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -34,15 +33,14 @@
 <!-- gan_gmh_verb&#45;&gt;gehen_de_verb -->
 <g id="edge1" class="edge">
 <title>gan_gmh_verb&#45;&gt;gehen_de_verb</title>
-<path fill="none" stroke="#666666" d="M303.38,-97.58C303.38,-86.99 303.38,-73.75 303.38,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="306.88,-61.79 303.38,-51.79 299.88,-61.79 306.88,-61.79"/>
+<path fill="none" stroke="#666666" d="M303.38,-98.04C303.38,-87.62 303.38,-74.56 303.38,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="306.88,-62.7 303.38,-52.7 299.88,-62.7 306.88,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="321.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- gan_goh_verb -->
 <g id="node3" class="node">
 <title>gan_goh_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/gan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;gan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M279.12,-230C279.12,-230 183.62,-230 183.62,-230 177.62,-230 171.62,-224 171.62,-218 171.62,-218 171.62,-200 171.62,-200 171.62,-194 177.62,-188 183.62,-188 183.62,-188 279.12,-188 279.12,-188 285.12,-188 291.12,-194 291.12,-200 291.12,-200 291.12,-218 291.12,-218 291.12,-224 285.12,-230 279.12,-230"/>
 <text xml:space="preserve" text-anchor="start" x="179.62" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="217.12" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">gan</text>
 <text xml:space="preserve" text-anchor="start" x="222.38" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -52,15 +50,14 @@
 <!-- gan_goh_verb&#45;&gt;gan_gmh_verb -->
 <g id="edge2" class="edge">
 <title>gan_goh_verb&#45;&gt;gan_gmh_verb</title>
-<path fill="none" stroke="#666666" d="M248.07,-187.59C257.43,-176.15 269.27,-161.69 279.58,-149.08"/>
-<polygon fill="#666666" stroke="#666666" points="282.18,-151.43 285.81,-141.47 276.77,-146.99 282.18,-151.43"/>
+<path fill="none" stroke="#666666" d="M247.71,-188.03C257.29,-176.33 269.54,-161.36 280.11,-148.44"/>
+<polygon fill="#666666" stroke="#666666" points="282.52,-151.02 286.14,-141.06 277.1,-146.58 282.52,-151.02"/>
 <text xml:space="preserve" text-anchor="middle" x="290.06" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- gangan_gem_pro_verb -->
 <g id="node4" class="node">
 <title>gangan_gem_pro_verb</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/gangan%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ganganą&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, walk, step&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M425.38,-410C425.38,-410 337.38,-410 337.38,-410 331.38,-410 325.38,-404 325.38,-398 325.38,-398 325.38,-380 325.38,-380 325.38,-374 331.38,-368 337.38,-368 337.38,-368 425.38,-368 425.38,-368 431.38,-368 437.38,-374 437.38,-380 437.38,-380 437.38,-398 437.38,-398 437.38,-404 431.38,-410 425.38,-410"/>
 <text xml:space="preserve" text-anchor="start" x="333.38" y="-397.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="345.38" y="-381.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ganganą</text>
 <text xml:space="preserve" text-anchor="start" x="352.5" y="-373.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, walk, step</text>
@@ -71,7 +68,6 @@
 <g id="node10" class="node">
 <title>gangan_gmw_pro_verb</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/gangan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gangan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, walk, step&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M438.12,-320C438.12,-320 324.62,-320 324.62,-320 318.62,-320 312.62,-314 312.62,-308 312.62,-308 312.62,-290 312.62,-290 312.62,-284 318.62,-278 324.62,-278 324.62,-278 438.12,-278 438.12,-278 444.12,-278 450.12,-284 450.12,-290 450.12,-290 450.12,-308 450.12,-308 450.12,-314 444.12,-320 438.12,-320"/>
 <text xml:space="preserve" text-anchor="start" x="320.62" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="349.88" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gangan</text>
 <text xml:space="preserve" text-anchor="start" x="352.5" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, walk, step</text>
@@ -81,15 +77,14 @@
 <!-- gangan_gem_pro_verb&#45;&gt;gangan_gmw_pro_verb -->
 <g id="edge10" class="edge">
 <title>gangan_gem_pro_verb&#45;&gt;gangan_gmw_pro_verb</title>
-<path fill="none" stroke="#666666" d="M381.38,-367.59C381.38,-356.93 381.38,-343.64 381.38,-331.68"/>
-<polygon fill="#666666" stroke="#666666" points="384.88,-331.81 381.38,-321.81 377.88,-331.81 384.88,-331.81"/>
+<path fill="none" stroke="#666666" d="M381.38,-368.03C381.38,-357.12 381.38,-343.36 381.38,-331.07"/>
+<polygon fill="#666666" stroke="#666666" points="384.88,-331.4 381.38,-321.4 377.88,-331.4 384.88,-331.4"/>
 <text xml:space="preserve" text-anchor="middle" x="399.75" y="-340.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_n_gem_pro_verb -->
 <g id="node5" class="node">
 <title>g_n_gem_pro_verb</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/g%C4%81n%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gāną&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, walk&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M262.38,-410C262.38,-410 174.38,-410 174.38,-410 168.38,-410 162.38,-404 162.38,-398 162.38,-398 162.38,-380 162.38,-380 162.38,-374 168.38,-368 174.38,-368 174.38,-368 262.38,-368 262.38,-368 268.38,-368 274.38,-374 274.38,-380 274.38,-380 274.38,-398 274.38,-398 274.38,-404 268.38,-410 262.38,-410"/>
 <text xml:space="preserve" text-anchor="start" x="170.38" y="-397.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="196.62" y="-381.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gāną</text>
 <text xml:space="preserve" text-anchor="start" x="199.25" y="-373.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, walk</text>
@@ -100,7 +95,6 @@
 <g id="node9" class="node">
 <title>g_n_gmw_pro_verb</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/g%C4%81n" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gān&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M275.12,-320C275.12,-320 161.62,-320 161.62,-320 155.62,-320 149.62,-314 149.62,-308 149.62,-308 149.62,-290 149.62,-290 149.62,-284 155.62,-278 161.62,-278 161.62,-278 275.12,-278 275.12,-278 281.12,-278 287.12,-284 287.12,-290 287.12,-290 287.12,-308 287.12,-308 287.12,-314 281.12,-320 275.12,-320"/>
 <text xml:space="preserve" text-anchor="start" x="157.62" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="201.12" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gān</text>
 <text xml:space="preserve" text-anchor="start" x="209.38" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -110,15 +104,14 @@
 <!-- g_n_gem_pro_verb&#45;&gt;g_n_gmw_pro_verb -->
 <g id="edge9" class="edge">
 <title>g_n_gem_pro_verb&#45;&gt;g_n_gmw_pro_verb</title>
-<path fill="none" stroke="#666666" d="M218.38,-367.59C218.38,-356.93 218.38,-343.64 218.38,-331.68"/>
-<polygon fill="#666666" stroke="#666666" points="221.88,-331.81 218.38,-321.81 214.88,-331.81 221.88,-331.81"/>
+<path fill="none" stroke="#666666" d="M218.38,-368.03C218.38,-357.12 218.38,-343.36 218.38,-331.07"/>
+<polygon fill="#666666" stroke="#666666" points="221.88,-331.4 218.38,-321.4 214.88,-331.4 221.88,-331.4"/>
 <text xml:space="preserve" text-anchor="middle" x="236.75" y="-340.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- gangan_goh_verb -->
 <g id="node6" class="node">
 <title>gangan_goh_verb</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/gangan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;gangan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, walk&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M426.12,-230C426.12,-230 330.62,-230 330.62,-230 324.62,-230 318.62,-224 318.62,-218 318.62,-218 318.62,-200 318.62,-200 318.62,-194 324.62,-188 330.62,-188 330.62,-188 426.12,-188 426.12,-188 432.12,-188 438.12,-194 438.12,-200 438.12,-200 438.12,-218 438.12,-218 438.12,-224 432.12,-230 426.12,-230"/>
 <text xml:space="preserve" text-anchor="start" x="326.62" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="349.88" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">gangan</text>
 <text xml:space="preserve" text-anchor="start" x="359.25" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, walk</text>
@@ -128,15 +121,14 @@
 <!-- gangan_goh_verb&#45;&gt;gan_gmh_verb -->
 <g id="edge3" class="edge">
 <title>gangan_goh_verb&#45;&gt;gan_gmh_verb</title>
-<path fill="none" stroke="#666666" d="M360.98,-187.59C351.14,-176.04 338.67,-161.41 327.85,-148.72"/>
-<polygon fill="#666666" stroke="#666666" points="330.81,-146.79 321.66,-141.45 325.48,-151.33 330.81,-146.79"/>
+<path fill="none" stroke="#666666" d="M361.36,-188.03C351.38,-176.33 338.62,-161.36 327.61,-148.44"/>
+<polygon fill="#666666" stroke="#666666" points="330.46,-146.38 321.31,-141.04 325.13,-150.92 330.46,-146.38"/>
 <text xml:space="preserve" text-anchor="middle" x="380.99" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/inherited</text>
 </g>
 <!-- eh_ine_pro_leave_root -->
 <g id="node7" class="node">
 <title>eh_ine_pro_leave_root</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0eh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ǵʰeh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to leave, abandon&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-500C118.75,-500 12,-500 12,-500 6,-500 0,-494 0,-488 0,-488 0,-470 0,-470 0,-464 6,-458 12,-458 12,-458 118.75,-458 118.75,-458 124.75,-458 130.75,-464 130.75,-470 130.75,-470 130.75,-488 130.75,-488 130.75,-494 124.75,-500 118.75,-500"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-487.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-471.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ǵʰeh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="33.5" y="-463.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to leave, abandon</text>
@@ -146,15 +138,14 @@
 <!-- eh_ine_pro_leave_root&#45;&gt;g_n_gem_pro_verb -->
 <g id="edge7" class="edge">
 <title>eh_ine_pro_leave_root&#45;&gt;g_n_gem_pro_verb</title>
-<path fill="none" stroke="#666666" d="M100.86,-457.59C122.32,-445.25 149.88,-429.4 172.92,-416.14"/>
-<polygon fill="#666666" stroke="#666666" points="174.58,-419.23 181.5,-411.21 171.09,-413.16 174.58,-419.23"/>
+<path fill="none" stroke="#666666" d="M100.09,-458.03C122,-445.43 150.51,-429.03 174.04,-415.5"/>
+<polygon fill="#666666" stroke="#666666" points="175.56,-418.66 182.48,-410.64 172.07,-412.6 175.56,-418.66"/>
 <text xml:space="preserve" text-anchor="middle" x="166.79" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- eng_ine_pro_walk_root -->
 <g id="node8" class="node">
 <title>eng_ine_pro_walk_root</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0eng%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ǵʰengʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to walk; 2. to step&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M434.75,-500C434.75,-500 328,-500 328,-500 322,-500 316,-494 316,-488 316,-488 316,-470 316,-470 316,-464 322,-458 328,-458 328,-458 434.75,-458 434.75,-458 440.75,-458 446.75,-464 446.75,-470 446.75,-470 446.75,-488 446.75,-488 446.75,-494 440.75,-500 434.75,-500"/>
 <text xml:space="preserve" text-anchor="start" x="324" y="-487.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="350.62" y="-471.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ǵʰengʰ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="345.75" y="-463.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to walk; 2. to step</text>
@@ -164,29 +155,28 @@
 <!-- eng_ine_pro_walk_root&#45;&gt;gangan_gem_pro_verb -->
 <g id="edge5" class="edge">
 <title>eng_ine_pro_walk_root&#45;&gt;gangan_gem_pro_verb</title>
-<path fill="none" stroke="#666666" d="M381.38,-457.59C381.38,-446.93 381.38,-433.64 381.38,-421.68"/>
-<polygon fill="#666666" stroke="#666666" points="384.88,-421.81 381.38,-411.81 377.88,-421.81 384.88,-421.81"/>
+<path fill="none" stroke="#666666" d="M381.38,-458.03C381.38,-447.12 381.38,-433.36 381.38,-421.07"/>
+<polygon fill="#666666" stroke="#666666" points="384.88,-421.4 381.38,-411.4 377.88,-421.4 384.88,-421.4"/>
 <text xml:space="preserve" text-anchor="middle" x="406.88" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 <!-- g_n_gmw_pro_verb&#45;&gt;gan_goh_verb -->
 <g id="edge4" class="edge">
 <title>g_n_gmw_pro_verb&#45;&gt;gan_goh_verb</title>
-<path fill="none" stroke="#666666" d="M221.39,-277.59C222.97,-266.93 224.93,-253.64 226.7,-241.68"/>
-<polygon fill="#666666" stroke="#666666" points="230.16,-242.2 228.16,-231.8 223.23,-241.18 230.16,-242.2"/>
+<path fill="none" stroke="#666666" d="M221.32,-278.03C222.94,-267.12 224.97,-253.36 226.78,-241.07"/>
+<polygon fill="#666666" stroke="#666666" points="230.22,-241.79 228.22,-231.39 223.29,-240.77 230.22,-241.79"/>
 <text xml:space="preserve" text-anchor="middle" x="244.03" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- gangan_gmw_pro_verb&#45;&gt;gangan_goh_verb -->
 <g id="edge8" class="edge">
 <title>gangan_gmw_pro_verb&#45;&gt;gangan_goh_verb</title>
-<path fill="none" stroke="#666666" d="M380.68,-277.59C380.32,-266.93 379.86,-253.64 379.45,-241.68"/>
-<polygon fill="#666666" stroke="#666666" points="382.96,-241.69 379.12,-231.81 375.96,-241.93 382.96,-241.69"/>
+<path fill="none" stroke="#666666" d="M380.69,-278.03C380.32,-267.12 379.85,-253.36 379.43,-241.07"/>
+<polygon fill="#666666" stroke="#666666" points="382.94,-241.28 379.1,-231.4 375.95,-241.52 382.94,-241.28"/>
 <text xml:space="preserve" text-anchor="middle" x="398.43" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_ey_ine_pro_go_root -->
 <g id="node11" class="node">
 <title>h_ey_ine_pro_go_root</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81ey-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁ey&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M274.75,-500C274.75,-500 168,-500 168,-500 162,-500 156,-494 156,-488 156,-488 156,-470 156,-470 156,-464 162,-458 168,-458 168,-458 274.75,-458 274.75,-458 280.75,-458 286.75,-464 286.75,-470 286.75,-470 286.75,-488 286.75,-488 286.75,-494 280.75,-500 274.75,-500"/>
 <text xml:space="preserve" text-anchor="start" x="164" y="-487.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="193.25" y="-471.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁ey&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="212.38" y="-463.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -196,8 +186,8 @@
 <!-- h_ey_ine_pro_go_root&#45;&gt;g_n_gem_pro_verb -->
 <g id="edge6" class="edge">
 <title>h_ey_ine_pro_go_root&#45;&gt;g_n_gem_pro_verb</title>
-<path fill="none" stroke="#666666" d="M220.68,-457.59C220.32,-446.93 219.86,-433.64 219.45,-421.68"/>
-<polygon fill="#666666" stroke="#666666" points="222.96,-421.69 219.12,-411.81 215.96,-421.93 222.96,-421.69"/>
+<path fill="none" stroke="#666666" d="M220.69,-458.03C220.32,-447.12 219.85,-433.36 219.43,-421.07"/>
+<polygon fill="#666666" stroke="#666666" points="222.94,-421.28 219.1,-411.4 215.95,-421.52 222.94,-421.28"/>
 <text xml:space="preserve" text-anchor="middle" x="235.8" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>Luft_de_air_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/Luft" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;Luft&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. air, atmosphere; 2.&lt;BR/&gt;breeze, zephyr, breath&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M106,-50C106,-50 33.75,-50 33.75,-50 27.75,-50 21.75,-44 21.75,-38 21.75,-38 21.75,-12 21.75,-12 21.75,-6 27.75,0 33.75,0 33.75,0 106,0 106,0 112,0 118,-6 118,-12 118,-12 118,-38 118,-38 118,-44 112,-50 106,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M106,-50C106,-50 33.75,-50 33.75,-50 27.75,-50 21.75,-44 21.75,-38 21.75,-38 21.75,-12 21.75,-12 21.75,-6 27.75,0 33.75,0 33.75,0 106,0 106,0 112,0 118,-6 118,-12 118,-12 118,-38 118,-38 118,-44 112,-50 106,-50"/>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="54.88" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">Luft</text>
 <text xml:space="preserve" text-anchor="start" x="32" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. air, atmosphere; 2.</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>luftuz_gem_pro_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/luftuz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*luftuz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. roof; 2. roof of the&lt;BR/&gt;earth, firmament;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M115,-246C115,-246 24.75,-246 24.75,-246 18.75,-246 12.75,-240 12.75,-234 12.75,-234 12.75,-208 12.75,-208 12.75,-202 18.75,-196 24.75,-196 24.75,-196 115,-196 115,-196 121,-196 127,-202 127,-208 127,-208 127,-234 127,-234 127,-240 121,-246 115,-246"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*luftuz</text>
 <text xml:space="preserve" text-anchor="start" x="33.12" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. roof; 2. roof of the</text>
@@ -36,7 +35,6 @@
 <g id="node3" class="node">
 <title>luftu_gmw_pro_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/luftu" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*luftu&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. roof; 2. atmosphere;&lt;BR/&gt;3. air&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M127.75,-148C127.75,-148 12,-148 12,-148 6,-148 0,-142 0,-136 0,-136 0,-110 0,-110 0,-104 6,-98 12,-98 12,-98 127.75,-98 127.75,-98 133.75,-98 139.75,-104 139.75,-110 139.75,-110 139.75,-136 139.75,-136 139.75,-142 133.75,-148 127.75,-148"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*luftu</text>
 <text xml:space="preserve" text-anchor="start" x="29" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. roof; 2. atmosphere;</text>
@@ -47,15 +45,15 @@
 <!-- luftuz_gem_pro_noun&#45;&gt;luftu_gmw_pro_noun -->
 <g id="edge2" class="edge">
 <title>luftuz_gem_pro_noun&#45;&gt;luftu_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-195.53C69.88,-184.69 69.88,-171.74 69.88,-159.85"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-159.94 69.88,-149.94 66.38,-159.94 73.38,-159.94"/>
+<path fill="none" stroke="#666666" d="M69.88,-196.27C69.88,-185.08 69.88,-171.5 69.88,-159.14"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-159.3 69.88,-149.3 66.38,-159.3 73.38,-159.3"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- luftu_gmw_pro_noun&#45;&gt;Luft_de_air_noun -->
 <g id="edge1" class="edge">
 <title>luftu_gmw_pro_noun&#45;&gt;Luft_de_air_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-97.53C69.88,-86.69 69.88,-73.74 69.88,-61.85"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-61.94 69.88,-51.94 66.38,-61.94 73.38,-61.94"/>
+<path fill="none" stroke="#666666" d="M69.88,-98.27C69.88,-87.61 69.88,-74.78 69.88,-62.91"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-62.99 69.88,-52.99 66.38,-62.99 73.38,-62.99"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

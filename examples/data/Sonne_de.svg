@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>Sonne_de_name</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/Sonne" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · name&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;Sonne&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;the Sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M128.38,-42C128.38,-42 68.88,-42 68.88,-42 62.88,-42 56.88,-36 56.88,-30 56.88,-30 56.88,-12 56.88,-12 56.88,-6 62.88,0 68.88,0 68.88,0 128.38,0 128.38,0 134.38,0 140.38,-6 140.38,-12 140.38,-12 140.38,-30 140.38,-30 140.38,-36 134.38,-42 128.38,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M128.38,-42C128.38,-42 68.88,-42 68.88,-42 62.88,-42 56.88,-36 56.88,-30 56.88,-30 56.88,-12 56.88,-12 56.88,-6 62.88,0 68.88,0 68.88,0 128.38,0 128.38,0 134.38,0 140.38,-6 140.38,-12 140.38,-12 140.38,-30 140.38,-30 140.38,-36 134.38,-42 128.38,-42"/>
 <text xml:space="preserve" text-anchor="start" x="64.88" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · name</text>
 <text xml:space="preserve" text-anchor="start" x="74.25" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">Sonne</text>
 <text xml:space="preserve" text-anchor="start" x="84.75" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">the Sun</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>sunne_gmh_Sun_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/sunne" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle High German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sunne&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M154.25,-132C154.25,-132 43,-132 43,-132 37,-132 31,-126 31,-120 31,-120 31,-102 31,-102 31,-96 37,-90 43,-90 43,-90 154.25,-90 154.25,-90 160.25,-90 166.25,-96 166.25,-102 166.25,-102 166.25,-120 166.25,-120 166.25,-126 160.25,-132 154.25,-132"/>
 <text xml:space="preserve" text-anchor="start" x="39" y="-119.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle High German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="75" y="-103.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sunne</text>
 <text xml:space="preserve" text-anchor="start" x="92.25" y="-95.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sun</text>
@@ -33,15 +32,14 @@
 <!-- sunne_gmh_Sun_noun&#45;&gt;Sonne_de_name -->
 <g id="edge1" class="edge">
 <title>sunne_gmh_Sun_noun&#45;&gt;Sonne_de_name</title>
-<path fill="none" stroke="#666666" d="M98.62,-89.59C98.62,-78.93 98.62,-65.64 98.62,-53.68"/>
-<polygon fill="#666666" stroke="#666666" points="102.13,-53.81 98.63,-43.81 95.13,-53.81 102.13,-53.81"/>
+<path fill="none" stroke="#666666" d="M98.62,-90.03C98.62,-79.61 98.62,-66.6 98.62,-54.75"/>
+<polygon fill="#666666" stroke="#666666" points="102.13,-54.94 98.63,-44.94 95.13,-54.94 102.13,-54.94"/>
 <text xml:space="preserve" text-anchor="middle" x="117" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sunna_goh_Sun_noun -->
 <g id="node3" class="node">
 <title>sunna_goh_Sun_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/sunna" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sunna&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M147.5,-222C147.5,-222 49.75,-222 49.75,-222 43.75,-222 37.75,-216 37.75,-210 37.75,-210 37.75,-192 37.75,-192 37.75,-186 43.75,-180 49.75,-180 49.75,-180 147.5,-180 147.5,-180 153.5,-180 159.5,-186 159.5,-192 159.5,-192 159.5,-210 159.5,-210 159.5,-216 153.5,-222 147.5,-222"/>
 <text xml:space="preserve" text-anchor="start" x="45.75" y="-209.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="75" y="-193.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sunna</text>
 <text xml:space="preserve" text-anchor="start" x="92.25" y="-185.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sun</text>
@@ -51,15 +49,14 @@
 <!-- sunna_goh_Sun_noun&#45;&gt;sunne_gmh_Sun_noun -->
 <g id="edge2" class="edge">
 <title>sunna_goh_Sun_noun&#45;&gt;sunne_gmh_Sun_noun</title>
-<path fill="none" stroke="#666666" d="M98.62,-179.59C98.62,-168.93 98.62,-155.64 98.62,-143.68"/>
-<polygon fill="#666666" stroke="#666666" points="102.13,-143.81 98.63,-133.81 95.13,-143.81 102.13,-143.81"/>
+<path fill="none" stroke="#666666" d="M98.62,-180.03C98.62,-169.12 98.62,-155.36 98.62,-143.07"/>
+<polygon fill="#666666" stroke="#666666" points="102.13,-143.4 98.63,-133.4 95.13,-143.4 102.13,-143.4"/>
 <text xml:space="preserve" text-anchor="middle" x="117" y="-152.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sunn_gem_pro_Sun_noun -->
 <g id="node4" class="node">
 <title>sunn_gem_pro_Sun_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/sunn%C7%AD" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sunnǭ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;the sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M143.75,-402C143.75,-402 53.5,-402 53.5,-402 47.5,-402 41.5,-396 41.5,-390 41.5,-390 41.5,-372 41.5,-372 41.5,-366 47.5,-360 53.5,-360 53.5,-360 143.75,-360 143.75,-360 149.75,-360 155.75,-366 155.75,-372 155.75,-372 155.75,-390 155.75,-390 155.75,-396 149.75,-402 143.75,-402"/>
 <text xml:space="preserve" text-anchor="start" x="49.5" y="-389.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="71.62" y="-373.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sunnǭ</text>
 <text xml:space="preserve" text-anchor="start" x="85.5" y="-365.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">the sun</text>
@@ -70,7 +67,6 @@
 <g id="node5" class="node">
 <title>sunn_gmw_pro_Sun_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/sunn%C4%81" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sunnā&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M156.5,-312C156.5,-312 40.75,-312 40.75,-312 34.75,-312 28.75,-306 28.75,-300 28.75,-300 28.75,-282 28.75,-282 28.75,-276 34.75,-270 40.75,-270 40.75,-270 156.5,-270 156.5,-270 162.5,-270 168.5,-276 168.5,-282 168.5,-282 168.5,-300 168.5,-300 168.5,-306 162.5,-312 156.5,-312"/>
 <text xml:space="preserve" text-anchor="start" x="36.75" y="-299.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="72" y="-283.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sunnā</text>
 <text xml:space="preserve" text-anchor="start" x="92.25" y="-275.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sun</text>
@@ -80,22 +76,21 @@
 <!-- sunn_gem_pro_Sun_noun&#45;&gt;sunn_gmw_pro_Sun_noun -->
 <g id="edge5" class="edge">
 <title>sunn_gem_pro_Sun_noun&#45;&gt;sunn_gmw_pro_Sun_noun</title>
-<path fill="none" stroke="#666666" d="M98.62,-359.59C98.62,-348.93 98.62,-335.64 98.62,-323.68"/>
-<polygon fill="#666666" stroke="#666666" points="102.13,-323.81 98.63,-313.81 95.13,-323.81 102.13,-323.81"/>
+<path fill="none" stroke="#666666" d="M98.62,-360.03C98.62,-349.12 98.62,-335.36 98.62,-323.07"/>
+<polygon fill="#666666" stroke="#666666" points="102.13,-323.4 98.63,-313.4 95.13,-323.4 102.13,-323.4"/>
 <text xml:space="preserve" text-anchor="middle" x="117" y="-332.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sunn_gmw_pro_Sun_noun&#45;&gt;sunna_goh_Sun_noun -->
 <g id="edge3" class="edge">
 <title>sunn_gmw_pro_Sun_noun&#45;&gt;sunna_goh_Sun_noun</title>
-<path fill="none" stroke="#666666" d="M98.62,-269.59C98.62,-258.93 98.62,-245.64 98.62,-233.68"/>
-<polygon fill="#666666" stroke="#666666" points="102.13,-233.81 98.63,-223.81 95.13,-233.81 102.13,-233.81"/>
+<path fill="none" stroke="#666666" d="M98.62,-270.03C98.62,-259.12 98.62,-245.36 98.62,-233.07"/>
+<polygon fill="#666666" stroke="#666666" points="102.13,-233.4 98.63,-223.4 95.13,-233.4 102.13,-233.4"/>
 <text xml:space="preserve" text-anchor="middle" x="117" y="-242.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sunn_gem_pro_Sun_noun_1 -->
 <g id="node6" class="node">
 <title>sunn_gem_pro_Sun_noun_1</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/sunn%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sunnô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;the sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M143.75,-492C143.75,-492 53.5,-492 53.5,-492 47.5,-492 41.5,-486 41.5,-480 41.5,-480 41.5,-462 41.5,-462 41.5,-456 47.5,-450 53.5,-450 53.5,-450 143.75,-450 143.75,-450 149.75,-450 155.75,-456 155.75,-462 155.75,-462 155.75,-480 155.75,-480 155.75,-486 149.75,-492 143.75,-492"/>
 <text xml:space="preserve" text-anchor="start" x="49.5" y="-479.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="71.62" y="-463.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sunnô</text>
 <text xml:space="preserve" text-anchor="start" x="85.5" y="-455.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">the sun</text>
@@ -105,15 +100,14 @@
 <!-- sunn_gem_pro_Sun_noun_1&#45;&gt;sunn_gem_pro_Sun_noun -->
 <g id="edge4" class="edge">
 <title>sunn_gem_pro_Sun_noun_1&#45;&gt;sunn_gem_pro_Sun_noun</title>
-<path fill="none" stroke="#666666" d="M98.62,-449.59C98.62,-438.93 98.62,-425.64 98.62,-413.68"/>
-<polygon fill="#666666" stroke="#666666" points="102.13,-413.81 98.63,-403.81 95.13,-413.81 102.13,-413.81"/>
+<path fill="none" stroke="#666666" d="M98.62,-450.03C98.62,-439.12 98.62,-425.36 98.62,-413.07"/>
+<polygon fill="#666666" stroke="#666666" points="102.13,-413.4 98.63,-403.4 95.13,-413.4 102.13,-413.4"/>
 <text xml:space="preserve" text-anchor="middle" x="114.38" y="-422.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- s_h_wl_ine_pro_Sun_noun -->
 <g id="node7" class="node">
 <title>s_h_wl_ine_pro_Sun_noun</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/s%C3%B3h%E2%82%82wl%CC%A5" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sóh₂wl̥&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sun&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-590C123.25,-590 12,-590 12,-590 6,-590 0,-584 0,-578 0,-578 0,-560 0,-560 0,-554 6,-548 12,-548 12,-548 123.25,-548 123.25,-548 129.25,-548 135.25,-554 135.25,-560 135.25,-560 135.25,-578 135.25,-578 135.25,-584 129.25,-590 123.25,-590"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-577.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="33.12" y="-561.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sóh₂wl̥</text>
 <text xml:space="preserve" text-anchor="start" x="61.25" y="-553.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sun</text>
@@ -123,15 +117,14 @@
 <!-- s_h_wl_ine_pro_Sun_noun&#45;&gt;sunn_gem_pro_Sun_noun_1 -->
 <g id="edge6" class="edge">
 <title>s_h_wl_ine_pro_Sun_noun&#45;&gt;sunn_gem_pro_Sun_noun_1</title>
-<path fill="none" stroke="#666666" d="M74.2,-547.64C78.39,-534.66 83.91,-517.58 88.63,-502.94"/>
-<polygon fill="#666666" stroke="#666666" points="91.85,-504.36 91.6,-493.77 85.19,-502.21 91.85,-504.36"/>
+<path fill="none" stroke="#666666" d="M74.05,-548.11C78.29,-534.98 83.93,-517.52 88.73,-502.63"/>
+<polygon fill="#666666" stroke="#666666" points="92,-503.9 91.74,-493.31 85.34,-501.75 92,-503.9"/>
 <text xml:space="preserve" text-anchor="middle" x="101.65" y="-512.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- node_gem_pro_agent_noun -->
 <g id="node8" class="node">
 <title>node_gem_pro_agent_noun</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;ô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;&#45;er. Forms agent nouns,&lt;BR/&gt;often from the&lt;BR/&gt;zero&#45;grade…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M262.75,-598C262.75,-598 172.5,-598 172.5,-598 166.5,-598 160.5,-592 160.5,-586 160.5,-586 160.5,-552 160.5,-552 160.5,-546 166.5,-540 172.5,-540 172.5,-540 262.75,-540 262.75,-540 268.75,-540 274.75,-546 274.75,-552 274.75,-552 274.75,-586 274.75,-586 274.75,-592 268.75,-598 262.75,-598"/>
 <text xml:space="preserve" text-anchor="start" x="168.5" y="-585.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="207.12" y="-569.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;ô</text>
 <text xml:space="preserve" text-anchor="start" x="174.5" y="-561.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">&#45;er. Forms agent nouns,</text>
@@ -143,15 +136,14 @@
 <!-- node_gem_pro_agent_noun&#45;&gt;sunn_gem_pro_Sun_noun_1 -->
 <g id="edge7" class="edge">
 <title>node_gem_pro_agent_noun&#45;&gt;sunn_gem_pro_Sun_noun_1</title>
-<path fill="none" stroke="#666666" d="M182.56,-539.72C166.86,-527.05 148.41,-512.16 132.81,-499.58"/>
-<polygon fill="#666666" stroke="#666666" points="135.16,-496.97 125.18,-493.42 130.76,-502.42 135.16,-496.97"/>
+<path fill="none" stroke="#666666" d="M183.21,-540.23C166.99,-527.15 147.73,-511.61 131.69,-498.67"/>
+<polygon fill="#666666" stroke="#666666" points="134.31,-496.29 124.32,-492.73 129.91,-501.74 134.31,-496.29"/>
 <text xml:space="preserve" text-anchor="middle" x="167.12" y="-512.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- node_ine_pro_individualizing_nouns_suffix -->
 <g id="node9" class="node">
 <title>node_ine_pro_individualizing_nouns_suffix</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;ō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Forms so&#45;called&lt;BR/&gt;&quot;individualizing&quot; or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M274.38,-696C274.38,-696 160.88,-696 160.88,-696 154.88,-696 148.88,-690 148.88,-684 148.88,-684 148.88,-658 148.88,-658 148.88,-652 154.88,-646 160.88,-646 160.88,-646 274.38,-646 274.38,-646 280.38,-646 286.38,-652 286.38,-658 286.38,-658 286.38,-684 286.38,-684 286.38,-690 280.38,-696 274.38,-696"/>
 <text xml:space="preserve" text-anchor="start" x="156.88" y="-683.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="207.12" y="-667.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;ō</text>
 <text xml:space="preserve" text-anchor="start" x="184.62" y="-659.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Forms so&#45;called</text>
@@ -162,8 +154,8 @@
 <!-- node_ine_pro_individualizing_nouns_suffix&#45;&gt;node_gem_pro_agent_noun -->
 <g id="edge8" class="edge">
 <title>node_ine_pro_individualizing_nouns_suffix&#45;&gt;node_gem_pro_agent_noun</title>
-<path fill="none" stroke="#666666" d="M217.62,-645.54C217.62,-634.76 217.62,-621.81 217.62,-609.71"/>
-<polygon fill="#666666" stroke="#666666" points="221.13,-609.98 217.63,-599.98 214.13,-609.98 221.13,-609.98"/>
+<path fill="none" stroke="#666666" d="M217.62,-646.05C217.62,-634.9 217.62,-621.35 217.62,-608.8"/>
+<polygon fill="#666666" stroke="#666666" points="221.13,-609.16 217.63,-599.16 214.13,-609.16 221.13,-609.16"/>
 <text xml:space="preserve" text-anchor="middle" x="236" y="-618.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

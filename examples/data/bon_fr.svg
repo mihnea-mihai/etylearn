@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>bon_fr_good_adj</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/bon" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;French · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;bon&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. good; 2. right,&lt;BR/&gt;correct, appropriate; 3.&lt;BR/&gt;sexy,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M174.25,-58C174.25,-58 100.5,-58 100.5,-58 94.5,-58 88.5,-52 88.5,-46 88.5,-46 88.5,-12 88.5,-12 88.5,-6 94.5,0 100.5,0 100.5,0 174.25,0 174.25,0 180.25,0 186.25,-6 186.25,-12 186.25,-12 186.25,-46 186.25,-46 186.25,-52 180.25,-58 174.25,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M174.25,-58C174.25,-58 100.5,-58 100.5,-58 94.5,-58 88.5,-52 88.5,-46 88.5,-46 88.5,-12 88.5,-12 88.5,-6 94.5,0 100.5,0 100.5,0 174.25,0 174.25,0 180.25,0 186.25,-6 186.25,-12 186.25,-12 186.25,-46 186.25,-46 186.25,-52 180.25,-58 174.25,-58"/>
 <text xml:space="preserve" text-anchor="start" x="111.5" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">French · adj</text>
 <text xml:space="preserve" text-anchor="start" x="122.75" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">bon</text>
 <text xml:space="preserve" text-anchor="start" x="108.12" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. good; 2. right,</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>bon_frm_adj</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/bon" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle French · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;bon&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;good (virtuous, having&lt;BR/&gt;positive qualities)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M175,-156C175,-156 99.75,-156 99.75,-156 93.75,-156 87.75,-150 87.75,-144 87.75,-144 87.75,-118 87.75,-118 87.75,-112 93.75,-106 99.75,-106 99.75,-106 175,-106 175,-106 181,-106 187,-112 187,-118 187,-118 187,-144 187,-144 187,-150 181,-156 175,-156"/>
 <text xml:space="preserve" text-anchor="start" x="95.75" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle French · adj</text>
 <text xml:space="preserve" text-anchor="start" x="122.75" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">bon</text>
 <text xml:space="preserve" text-anchor="start" x="98" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">good (virtuous, having</text>
@@ -36,15 +35,14 @@
 <!-- bon_frm_adj&#45;&gt;bon_fr_good_adj -->
 <g id="edge1" class="edge">
 <title>bon_frm_adj&#45;&gt;bon_fr_good_adj</title>
-<path fill="none" stroke="#666666" d="M137.38,-105.54C137.38,-94.76 137.38,-81.81 137.38,-69.71"/>
-<polygon fill="#666666" stroke="#666666" points="140.88,-69.98 137.38,-59.98 133.88,-69.98 140.88,-69.98"/>
+<path fill="none" stroke="#666666" d="M137.38,-106.05C137.38,-95.45 137.38,-82.69 137.38,-70.67"/>
+<polygon fill="#666666" stroke="#666666" points="140.88,-70.99 137.38,-60.99 133.88,-70.99 140.88,-70.99"/>
 <text xml:space="preserve" text-anchor="middle" x="155.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- bon_fro_adj -->
 <g id="node3" class="node">
 <title>bon_fro_adj</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/bon" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;bon&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. good (not evil); 2.&lt;BR/&gt;good (not of poor&lt;BR/&gt;quality)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M169,-262C169,-262 105.75,-262 105.75,-262 99.75,-262 93.75,-256 93.75,-250 93.75,-250 93.75,-216 93.75,-216 93.75,-210 99.75,-204 105.75,-204 105.75,-204 169,-204 169,-204 175,-204 181,-210 181,-216 181,-216 181,-250 181,-250 181,-256 175,-262 169,-262"/>
 <text xml:space="preserve" text-anchor="start" x="102.5" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old French · adj</text>
 <text xml:space="preserve" text-anchor="start" x="122.75" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">bon</text>
 <text xml:space="preserve" text-anchor="start" x="101.75" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. good (not evil); 2.</text>
@@ -56,15 +54,14 @@
 <!-- bon_fro_adj&#45;&gt;bon_frm_adj -->
 <g id="edge2" class="edge">
 <title>bon_fro_adj&#45;&gt;bon_frm_adj</title>
-<path fill="none" stroke="#666666" d="M137.38,-203.61C137.38,-192.44 137.38,-179.48 137.38,-167.69"/>
-<polygon fill="#666666" stroke="#666666" points="140.88,-167.9 137.38,-157.9 133.88,-167.9 140.88,-167.9"/>
+<path fill="none" stroke="#666666" d="M137.38,-204.14C137.38,-192.79 137.38,-179.52 137.38,-167.49"/>
+<polygon fill="#666666" stroke="#666666" points="140.88,-167.49 137.38,-157.49 133.88,-167.49 140.88,-167.49"/>
 <text xml:space="preserve" text-anchor="middle" x="155.75" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- bonus_la_good_adj -->
 <g id="node4" class="node">
 <title>bonus_la_good_adj</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/bonus" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;bonus&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. good, honest, brave,&lt;BR/&gt;noble, kind, pleasant;&lt;BR/&gt;2.…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M174.62,-368C174.62,-368 100.12,-368 100.12,-368 94.12,-368 88.12,-362 88.12,-356 88.12,-356 88.12,-322 88.12,-322 88.12,-316 94.12,-310 100.12,-310 100.12,-310 174.62,-310 174.62,-310 180.62,-310 186.62,-316 186.62,-322 186.62,-322 186.62,-356 186.62,-356 186.62,-362 180.62,-368 174.62,-368"/>
 <text xml:space="preserve" text-anchor="start" x="116" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · adj</text>
 <text xml:space="preserve" text-anchor="start" x="113.38" y="-339.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">bonus</text>
 <text xml:space="preserve" text-anchor="start" x="96.12" y="-331.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. good, honest, brave,</text>
@@ -76,15 +73,14 @@
 <!-- bonus_la_good_adj&#45;&gt;bon_fro_adj -->
 <g id="edge3" class="edge">
 <title>bonus_la_good_adj&#45;&gt;bon_fro_adj</title>
-<path fill="none" stroke="#666666" d="M137.38,-309.58C137.38,-298.58 137.38,-285.78 137.38,-273.88"/>
-<polygon fill="#666666" stroke="#666666" points="140.88,-273.9 137.38,-263.9 133.88,-273.9 140.88,-273.9"/>
+<path fill="none" stroke="#666666" d="M137.38,-310.13C137.38,-298.82 137.38,-285.56 137.38,-273.3"/>
+<polygon fill="#666666" stroke="#666666" points="140.88,-273.46 137.38,-263.46 133.88,-273.46 140.88,-273.46"/>
 <text xml:space="preserve" text-anchor="middle" x="155.75" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- dwenos_itc_pro_good_adj -->
 <g id="node5" class="node">
 <title>dwenos_itc_pro_good_adj</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/dwenos" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dwenos&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;good&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M101.88,-458C101.88,-458 40.88,-458 40.88,-458 34.88,-458 28.88,-452 28.88,-446 28.88,-446 28.88,-428 28.88,-428 28.88,-422 34.88,-416 40.88,-416 40.88,-416 101.88,-416 101.88,-416 107.88,-416 113.88,-422 113.88,-428 113.88,-428 113.88,-446 113.88,-446 113.88,-452 107.88,-458 101.88,-458"/>
 <text xml:space="preserve" text-anchor="start" x="36.88" y="-445.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="38.38" y="-429.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dwenos</text>
 <text xml:space="preserve" text-anchor="start" x="62.38" y="-421.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">good</text>
@@ -94,15 +90,14 @@
 <!-- dwenos_itc_pro_good_adj&#45;&gt;bonus_la_good_adj -->
 <g id="edge4" class="edge">
 <title>dwenos_itc_pro_good_adj&#45;&gt;bonus_la_good_adj</title>
-<path fill="none" stroke="#666666" d="M85.37,-415.64C92.98,-404.57 102.64,-390.52 111.56,-377.54"/>
-<polygon fill="#666666" stroke="#666666" points="114.25,-379.81 117.03,-369.59 108.48,-375.85 114.25,-379.81"/>
+<path fill="none" stroke="#666666" d="M85.05,-416.11C92.77,-404.88 102.66,-390.49 111.77,-377.25"/>
+<polygon fill="#666666" stroke="#666666" points="114.57,-379.34 117.35,-369.12 108.8,-375.38 114.57,-379.34"/>
 <text xml:space="preserve" text-anchor="middle" x="122.75" y="-388.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- dwey_ine_pro_root -->
 <g id="node6" class="node">
 <title>dwey_ine_pro_root</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/dwey-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dwey&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to fear&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M269.75,-458C269.75,-458 163,-458 163,-458 157,-458 151,-452 151,-446 151,-446 151,-428 151,-428 151,-422 157,-416 163,-416 163,-416 269.75,-416 269.75,-416 275.75,-416 281.75,-422 281.75,-428 281.75,-428 281.75,-446 281.75,-446 281.75,-452 275.75,-458 269.75,-458"/>
 <text xml:space="preserve" text-anchor="start" x="159" y="-445.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="190.5" y="-429.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dwey&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="204.75" y="-421.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to fear</text>
@@ -112,15 +107,14 @@
 <!-- dwey_ine_pro_root&#45;&gt;bonus_la_good_adj -->
 <g id="edge5" class="edge">
 <title>dwey_ine_pro_root&#45;&gt;bonus_la_good_adj</title>
-<path fill="none" stroke="#666666" d="M199.62,-415.64C190.42,-404.46 178.72,-390.25 167.96,-377.16"/>
-<polygon fill="#666666" stroke="#666666" points="170.72,-375.01 161.66,-369.51 165.31,-379.45 170.72,-375.01"/>
+<path fill="none" stroke="#666666" d="M200.01,-416.11C190.59,-404.67 178.46,-389.93 167.4,-376.48"/>
+<polygon fill="#666666" stroke="#666666" points="170.33,-374.54 161.27,-369.04 164.93,-378.99 170.33,-374.54"/>
 <text xml:space="preserve" text-anchor="middle" x="199.7" y="-388.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- dewh_ine_pro_to_fit_root -->
 <g id="node7" class="node">
 <title>dewh_ine_pro_to_fit_root</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/dewh%E2%82%82-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dewh₂&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to fit&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-548C118.75,-548 12,-548 12,-548 6,-548 0,-542 0,-536 0,-536 0,-518 0,-518 0,-512 6,-506 12,-506 12,-506 118.75,-506 118.75,-506 124.75,-506 130.75,-512 130.75,-518 130.75,-518 130.75,-536 130.75,-536 130.75,-542 124.75,-548 118.75,-548"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-535.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="30.5" y="-519.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dewh₂&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="57.88" y="-511.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to fit</text>
@@ -130,15 +124,14 @@
 <!-- dewh_ine_pro_to_fit_root&#45;&gt;dwenos_itc_pro_good_adj -->
 <g id="edge6" class="edge">
 <title>dewh_ine_pro_to_fit_root&#45;&gt;dwenos_itc_pro_good_adj</title>
-<path fill="none" stroke="#666666" d="M66.77,-505.59C67.49,-494.93 68.4,-481.64 69.22,-469.68"/>
-<polygon fill="#666666" stroke="#666666" points="72.7,-470.02 69.89,-459.81 65.72,-469.55 72.7,-470.02"/>
+<path fill="none" stroke="#666666" d="M66.74,-506.03C67.48,-495.12 68.42,-481.36 69.26,-469.07"/>
+<polygon fill="#666666" stroke="#666666" points="72.73,-469.61 69.92,-459.4 65.74,-469.14 72.73,-469.61"/>
 <text xml:space="preserve" text-anchor="middle" x="84.48" y="-478.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- dw_h_ine_pro_two_num -->
 <g id="node8" class="node">
 <title>dw_h_ine_pro_two_num</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/dw%C3%B3h%E2%82%81" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · num&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dwóh₁&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;two&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M276.88,-548C276.88,-548 167.88,-548 167.88,-548 161.88,-548 155.88,-542 155.88,-536 155.88,-536 155.88,-518 155.88,-518 155.88,-512 161.88,-506 167.88,-506 167.88,-506 276.88,-506 276.88,-506 282.88,-506 288.88,-512 288.88,-518 288.88,-518 288.88,-536 288.88,-536 288.88,-542 282.88,-548 276.88,-548"/>
 <text xml:space="preserve" text-anchor="start" x="163.88" y="-535.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · num</text>
 <text xml:space="preserve" text-anchor="start" x="189.75" y="-519.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dwóh₁</text>
 <text xml:space="preserve" text-anchor="start" x="216" y="-511.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">two</text>
@@ -148,8 +141,8 @@
 <!-- dw_h_ine_pro_two_num&#45;&gt;dwey_ine_pro_root -->
 <g id="edge7" class="edge">
 <title>dw_h_ine_pro_two_num&#45;&gt;dwey_ine_pro_root</title>
-<path fill="none" stroke="#666666" d="M220.98,-505.59C220.26,-494.93 219.35,-481.64 218.53,-469.68"/>
-<polygon fill="#666666" stroke="#666666" points="222.03,-469.55 217.86,-459.81 215.05,-470.02 222.03,-469.55"/>
+<path fill="none" stroke="#666666" d="M221.01,-506.03C220.27,-495.12 219.33,-481.36 218.49,-469.07"/>
+<polygon fill="#666666" stroke="#666666" points="222.01,-469.14 217.83,-459.4 215.02,-469.61 222.01,-469.14"/>
 <text xml:space="preserve" text-anchor="middle" x="235.48" y="-478.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

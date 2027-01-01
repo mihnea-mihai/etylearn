@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>merge_ro_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/merge" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;merge&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to walk; 2. to move;&lt;BR/&gt;3. to go (take oneself&lt;BR/&gt;to…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M179.38,-58C179.38,-58 109.38,-58 109.38,-58 103.38,-58 97.38,-52 97.38,-46 97.38,-46 97.38,-12 97.38,-12 97.38,-6 103.38,0 109.38,0 109.38,0 179.38,0 179.38,0 185.38,0 191.38,-6 191.38,-12 191.38,-12 191.38,-46 191.38,-46 191.38,-52 185.38,-58 179.38,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M179.38,-58C179.38,-58 109.38,-58 109.38,-58 103.38,-58 97.38,-52 97.38,-46 97.38,-46 97.38,-12 97.38,-12 97.38,-6 103.38,0 109.38,0 109.38,0 179.38,0 179.38,0 185.38,0 191.38,-6 191.38,-12 191.38,-12 191.38,-46 191.38,-46 191.38,-52 185.38,-58 179.38,-58"/>
 <text xml:space="preserve" text-anchor="start" x="108.38" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · verb</text>
 <text xml:space="preserve" text-anchor="start" x="120.38" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">merge</text>
 <text xml:space="preserve" text-anchor="start" x="105.38" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to walk; 2. to move;</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>mergo_la_to_dip_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/mergo" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;mergo&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to dip (in), immerse;&lt;BR/&gt;plunge into water;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M180.5,-156C180.5,-156 108.25,-156 108.25,-156 102.25,-156 96.25,-150 96.25,-144 96.25,-144 96.25,-118 96.25,-118 96.25,-112 102.25,-106 108.25,-106 108.25,-106 180.5,-106 180.5,-106 186.5,-106 192.5,-112 192.5,-118 192.5,-118 192.5,-144 192.5,-144 192.5,-150 186.5,-156 180.5,-156"/>
 <text xml:space="preserve" text-anchor="start" x="120" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="120" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">mergo</text>
 <text xml:space="preserve" text-anchor="start" x="104.25" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to dip (in), immerse;</text>
@@ -36,15 +35,14 @@
 <!-- mergo_la_to_dip_verb&#45;&gt;merge_ro_verb -->
 <g id="edge1" class="edge">
 <title>mergo_la_to_dip_verb&#45;&gt;merge_ro_verb</title>
-<path fill="none" stroke="#666666" d="M144.38,-105.54C144.38,-94.76 144.38,-81.81 144.38,-69.71"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-69.98 144.38,-59.98 140.88,-69.98 147.88,-69.98"/>
+<path fill="none" stroke="#666666" d="M144.38,-106.05C144.38,-95.45 144.38,-82.69 144.38,-70.67"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-70.99 144.38,-60.99 140.88,-70.99 147.88,-70.99"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- mesg_ine_pro_dip_root -->
 <g id="node3" class="node">
 <title>mesg_ine_pro_dip_root</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/mesg-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*mesg&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to dip, sink&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-344C118.75,-344 12,-344 12,-344 6,-344 0,-338 0,-332 0,-332 0,-314 0,-314 0,-308 6,-302 12,-302 12,-302 118.75,-302 118.75,-302 124.75,-302 130.75,-308 130.75,-314 130.75,-314 130.75,-332 130.75,-332 130.75,-338 124.75,-344 118.75,-344"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="38.75" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*mesg&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="46.62" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to dip, sink</text>
@@ -55,7 +53,6 @@
 <g id="node4" class="node">
 <title>m_sgeti_ine_pro_sink_verb</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%C3%A9sgeti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*mésgeti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to sink&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M198.88,-246C198.88,-246 89.88,-246 89.88,-246 83.88,-246 77.88,-240 77.88,-234 77.88,-234 77.88,-216 77.88,-216 77.88,-210 83.88,-204 89.88,-204 89.88,-204 198.88,-204 198.88,-204 204.88,-204 210.88,-210 210.88,-216 210.88,-216 210.88,-234 210.88,-234 210.88,-240 204.88,-246 198.88,-246"/>
 <text xml:space="preserve" text-anchor="start" x="85.88" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · verb</text>
 <text xml:space="preserve" text-anchor="start" x="111" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*mésgeti</text>
 <text xml:space="preserve" text-anchor="start" x="133.12" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to sink</text>
@@ -65,22 +62,21 @@
 <!-- mesg_ine_pro_dip_root&#45;&gt;m_sgeti_ine_pro_sink_verb -->
 <g id="edge3" class="edge">
 <title>mesg_ine_pro_dip_root&#45;&gt;m_sgeti_ine_pro_sink_verb</title>
-<path fill="none" stroke="#666666" d="M82.13,-301.64C93.34,-288.02 108.25,-269.9 120.67,-254.81"/>
-<polygon fill="#666666" stroke="#666666" points="123.03,-257.44 126.68,-247.5 117.63,-253 123.03,-257.44"/>
+<path fill="none" stroke="#666666" d="M81.74,-302.11C93.08,-288.34 108.33,-269.8 120.95,-254.46"/>
+<polygon fill="#666666" stroke="#666666" points="123.41,-256.98 127.07,-247.03 118.01,-252.53 123.41,-256.98"/>
 <text xml:space="preserve" text-anchor="middle" x="132.95" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- m_sgeti_ine_pro_sink_verb&#45;&gt;mergo_la_to_dip_verb -->
 <g id="edge2" class="edge">
 <title>m_sgeti_ine_pro_sink_verb&#45;&gt;mergo_la_to_dip_verb</title>
-<path fill="none" stroke="#666666" d="M144.38,-203.58C144.38,-192.99 144.38,-179.75 144.38,-167.54"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-167.79 144.38,-157.79 140.88,-167.79 147.88,-167.79"/>
+<path fill="none" stroke="#666666" d="M144.38,-204.04C144.38,-193.3 144.38,-179.75 144.38,-167.3"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-167.35 144.38,-157.35 140.88,-167.35 147.88,-167.35"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- eti_ine_pro_thematic_present_suffix -->
 <g id="node5" class="node">
 <title>eti_ine_pro_thematic_present_suffix</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-eti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;eti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Forms imperfective&lt;BR/&gt;thematic verbs from&lt;BR/&gt;roots.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-352C281.12,-352 167.62,-352 167.62,-352 161.62,-352 155.62,-346 155.62,-340 155.62,-340 155.62,-306 155.62,-306 155.62,-300 161.62,-294 167.62,-294 167.62,-294 281.12,-294 281.12,-294 287.12,-294 293.12,-300 293.12,-306 293.12,-306 293.12,-340 293.12,-340 293.12,-346 287.12,-352 281.12,-352"/>
 <text xml:space="preserve" text-anchor="start" x="163.62" y="-339.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="209.38" y="-323.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;eti</text>
 <text xml:space="preserve" text-anchor="start" x="190.25" y="-315.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Forms imperfective</text>
@@ -92,8 +88,8 @@
 <!-- eti_ine_pro_thematic_present_suffix&#45;&gt;m_sgeti_ine_pro_sink_verb -->
 <g id="edge4" class="edge">
 <title>eti_ine_pro_thematic_present_suffix&#45;&gt;m_sgeti_ine_pro_sink_verb</title>
-<path fill="none" stroke="#666666" d="M200.81,-293.72C190.64,-281.52 178.77,-267.27 168.54,-255"/>
-<polygon fill="#666666" stroke="#666666" points="171.49,-253.07 162.4,-247.63 166.11,-257.55 171.49,-253.07"/>
+<path fill="none" stroke="#666666" d="M201.24,-294.23C190.84,-281.76 178.58,-267.05 168.11,-254.49"/>
+<polygon fill="#666666" stroke="#666666" points="170.92,-252.39 161.83,-246.94 165.54,-256.87 170.92,-252.39"/>
 <text xml:space="preserve" text-anchor="middle" x="193.38" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 </g>

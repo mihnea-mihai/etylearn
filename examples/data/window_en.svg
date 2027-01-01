@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>window_en_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/window" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;window&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. An opening, usually&lt;BR/&gt;covered by one or more…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M426.62,-50C426.62,-50 340.88,-50 340.88,-50 334.88,-50 328.88,-44 328.88,-38 328.88,-38 328.88,-12 328.88,-12 328.88,-6 334.88,0 340.88,0 340.88,0 426.62,0 426.62,0 432.62,0 438.62,-6 438.62,-12 438.62,-12 438.62,-38 438.62,-38 438.62,-44 432.62,-50 426.62,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M426.62,-50C426.62,-50 340.88,-50 340.88,-50 334.88,-50 328.88,-44 328.88,-38 328.88,-38 328.88,-12 328.88,-12 328.88,-6 334.88,0 340.88,0 340.88,0 426.62,0 426.62,0 432.62,0 438.62,-6 438.62,-12 438.62,-12 438.62,-38 438.62,-38 438.62,-44 432.62,-50 426.62,-50"/>
 <text xml:space="preserve" text-anchor="start" x="352.62" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="354.12" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">window</text>
 <text xml:space="preserve" text-anchor="start" x="344.75" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. An opening, usually</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>eye_en_see_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/eye" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;eye&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. An organ through which&lt;BR/&gt;animals see (“perceive…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M272,-148C272,-148 185.5,-148 185.5,-148 179.5,-148 173.5,-142 173.5,-136 173.5,-136 173.5,-110 173.5,-110 173.5,-104 179.5,-98 185.5,-98 185.5,-98 272,-98 272,-98 278,-98 284,-104 284,-110 284,-110 284,-136 284,-136 284,-142 278,-148 272,-148"/>
 <text xml:space="preserve" text-anchor="start" x="197.62" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="215.25" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">eye</text>
 <text xml:space="preserve" text-anchor="start" x="181.5" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. An organ through which</text>
@@ -35,15 +34,14 @@
 <!-- eye_en_see_noun&#45;&gt;window_en_noun -->
 <g id="edge1" class="edge">
 <title>eye_en_see_noun&#45;&gt;window_en_noun</title>
-<path fill="none" stroke="#666666" d="M268.26,-97.53C288.49,-85 313.29,-69.64 334.73,-56.36"/>
-<polygon fill="#666666" stroke="#666666" points="336.36,-59.47 343.02,-51.23 332.68,-53.52 336.36,-59.47"/>
+<path fill="none" stroke="#666666" d="M267.46,-98.02C287.37,-85.69 311.88,-70.52 333.25,-57.28"/>
+<polygon fill="#666666" stroke="#666666" points="334.88,-60.39 341.54,-52.15 331.19,-54.44 334.88,-60.39"/>
 <text xml:space="preserve" text-anchor="middle" x="338.03" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">compound</text>
 </g>
 <!-- wind_en_air_verb -->
 <g id="node3" class="node">
 <title>wind_en_air_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/wind" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;English · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;wind&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. To blow air through a&lt;BR/&gt;wind instrument or horn…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M556.25,-148C556.25,-148 471.25,-148 471.25,-148 465.25,-148 459.25,-142 459.25,-136 459.25,-136 459.25,-110 459.25,-110 459.25,-104 465.25,-98 471.25,-98 471.25,-98 556.25,-98 556.25,-98 562.25,-98 568.25,-104 568.25,-110 568.25,-110 568.25,-136 568.25,-136 568.25,-142 562.25,-148 556.25,-148"/>
 <text xml:space="preserve" text-anchor="start" x="483.75" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">English · verb</text>
 <text xml:space="preserve" text-anchor="start" x="495.38" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">wind</text>
 <text xml:space="preserve" text-anchor="start" x="471.38" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. To blow air through a</text>
@@ -54,15 +52,14 @@
 <!-- wind_en_air_verb&#45;&gt;window_en_noun -->
 <g id="edge2" class="edge">
 <title>wind_en_air_verb&#45;&gt;window_en_noun</title>
-<path fill="none" stroke="#666666" d="M480.61,-97.53C463.95,-85.23 443.59,-70.19 425.84,-57.08"/>
-<polygon fill="#666666" stroke="#666666" points="428.17,-54.45 418.05,-51.33 424.01,-60.08 428.17,-54.45"/>
+<path fill="none" stroke="#666666" d="M481.28,-98.02C464.89,-85.92 444.77,-71.06 427.08,-57.99"/>
+<polygon fill="#666666" stroke="#666666" points="429.42,-55.37 419.29,-52.25 425.26,-61 429.42,-55.37"/>
 <text xml:space="preserve" text-anchor="middle" x="479.03" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">compound</text>
 </g>
 <!-- vindauga_non_noun -->
 <g id="node4" class="node">
 <title>vindauga_non_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/vindauga" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;vindauga&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;window&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M380.88,-340C380.88,-340 314.62,-340 314.62,-340 308.62,-340 302.62,-334 302.62,-328 302.62,-328 302.62,-310 302.62,-310 302.62,-304 308.62,-298 314.62,-298 314.62,-298 380.88,-298 380.88,-298 386.88,-298 392.88,-304 392.88,-310 392.88,-310 392.88,-328 392.88,-328 392.88,-334 386.88,-340 380.88,-340"/>
 <text xml:space="preserve" text-anchor="start" x="310.62" y="-327.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="312.5" y="-311.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">vindauga</text>
 <text xml:space="preserve" text-anchor="start" x="334.25" y="-303.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">window</text>
@@ -73,7 +70,6 @@
 <g id="node7" class="node">
 <title>wyndowe_enm_noun</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/wyndowe" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;wyndowe&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. A window (opening for&lt;BR/&gt;light in a wall); 2. A…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M426.62,-246C426.62,-246 340.88,-246 340.88,-246 334.88,-246 328.88,-240 328.88,-234 328.88,-234 328.88,-208 328.88,-208 328.88,-202 334.88,-196 340.88,-196 340.88,-196 426.62,-196 426.62,-196 432.62,-196 438.62,-202 438.62,-208 438.62,-208 438.62,-234 438.62,-234 438.62,-240 432.62,-246 426.62,-246"/>
 <text xml:space="preserve" text-anchor="start" x="336.88" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="347.38" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">wyndowe</text>
 <text xml:space="preserve" text-anchor="start" x="339.12" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. A window (opening for</text>
@@ -84,15 +80,14 @@
 <!-- vindauga_non_noun&#45;&gt;wyndowe_enm_noun -->
 <g id="edge10" class="edge">
 <title>vindauga_non_noun&#45;&gt;wyndowe_enm_noun</title>
-<path fill="none" stroke="#666666" d="M355.38,-297.64C359.81,-285.83 365.51,-270.63 370.64,-256.95"/>
-<polygon fill="#666666" stroke="#666666" points="373.83,-258.42 374.06,-247.83 367.28,-255.96 373.83,-258.42"/>
+<path fill="none" stroke="#666666" d="M355.21,-298.11C359.69,-286.15 365.53,-270.59 370.75,-256.66"/>
+<polygon fill="#666666" stroke="#666666" points="374.01,-257.95 374.24,-247.36 367.45,-255.49 374.01,-257.95"/>
 <text xml:space="preserve" text-anchor="middle" x="387.78" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">borrowed</text>
 </g>
 <!-- h_weh_ine_pro_blow_root -->
 <g id="node5" class="node">
 <title>h_weh_ine_pro_blow_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82weh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂weh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to blow (of wind)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M473.12,-822C473.12,-822 366.38,-822 366.38,-822 360.38,-822 354.38,-816 354.38,-810 354.38,-810 354.38,-792 354.38,-792 354.38,-786 360.38,-780 366.38,-780 366.38,-780 473.12,-780 473.12,-780 479.12,-780 485.12,-786 485.12,-792 485.12,-792 485.12,-810 485.12,-810 485.12,-816 479.12,-822 473.12,-822"/>
 <text xml:space="preserve" text-anchor="start" x="362.38" y="-809.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="376.25" y="-793.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂weh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="390.12" y="-785.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to blow (of wind)</text>
@@ -103,7 +98,6 @@
 <g id="node26" class="node">
 <title>h_w_h_ti_ine_pro_verb</title>
 <g id="a_node26"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82w%E1%B8%97h%E2%82%81ti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂wḗh₁ti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to blow (of wind)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M554.25,-720C554.25,-720 445.25,-720 445.25,-720 439.25,-720 433.25,-714 433.25,-708 433.25,-708 433.25,-690 433.25,-690 433.25,-684 439.25,-678 445.25,-678 445.25,-678 554.25,-678 554.25,-678 560.25,-678 566.25,-684 566.25,-690 566.25,-690 566.25,-708 566.25,-708 566.25,-714 560.25,-720 554.25,-720"/>
 <text xml:space="preserve" text-anchor="start" x="441.25" y="-707.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · verb</text>
 <text xml:space="preserve" text-anchor="start" x="454" y="-691.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂wḗh₁ti</text>
 <text xml:space="preserve" text-anchor="start" x="470.12" y="-683.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to blow (of wind)</text>
@@ -113,15 +107,14 @@
 <!-- h_weh_ine_pro_blow_root&#45;&gt;h_w_h_ti_ine_pro_verb -->
 <g id="edge30" class="edge">
 <title>h_weh_ine_pro_blow_root&#45;&gt;h_w_h_ti_ine_pro_verb</title>
-<path fill="none" stroke="#666666" d="M435.94,-779.76C447.65,-765.12 463.64,-745.13 476.69,-728.83"/>
-<polygon fill="#666666" stroke="#666666" points="479.13,-731.38 482.64,-721.39 473.66,-727.01 479.13,-731.38"/>
+<path fill="none" stroke="#666666" d="M435.56,-780.24C447.39,-765.45 463.75,-745 476.99,-728.45"/>
+<polygon fill="#666666" stroke="#666666" points="479.52,-730.89 483.03,-720.9 474.05,-726.52 479.52,-730.89"/>
 <text xml:space="preserve" text-anchor="middle" x="483.15" y="-748.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- h_ek_ine_pro_see_root -->
 <g id="node6" class="node">
 <title>h_ek_ine_pro_see_root</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83ek%CA%B7-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₃ekʷ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to see; 2. eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-720C281.12,-720 174.38,-720 174.38,-720 168.38,-720 162.38,-714 162.38,-708 162.38,-708 162.38,-690 162.38,-690 162.38,-684 168.38,-678 174.38,-678 174.38,-678 281.12,-678 281.12,-678 287.12,-678 293.12,-684 293.12,-690 293.12,-690 293.12,-708 293.12,-708 293.12,-714 287.12,-720 281.12,-720"/>
 <text xml:space="preserve" text-anchor="start" x="170.38" y="-707.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="195.5" y="-691.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₃ekʷ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="199.25" y="-683.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to see; 2. eye</text>
@@ -132,7 +125,6 @@
 <g id="node12" class="node">
 <title>aug_gem_pro_noun</title>
 <g id="a_node12"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/aug%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*augô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M272.88,-618C272.88,-618 182.62,-618 182.62,-618 176.62,-618 170.62,-612 170.62,-606 170.62,-606 170.62,-588 170.62,-588 170.62,-582 176.62,-576 182.62,-576 182.62,-576 272.88,-576 272.88,-576 278.88,-576 284.88,-582 284.88,-588 284.88,-588 284.88,-606 284.88,-606 284.88,-612 278.88,-618 272.88,-618"/>
 <text xml:space="preserve" text-anchor="start" x="178.62" y="-605.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-589.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*augô</text>
 <text xml:space="preserve" text-anchor="start" x="221.38" y="-581.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">eye</text>
@@ -142,15 +134,14 @@
 <!-- h_ek_ine_pro_see_root&#45;&gt;aug_gem_pro_noun -->
 <g id="edge16" class="edge">
 <title>h_ek_ine_pro_see_root&#45;&gt;aug_gem_pro_noun</title>
-<path fill="none" stroke="#666666" d="M227.75,-677.76C227.75,-663.94 227.75,-645.34 227.75,-629.58"/>
-<polygon fill="#666666" stroke="#666666" points="231.25,-629.72 227.75,-619.72 224.25,-629.72 231.25,-629.72"/>
+<path fill="none" stroke="#666666" d="M227.75,-678.24C227.75,-664.14 227.75,-644.88 227.75,-628.77"/>
+<polygon fill="#666666" stroke="#666666" points="231.25,-629.23 227.75,-619.23 224.25,-629.23 231.25,-629.23"/>
 <text xml:space="preserve" text-anchor="middle" x="253.25" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 <!-- h_k_s_ine_pro_eye_noun -->
 <g id="node22" class="node">
 <title>h_k_s_ine_pro_eye_noun</title>
 <g id="a_node22"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83%C3%B3k%CA%B7s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₃ókʷs&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M128.38,-618C128.38,-618 17.12,-618 17.12,-618 11.12,-618 5.12,-612 5.12,-606 5.12,-606 5.12,-588 5.12,-588 5.12,-582 11.12,-576 17.12,-576 17.12,-576 128.38,-576 128.38,-576 134.38,-576 140.38,-582 140.38,-588 140.38,-588 140.38,-606 140.38,-606 140.38,-612 134.38,-618 128.38,-618"/>
 <text xml:space="preserve" text-anchor="start" x="13.12" y="-605.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="38.25" y="-589.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₃ókʷs</text>
 <text xml:space="preserve" text-anchor="start" x="66.38" y="-581.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">eye</text>
@@ -160,22 +151,21 @@
 <!-- h_ek_ine_pro_see_root&#45;&gt;h_k_s_ine_pro_eye_noun -->
 <g id="edge26" class="edge">
 <title>h_ek_ine_pro_see_root&#45;&gt;h_k_s_ine_pro_eye_noun</title>
-<path fill="none" stroke="#666666" d="M196.01,-677.52C172.29,-662.22 139.67,-641.17 113.94,-624.57"/>
-<polygon fill="#666666" stroke="#666666" points="116.02,-621.75 105.72,-619.27 112.23,-627.63 116.02,-621.75"/>
+<path fill="none" stroke="#666666" d="M196.76,-678C172.78,-662.54 139.39,-641 113.3,-624.16"/>
+<polygon fill="#666666" stroke="#666666" points="115.26,-621.26 104.96,-618.78 111.47,-627.14 115.26,-621.26"/>
 <text xml:space="preserve" text-anchor="middle" x="175.9" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- wyndowe_enm_noun&#45;&gt;window_en_noun -->
 <g id="edge3" class="edge">
 <title>wyndowe_enm_noun&#45;&gt;window_en_noun</title>
-<path fill="none" stroke="#666666" d="M383.75,-195.82C383.75,-162.13 383.75,-100.82 383.75,-61.82"/>
-<polygon fill="#666666" stroke="#666666" points="387.25,-62 383.75,-52 380.25,-62 387.25,-62"/>
+<path fill="none" stroke="#666666" d="M383.75,-196.21C383.75,-162.84 383.75,-101.81 383.75,-62.62"/>
+<polygon fill="#666666" stroke="#666666" points="387.25,-62.73 383.75,-52.73 380.25,-62.73 387.25,-62.73"/>
 <text xml:space="preserve" text-anchor="middle" x="402.12" y="-119.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- eye_enm_see_noun -->
 <g id="node8" class="node">
 <title>eye_enm_see_noun</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/eye" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;eye&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. The eye; the organ&lt;BR/&gt;used for sight.; 2. The…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M143.62,-344C143.62,-344 57.88,-344 57.88,-344 51.88,-344 45.88,-338 45.88,-332 45.88,-332 45.88,-306 45.88,-306 45.88,-300 51.88,-294 57.88,-294 57.88,-294 143.62,-294 143.62,-294 149.62,-294 155.62,-300 155.62,-306 155.62,-306 155.62,-332 155.62,-332 155.62,-338 149.62,-344 143.62,-344"/>
 <text xml:space="preserve" text-anchor="start" x="53.88" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="87.25" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">eye</text>
 <text xml:space="preserve" text-anchor="start" x="62.12" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. The eye; the organ</text>
@@ -187,7 +177,6 @@
 <g id="node11" class="node">
 <title>eyen_enm_noun</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/eyen" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;eyen&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;plural of eye (“eye”)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M271.62,-242C271.62,-242 185.88,-242 185.88,-242 179.88,-242 173.88,-236 173.88,-230 173.88,-230 173.88,-212 173.88,-212 173.88,-206 179.88,-200 185.88,-200 185.88,-200 271.62,-200 271.62,-200 277.62,-200 283.62,-206 283.62,-212 283.62,-212 283.62,-230 283.62,-230 283.62,-236 277.62,-242 271.62,-242"/>
 <text xml:space="preserve" text-anchor="start" x="181.88" y="-229.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="210.38" y="-213.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">eyen</text>
 <text xml:space="preserve" text-anchor="start" x="193.5" y="-205.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">plural of eye (“eye”)</text>
@@ -197,15 +186,14 @@
 <!-- eye_enm_see_noun&#45;&gt;eyen_enm_noun -->
 <g id="edge14" class="edge">
 <title>eye_enm_see_noun&#45;&gt;eyen_enm_noun</title>
-<path fill="none" stroke="#666666" d="M133.38,-293.53C151.5,-279.94 174.08,-263 192.72,-249.02"/>
-<polygon fill="#666666" stroke="#666666" points="194.68,-251.93 200.58,-243.13 190.48,-246.33 194.68,-251.93"/>
+<path fill="none" stroke="#666666" d="M132.72,-294.02C151.09,-280.25 174.2,-262.91 193.15,-248.7"/>
+<polygon fill="#666666" stroke="#666666" points="195.24,-251.5 201.14,-242.7 191.04,-245.9 195.24,-251.5"/>
 <text xml:space="preserve" text-anchor="middle" x="188.91" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- e_enm_noun -->
 <g id="node9" class="node">
 <title>e_enm_noun</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/e" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;e&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alternative form of eye&lt;BR/&gt;(“eye”)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M136.62,-246C136.62,-246 50.88,-246 50.88,-246 44.88,-246 38.88,-240 38.88,-234 38.88,-234 38.88,-208 38.88,-208 38.88,-202 44.88,-196 50.88,-196 50.88,-196 136.62,-196 136.62,-196 142.62,-196 148.62,-202 148.62,-208 148.62,-208 148.62,-234 148.62,-234 148.62,-240 142.62,-246 136.62,-246"/>
 <text xml:space="preserve" text-anchor="start" x="46.88" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="89.25" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">e</text>
 <text xml:space="preserve" text-anchor="start" x="54" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alternative form of eye</text>
@@ -216,15 +204,14 @@
 <!-- e_enm_noun&#45;&gt;eye_en_see_noun -->
 <g id="edge4" class="edge">
 <title>e_enm_noun&#45;&gt;eye_en_see_noun</title>
-<path fill="none" stroke="#666666" d="M128.17,-195.53C145.46,-183.23 166.61,-168.19 185.04,-155.08"/>
-<polygon fill="#666666" stroke="#666666" points="187.04,-157.95 193.16,-149.31 182.99,-152.25 187.04,-157.95"/>
+<path fill="none" stroke="#666666" d="M127.47,-196.02C145.24,-183.39 167.22,-167.75 186.16,-154.29"/>
+<polygon fill="#666666" stroke="#666666" points="188.11,-157.2 194.23,-148.55 184.05,-151.49 188.11,-157.2"/>
 <text xml:space="preserve" text-anchor="middle" x="187.71" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- eage_ang_noun -->
 <g id="node10" class="node">
 <title>eage_ang_noun</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/eage" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;eage&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M216.88,-434C216.88,-434 144.62,-434 144.62,-434 138.62,-434 132.62,-428 132.62,-422 132.62,-422 132.62,-404 132.62,-404 132.62,-398 138.62,-392 144.62,-392 144.62,-392 216.88,-392 216.88,-392 222.88,-392 228.88,-398 228.88,-404 228.88,-404 228.88,-422 228.88,-422 228.88,-428 222.88,-434 216.88,-434"/>
 <text xml:space="preserve" text-anchor="start" x="140.62" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="162.38" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">eage</text>
 <text xml:space="preserve" text-anchor="start" x="174.38" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">eye</text>
@@ -234,15 +221,14 @@
 <!-- eage_ang_noun&#45;&gt;eye_enm_see_noun -->
 <g id="edge11" class="edge">
 <title>eage_ang_noun&#45;&gt;eye_enm_see_noun</title>
-<path fill="none" stroke="#666666" d="M163,-391.58C153.12,-380.23 140.6,-365.82 129.37,-352.92"/>
-<polygon fill="#666666" stroke="#666666" points="132.06,-350.67 122.85,-345.42 126.77,-355.26 132.06,-350.67"/>
+<path fill="none" stroke="#666666" d="M163.39,-392.04C153.29,-380.42 140.31,-365.5 128.79,-352.25"/>
+<polygon fill="#666666" stroke="#666666" points="131.67,-350.23 122.47,-344.98 126.39,-354.82 131.67,-350.23"/>
 <text xml:space="preserve" text-anchor="middle" x="163.91" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- eagan_ang_noun -->
 <g id="node13" class="node">
 <title>eagan_ang_noun</title>
 <g id="a_node13"><a xlink:href="https://en.wiktionary.org/wiki/eagan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;eagan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. inflection of ēage:;&lt;BR/&gt;2. genitive/dative…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M264.88,-344C264.88,-344 192.62,-344 192.62,-344 186.62,-344 180.62,-338 180.62,-332 180.62,-332 180.62,-306 180.62,-306 180.62,-300 186.62,-294 192.62,-294 192.62,-294 264.88,-294 264.88,-294 270.88,-294 276.88,-300 276.88,-306 276.88,-306 276.88,-332 276.88,-332 276.88,-338 270.88,-344 264.88,-344"/>
 <text xml:space="preserve" text-anchor="start" x="188.62" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="205.5" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">eagan</text>
 <text xml:space="preserve" text-anchor="start" x="192" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. inflection of ēage:;</text>
@@ -253,22 +239,21 @@
 <!-- eage_ang_noun&#45;&gt;eagan_ang_noun -->
 <g id="edge17" class="edge">
 <title>eage_ang_noun&#45;&gt;eagan_ang_noun</title>
-<path fill="none" stroke="#666666" d="M191.4,-391.58C197.1,-380.66 204.27,-366.93 210.8,-354.41"/>
-<polygon fill="#666666" stroke="#666666" points="213.86,-356.1 215.38,-345.62 207.65,-352.87 213.86,-356.1"/>
+<path fill="none" stroke="#666666" d="M191.17,-392.04C197,-380.86 204.42,-366.63 211.13,-353.77"/>
+<polygon fill="#666666" stroke="#666666" points="214.09,-355.66 215.61,-345.18 207.88,-352.43 214.09,-355.66"/>
 <text xml:space="preserve" text-anchor="middle" x="222.69" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- eyen_enm_noun&#45;&gt;eye_en_see_noun -->
 <g id="edge5" class="edge">
 <title>eyen_enm_noun&#45;&gt;eye_en_see_noun</title>
-<path fill="none" stroke="#666666" d="M228.75,-199.64C228.75,-188.06 228.75,-173.23 228.75,-159.77"/>
-<polygon fill="#666666" stroke="#666666" points="232.25,-159.92 228.75,-149.92 225.25,-159.92 232.25,-159.92"/>
+<path fill="none" stroke="#666666" d="M228.75,-200.11C228.75,-188.27 228.75,-172.9 228.75,-159.08"/>
+<polygon fill="#666666" stroke="#666666" points="232.25,-159.46 228.75,-149.46 225.25,-159.46 232.25,-159.46"/>
 <text xml:space="preserve" text-anchor="middle" x="247.12" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- aug_gmw_pro_noun -->
 <g id="node14" class="node">
 <title>aug_gmw_pro_noun</title>
 <g id="a_node14"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/aug%C4%81" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*augā&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M238.62,-524C238.62,-524 122.88,-524 122.88,-524 116.88,-524 110.88,-518 110.88,-512 110.88,-512 110.88,-494 110.88,-494 110.88,-488 116.88,-482 122.88,-482 122.88,-482 238.62,-482 238.62,-482 244.62,-482 250.62,-488 250.62,-494 250.62,-494 250.62,-512 250.62,-512 250.62,-518 244.62,-524 238.62,-524"/>
 <text xml:space="preserve" text-anchor="start" x="118.88" y="-511.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="159" y="-495.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*augā</text>
 <text xml:space="preserve" text-anchor="start" x="174.38" y="-487.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">eye</text>
@@ -278,15 +263,14 @@
 <!-- aug_gem_pro_noun&#45;&gt;aug_gmw_pro_noun -->
 <g id="edge18" class="edge">
 <title>aug_gem_pro_noun&#45;&gt;aug_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M217.32,-575.58C211.11,-563.43 203.12,-547.79 196.19,-534.23"/>
-<polygon fill="#666666" stroke="#666666" points="199.51,-533.02 191.84,-525.71 193.27,-536.21 199.51,-533.02"/>
+<path fill="none" stroke="#666666" d="M217.55,-576.04C211.27,-563.74 203.1,-547.74 196.05,-533.95"/>
+<polygon fill="#666666" stroke="#666666" points="199.28,-532.58 191.62,-525.27 193.05,-535.77 199.28,-532.58"/>
 <text xml:space="preserve" text-anchor="middle" x="224.03" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- node_gmq_pro_noun -->
 <g id="node24" class="node">
 <title>node_gmq_pro_noun</title>
 <g id="a_node24"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Norse/%E1%9A%A8%E1%9A%A2%E1%9A%B7%E1%9A%A8" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ᚨᚢᚷᚨ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M362,-524C362,-524 287.5,-524 287.5,-524 281.5,-524 275.5,-518 275.5,-512 275.5,-512 275.5,-494 275.5,-494 275.5,-488 281.5,-482 287.5,-482 287.5,-482 362,-482 362,-482 368,-482 374,-488 374,-494 374,-494 374,-512 374,-512 374,-518 368,-524 362,-524"/>
 <text xml:space="preserve" text-anchor="start" x="283.5" y="-511.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="287.25" y="-495.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ᚨᚢᚷᚨ</text>
 <text xml:space="preserve" text-anchor="start" x="318.38" y="-487.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">eye</text>
@@ -296,29 +280,28 @@
 <!-- aug_gem_pro_noun&#45;&gt;node_gmq_pro_noun -->
 <g id="edge29" class="edge">
 <title>aug_gem_pro_noun&#45;&gt;node_gmq_pro_noun</title>
-<path fill="none" stroke="#666666" d="M249.28,-575.58C262.71,-562.84 280.2,-546.25 294.96,-532.25"/>
-<polygon fill="#666666" stroke="#666666" points="297.34,-534.82 302.18,-525.4 292.52,-529.74 297.34,-534.82"/>
+<path fill="none" stroke="#666666" d="M248.8,-576.04C262.53,-563.02 280.63,-545.85 295.72,-531.54"/>
+<polygon fill="#666666" stroke="#666666" points="297.8,-534.39 302.65,-524.97 292.98,-529.31 297.8,-534.39"/>
 <text xml:space="preserve" text-anchor="middle" x="300.43" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- eagan_ang_noun&#45;&gt;eyen_enm_noun -->
 <g id="edge15" class="edge">
 <title>eagan_ang_noun&#45;&gt;eyen_enm_noun</title>
-<path fill="none" stroke="#666666" d="M228.75,-293.53C228.75,-281.36 228.75,-266.52 228.75,-253.52"/>
-<polygon fill="#666666" stroke="#666666" points="232.25,-253.73 228.75,-243.73 225.25,-253.73 232.25,-253.73"/>
+<path fill="none" stroke="#666666" d="M228.75,-294.27C228.75,-281.82 228.75,-266.4 228.75,-253.02"/>
+<polygon fill="#666666" stroke="#666666" points="232.25,-253.41 228.75,-243.41 225.25,-253.41 232.25,-253.41"/>
 <text xml:space="preserve" text-anchor="middle" x="247.12" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- aug_gmw_pro_noun&#45;&gt;eage_ang_noun -->
 <g id="edge13" class="edge">
 <title>aug_gmw_pro_noun&#45;&gt;eage_ang_noun</title>
-<path fill="none" stroke="#666666" d="M180.75,-481.59C180.75,-470.93 180.75,-457.64 180.75,-445.68"/>
-<polygon fill="#666666" stroke="#666666" points="184.25,-445.81 180.75,-435.81 177.25,-445.81 184.25,-445.81"/>
+<path fill="none" stroke="#666666" d="M180.75,-482.03C180.75,-471.12 180.75,-457.36 180.75,-445.07"/>
+<polygon fill="#666666" stroke="#666666" points="184.25,-445.4 180.75,-435.4 177.25,-445.4 184.25,-445.4"/>
 <text xml:space="preserve" text-anchor="middle" x="199.12" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- wind_ang_air_noun -->
 <g id="node15" class="node">
 <title>wind_ang_air_noun</title>
 <g id="a_node15"><a xlink:href="https://en.wiktionary.org/wiki/wind" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;wind&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. wind; 2. flatulence&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M616.88,-340C616.88,-340 544.62,-340 544.62,-340 538.62,-340 532.62,-334 532.62,-328 532.62,-328 532.62,-310 532.62,-310 532.62,-304 538.62,-298 544.62,-298 544.62,-298 616.88,-298 616.88,-298 622.88,-298 628.88,-304 628.88,-310 628.88,-310 628.88,-328 628.88,-328 628.88,-334 622.88,-340 616.88,-340"/>
 <text xml:space="preserve" text-anchor="start" x="540.62" y="-327.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="562.38" y="-311.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">wind</text>
 <text xml:space="preserve" text-anchor="start" x="544.38" y="-303.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. wind; 2. flatulence</text>
@@ -329,7 +312,6 @@
 <g id="node16" class="node">
 <title>wynd_enm_wind_noun</title>
 <g id="a_node16"><a xlink:href="https://en.wiktionary.org/wiki/wynd" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;wynd&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;wind&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M571.62,-242C571.62,-242 485.88,-242 485.88,-242 479.88,-242 473.88,-236 473.88,-230 473.88,-230 473.88,-212 473.88,-212 473.88,-206 479.88,-200 485.88,-200 485.88,-200 571.62,-200 571.62,-200 577.62,-200 583.62,-206 583.62,-212 583.62,-212 583.62,-230 583.62,-230 583.62,-236 577.62,-242 571.62,-242"/>
 <text xml:space="preserve" text-anchor="start" x="481.88" y="-229.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="508.12" y="-213.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">wynd</text>
 <text xml:space="preserve" text-anchor="start" x="520.5" y="-205.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">wind</text>
@@ -339,22 +321,21 @@
 <!-- wind_ang_air_noun&#45;&gt;wynd_enm_wind_noun -->
 <g id="edge20" class="edge">
 <title>wind_ang_air_noun&#45;&gt;wynd_enm_wind_noun</title>
-<path fill="none" stroke="#666666" d="M569.72,-297.64C562.55,-284.4 553.08,-266.91 545.05,-252.08"/>
-<polygon fill="#666666" stroke="#666666" points="548.32,-250.79 540.48,-243.66 542.17,-254.12 548.32,-250.79"/>
+<path fill="none" stroke="#666666" d="M569.98,-298.11C562.72,-284.72 553.03,-266.83 544.87,-251.76"/>
+<polygon fill="#666666" stroke="#666666" points="548.07,-250.32 540.23,-243.2 541.92,-253.66 548.07,-250.32"/>
 <text xml:space="preserve" text-anchor="middle" x="576.24" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- wynd_enm_wind_noun&#45;&gt;wind_en_air_verb -->
 <g id="edge6" class="edge">
 <title>wynd_enm_wind_noun&#45;&gt;wind_en_air_verb</title>
-<path fill="none" stroke="#666666" d="M525.57,-199.64C523.76,-188.06 521.44,-173.23 519.34,-159.77"/>
-<polygon fill="#666666" stroke="#666666" points="522.8,-159.25 517.8,-149.91 515.88,-160.33 522.8,-159.25"/>
+<path fill="none" stroke="#666666" d="M525.64,-200.11C523.79,-188.27 521.39,-172.9 519.23,-159.08"/>
+<polygon fill="#666666" stroke="#666666" points="522.73,-158.78 517.72,-149.44 515.81,-159.86 522.73,-158.78"/>
 <text xml:space="preserve" text-anchor="middle" x="540.52" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- windaz_gem_pro_noun -->
 <g id="node17" class="node">
 <title>windaz_gem_pro_noun</title>
 <g id="a_node17"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/windaz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*windaz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;wind&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M544.88,-524C544.88,-524 454.62,-524 454.62,-524 448.62,-524 442.62,-518 442.62,-512 442.62,-512 442.62,-494 442.62,-494 442.62,-488 448.62,-482 454.62,-482 454.62,-482 544.88,-482 544.88,-482 550.88,-482 556.88,-488 556.88,-494 556.88,-494 556.88,-512 556.88,-512 556.88,-518 550.88,-524 544.88,-524"/>
 <text xml:space="preserve" text-anchor="start" x="450.62" y="-511.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="469.75" y="-495.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*windaz</text>
 <text xml:space="preserve" text-anchor="start" x="491.5" y="-487.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">wind</text>
@@ -365,7 +346,6 @@
 <g id="node18" class="node">
 <title>wind_gmw_pro_noun</title>
 <g id="a_node18"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/wind" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*wind&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;wind&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M638.62,-434C638.62,-434 522.88,-434 522.88,-434 516.88,-434 510.88,-428 510.88,-422 510.88,-422 510.88,-404 510.88,-404 510.88,-398 516.88,-392 522.88,-392 522.88,-392 638.62,-392 638.62,-392 644.62,-392 650.62,-398 650.62,-404 650.62,-404 650.62,-422 650.62,-422 650.62,-428 644.62,-434 638.62,-434"/>
 <text xml:space="preserve" text-anchor="start" x="518.88" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="559.38" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*wind</text>
 <text xml:space="preserve" text-anchor="start" x="572.5" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">wind</text>
@@ -375,15 +355,14 @@
 <!-- windaz_gem_pro_noun&#45;&gt;wind_gmw_pro_noun -->
 <g id="edge22" class="edge">
 <title>windaz_gem_pro_noun&#45;&gt;wind_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M518.54,-481.59C529.17,-470.04 542.64,-455.41 554.32,-442.72"/>
-<polygon fill="#666666" stroke="#666666" points="556.84,-445.14 561.04,-435.41 551.69,-440.4 556.84,-445.14"/>
+<path fill="none" stroke="#666666" d="M518.13,-482.03C529,-470.22 542.95,-455.07 554.92,-442.07"/>
+<polygon fill="#666666" stroke="#666666" points="557.22,-444.73 561.42,-435 552.07,-439.99 557.22,-444.73"/>
 <text xml:space="preserve" text-anchor="middle" x="563.47" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- vindr_non_noun -->
 <g id="node20" class="node">
 <title>vindr_non_noun</title>
 <g id="a_node20"><a xlink:href="https://en.wiktionary.org/wiki/vindr" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;vindr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;wind&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M473.88,-434C473.88,-434 407.62,-434 407.62,-434 401.62,-434 395.62,-428 395.62,-422 395.62,-422 395.62,-404 395.62,-404 395.62,-398 401.62,-392 407.62,-392 407.62,-392 473.88,-392 473.88,-392 479.88,-392 485.88,-398 485.88,-404 485.88,-404 485.88,-422 485.88,-422 485.88,-428 479.88,-434 473.88,-434"/>
 <text xml:space="preserve" text-anchor="start" x="403.62" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="421.25" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">vindr</text>
 <text xml:space="preserve" text-anchor="start" x="432.5" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">wind</text>
@@ -393,22 +372,21 @@
 <!-- windaz_gem_pro_noun&#45;&gt;vindr_non_noun -->
 <g id="edge24" class="edge">
 <title>windaz_gem_pro_noun&#45;&gt;vindr_non_noun</title>
-<path fill="none" stroke="#666666" d="M486.07,-481.59C478.54,-470.37 469.08,-456.25 460.74,-443.82"/>
-<polygon fill="#666666" stroke="#666666" points="463.68,-441.91 455.2,-435.56 457.86,-445.81 463.68,-441.91"/>
+<path fill="none" stroke="#666666" d="M486.36,-482.03C478.67,-470.56 468.86,-455.93 460.32,-443.19"/>
+<polygon fill="#666666" stroke="#666666" points="463.4,-441.5 454.93,-435.15 457.59,-445.4 463.4,-441.5"/>
 <text xml:space="preserve" text-anchor="middle" x="492.16" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- wind_gmw_pro_noun&#45;&gt;wind_ang_air_noun -->
 <g id="edge19" class="edge">
 <title>wind_gmw_pro_noun&#45;&gt;wind_ang_air_noun</title>
-<path fill="none" stroke="#666666" d="M580.75,-391.58C580.75,-379.91 580.75,-365.01 580.75,-351.84"/>
-<polygon fill="#666666" stroke="#666666" points="584.25,-351.87 580.75,-341.87 577.25,-351.87 584.25,-351.87"/>
+<path fill="none" stroke="#666666" d="M580.75,-392.04C580.75,-380.1 580.75,-364.68 580.75,-351.17"/>
+<polygon fill="#666666" stroke="#666666" points="584.25,-351.44 580.75,-341.44 577.25,-351.44 584.25,-351.44"/>
 <text xml:space="preserve" text-anchor="middle" x="599.12" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- auga_non_noun -->
 <g id="node19" class="node">
 <title>auga_non_noun</title>
 <g id="a_node19"><a xlink:href="https://en.wiktionary.org/wiki/auga" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;auga&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;eye&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M344.88,-434C344.88,-434 278.62,-434 278.62,-434 272.62,-434 266.62,-428 266.62,-422 266.62,-422 266.62,-404 266.62,-404 266.62,-398 272.62,-392 278.62,-392 278.62,-392 344.88,-392 344.88,-392 350.88,-392 356.88,-398 356.88,-404 356.88,-404 356.88,-422 356.88,-422 356.88,-428 350.88,-434 344.88,-434"/>
 <text xml:space="preserve" text-anchor="start" x="274.62" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="293" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">auga</text>
 <text xml:space="preserve" text-anchor="start" x="305.38" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">eye</text>
@@ -418,22 +396,21 @@
 <!-- auga_non_noun&#45;&gt;vindauga_non_noun -->
 <g id="edge7" class="edge">
 <title>auga_non_noun&#45;&gt;vindauga_non_noun</title>
-<path fill="none" stroke="#666666" d="M284.26,-391.72C275.71,-382.87 269.89,-372.2 275.75,-362 280.06,-354.5 286.28,-348.21 293.28,-342.98"/>
-<polygon fill="#666666" stroke="#666666" points="294.81,-346.17 301.23,-337.74 290.95,-340.32 294.81,-346.17"/>
+<path fill="none" stroke="#666666" d="M284.73,-392.2C275.93,-383.26 269.78,-372.39 275.75,-362 280.11,-354.41 286.42,-348.07 293.53,-342.8"/>
+<polygon fill="#666666" stroke="#666666" points="295.15,-345.92 301.6,-337.52 291.32,-340.06 295.15,-345.92"/>
 <text xml:space="preserve" text-anchor="middle" x="320.75" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base/compound</text>
 </g>
 <!-- vindr_non_noun&#45;&gt;vindauga_non_noun -->
 <g id="edge8" class="edge">
 <title>vindr_non_noun&#45;&gt;vindauga_non_noun</title>
-<path fill="none" stroke="#666666" d="M412.11,-391.54C405.19,-386.13 397.99,-380.09 391.75,-374 384.08,-366.51 376.45,-357.74 369.74,-349.46"/>
-<polygon fill="#666666" stroke="#666666" points="372.5,-347.3 363.56,-341.61 367,-351.63 372.5,-347.3"/>
+<path fill="none" stroke="#666666" d="M412.88,-392.14C405.72,-386.58 398.22,-380.32 391.75,-374 383.87,-366.31 376.03,-357.25 369.2,-348.78"/>
+<polygon fill="#666666" stroke="#666666" points="372.09,-346.8 363.16,-341.1 366.58,-351.13 372.09,-346.8"/>
 <text xml:space="preserve" text-anchor="middle" x="436.75" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base/compound</text>
 </g>
 <!-- vind_non_noun -->
 <g id="node21" class="node">
 <title>vind_non_noun</title>
 <g id="a_node21"><a xlink:href="https://en.wiktionary.org/wiki/vind" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;vind&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;indefinite accusative&lt;BR/&gt;singular of vindr&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M495.88,-344C495.88,-344 429.62,-344 429.62,-344 423.62,-344 417.62,-338 417.62,-332 417.62,-332 417.62,-306 417.62,-306 417.62,-300 423.62,-294 429.62,-294 429.62,-294 495.88,-294 495.88,-294 501.88,-294 507.88,-300 507.88,-306 507.88,-306 507.88,-332 507.88,-332 507.88,-338 501.88,-344 495.88,-344"/>
 <text xml:space="preserve" text-anchor="start" x="425.62" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="446.25" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">vind</text>
 <text xml:space="preserve" text-anchor="start" x="427.5" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">indefinite accusative</text>
@@ -444,29 +421,28 @@
 <!-- vindr_non_noun&#45;&gt;vind_non_noun -->
 <g id="edge25" class="edge">
 <title>vindr_non_noun&#45;&gt;vind_non_noun</title>
-<path fill="none" stroke="#666666" d="M473.64,-391.89C479.35,-386.81 484.49,-380.82 487.75,-374 490.79,-367.64 490.43,-360.83 488.27,-354.26"/>
-<polygon fill="#666666" stroke="#666666" points="491.64,-353.22 484.26,-345.62 485.29,-356.17 491.64,-353.22"/>
+<path fill="none" stroke="#666666" d="M473.17,-392.31C479.07,-387.14 484.4,-381.01 487.75,-374 490.82,-367.58 490.42,-360.7 488.21,-354.08"/>
+<polygon fill="#666666" stroke="#666666" points="491.53,-352.91 484.1,-345.35 485.19,-355.89 491.53,-352.91"/>
 <text xml:space="preserve" text-anchor="middle" x="506.46" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- vind_non_noun&#45;&gt;wyndowe_enm_noun -->
 <g id="edge9" class="edge">
 <title>vind_non_noun&#45;&gt;wyndowe_enm_noun</title>
-<path fill="none" stroke="#666666" d="M442.61,-293.53C433.05,-281.9 421.47,-267.84 411.12,-255.26"/>
-<polygon fill="#666666" stroke="#666666" points="413.87,-253.09 404.81,-247.6 408.47,-257.54 413.87,-253.09"/>
+<path fill="none" stroke="#666666" d="M443.22,-294.27C433.35,-282.27 421.21,-267.52 410.48,-254.49"/>
+<polygon fill="#666666" stroke="#666666" points="413.35,-252.46 404.29,-246.96 407.94,-256.9 413.35,-252.46"/>
 <text xml:space="preserve" text-anchor="middle" x="448.98" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- h_k_s_ine_pro_eye_noun&#45;&gt;eye_enm_see_noun -->
 <g id="edge12" class="edge">
 <title>h_k_s_ine_pro_eye_noun&#45;&gt;eye_enm_see_noun</title>
-<path fill="none" stroke="#666666" d="M74.81,-575.71C79.54,-529.12 91.21,-414.03 97.15,-355.47"/>
-<polygon fill="#666666" stroke="#666666" points="100.61,-356.01 98.14,-345.71 93.65,-355.31 100.61,-356.01"/>
+<path fill="none" stroke="#666666" d="M74.76,-576.15C79.47,-529.78 91.23,-413.84 97.18,-355.18"/>
+<polygon fill="#666666" stroke="#666666" points="100.64,-355.72 98.17,-345.41 93.68,-355.01 100.64,-355.72"/>
 <text xml:space="preserve" text-anchor="middle" x="105.45" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_w_h_n_ts_ine_pro_adj -->
 <g id="node23" class="node">
 <title>h_w_h_n_ts_ine_pro_adj</title>
 <g id="a_node23"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82w%C3%A9h%E2%82%81n%CC%A5ts" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂wéh₁n̥ts&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. blowing; 2. that which&lt;BR/&gt;blows; the wind, air&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M551.25,-622C551.25,-622 448.25,-622 448.25,-622 442.25,-622 436.25,-616 436.25,-610 436.25,-610 436.25,-584 436.25,-584 436.25,-578 442.25,-572 448.25,-572 448.25,-572 551.25,-572 551.25,-572 557.25,-572 563.25,-578 563.25,-584 563.25,-584 563.25,-610 563.25,-610 563.25,-616 557.25,-622 551.25,-622"/>
 <text xml:space="preserve" text-anchor="start" x="444.25" y="-609.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · adj</text>
 <text xml:space="preserve" text-anchor="start" x="446.88" y="-593.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂wéh₁n̥ts</text>
 <text xml:space="preserve" text-anchor="start" x="457" y="-585.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. blowing; 2. that which</text>
@@ -477,22 +453,21 @@
 <!-- h_w_h_n_ts_ine_pro_adj&#45;&gt;windaz_gem_pro_noun -->
 <g id="edge21" class="edge">
 <title>h_w_h_n_ts_ine_pro_adj&#45;&gt;windaz_gem_pro_noun</title>
-<path fill="none" stroke="#666666" d="M499.75,-571.83C499.75,-560.73 499.75,-547.42 499.75,-535.54"/>
-<polygon fill="#666666" stroke="#666666" points="503.25,-535.79 499.75,-525.79 496.25,-535.79 503.25,-535.79"/>
+<path fill="none" stroke="#666666" d="M499.75,-572.31C499.75,-561.05 499.75,-547.43 499.75,-535.33"/>
+<polygon fill="#666666" stroke="#666666" points="503.25,-535.39 499.75,-525.39 496.25,-535.39 503.25,-535.39"/>
 <text xml:space="preserve" text-anchor="middle" x="518.12" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- node_gmq_pro_noun&#45;&gt;auga_non_noun -->
 <g id="edge23" class="edge">
 <title>node_gmq_pro_noun&#45;&gt;auga_non_noun</title>
-<path fill="none" stroke="#666666" d="M321.73,-481.59C320.16,-470.93 318.2,-457.64 316.43,-445.68"/>
-<polygon fill="#666666" stroke="#666666" points="319.89,-445.18 314.97,-435.8 312.97,-446.2 319.89,-445.18"/>
+<path fill="none" stroke="#666666" d="M321.8,-482.03C320.19,-471.12 318.16,-457.36 316.34,-445.07"/>
+<polygon fill="#666666" stroke="#666666" points="319.83,-444.77 314.91,-435.39 312.91,-445.79 319.83,-444.77"/>
 <text xml:space="preserve" text-anchor="middle" x="337.4" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- s_ine_pro_acrostatic_suffix -->
 <g id="node25" class="node">
 <title>s_ine_pro_acrostatic_suffix</title>
 <g id="a_node25"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;s&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Derives feminine&lt;BR/&gt;acrostatic root nouns&lt;BR/&gt;from roots.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.5,-728C125.5,-728 12,-728 12,-728 6,-728 0,-722 0,-716 0,-716 0,-682 0,-682 0,-676 6,-670 12,-670 12,-670 125.5,-670 125.5,-670 131.5,-670 137.5,-676 137.5,-682 137.5,-682 137.5,-716 137.5,-716 137.5,-722 131.5,-728 125.5,-728"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-715.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="58.62" y="-699.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;s</text>
 <text xml:space="preserve" text-anchor="start" x="39.12" y="-691.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Derives feminine</text>
@@ -504,22 +479,21 @@
 <!-- s_ine_pro_acrostatic_suffix&#45;&gt;h_k_s_ine_pro_eye_noun -->
 <g id="edge27" class="edge">
 <title>s_ine_pro_acrostatic_suffix&#45;&gt;h_k_s_ine_pro_eye_noun</title>
-<path fill="none" stroke="#666666" d="M69.89,-669.61C70.39,-657.06 70.98,-642.25 71.5,-629.37"/>
-<polygon fill="#666666" stroke="#666666" points="74.98,-629.84 71.88,-619.71 67.98,-629.56 74.98,-629.84"/>
+<path fill="none" stroke="#666666" d="M69.86,-670.14C70.37,-657.4 70.98,-642.25 71.5,-629.14"/>
+<polygon fill="#666666" stroke="#666666" points="75,-629.43 71.9,-619.3 68,-629.15 75,-629.43"/>
 <text xml:space="preserve" text-anchor="middle" x="79.99" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- h_w_h_ti_ine_pro_verb&#45;&gt;h_w_h_n_ts_ine_pro_adj -->
 <g id="edge28" class="edge">
 <title>h_w_h_ti_ine_pro_verb&#45;&gt;h_w_h_n_ts_ine_pro_adj</title>
-<path fill="none" stroke="#666666" d="M499.75,-677.76C499.75,-665.15 499.75,-648.57 499.75,-633.8"/>
-<polygon fill="#666666" stroke="#666666" points="503.25,-633.96 499.75,-623.96 496.25,-633.96 503.25,-633.96"/>
+<path fill="none" stroke="#666666" d="M499.75,-678.24C499.75,-665.36 499.75,-648.19 499.75,-633.04"/>
+<polygon fill="#666666" stroke="#666666" points="503.25,-633.46 499.75,-623.46 496.25,-633.46 503.25,-633.46"/>
 <text xml:space="preserve" text-anchor="middle" x="515.5" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- ti_ine_pro_verb_suffix -->
 <g id="node27" class="node">
 <title>ti_ine_pro_verb_suffix</title>
 <g id="a_node27"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-ti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;ti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Forms regular&lt;BR/&gt;imperfective verbs&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M635.5,-826C635.5,-826 522,-826 522,-826 516,-826 510,-820 510,-814 510,-814 510,-788 510,-788 510,-782 516,-776 522,-776 522,-776 635.5,-776 635.5,-776 641.5,-776 647.5,-782 647.5,-788 647.5,-788 647.5,-814 647.5,-814 647.5,-820 641.5,-826 635.5,-826"/>
 <text xml:space="preserve" text-anchor="start" x="518" y="-813.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="568.25" y="-797.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;ti</text>
 <text xml:space="preserve" text-anchor="start" x="553.25" y="-789.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Forms regular</text>
@@ -530,8 +504,8 @@
 <!-- ti_ine_pro_verb_suffix&#45;&gt;h_w_h_ti_ine_pro_verb -->
 <g id="edge31" class="edge">
 <title>ti_ine_pro_verb_suffix&#45;&gt;h_w_h_ti_ine_pro_verb</title>
-<path fill="none" stroke="#666666" d="M559.42,-775.54C548.3,-761.46 534.26,-743.69 522.6,-728.92"/>
-<polygon fill="#666666" stroke="#666666" points="525.57,-727.04 516.63,-721.36 520.08,-731.38 525.57,-727.04"/>
+<path fill="none" stroke="#666666" d="M559.83,-776.05C548.56,-761.79 534.2,-743.61 522.34,-728.6"/>
+<polygon fill="#666666" stroke="#666666" points="525.22,-726.59 516.27,-720.91 519.72,-730.93 525.22,-726.59"/>
 <text xml:space="preserve" text-anchor="middle" x="552.98" y="-748.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 </g>

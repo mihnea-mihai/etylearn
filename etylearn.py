@@ -1644,7 +1644,9 @@ def emit_dot(root_source_id, order, edges, langs, conn=None,
     arrows point from ancestor to descendant.
     direction: 'TB', 'BT', 'LR', or 'RL' (default 'TB' puts ancestors on
     top, arrows pointing down to descendants).
-    highlight_root: when True, gives the root node a thicker border.
+    highlight_root: when True, renders the root (trigger) node as a
+    yellow-filled box with a thick border; every other node is bare text
+    (no border, no background).
     node_url_func: optional callable (source_id, lang, word, pos, etym_id)
     returning the URL attached to each node; defaults to the node's
     English Wiktionary page.
@@ -1680,8 +1682,7 @@ def emit_dot(root_source_id, order, edges, langs, conn=None,
         'digraph ancestry {',
         f'    graph [rankdir={direction}, bgcolor="transparent", pad="0.2", '
         'nodesep="0.35", ranksep="0.5"];',
-        '    node [shape=box, style="rounded,filled", fillcolor="#f6f8fa", '
-        'color="#d0d7de", fontname="Helvetica", fontcolor="#000000"];',
+        '    node [shape=plaintext, fontname="Helvetica", fontcolor="#000000"];',
         '    edge [color="#666666", fontname="Helvetica", fontsize=10, '
         'fontcolor="#333333"];',
     ]
@@ -1717,10 +1718,10 @@ def emit_dot(root_source_id, order, edges, langs, conn=None,
             f'label=<{label}>',
             f'URL={dot_quote(url)}',
         ]
-        if is_recon(lang):
-            attrs.append('style="rounded,filled,dashed"')
         if highlight_root and sid == root_source_id:
-            attrs.extend(('penwidth=3', 'color="#333333"'))
+            attrs.extend(('shape=box', 'style="rounded,filled"',
+                          'fillcolor="#fff3cd"', 'color="#333333"',
+                          'penwidth=3'))
         lines.append(f'    {dot_quote(idx[sid])} [' + ', '.join(attrs) + '];')
     for u, v, rel in edges:
         if u not in idx or v not in idx:

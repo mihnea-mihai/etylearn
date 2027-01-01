@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>Mond_de_name</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/Mond" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · name&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;Mond&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;the Moon; Earth&#39;s only&lt;BR/&gt;natural satellite, and…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M105.62,-50C105.62,-50 34.12,-50 34.12,-50 28.12,-50 22.12,-44 22.12,-38 22.12,-38 22.12,-12 22.12,-12 22.12,-6 28.12,0 34.12,0 34.12,0 105.62,0 105.62,0 111.62,0 117.62,-6 117.62,-12 117.62,-12 117.62,-38 117.62,-38 117.62,-44 111.62,-50 105.62,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M105.62,-50C105.62,-50 34.12,-50 34.12,-50 28.12,-50 22.12,-44 22.12,-38 22.12,-38 22.12,-12 22.12,-12 22.12,-6 28.12,0 34.12,0 34.12,0 105.62,0 105.62,0 111.62,0 117.62,-6 117.62,-12 117.62,-12 117.62,-38 117.62,-38 117.62,-44 111.62,-50 105.62,-50"/>
 <text xml:space="preserve" text-anchor="start" x="36.12" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · name</text>
 <text xml:space="preserve" text-anchor="start" x="48.5" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">Mond</text>
 <text xml:space="preserve" text-anchor="start" x="30.12" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">the Moon; Earth&#39;s only</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>mano_goh_Moon_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/mano" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;mano&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;moon&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M118.75,-140C118.75,-140 21,-140 21,-140 15,-140 9,-134 9,-128 9,-128 9,-110 9,-110 9,-104 15,-98 21,-98 21,-98 118.75,-98 118.75,-98 124.75,-98 130.75,-104 130.75,-110 130.75,-110 130.75,-128 130.75,-128 130.75,-134 124.75,-140 118.75,-140"/>
 <text xml:space="preserve" text-anchor="start" x="17" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="48.5" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">mano</text>
 <text xml:space="preserve" text-anchor="start" x="59.75" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">moon</text>
@@ -34,15 +33,14 @@
 <!-- mano_goh_Moon_noun&#45;&gt;Mond_de_name -->
 <g id="edge1" class="edge">
 <title>mano_goh_Moon_noun&#45;&gt;Mond_de_name</title>
-<path fill="none" stroke="#666666" d="M69.88,-97.58C69.88,-86.99 69.88,-73.75 69.88,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-61.79 69.88,-51.79 66.38,-61.79 73.38,-61.79"/>
+<path fill="none" stroke="#666666" d="M69.88,-98.04C69.88,-87.62 69.88,-74.56 69.88,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-62.7 69.88,-52.7 66.38,-62.7 73.38,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- m_n_gmw_pro_Moon_noun -->
 <g id="node3" class="node">
 <title>m_n_gmw_pro_Moon_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/m%C4%81n%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*mānō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;moon&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M127.75,-230C127.75,-230 12,-230 12,-230 6,-230 0,-224 0,-218 0,-218 0,-200 0,-200 0,-194 6,-188 12,-188 12,-188 127.75,-188 127.75,-188 133.75,-188 139.75,-194 139.75,-200 139.75,-200 139.75,-218 139.75,-218 139.75,-224 133.75,-230 127.75,-230"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*mānō</text>
 <text xml:space="preserve" text-anchor="start" x="59.75" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">moon</text>
@@ -52,15 +50,14 @@
 <!-- m_n_gmw_pro_Moon_noun&#45;&gt;mano_goh_Moon_noun -->
 <g id="edge2" class="edge">
 <title>m_n_gmw_pro_Moon_noun&#45;&gt;mano_goh_Moon_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-187.59C69.88,-176.93 69.88,-163.64 69.88,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-151.81 69.88,-141.81 66.38,-151.81 73.38,-151.81"/>
+<path fill="none" stroke="#666666" d="M69.88,-188.03C69.88,-177.12 69.88,-163.36 69.88,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-151.4 69.88,-141.4 66.38,-151.4 73.38,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- m_n_gem_pro_Moon_noun -->
 <g id="node4" class="node">
 <title>m_n_gem_pro_Moon_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/m%C4%93n%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*mēnô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;moon&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M115,-320C115,-320 24.75,-320 24.75,-320 18.75,-320 12.75,-314 12.75,-308 12.75,-308 12.75,-290 12.75,-290 12.75,-284 18.75,-278 24.75,-278 24.75,-278 115,-278 115,-278 121,-278 127,-284 127,-290 127,-290 127,-308 127,-308 127,-314 121,-320 115,-320"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*mēnô</text>
 <text xml:space="preserve" text-anchor="start" x="59.75" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">moon</text>
@@ -70,15 +67,14 @@
 <!-- m_n_gem_pro_Moon_noun&#45;&gt;m_n_gmw_pro_Moon_noun -->
 <g id="edge3" class="edge">
 <title>m_n_gem_pro_Moon_noun&#45;&gt;m_n_gmw_pro_Moon_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-277.59C69.88,-266.93 69.88,-253.64 69.88,-241.68"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-241.81 69.88,-231.81 66.38,-241.81 73.38,-241.81"/>
+<path fill="none" stroke="#666666" d="M69.88,-278.03C69.88,-267.12 69.88,-253.36 69.88,-241.07"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-241.4 69.88,-231.4 66.38,-241.4 73.38,-241.4"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- m_h_n_s_ine_pro_Moon_noun -->
 <g id="node5" class="node">
 <title>m_h_n_s_ine_pro_Moon_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%E1%B8%97h%E2%82%81n%CC%A5s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*mḗh₁n̥s&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. moon; 2. month&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.5,-410C125.5,-410 14.25,-410 14.25,-410 8.25,-410 2.25,-404 2.25,-398 2.25,-398 2.25,-380 2.25,-380 2.25,-374 8.25,-368 14.25,-368 14.25,-368 125.5,-368 125.5,-368 131.5,-368 137.5,-374 137.5,-380 137.5,-380 137.5,-398 137.5,-398 137.5,-404 131.5,-410 125.5,-410"/>
 <text xml:space="preserve" text-anchor="start" x="10.25" y="-397.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="32.38" y="-381.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*mḗh₁n̥s</text>
 <text xml:space="preserve" text-anchor="start" x="37.25" y="-373.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. moon; 2. month</text>
@@ -88,15 +84,14 @@
 <!-- m_h_n_s_ine_pro_Moon_noun&#45;&gt;m_n_gem_pro_Moon_noun -->
 <g id="edge4" class="edge">
 <title>m_h_n_s_ine_pro_Moon_noun&#45;&gt;m_n_gem_pro_Moon_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-367.59C69.88,-356.93 69.88,-343.64 69.88,-331.68"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-331.81 69.88,-321.81 66.38,-331.81 73.38,-331.81"/>
+<path fill="none" stroke="#666666" d="M69.88,-368.03C69.88,-357.12 69.88,-343.36 69.88,-331.07"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-331.4 69.88,-321.4 66.38,-331.4 73.38,-331.4"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-340.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- meh_ine_pro_measure_root -->
 <g id="node6" class="node">
 <title>meh_ine_pro_measure_root</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/meh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*meh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to measure&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-500C123.25,-500 16.5,-500 16.5,-500 10.5,-500 4.5,-494 4.5,-488 4.5,-488 4.5,-470 4.5,-470 4.5,-464 10.5,-458 16.5,-458 16.5,-458 123.25,-458 123.25,-458 129.25,-458 135.25,-464 135.25,-470 135.25,-470 135.25,-488 135.25,-488 135.25,-494 129.25,-500 123.25,-500"/>
 <text xml:space="preserve" text-anchor="start" x="12.5" y="-487.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="39.12" y="-471.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*meh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-463.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to measure</text>
@@ -106,15 +101,14 @@
 <!-- meh_ine_pro_measure_root&#45;&gt;m_h_n_s_ine_pro_Moon_noun -->
 <g id="edge5" class="edge">
 <title>meh_ine_pro_measure_root&#45;&gt;m_h_n_s_ine_pro_Moon_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-457.59C69.88,-446.93 69.88,-433.64 69.88,-421.68"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-421.81 69.88,-411.81 66.38,-421.81 73.38,-421.81"/>
+<path fill="none" stroke="#666666" d="M69.88,-458.03C69.88,-447.12 69.88,-433.36 69.88,-421.07"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-421.4 69.88,-411.4 66.38,-421.4 73.38,-421.4"/>
 <text xml:space="preserve" text-anchor="middle" x="85.62" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- med_ine_pro_measure_root -->
 <g id="node7" class="node">
 <title>med_ine_pro_measure_root</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/med-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*med&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to measure; 2. to give&lt;BR/&gt;advice; 3. healing&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-598C123.25,-598 16.5,-598 16.5,-598 10.5,-598 4.5,-592 4.5,-586 4.5,-586 4.5,-560 4.5,-560 4.5,-554 10.5,-548 16.5,-548 16.5,-548 123.25,-548 123.25,-548 129.25,-548 135.25,-554 135.25,-560 135.25,-560 135.25,-586 135.25,-586 135.25,-592 129.25,-598 123.25,-598"/>
 <text xml:space="preserve" text-anchor="start" x="12.5" y="-585.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="47.75" y="-569.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*med&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="26.75" y="-561.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to measure; 2. to give</text>
@@ -125,8 +119,8 @@
 <!-- med_ine_pro_measure_root&#45;&gt;meh_ine_pro_measure_root -->
 <g id="edge6" class="edge">
 <title>med_ine_pro_measure_root&#45;&gt;meh_ine_pro_measure_root</title>
-<path fill="none" stroke="#666666" d="M69.88,-547.83C69.88,-536.73 69.88,-523.42 69.88,-511.54"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-511.79 69.88,-501.79 66.38,-511.79 73.38,-511.79"/>
+<path fill="none" stroke="#666666" d="M69.88,-548.31C69.88,-537.05 69.88,-523.43 69.88,-511.33"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-511.39 69.88,-501.39 66.38,-511.39 73.38,-511.39"/>
 <text xml:space="preserve" text-anchor="middle" x="85.62" y="-520.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

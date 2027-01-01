@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>sehen_de_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/sehen" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sehen&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to see; to have sight;&lt;BR/&gt;2. to see (something);…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M107.88,-50C107.88,-50 29.62,-50 29.62,-50 23.62,-50 17.62,-44 17.62,-38 17.62,-38 17.62,-12 17.62,-12 17.62,-6 23.62,0 29.62,0 29.62,0 107.88,0 107.88,0 113.88,0 119.88,-6 119.88,-12 119.88,-12 119.88,-38 119.88,-38 119.88,-44 113.88,-50 107.88,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M107.88,-50C107.88,-50 29.62,-50 29.62,-50 23.62,-50 17.62,-44 17.62,-38 17.62,-38 17.62,-12 17.62,-12 17.62,-6 23.62,0 29.62,0 29.62,0 107.88,0 107.88,0 113.88,0 119.88,-6 119.88,-12 119.88,-12 119.88,-38 119.88,-38 119.88,-44 113.88,-50 107.88,-50"/>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sehen</text>
 <text xml:space="preserve" text-anchor="start" x="27.5" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to see; to have sight;</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>sehan_goh_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/sehan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sehan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see, to look&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M116.5,-140C116.5,-140 21,-140 21,-140 15,-140 9,-134 9,-128 9,-128 9,-110 9,-110 9,-104 15,-98 21,-98 21,-98 116.5,-98 116.5,-98 122.5,-98 128.5,-104 128.5,-110 128.5,-110 128.5,-128 128.5,-128 128.5,-134 122.5,-140 116.5,-140"/>
 <text xml:space="preserve" text-anchor="start" x="17" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sehan</text>
 <text xml:space="preserve" text-anchor="start" x="44" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see, to look</text>
@@ -34,15 +33,14 @@
 <!-- sehan_goh_verb&#45;&gt;sehen_de_verb -->
 <g id="edge1" class="edge">
 <title>sehan_goh_verb&#45;&gt;sehen_de_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-97.58C68.75,-86.99 68.75,-73.75 68.75,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-61.79 68.75,-51.79 65.25,-61.79 72.25,-61.79"/>
+<path fill="none" stroke="#666666" d="M68.75,-98.04C68.75,-87.62 68.75,-74.56 68.75,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-62.7 68.75,-52.7 65.25,-62.7 72.25,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sehwan_gmw_pro_verb -->
 <g id="node3" class="node">
 <title>sehwan_gmw_pro_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/sehwan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sehwan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.5,-230C125.5,-230 12,-230 12,-230 6,-230 0,-224 0,-218 0,-218 0,-200 0,-200 0,-194 6,-188 12,-188 12,-188 125.5,-188 125.5,-188 131.5,-188 137.5,-194 137.5,-200 137.5,-200 137.5,-218 137.5,-218 137.5,-224 131.5,-230 125.5,-230"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="36.12" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sehwan</text>
 <text xml:space="preserve" text-anchor="start" x="57.88" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see</text>
@@ -52,15 +50,14 @@
 <!-- sehwan_gmw_pro_verb&#45;&gt;sehan_goh_verb -->
 <g id="edge2" class="edge">
 <title>sehwan_gmw_pro_verb&#45;&gt;sehan_goh_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-187.59C68.75,-176.93 68.75,-163.64 68.75,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-151.81 68.75,-141.81 65.25,-151.81 72.25,-151.81"/>
+<path fill="none" stroke="#666666" d="M68.75,-188.03C68.75,-177.12 68.75,-163.36 68.75,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-151.4 68.75,-141.4 65.25,-151.4 72.25,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sehwan_gem_pro_verb -->
 <g id="node4" class="node">
 <title>sehwan_gem_pro_verb</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/sehwan%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sehwaną&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M112.75,-320C112.75,-320 24.75,-320 24.75,-320 18.75,-320 12.75,-314 12.75,-308 12.75,-308 12.75,-290 12.75,-290 12.75,-284 18.75,-278 24.75,-278 24.75,-278 112.75,-278 112.75,-278 118.75,-278 124.75,-284 124.75,-290 124.75,-290 124.75,-308 124.75,-308 124.75,-314 118.75,-320 112.75,-320"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="31.62" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sehwaną</text>
 <text xml:space="preserve" text-anchor="start" x="57.88" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see</text>
@@ -70,15 +67,14 @@
 <!-- sehwan_gem_pro_verb&#45;&gt;sehwan_gmw_pro_verb -->
 <g id="edge3" class="edge">
 <title>sehwan_gem_pro_verb&#45;&gt;sehwan_gmw_pro_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-277.59C68.75,-266.93 68.75,-253.64 68.75,-241.68"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-241.81 68.75,-231.81 65.25,-241.81 72.25,-241.81"/>
+<path fill="none" stroke="#666666" d="M68.75,-278.03C68.75,-267.12 68.75,-253.36 68.75,-241.07"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-241.4 68.75,-231.4 65.25,-241.4 72.25,-241.4"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sek_ine_pro_see_root -->
 <g id="node5" class="node">
 <title>sek_ine_pro_see_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sek%CA%B7-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*sekʷ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M122.12,-410C122.12,-410 15.38,-410 15.38,-410 9.38,-410 3.38,-404 3.38,-398 3.38,-398 3.38,-380 3.38,-380 3.38,-374 9.38,-368 15.38,-368 15.38,-368 122.12,-368 122.12,-368 128.12,-368 134.12,-374 134.12,-380 134.12,-380 134.12,-398 134.12,-398 134.12,-404 128.12,-410 122.12,-410"/>
 <text xml:space="preserve" text-anchor="start" x="11.38" y="-397.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-381.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*sekʷ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="57.88" y="-373.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see</text>
@@ -88,8 +84,8 @@
 <!-- sek_ine_pro_see_root&#45;&gt;sehwan_gem_pro_verb -->
 <g id="edge4" class="edge">
 <title>sek_ine_pro_see_root&#45;&gt;sehwan_gem_pro_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-367.59C68.75,-356.93 68.75,-343.64 68.75,-331.68"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-331.81 68.75,-321.81 65.25,-331.81 72.25,-331.81"/>
+<path fill="none" stroke="#666666" d="M68.75,-368.03C68.75,-357.12 68.75,-343.36 68.75,-331.07"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-331.4 68.75,-321.4 65.25,-331.4 72.25,-331.4"/>
 <text xml:space="preserve" text-anchor="middle" x="84.5" y="-340.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

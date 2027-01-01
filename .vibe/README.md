@@ -105,7 +105,10 @@ flowchart TB
   image URL and a fenced DOT block. SVGs live under `examples/data/`.
   `check_dot.py` validates all examples.
 - **Node labels**: language + POS are 10pt, lemmas are 16pt bold, glosses are
-  8pt italic using Graphviz HTML-like labels.
+  8pt italic using Graphviz HTML-like labels. Nodes render as bare text
+  (`shape=plaintext`: no border, no background); only the trigger word
+  (`highlight_root=True`) is a yellow `#fff3cd` rounded box with a thick dark
+  border. Reconstructed words (`*-pro` langs) are marked only by a `*` prefix.
 - **Star-style edges + query-time recursion.** Templates repeat the entry lang
   as arg 1; direct edges stored, true chain reconstructed at query time via
   BFS + transitive reduction.

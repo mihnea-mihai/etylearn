@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>a_o_es_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/a%C3%B1o" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Spanish · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;año&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. year; 2. age&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M78.25,-42C78.25,-42 21,-42 21,-42 15,-42 9,-36 9,-30 9,-30 9,-12 9,-12 9,-6 15,0 21,0 21,0 78.25,0 78.25,0 84.25,0 90.25,-6 90.25,-12 90.25,-12 90.25,-30 90.25,-30 90.25,-36 84.25,-42 78.25,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M78.25,-42C78.25,-42 21,-42 21,-42 15,-42 9,-36 9,-30 9,-30 9,-12 9,-12 9,-6 15,0 21,0 21,0 78.25,0 78.25,0 84.25,0 90.25,-6 90.25,-12 90.25,-12 90.25,-30 90.25,-30 90.25,-36 84.25,-42 78.25,-42"/>
 <text xml:space="preserve" text-anchor="start" x="17" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Spanish · noun</text>
 <text xml:space="preserve" text-anchor="start" x="35.38" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">año</text>
 <text xml:space="preserve" text-anchor="start" x="23.75" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. year; 2. age</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>anno_osp_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/anno" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Spanish · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;anno&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;year&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M87.25,-132C87.25,-132 12,-132 12,-132 6,-132 0,-126 0,-120 0,-120 0,-102 0,-102 0,-96 6,-90 12,-90 12,-90 87.25,-90 87.25,-90 93.25,-90 99.25,-96 99.25,-102 99.25,-102 99.25,-120 99.25,-120 99.25,-126 93.25,-132 87.25,-132"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-119.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Spanish · noun</text>
 <text xml:space="preserve" text-anchor="start" x="30.5" y="-103.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">anno</text>
 <text xml:space="preserve" text-anchor="start" x="41.75" y="-95.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">year</text>
@@ -33,15 +32,14 @@
 <!-- anno_osp_noun&#45;&gt;a_o_es_noun -->
 <g id="edge1" class="edge">
 <title>anno_osp_noun&#45;&gt;a_o_es_noun</title>
-<path fill="none" stroke="#666666" d="M49.62,-89.59C49.62,-78.93 49.62,-65.64 49.62,-53.68"/>
-<polygon fill="#666666" stroke="#666666" points="53.13,-53.81 49.63,-43.81 46.13,-53.81 53.13,-53.81"/>
+<path fill="none" stroke="#666666" d="M49.62,-90.03C49.62,-79.61 49.62,-66.6 49.62,-54.75"/>
+<polygon fill="#666666" stroke="#666666" points="53.13,-54.94 49.63,-44.94 46.13,-54.94 53.13,-54.94"/>
 <text xml:space="preserve" text-anchor="middle" x="68" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- annus_la_noun -->
 <g id="node3" class="node">
 <title>annus_la_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/annus" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;annus&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. year; 2. time; 3.&lt;BR/&gt;season&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M77.88,-230C77.88,-230 21.38,-230 21.38,-230 15.38,-230 9.38,-224 9.38,-218 9.38,-218 9.38,-192 9.38,-192 9.38,-186 15.38,-180 21.38,-180 21.38,-180 77.88,-180 77.88,-180 83.88,-180 89.88,-186 89.88,-192 89.88,-192 89.88,-218 89.88,-218 89.88,-224 83.88,-230 77.88,-230"/>
 <text xml:space="preserve" text-anchor="start" x="24.12" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="26" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">annus</text>
 <text xml:space="preserve" text-anchor="start" x="17.38" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. year; 2. time; 3.</text>
@@ -52,15 +50,14 @@
 <!-- annus_la_noun&#45;&gt;anno_osp_noun -->
 <g id="edge2" class="edge">
 <title>annus_la_noun&#45;&gt;anno_osp_noun</title>
-<path fill="none" stroke="#666666" d="M49.62,-179.83C49.62,-168.73 49.62,-155.42 49.62,-143.54"/>
-<polygon fill="#666666" stroke="#666666" points="53.13,-143.79 49.63,-133.79 46.13,-143.79 53.13,-143.79"/>
+<path fill="none" stroke="#666666" d="M49.62,-180.31C49.62,-169.05 49.62,-155.43 49.62,-143.33"/>
+<polygon fill="#666666" stroke="#666666" points="53.13,-143.39 49.63,-133.39 46.13,-143.39 53.13,-143.39"/>
 <text xml:space="preserve" text-anchor="middle" x="68" y="-152.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- atnos_itc_pro_noun -->
 <g id="node4" class="node">
 <title>atnos_itc_pro_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/atnos" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*atnos&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;year&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M84.25,-320C84.25,-320 15,-320 15,-320 9,-320 3,-314 3,-308 3,-308 3,-290 3,-290 3,-284 9,-278 15,-278 15,-278 84.25,-278 84.25,-278 90.25,-278 96.25,-284 96.25,-290 96.25,-290 96.25,-308 96.25,-308 96.25,-314 90.25,-320 84.25,-320"/>
 <text xml:space="preserve" text-anchor="start" x="11" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="25.25" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*atnos</text>
 <text xml:space="preserve" text-anchor="start" x="41.75" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">year</text>
@@ -70,8 +67,8 @@
 <!-- atnos_itc_pro_noun&#45;&gt;annus_la_noun -->
 <g id="edge3" class="edge">
 <title>atnos_itc_pro_noun&#45;&gt;annus_la_noun</title>
-<path fill="none" stroke="#666666" d="M49.62,-277.58C49.62,-266.99 49.62,-253.75 49.62,-241.54"/>
-<polygon fill="#666666" stroke="#666666" points="53.13,-241.79 49.63,-231.79 46.13,-241.79 53.13,-241.79"/>
+<path fill="none" stroke="#666666" d="M49.62,-278.04C49.62,-267.3 49.62,-253.75 49.62,-241.3"/>
+<polygon fill="#666666" stroke="#666666" points="53.13,-241.35 49.63,-231.35 46.13,-241.35 53.13,-241.35"/>
 <text xml:space="preserve" text-anchor="middle" x="68" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

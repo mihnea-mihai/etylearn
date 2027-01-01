@@ -362,7 +362,7 @@ def write_examples(conn, triggers, out_dir, log):
         if edges:
             edges = etylearn.transitive_reduction(order, edges)
         dot_source = etylearn.emit_dot(
-            source_id, order, edges, langs, conn=conn)
+            source_id, order, edges, langs, conn=conn, highlight_root=True)
         svg_source = etylearn.render_dot_svg(dot_source)
         os.makedirs(data_dir, exist_ok=True)
         with open(svg_path, 'w', encoding='utf-8', newline='\n') as f:

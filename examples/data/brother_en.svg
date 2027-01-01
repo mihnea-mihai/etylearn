@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>brother_en_male_sibling_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/brother" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;brother&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Son of the same&lt;BR/&gt;parents as another&lt;BR/&gt;person.; 2.…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M152.12,-58C152.12,-58 92.62,-58 92.62,-58 86.62,-58 80.62,-52 80.62,-46 80.62,-46 80.62,-12 80.62,-12 80.62,-6 86.62,0 92.62,0 92.62,0 152.12,0 152.12,0 158.12,0 164.12,-6 164.12,-12 164.12,-12 164.12,-46 164.12,-46 164.12,-52 158.12,-58 152.12,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M152.12,-58C152.12,-58 92.62,-58 92.62,-58 86.62,-58 80.62,-52 80.62,-46 80.62,-46 80.62,-12 80.62,-12 80.62,-6 86.62,0 92.62,0 92.62,0 152.12,0 152.12,0 158.12,0 164.12,-6 164.12,-12 164.12,-12 164.12,-46 164.12,-46 164.12,-52 158.12,-58 152.12,-58"/>
 <text xml:space="preserve" text-anchor="start" x="91.25" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="94.62" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">brother</text>
 <text xml:space="preserve" text-anchor="start" x="88.62" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Son of the same</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>brother_enm_male_sibling_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/brother" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;brother&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. A brother or&lt;BR/&gt;brother&#45;in&#45;law; a male&lt;BR/&gt;sibling.;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M165.25,-164C165.25,-164 79.5,-164 79.5,-164 73.5,-164 67.5,-158 67.5,-152 67.5,-152 67.5,-118 67.5,-118 67.5,-112 73.5,-106 79.5,-106 79.5,-106 165.25,-106 165.25,-106 171.25,-106 177.25,-112 177.25,-118 177.25,-118 177.25,-152 177.25,-152 177.25,-158 171.25,-164 165.25,-164"/>
 <text xml:space="preserve" text-anchor="start" x="75.5" y="-151.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="94.62" y="-135.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">brother</text>
 <text xml:space="preserve" text-anchor="start" x="96.12" y="-127.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. A brother or</text>
@@ -37,15 +36,14 @@
 <!-- brother_enm_male_sibling_noun&#45;&gt;brother_en_male_sibling_noun -->
 <g id="edge1" class="edge">
 <title>brother_enm_male_sibling_noun&#45;&gt;brother_en_male_sibling_noun</title>
-<path fill="none" stroke="#666666" d="M122.38,-105.58C122.38,-94.58 122.38,-81.78 122.38,-69.88"/>
-<polygon fill="#666666" stroke="#666666" points="125.88,-69.9 122.38,-59.9 118.88,-69.9 125.88,-69.9"/>
+<path fill="none" stroke="#666666" d="M122.38,-106.13C122.38,-95.3 122.38,-82.68 122.38,-70.86"/>
+<polygon fill="#666666" stroke="#666666" points="125.88,-70.92 122.38,-60.92 118.88,-70.92 125.88,-70.92"/>
 <text xml:space="preserve" text-anchor="middle" x="140.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- bro_or_ang_noun -->
 <g id="node3" class="node">
 <title>bro_or_ang_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/bro%C3%BEor" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;broþor&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;brother&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M158.5,-254C158.5,-254 86.25,-254 86.25,-254 80.25,-254 74.25,-248 74.25,-242 74.25,-242 74.25,-224 74.25,-224 74.25,-218 80.25,-212 86.25,-212 86.25,-212 158.5,-212 158.5,-212 164.5,-212 170.5,-218 170.5,-224 170.5,-224 170.5,-242 170.5,-242 170.5,-248 164.5,-254 158.5,-254"/>
 <text xml:space="preserve" text-anchor="start" x="82.25" y="-241.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="96.88" y="-225.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">broþor</text>
 <text xml:space="preserve" text-anchor="start" x="109.25" y="-217.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">brother</text>
@@ -55,15 +53,14 @@
 <!-- bro_or_ang_noun&#45;&gt;brother_enm_male_sibling_noun -->
 <g id="edge2" class="edge">
 <title>bro_or_ang_noun&#45;&gt;brother_enm_male_sibling_noun</title>
-<path fill="none" stroke="#666666" d="M122.38,-211.64C122.38,-201.21 122.38,-188.15 122.38,-175.82"/>
-<polygon fill="#666666" stroke="#666666" points="125.88,-175.85 122.38,-165.85 118.88,-175.85 125.88,-175.85"/>
+<path fill="none" stroke="#666666" d="M122.38,-212.11C122.38,-201.43 122.38,-187.88 122.38,-175.19"/>
+<polygon fill="#666666" stroke="#666666" points="125.88,-175.39 122.38,-165.39 118.88,-175.39 125.88,-175.39"/>
 <text xml:space="preserve" text-anchor="middle" x="140.75" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- b_r_h_t_r_ine_pro_noun -->
 <g id="node4" class="node">
 <title>b_r_h_t_r_ine_pro_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0r%C3%A9h%E2%82%82t%C4%93r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bʰréh₂tēr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;brother&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M178,-524C178,-524 66.75,-524 66.75,-524 60.75,-524 54.75,-518 54.75,-512 54.75,-512 54.75,-494 54.75,-494 54.75,-488 60.75,-482 66.75,-482 66.75,-482 178,-482 178,-482 184,-482 190,-488 190,-494 190,-494 190,-512 190,-512 190,-518 184,-524 178,-524"/>
 <text xml:space="preserve" text-anchor="start" x="62.75" y="-511.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="80.38" y="-495.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bʰréh₂tēr</text>
 <text xml:space="preserve" text-anchor="start" x="109.25" y="-487.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">brother</text>
@@ -74,7 +71,6 @@
 <g id="node5" class="node">
 <title>br_r_gem_pro_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/br%C5%8D%C3%BE%C4%93r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*brōþēr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;brother&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M167.5,-434C167.5,-434 77.25,-434 77.25,-434 71.25,-434 65.25,-428 65.25,-422 65.25,-422 65.25,-404 65.25,-404 65.25,-398 71.25,-392 77.25,-392 77.25,-392 167.5,-392 167.5,-392 173.5,-392 179.5,-398 179.5,-404 179.5,-404 179.5,-422 179.5,-422 179.5,-428 173.5,-434 167.5,-434"/>
 <text xml:space="preserve" text-anchor="start" x="73.25" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="94.25" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*brōþēr</text>
 <text xml:space="preserve" text-anchor="start" x="109.25" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">brother</text>
@@ -84,15 +80,14 @@
 <!-- b_r_h_t_r_ine_pro_noun&#45;&gt;br_r_gem_pro_noun -->
 <g id="edge6" class="edge">
 <title>b_r_h_t_r_ine_pro_noun&#45;&gt;br_r_gem_pro_noun</title>
-<path fill="none" stroke="#666666" d="M122.38,-481.59C122.38,-470.93 122.38,-457.64 122.38,-445.68"/>
-<polygon fill="#666666" stroke="#666666" points="125.88,-445.81 122.38,-435.81 118.88,-445.81 125.88,-445.81"/>
+<path fill="none" stroke="#666666" d="M122.38,-482.03C122.38,-471.12 122.38,-457.36 122.38,-445.07"/>
+<polygon fill="#666666" stroke="#666666" points="125.88,-445.4 122.38,-435.4 118.88,-445.4 125.88,-445.4"/>
 <text xml:space="preserve" text-anchor="middle" x="140.75" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- br_er_gmw_pro_noun -->
 <g id="node6" class="node">
 <title>br_er_gmw_pro_noun</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/br%C5%8D%C3%BEer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*brōþer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;brother&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M180.25,-344C180.25,-344 64.5,-344 64.5,-344 58.5,-344 52.5,-338 52.5,-332 52.5,-332 52.5,-314 52.5,-314 52.5,-308 58.5,-302 64.5,-302 64.5,-302 180.25,-302 180.25,-302 186.25,-302 192.25,-308 192.25,-314 192.25,-314 192.25,-332 192.25,-332 192.25,-338 186.25,-344 180.25,-344"/>
 <text xml:space="preserve" text-anchor="start" x="60.5" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="94.25" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*brōþer</text>
 <text xml:space="preserve" text-anchor="start" x="109.25" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">brother</text>
@@ -102,22 +97,21 @@
 <!-- br_r_gem_pro_noun&#45;&gt;br_er_gmw_pro_noun -->
 <g id="edge7" class="edge">
 <title>br_r_gem_pro_noun&#45;&gt;br_er_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M122.38,-391.59C122.38,-380.93 122.38,-367.64 122.38,-355.68"/>
-<polygon fill="#666666" stroke="#666666" points="125.88,-355.81 122.38,-345.81 118.88,-355.81 125.88,-355.81"/>
+<path fill="none" stroke="#666666" d="M122.38,-392.03C122.38,-381.12 122.38,-367.36 122.38,-355.07"/>
+<polygon fill="#666666" stroke="#666666" points="125.88,-355.4 122.38,-345.4 118.88,-355.4 125.88,-355.4"/>
 <text xml:space="preserve" text-anchor="middle" x="140.75" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- br_er_gmw_pro_noun&#45;&gt;bro_or_ang_noun -->
 <g id="edge3" class="edge">
 <title>br_er_gmw_pro_noun&#45;&gt;bro_or_ang_noun</title>
-<path fill="none" stroke="#666666" d="M122.38,-301.59C122.38,-290.93 122.38,-277.64 122.38,-265.68"/>
-<polygon fill="#666666" stroke="#666666" points="125.88,-265.81 122.38,-255.81 118.88,-265.81 125.88,-265.81"/>
+<path fill="none" stroke="#666666" d="M122.38,-302.03C122.38,-291.12 122.38,-277.36 122.38,-265.07"/>
+<polygon fill="#666666" stroke="#666666" points="125.88,-265.4 122.38,-255.4 118.88,-265.4 125.88,-265.4"/>
 <text xml:space="preserve" text-anchor="middle" x="140.75" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- b_er_ine_pro_bear_root -->
 <g id="node7" class="node">
 <title>b_er_ine_pro_bear_root</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0er-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bʰer&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to bear, carry&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-618C118.75,-618 12,-618 12,-618 6,-618 0,-612 0,-606 0,-606 0,-588 0,-588 0,-582 6,-576 12,-576 12,-576 118.75,-576 118.75,-576 124.75,-576 130.75,-582 130.75,-588 130.75,-588 130.75,-606 130.75,-606 130.75,-612 124.75,-618 118.75,-618"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-605.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="44.38" y="-589.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bʰer&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="41.75" y="-581.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to bear, carry</text>
@@ -127,15 +121,14 @@
 <!-- b_er_ine_pro_bear_root&#45;&gt;b_r_h_t_r_ine_pro_noun -->
 <g id="edge4" class="edge">
 <title>b_er_ine_pro_bear_root&#45;&gt;b_r_h_t_r_ine_pro_noun</title>
-<path fill="none" stroke="#666666" d="M78.03,-575.58C85.63,-563.31 95.43,-547.49 103.89,-533.83"/>
-<polygon fill="#666666" stroke="#666666" points="106.67,-535.99 108.96,-525.65 100.72,-532.3 106.67,-535.99"/>
+<path fill="none" stroke="#666666" d="M77.74,-576.04C85.44,-563.62 95.47,-547.43 104.07,-533.54"/>
+<polygon fill="#666666" stroke="#666666" points="106.94,-535.55 109.23,-525.21 100.99,-531.87 106.94,-535.55"/>
 <text xml:space="preserve" text-anchor="middle" x="118.29" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- h_ine_pro_collective_nouns_suffix -->
 <g id="node8" class="node">
 <title>h_ine_pro_collective_nouns_suffix</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;éh₂&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates collective nouns&lt;BR/&gt;and mass nouns,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-622C281.12,-622 167.62,-622 167.62,-622 161.62,-622 155.62,-616 155.62,-610 155.62,-610 155.62,-584 155.62,-584 155.62,-578 161.62,-572 167.62,-572 167.62,-572 281.12,-572 281.12,-572 287.12,-572 293.12,-578 293.12,-584 293.12,-584 293.12,-610 293.12,-610 293.12,-616 287.12,-622 281.12,-622"/>
 <text xml:space="preserve" text-anchor="start" x="163.62" y="-609.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="200.75" y="-593.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;éh₂</text>
 <text xml:space="preserve" text-anchor="start" x="181.25" y="-585.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates collective nouns</text>
@@ -146,15 +139,14 @@
 <!-- h_ine_pro_collective_nouns_suffix&#45;&gt;b_r_h_t_r_ine_pro_noun -->
 <g id="edge5" class="edge">
 <title>h_ine_pro_collective_nouns_suffix&#45;&gt;b_r_h_t_r_ine_pro_noun</title>
-<path fill="none" stroke="#666666" d="M197.31,-571.59C183.82,-559.42 167.44,-544.65 153.44,-532.02"/>
-<polygon fill="#666666" stroke="#666666" points="155.97,-529.59 146.2,-525.49 151.28,-534.79 155.97,-529.59"/>
+<path fill="none" stroke="#666666" d="M197.84,-572.07C184.06,-559.63 167.15,-544.38 152.83,-531.47"/>
+<polygon fill="#666666" stroke="#666666" points="155.2,-528.89 145.43,-524.79 150.51,-534.09 155.2,-528.89"/>
 <text xml:space="preserve" text-anchor="middle" x="185.43" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- h_ine_pro_collective_nouns_suffix_1 -->
 <g id="node9" class="node">
 <title>h_ine_pro_collective_nouns_suffix_1</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-h%E2%82%82" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;h₂&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates collective nouns,&lt;BR/&gt;which refer to groups…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-720C281.12,-720 167.62,-720 167.62,-720 161.62,-720 155.62,-714 155.62,-708 155.62,-708 155.62,-682 155.62,-682 155.62,-676 161.62,-670 167.62,-670 167.62,-670 281.12,-670 281.12,-670 287.12,-670 293.12,-676 293.12,-682 293.12,-682 293.12,-708 293.12,-708 293.12,-714 287.12,-720 281.12,-720"/>
 <text xml:space="preserve" text-anchor="start" x="163.62" y="-707.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="205.25" y="-691.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;h₂</text>
 <text xml:space="preserve" text-anchor="start" x="180.12" y="-683.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates collective nouns,</text>
@@ -165,8 +157,8 @@
 <!-- h_ine_pro_collective_nouns_suffix_1&#45;&gt;h_ine_pro_collective_nouns_suffix -->
 <g id="edge8" class="edge">
 <title>h_ine_pro_collective_nouns_suffix_1&#45;&gt;h_ine_pro_collective_nouns_suffix</title>
-<path fill="none" stroke="#666666" d="M224.38,-669.53C224.38,-658.69 224.38,-645.74 224.38,-633.85"/>
-<polygon fill="#666666" stroke="#666666" points="227.88,-633.94 224.38,-623.94 220.88,-633.94 227.88,-633.94"/>
+<path fill="none" stroke="#666666" d="M224.38,-670.27C224.38,-659.08 224.38,-645.5 224.38,-633.14"/>
+<polygon fill="#666666" stroke="#666666" points="227.88,-633.3 224.38,-623.3 220.88,-633.3 227.88,-633.3"/>
 <text xml:space="preserve" text-anchor="middle" x="240.12" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

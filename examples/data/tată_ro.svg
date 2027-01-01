@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>tat_ro_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/tat%C4%83" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;tată&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;father&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M100.75,-42C100.75,-42 34.5,-42 34.5,-42 28.5,-42 22.5,-36 22.5,-30 22.5,-30 22.5,-12 22.5,-12 22.5,-6 28.5,0 34.5,0 34.5,0 100.75,0 100.75,0 106.75,0 112.75,-6 112.75,-12 112.75,-12 112.75,-30 112.75,-30 112.75,-36 106.75,-42 100.75,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M100.75,-42C100.75,-42 34.5,-42 34.5,-42 28.5,-42 22.5,-36 22.5,-30 22.5,-30 22.5,-12 22.5,-12 22.5,-6 28.5,0 34.5,0 34.5,0 100.75,0 100.75,0 106.75,0 112.75,-6 112.75,-12 112.75,-12 112.75,-30 112.75,-30 112.75,-36 106.75,-42 100.75,-42"/>
 <text xml:space="preserve" text-anchor="start" x="30.5" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="53.38" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">tată</text>
 <text xml:space="preserve" text-anchor="start" x="57.12" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">father</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>tata_la_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/tata" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;tata&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;dad, daddy, a term used&lt;BR/&gt;by children for their…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M107.12,-140C107.12,-140 28.12,-140 28.12,-140 22.12,-140 16.12,-134 16.12,-128 16.12,-128 16.12,-102 16.12,-102 16.12,-96 22.12,-90 28.12,-90 28.12,-90 107.12,-90 107.12,-90 113.12,-90 119.12,-96 119.12,-102 119.12,-102 119.12,-128 119.12,-128 119.12,-134 113.12,-140 107.12,-140"/>
 <text xml:space="preserve" text-anchor="start" x="42.12" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="53.38" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">tata</text>
 <text xml:space="preserve" text-anchor="start" x="24.12" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">dad, daddy, a term used</text>
@@ -34,15 +33,14 @@
 <!-- tata_la_noun&#45;&gt;tat_ro_noun -->
 <g id="edge1" class="edge">
 <title>tata_la_noun&#45;&gt;tat_ro_noun</title>
-<path fill="none" stroke="#666666" d="M67.62,-89.83C67.62,-78.73 67.62,-65.42 67.62,-53.54"/>
-<polygon fill="#666666" stroke="#666666" points="71.13,-53.79 67.63,-43.79 64.13,-53.79 71.13,-53.79"/>
+<path fill="none" stroke="#666666" d="M67.62,-90.31C67.62,-79.45 67.62,-66.4 67.62,-54.63"/>
+<polygon fill="#666666" stroke="#666666" points="71.13,-54.92 67.63,-44.92 64.13,-54.92 71.13,-54.92"/>
 <text xml:space="preserve" text-anchor="middle" x="86" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- tata_ine_pro_noun -->
 <g id="node3" class="node">
 <title>tata_ine_pro_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/tata-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*tata&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;dad, father&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-230C123.25,-230 12,-230 12,-230 6,-230 0,-224 0,-218 0,-218 0,-200 0,-200 0,-194 6,-188 12,-188 12,-188 123.25,-188 123.25,-188 129.25,-188 135.25,-194 135.25,-200 135.25,-200 135.25,-218 135.25,-218 135.25,-224 129.25,-230 123.25,-230"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="47.75" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*tata&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="48.12" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">dad, father</text>
@@ -52,8 +50,8 @@
 <!-- tata_ine_pro_noun&#45;&gt;tata_la_noun -->
 <g id="edge2" class="edge">
 <title>tata_ine_pro_noun&#45;&gt;tata_la_noun</title>
-<path fill="none" stroke="#666666" d="M67.62,-187.58C67.62,-176.99 67.62,-163.75 67.62,-151.54"/>
-<polygon fill="#666666" stroke="#666666" points="71.13,-151.79 67.63,-141.79 64.13,-151.79 71.13,-151.79"/>
+<path fill="none" stroke="#666666" d="M67.62,-188.04C67.62,-177.3 67.62,-163.75 67.62,-151.3"/>
+<polygon fill="#666666" stroke="#666666" points="71.13,-151.35 67.63,-141.35 64.13,-151.35 71.13,-151.35"/>
 <text xml:space="preserve" text-anchor="middle" x="83.38" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

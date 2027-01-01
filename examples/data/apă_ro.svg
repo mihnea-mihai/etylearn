@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>ap_ro_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/ap%C4%83" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;apă&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;water&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M100.75,-42C100.75,-42 34.5,-42 34.5,-42 28.5,-42 22.5,-36 22.5,-30 22.5,-30 22.5,-12 22.5,-12 22.5,-6 28.5,0 34.5,0 34.5,0 100.75,0 100.75,0 106.75,0 112.75,-6 112.75,-12 112.75,-12 112.75,-30 112.75,-30 112.75,-36 106.75,-42 100.75,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M100.75,-42C100.75,-42 34.5,-42 34.5,-42 28.5,-42 22.5,-36 22.5,-30 22.5,-30 22.5,-12 22.5,-12 22.5,-6 28.5,0 34.5,0 34.5,0 100.75,0 100.75,0 106.75,0 112.75,-6 112.75,-12 112.75,-12 112.75,-30 112.75,-30 112.75,-36 106.75,-42 100.75,-42"/>
 <text xml:space="preserve" text-anchor="start" x="30.5" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="53.75" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">apă</text>
 <text xml:space="preserve" text-anchor="start" x="57.5" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">water</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>aqua_la_water_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/aqua" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;aqua&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;water&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M89.12,-132C89.12,-132 46.12,-132 46.12,-132 40.12,-132 34.12,-126 34.12,-120 34.12,-120 34.12,-102 34.12,-102 34.12,-96 40.12,-90 46.12,-90 46.12,-90 89.12,-90 89.12,-90 95.12,-90 101.12,-96 101.12,-102 101.12,-102 101.12,-120 101.12,-120 101.12,-126 95.12,-132 89.12,-132"/>
 <text xml:space="preserve" text-anchor="start" x="42.12" y="-119.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="48.88" y="-103.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">aqua</text>
 <text xml:space="preserve" text-anchor="start" x="57.5" y="-95.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">water</text>
@@ -33,15 +32,14 @@
 <!-- aqua_la_water_noun&#45;&gt;ap_ro_noun -->
 <g id="edge1" class="edge">
 <title>aqua_la_water_noun&#45;&gt;ap_ro_noun</title>
-<path fill="none" stroke="#666666" d="M67.62,-89.59C67.62,-78.93 67.62,-65.64 67.62,-53.68"/>
-<polygon fill="#666666" stroke="#666666" points="71.13,-53.81 67.63,-43.81 64.13,-53.81 71.13,-53.81"/>
+<path fill="none" stroke="#666666" d="M67.62,-90.03C67.62,-79.61 67.62,-66.6 67.62,-54.75"/>
+<polygon fill="#666666" stroke="#666666" points="71.13,-54.94 67.63,-44.94 64.13,-54.94 71.13,-54.94"/>
 <text xml:space="preserve" text-anchor="middle" x="86" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_k_eh_ine_pro_water_noun -->
 <g id="node3" class="node">
 <title>h_k_eh_ine_pro_water_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82%C3%A9k%CA%B7eh%E2%82%82" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂ékʷeh₂&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;water&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-222C123.25,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-192 0,-192 0,-186 6,-180 12,-180 12,-180 123.25,-180 123.25,-180 129.25,-180 135.25,-186 135.25,-192 135.25,-192 135.25,-210 135.25,-210 135.25,-216 129.25,-222 123.25,-222"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-209.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="20" y="-193.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂ékʷeh₂</text>
 <text xml:space="preserve" text-anchor="start" x="57.5" y="-185.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">water</text>
@@ -51,8 +49,8 @@
 <!-- h_k_eh_ine_pro_water_noun&#45;&gt;aqua_la_water_noun -->
 <g id="edge2" class="edge">
 <title>h_k_eh_ine_pro_water_noun&#45;&gt;aqua_la_water_noun</title>
-<path fill="none" stroke="#666666" d="M67.62,-179.59C67.62,-168.93 67.62,-155.64 67.62,-143.68"/>
-<polygon fill="#666666" stroke="#666666" points="71.13,-143.81 67.63,-133.81 64.13,-143.81 71.13,-143.81"/>
+<path fill="none" stroke="#666666" d="M67.62,-180.03C67.62,-169.12 67.62,-155.36 67.62,-143.07"/>
+<polygon fill="#666666" stroke="#666666" points="71.13,-143.4 67.63,-133.4 64.13,-143.4 71.13,-143.4"/>
 <text xml:space="preserve" text-anchor="middle" x="86" y="-152.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

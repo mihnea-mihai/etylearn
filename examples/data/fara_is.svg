@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>fara_is_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/fara" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Icelandic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;fara&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, to leave&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M214.25,-42C214.25,-42 155.5,-42 155.5,-42 149.5,-42 143.5,-36 143.5,-30 143.5,-30 143.5,-12 143.5,-12 143.5,-6 149.5,0 155.5,0 155.5,0 214.25,0 214.25,0 220.25,0 226.25,-6 226.25,-12 226.25,-12 226.25,-30 226.25,-30 226.25,-36 220.25,-42 214.25,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M214.25,-42C214.25,-42 155.5,-42 155.5,-42 149.5,-42 143.5,-36 143.5,-30 143.5,-30 143.5,-12 143.5,-12 143.5,-6 149.5,0 155.5,0 155.5,0 214.25,0 214.25,0 220.25,0 226.25,-6 226.25,-12 226.25,-12 226.25,-30 226.25,-30 226.25,-36 220.25,-42 214.25,-42"/>
 <text xml:space="preserve" text-anchor="start" x="151.5" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Icelandic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="170.25" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">fara</text>
 <text xml:space="preserve" text-anchor="start" x="159.75" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, to leave</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>fara_non_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/fara" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;fara&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to fare, to travel; 2.&lt;BR/&gt;to kill, destroy&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M219.12,-140C219.12,-140 150.62,-140 150.62,-140 144.62,-140 138.62,-134 138.62,-128 138.62,-128 138.62,-102 138.62,-102 138.62,-96 144.62,-90 150.62,-90 150.62,-90 219.12,-90 219.12,-90 225.12,-90 231.12,-96 231.12,-102 231.12,-102 231.12,-128 231.12,-128 231.12,-134 225.12,-140 219.12,-140"/>
 <text xml:space="preserve" text-anchor="start" x="148.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · verb</text>
 <text xml:space="preserve" text-anchor="start" x="170.25" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">fara</text>
 <text xml:space="preserve" text-anchor="start" x="146.62" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to fare, to travel; 2.</text>
@@ -34,15 +33,14 @@
 <!-- fara_non_verb&#45;&gt;fara_is_verb -->
 <g id="edge1" class="edge">
 <title>fara_non_verb&#45;&gt;fara_is_verb</title>
-<path fill="none" stroke="#666666" d="M184.88,-89.83C184.88,-78.73 184.88,-65.42 184.88,-53.54"/>
-<polygon fill="#666666" stroke="#666666" points="188.38,-53.79 184.88,-43.79 181.38,-53.79 188.38,-53.79"/>
+<path fill="none" stroke="#666666" d="M184.88,-90.31C184.88,-79.45 184.88,-66.4 184.88,-54.63"/>
+<polygon fill="#666666" stroke="#666666" points="188.38,-54.92 184.88,-44.92 181.38,-54.92 188.38,-54.92"/>
 <text xml:space="preserve" text-anchor="middle" x="203.25" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- faran_gem_pro_go_verb -->
 <g id="node3" class="node">
 <title>faran_gem_pro_go_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/faran%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*faraną&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, to travel&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M228.88,-230C228.88,-230 140.88,-230 140.88,-230 134.88,-230 128.88,-224 128.88,-218 128.88,-218 128.88,-200 128.88,-200 128.88,-194 134.88,-188 140.88,-188 140.88,-188 228.88,-188 228.88,-188 234.88,-188 240.88,-194 240.88,-200 240.88,-200 240.88,-218 240.88,-218 240.88,-224 234.88,-230 228.88,-230"/>
 <text xml:space="preserve" text-anchor="start" x="136.88" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="157.88" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*faraną</text>
 <text xml:space="preserve" text-anchor="start" x="159.38" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, to travel</text>
@@ -52,15 +50,14 @@
 <!-- faran_gem_pro_go_verb&#45;&gt;fara_non_verb -->
 <g id="edge2" class="edge">
 <title>faran_gem_pro_go_verb&#45;&gt;fara_non_verb</title>
-<path fill="none" stroke="#666666" d="M184.88,-187.58C184.88,-176.99 184.88,-163.75 184.88,-151.54"/>
-<polygon fill="#666666" stroke="#666666" points="188.38,-151.79 184.88,-141.79 181.38,-151.79 188.38,-151.79"/>
+<path fill="none" stroke="#666666" d="M184.88,-188.04C184.88,-177.3 184.88,-163.75 184.88,-151.3"/>
+<polygon fill="#666666" stroke="#666666" points="188.38,-151.35 184.88,-141.35 181.38,-151.35 188.38,-151.35"/>
 <text xml:space="preserve" text-anchor="middle" x="203.25" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- per_ine_pro_fare_root -->
 <g id="node4" class="node">
 <title>per_ine_pro_fare_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/per-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root · id: fare&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*per&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to go through; 2. to&lt;BR/&gt;pierce; 3. to carry…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M157.75,-328C157.75,-328 12,-328 12,-328 6,-328 0,-322 0,-316 0,-316 0,-290 0,-290 0,-284 6,-278 12,-278 12,-278 157.75,-278 157.75,-278 163.75,-278 169.75,-284 169.75,-290 169.75,-290 169.75,-316 169.75,-316 169.75,-322 163.75,-328 157.75,-328"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root · id: fare</text>
 <text xml:space="preserve" text-anchor="start" x="66.88" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*per&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="46.25" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to go through; 2. to</text>
@@ -71,15 +68,14 @@
 <!-- per_ine_pro_fare_root&#45;&gt;faran_gem_pro_go_verb -->
 <g id="edge4" class="edge">
 <title>per_ine_pro_fare_root&#45;&gt;faran_gem_pro_go_verb</title>
-<path fill="none" stroke="#666666" d="M111.41,-277.59C124.64,-265.42 140.69,-250.65 154.42,-238.02"/>
-<polygon fill="#666666" stroke="#666666" points="156.51,-240.85 161.5,-231.5 151.77,-235.7 156.51,-240.85"/>
+<path fill="none" stroke="#666666" d="M110.89,-278.07C124.4,-265.63 140.98,-250.38 155.02,-237.47"/>
+<polygon fill="#666666" stroke="#666666" points="157.27,-240.15 162.26,-230.8 152.53,-235 157.27,-240.15"/>
 <text xml:space="preserve" text-anchor="middle" x="156.61" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- per_ine_pro_before_root -->
 <g id="node5" class="node">
 <title>per_ine_pro_before_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/per-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root · id: before&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*per&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. before, in front; 2.&lt;BR/&gt;first&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M363,-328C363,-328 206.75,-328 206.75,-328 200.75,-328 194.75,-322 194.75,-316 194.75,-316 194.75,-290 194.75,-290 194.75,-284 200.75,-278 206.75,-278 206.75,-278 363,-278 363,-278 369,-278 375,-284 375,-290 375,-290 375,-316 375,-316 375,-322 369,-328 363,-328"/>
 <text xml:space="preserve" text-anchor="start" x="202.75" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root · id: before</text>
 <text xml:space="preserve" text-anchor="start" x="266.88" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*per&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="248.5" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. before, in front; 2.</text>
@@ -90,8 +86,8 @@
 <!-- per_ine_pro_before_root&#45;&gt;faran_gem_pro_go_verb -->
 <g id="edge3" class="edge">
 <title>per_ine_pro_before_root&#45;&gt;faran_gem_pro_go_verb</title>
-<path fill="none" stroke="#666666" d="M258.34,-277.59C245.11,-265.42 229.06,-250.65 215.33,-238.02"/>
-<polygon fill="#666666" stroke="#666666" points="217.98,-235.7 208.25,-231.5 213.24,-240.85 217.98,-235.7"/>
+<path fill="none" stroke="#666666" d="M258.86,-278.07C245.35,-265.63 228.77,-250.38 214.73,-237.47"/>
+<polygon fill="#666666" stroke="#666666" points="217.22,-235 207.49,-230.8 212.48,-240.15 217.22,-235"/>
 <text xml:space="preserve" text-anchor="middle" x="253.62" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

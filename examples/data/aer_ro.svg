@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>aer_ro_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/aer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;aer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;air&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M177.5,-42C177.5,-42 111.25,-42 111.25,-42 105.25,-42 99.25,-36 99.25,-30 99.25,-30 99.25,-12 99.25,-12 99.25,-6 105.25,0 111.25,0 111.25,0 177.5,0 177.5,0 183.5,0 189.5,-6 189.5,-12 189.5,-12 189.5,-30 189.5,-30 189.5,-36 183.5,-42 177.5,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M177.5,-42C177.5,-42 111.25,-42 111.25,-42 105.25,-42 99.25,-36 99.25,-30 99.25,-30 99.25,-12 99.25,-12 99.25,-6 105.25,0 111.25,0 111.25,0 177.5,0 177.5,0 183.5,0 189.5,-6 189.5,-12 189.5,-12 189.5,-30 189.5,-30 189.5,-36 183.5,-42 177.5,-42"/>
 <text xml:space="preserve" text-anchor="start" x="107.25" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="132.38" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">aer</text>
 <text xml:space="preserve" text-anchor="start" x="139.88" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">air</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>aer_la_air_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/aer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;aer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. air; 2. the&lt;BR/&gt;troposphere (situated&lt;BR/&gt;below aethēr)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M178.62,-148C178.62,-148 110.12,-148 110.12,-148 104.12,-148 98.12,-142 98.12,-136 98.12,-136 98.12,-102 98.12,-102 98.12,-96 104.12,-90 110.12,-90 110.12,-90 178.62,-90 178.62,-90 184.62,-90 190.62,-96 190.62,-102 190.62,-102 190.62,-136 190.62,-136 190.62,-142 184.62,-148 178.62,-148"/>
 <text xml:space="preserve" text-anchor="start" x="118.88" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="132.38" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">aer</text>
 <text xml:space="preserve" text-anchor="start" x="123" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. air; 2. the</text>
@@ -35,15 +34,14 @@
 <!-- aer_la_air_noun&#45;&gt;aer_ro_noun -->
 <g id="edge1" class="edge">
 <title>aer_la_air_noun&#45;&gt;aer_ro_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-89.72C144.38,-78.47 144.38,-65.47 144.38,-53.89"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-53.98 144.38,-43.98 140.88,-53.98 147.88,-53.98"/>
+<path fill="none" stroke="#666666" d="M144.38,-90.23C144.38,-79.14 144.38,-66.27 144.38,-54.73"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-54.81 144.38,-44.81 140.88,-54.81 147.88,-54.81"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- node_grc_mist_air_noun -->
 <g id="node3" class="node">
 <title>node_grc_mist_air_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/%E1%BC%80%CE%AE%CF%81" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Ancient Greek · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;ἀήρ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. mist; haze; 2. air; 3.&lt;BR/&gt;wind; 4. space; volume;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M186.5,-246C186.5,-246 102.25,-246 102.25,-246 96.25,-246 90.25,-240 90.25,-234 90.25,-234 90.25,-208 90.25,-208 90.25,-202 96.25,-196 102.25,-196 102.25,-196 186.5,-196 186.5,-196 192.5,-196 198.5,-202 198.5,-208 198.5,-208 198.5,-234 198.5,-234 198.5,-240 192.5,-246 186.5,-246"/>
 <text xml:space="preserve" text-anchor="start" x="98.25" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Ancient Greek · noun</text>
 <text xml:space="preserve" text-anchor="start" x="129.75" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">ἀήρ</text>
 <text xml:space="preserve" text-anchor="start" x="105" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. mist; haze; 2. air; 3.</text>
@@ -54,15 +52,14 @@
 <!-- node_grc_mist_air_noun&#45;&gt;aer_la_air_noun -->
 <g id="edge2" class="edge">
 <title>node_grc_mist_air_noun&#45;&gt;aer_la_air_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-195.54C144.38,-184.76 144.38,-171.81 144.38,-159.71"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-159.98 144.38,-149.98 140.88,-159.98 147.88,-159.98"/>
+<path fill="none" stroke="#666666" d="M144.38,-196.05C144.38,-184.9 144.38,-171.35 144.38,-158.8"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-159.16 144.38,-149.16 140.88,-159.16 147.88,-159.16"/>
 <text xml:space="preserve" text-anchor="middle" x="164.25" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">borrowed</text>
 </g>
 <!-- h_ews_r_ine_pro_dawn_adv -->
 <g id="node4" class="node">
 <title>h_ews_r_ine_pro_dawn_adv</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82ews%C3%A9r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · adv&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂ewsér&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. in the direction of&lt;BR/&gt;dawn, east; 2. at dawn,&lt;BR/&gt;in…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M197.38,-352C197.38,-352 91.38,-352 91.38,-352 85.38,-352 79.38,-346 79.38,-340 79.38,-340 79.38,-306 79.38,-306 79.38,-300 85.38,-294 91.38,-294 91.38,-294 197.38,-294 197.38,-294 203.38,-294 209.38,-300 209.38,-306 209.38,-306 209.38,-340 209.38,-340 209.38,-346 203.38,-352 197.38,-352"/>
 <text xml:space="preserve" text-anchor="start" x="87.38" y="-339.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · adv</text>
 <text xml:space="preserve" text-anchor="start" x="105" y="-323.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂ewsér</text>
 <text xml:space="preserve" text-anchor="start" x="109.5" y="-315.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. in the direction of</text>
@@ -74,15 +71,14 @@
 <!-- h_ews_r_ine_pro_dawn_adv&#45;&gt;node_grc_mist_air_noun -->
 <g id="edge3" class="edge">
 <title>h_ews_r_ine_pro_dawn_adv&#45;&gt;node_grc_mist_air_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-293.61C144.38,-282.44 144.38,-269.48 144.38,-257.69"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-257.9 144.38,-247.9 140.88,-257.9 147.88,-257.9"/>
+<path fill="none" stroke="#666666" d="M144.38,-294.14C144.38,-282.79 144.38,-269.52 144.38,-257.49"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-257.49 144.38,-247.49 140.88,-257.49 147.88,-257.49"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_ews_ine_pro_dawn_root -->
 <g id="node5" class="node">
 <title>h_ews_ine_pro_dawn_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82ews-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂ews&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to become light; 2. to&lt;BR/&gt;dawn&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-450C118.75,-450 12,-450 12,-450 6,-450 0,-444 0,-438 0,-438 0,-412 0,-412 0,-406 6,-400 12,-400 12,-400 118.75,-400 118.75,-400 124.75,-400 130.75,-406 130.75,-412 130.75,-412 130.75,-438 130.75,-438 130.75,-444 124.75,-450 118.75,-450"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-437.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="30.88" y="-421.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂ews&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="23.75" y="-413.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to become light; 2. to</text>
@@ -93,15 +89,14 @@
 <!-- h_ews_ine_pro_dawn_root&#45;&gt;h_ews_r_ine_pro_dawn_adv -->
 <g id="edge4" class="edge">
 <title>h_ews_ine_pro_dawn_root&#45;&gt;h_ews_r_ine_pro_dawn_adv</title>
-<path fill="none" stroke="#666666" d="M84.7,-399.54C93.74,-388.09 104.71,-374.2 114.77,-361.48"/>
-<polygon fill="#666666" stroke="#666666" points="117.5,-363.67 120.95,-353.65 112.01,-359.33 117.5,-363.67"/>
+<path fill="none" stroke="#666666" d="M84.3,-400.05C93.64,-388.22 105.12,-373.69 115.53,-360.51"/>
+<polygon fill="#666666" stroke="#666666" points="118.14,-362.85 121.59,-352.84 112.65,-358.52 118.14,-362.85"/>
 <text xml:space="preserve" text-anchor="middle" x="128.24" y="-372.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- r_ine_pro_adverb_suffix -->
 <g id="node6" class="node">
 <title>r_ine_pro_adverb_suffix</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;r&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Adverbial suffix with&lt;BR/&gt;locative meaning&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-450C281.12,-450 167.62,-450 167.62,-450 161.62,-450 155.62,-444 155.62,-438 155.62,-438 155.62,-412 155.62,-412 155.62,-406 161.62,-400 167.62,-400 167.62,-400 281.12,-400 281.12,-400 287.12,-400 293.12,-406 293.12,-412 293.12,-412 293.12,-438 293.12,-438 293.12,-444 287.12,-450 281.12,-450"/>
 <text xml:space="preserve" text-anchor="start" x="163.62" y="-437.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="215.75" y="-421.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;r</text>
 <text xml:space="preserve" text-anchor="start" x="189.5" y="-413.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Adverbial suffix with</text>
@@ -112,8 +107,8 @@
 <!-- r_ine_pro_adverb_suffix&#45;&gt;h_ews_r_ine_pro_dawn_adv -->
 <g id="edge5" class="edge">
 <title>r_ine_pro_adverb_suffix&#45;&gt;h_ews_r_ine_pro_dawn_adv</title>
-<path fill="none" stroke="#666666" d="M204.8,-399.54C195.56,-387.98 184.32,-373.93 174.06,-361.1"/>
-<polygon fill="#666666" stroke="#666666" points="177.07,-359.27 168.09,-353.64 171.6,-363.64 177.07,-359.27"/>
+<path fill="none" stroke="#666666" d="M205.21,-400.05C195.75,-388.22 184.12,-373.69 173.58,-360.51"/>
+<polygon fill="#666666" stroke="#666666" points="176.42,-358.45 167.44,-352.83 170.95,-362.83 176.42,-358.45"/>
 <text xml:space="preserve" text-anchor="middle" x="198.16" y="-372.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 </g>

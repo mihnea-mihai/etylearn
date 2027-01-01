@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>cer_ro_sky_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/cer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;cer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. sky; 2. heaven&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M96.62,-42C96.62,-42 30.38,-42 30.38,-42 24.38,-42 18.38,-36 18.38,-30 18.38,-30 18.38,-12 18.38,-12 18.38,-6 24.38,0 30.38,0 30.38,0 96.62,0 96.62,0 102.62,0 108.62,-6 108.62,-12 108.62,-12 108.62,-30 108.62,-30 108.62,-36 102.62,-42 96.62,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M96.62,-42C96.62,-42 30.38,-42 30.38,-42 24.38,-42 18.38,-36 18.38,-30 18.38,-30 18.38,-12 18.38,-12 18.38,-6 24.38,0 30.38,0 30.38,0 96.62,0 96.62,0 102.62,0 108.62,-6 108.62,-12 108.62,-12 108.62,-30 108.62,-30 108.62,-36 102.62,-42 96.62,-42"/>
 <text xml:space="preserve" text-anchor="start" x="26.38" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="51.5" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">cer</text>
 <text xml:space="preserve" text-anchor="start" x="33.5" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. sky; 2. heaven</text>
@@ -23,27 +23,25 @@
 <g id="node2" class="node">
 <title>caelum_la_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/caelum" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;caelum&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. heaven (where the&lt;BR/&gt;stars and the Milky Way&lt;BR/&gt;is);…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M101.5,-148C101.5,-148 25.5,-148 25.5,-148 19.5,-148 13.5,-142 13.5,-136 13.5,-136 13.5,-102 13.5,-102 13.5,-96 19.5,-90 25.5,-90 25.5,-90 101.5,-90 101.5,-90 107.5,-90 113.5,-96 113.5,-102 113.5,-102 113.5,-136 113.5,-136 113.5,-142 107.5,-148 101.5,-148"/>
 <text xml:space="preserve" text-anchor="start" x="38" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="35.75" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">caelum</text>
 <text xml:space="preserve" text-anchor="start" x="25.25" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. heaven (where the</text>
 <text xml:space="preserve" text-anchor="start" x="21.5" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">stars and the Milky Way</text>
-<text xml:space="preserve" text-anchor="start" x="54.13" y="-95.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">is);…</text>
+<text xml:space="preserve" text-anchor="start" x="54.12" y="-95.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">is);…</text>
 </a>
 </g>
 </g>
 <!-- caelum_la_noun&#45;&gt;cer_ro_sky_noun -->
 <g id="edge1" class="edge">
 <title>caelum_la_noun&#45;&gt;cer_ro_sky_noun</title>
-<path fill="none" stroke="#666666" d="M63.5,-89.72C63.5,-78.47 63.5,-65.47 63.5,-53.89"/>
-<polygon fill="#666666" stroke="#666666" points="67,-53.98 63.5,-43.98 60,-53.98 67,-53.98"/>
+<path fill="none" stroke="#666666" d="M63.5,-90.23C63.5,-79.14 63.5,-66.27 63.5,-54.73"/>
+<polygon fill="#666666" stroke="#666666" points="67,-54.81 63.5,-44.81 60,-54.81 67,-54.81"/>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- kailom_itc_pro_noun -->
 <g id="node3" class="node">
 <title>kailom_itc_pro_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/kailom" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*kailom&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sky&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M98.12,-238C98.12,-238 28.88,-238 28.88,-238 22.88,-238 16.88,-232 16.88,-226 16.88,-226 16.88,-208 16.88,-208 16.88,-202 22.88,-196 28.88,-196 28.88,-196 98.12,-196 98.12,-196 104.12,-196 110.12,-202 110.12,-208 110.12,-208 110.12,-226 110.12,-226 110.12,-232 104.12,-238 98.12,-238"/>
 <text xml:space="preserve" text-anchor="start" x="24.88" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="35" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*kailom</text>
 <text xml:space="preserve" text-anchor="start" x="57.88" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sky</text>
@@ -53,17 +51,16 @@
 <!-- kailom_itc_pro_noun&#45;&gt;caelum_la_noun -->
 <g id="edge2" class="edge">
 <title>kailom_itc_pro_noun&#45;&gt;caelum_la_noun</title>
-<path fill="none" stroke="#666666" d="M63.5,-195.64C63.5,-185.21 63.5,-172.15 63.5,-159.82"/>
-<polygon fill="#666666" stroke="#666666" points="67,-159.85 63.5,-149.85 60,-159.85 67,-159.85"/>
+<path fill="none" stroke="#666666" d="M63.5,-196.11C63.5,-185.43 63.5,-171.88 63.5,-159.19"/>
+<polygon fill="#666666" stroke="#666666" points="67,-159.39 63.5,-149.39 60,-159.39 67,-159.39"/>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- k_h_ilos_ine_pro_whole_adj -->
 <g id="node4" class="node">
 <title>k_h_ilos_ine_pro_whole_adj</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/k%C3%A9h%E2%82%82ilos" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*kéh₂ilos&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. healthy; 2. whole&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M115,-328C115,-328 12,-328 12,-328 6,-328 0,-322 0,-316 0,-316 0,-298 0,-298 0,-292 6,-286 12,-286 12,-286 115,-286 115,-286 121,-286 127,-292 127,-298 127,-298 127,-316 127,-316 127,-322 121,-328 115,-328"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · adj</text>
-<text xml:space="preserve" text-anchor="start" x="24.13" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*kéh₂ilos</text>
+<text xml:space="preserve" text-anchor="start" x="24.12" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*kéh₂ilos</text>
 <text xml:space="preserve" text-anchor="start" x="29" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. healthy; 2. whole</text>
 </a>
 </g>
@@ -71,8 +68,8 @@
 <!-- k_h_ilos_ine_pro_whole_adj&#45;&gt;kailom_itc_pro_noun -->
 <g id="edge3" class="edge">
 <title>k_h_ilos_ine_pro_whole_adj&#45;&gt;kailom_itc_pro_noun</title>
-<path fill="none" stroke="#666666" d="M63.5,-285.59C63.5,-274.93 63.5,-261.64 63.5,-249.68"/>
-<polygon fill="#666666" stroke="#666666" points="67,-249.81 63.5,-239.81 60,-249.81 67,-249.81"/>
+<path fill="none" stroke="#666666" d="M63.5,-286.03C63.5,-275.12 63.5,-261.36 63.5,-249.07"/>
+<polygon fill="#666666" stroke="#666666" points="67,-249.4 63.5,-239.4 60,-249.4 67,-249.4"/>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

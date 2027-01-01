@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>sister_en_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/sister" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sister&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. A daughter of the same&lt;BR/&gt;parents as another…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M255,-50C255,-50 170,-50 170,-50 164,-50 158,-44 158,-38 158,-38 158,-12 158,-12 158,-6 164,0 170,0 170,0 255,0 255,0 261,0 267,-6 267,-12 267,-12 267,-38 267,-38 267,-44 261,-50 255,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M255,-50C255,-50 170,-50 170,-50 164,-50 158,-44 158,-38 158,-38 158,-12 158,-12 158,-6 164,0 170,0 170,0 255,0 255,0 261,0 267,-6 267,-12 267,-12 267,-38 267,-38 267,-44 261,-50 255,-50"/>
 <text xml:space="preserve" text-anchor="start" x="181.38" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="191.12" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sister</text>
 <text xml:space="preserve" text-anchor="start" x="166" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. A daughter of the same</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>suster_enm_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/suster" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;suster&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. A sister or&lt;BR/&gt;step&#45;sister; a female&lt;BR/&gt;sibling.; 2.…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M188.38,-156C188.38,-156 102.62,-156 102.62,-156 96.62,-156 90.62,-150 90.62,-144 90.62,-144 90.62,-110 90.62,-110 90.62,-104 96.62,-98 102.62,-98 102.62,-98 188.38,-98 188.38,-98 194.38,-98 200.38,-104 200.38,-110 200.38,-110 200.38,-144 200.38,-144 200.38,-150 194.38,-156 188.38,-156"/>
 <text xml:space="preserve" text-anchor="start" x="98.62" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="121.5" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">suster</text>
 <text xml:space="preserve" text-anchor="start" x="123" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. A sister or</text>
@@ -36,15 +35,14 @@
 <!-- suster_enm_noun&#45;&gt;sister_en_noun -->
 <g id="edge1" class="edge">
 <title>suster_enm_noun&#45;&gt;sister_en_noun</title>
-<path fill="none" stroke="#666666" d="M164.52,-97.61C172.4,-85.86 181.59,-72.13 189.82,-59.85"/>
-<polygon fill="#666666" stroke="#666666" points="192.66,-61.9 195.32,-51.64 186.84,-58 192.66,-61.9"/>
+<path fill="none" stroke="#666666" d="M164.16,-98.14C171.92,-86.56 181.02,-72.99 189.21,-60.77"/>
+<polygon fill="#666666" stroke="#666666" points="192.04,-62.83 194.7,-52.57 186.22,-58.93 192.04,-62.83"/>
 <text xml:space="preserve" text-anchor="middle" x="201.39" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sistren_enm_noun -->
 <g id="node3" class="node">
 <title>sistren_enm_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/sistren" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sistren&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alternative form of&lt;BR/&gt;sustren (plural of&lt;BR/&gt;suster)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M323.38,-156C323.38,-156 237.62,-156 237.62,-156 231.62,-156 225.62,-150 225.62,-144 225.62,-144 225.62,-110 225.62,-110 225.62,-104 231.62,-98 237.62,-98 237.62,-98 323.38,-98 323.38,-98 329.38,-98 335.38,-104 335.38,-110 335.38,-110 335.38,-144 335.38,-144 335.38,-150 329.38,-156 323.38,-156"/>
 <text xml:space="preserve" text-anchor="start" x="233.62" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="254.25" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sistren</text>
 <text xml:space="preserve" text-anchor="start" x="248.25" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alternative form of</text>
@@ -56,15 +54,14 @@
 <!-- sistren_enm_noun&#45;&gt;sister_en_noun -->
 <g id="edge2" class="edge">
 <title>sistren_enm_noun&#45;&gt;sister_en_noun</title>
-<path fill="none" stroke="#666666" d="M261.2,-97.61C253.2,-85.86 243.87,-72.13 235.52,-59.85"/>
-<polygon fill="#666666" stroke="#666666" points="238.45,-57.94 229.93,-51.64 232.66,-61.88 238.45,-57.94"/>
+<path fill="none" stroke="#666666" d="M261.56,-98.14C253.68,-86.56 244.45,-72.99 236.14,-60.77"/>
+<polygon fill="#666666" stroke="#666666" points="239.08,-58.87 230.56,-52.56 233.29,-62.8 239.08,-58.87"/>
 <text xml:space="preserve" text-anchor="middle" x="266.91" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sweostor_ang_noun -->
 <g id="node4" class="node">
 <title>sweostor_ang_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/sweostor" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sweostor&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sister&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M181.62,-246C181.62,-246 109.38,-246 109.38,-246 103.38,-246 97.38,-240 97.38,-234 97.38,-234 97.38,-216 97.38,-216 97.38,-210 103.38,-204 109.38,-204 109.38,-204 181.62,-204 181.62,-204 187.62,-204 193.62,-210 193.62,-216 193.62,-216 193.62,-234 193.62,-234 193.62,-240 187.62,-246 181.62,-246"/>
 <text xml:space="preserve" text-anchor="start" x="105.38" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="110.25" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sweostor</text>
 <text xml:space="preserve" text-anchor="start" x="136.12" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sister</text>
@@ -74,15 +71,14 @@
 <!-- sweostor_ang_noun&#45;&gt;suster_enm_noun -->
 <g id="edge3" class="edge">
 <title>sweostor_ang_noun&#45;&gt;suster_enm_noun</title>
-<path fill="none" stroke="#666666" d="M145.5,-203.64C145.5,-193.21 145.5,-180.15 145.5,-167.82"/>
-<polygon fill="#666666" stroke="#666666" points="149,-167.85 145.5,-157.85 142,-167.85 149,-167.85"/>
+<path fill="none" stroke="#666666" d="M145.5,-204.11C145.5,-193.43 145.5,-179.88 145.5,-167.19"/>
+<polygon fill="#666666" stroke="#666666" points="149,-167.39 145.5,-157.39 142,-167.39 149,-167.39"/>
 <text xml:space="preserve" text-anchor="middle" x="163.88" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sw_s_r_ine_pro_sister_noun -->
 <g id="node5" class="node">
 <title>sw_s_r_ine_pro_sister_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sw%C3%A9s%C5%8Dr" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*swésōr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sister&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M201.12,-516C201.12,-516 89.88,-516 89.88,-516 83.88,-516 77.88,-510 77.88,-504 77.88,-504 77.88,-486 77.88,-486 77.88,-480 83.88,-474 89.88,-474 89.88,-474 201.12,-474 201.12,-474 207.12,-474 213.12,-480 213.12,-486 213.12,-486 213.12,-504 213.12,-504 213.12,-510 207.12,-516 201.12,-516"/>
 <text xml:space="preserve" text-anchor="start" x="85.88" y="-503.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="114.75" y="-487.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*swésōr</text>
 <text xml:space="preserve" text-anchor="start" x="136.12" y="-479.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sister</text>
@@ -93,7 +89,6 @@
 <g id="node6" class="node">
 <title>swest_r_gem_pro_noun</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/swest%C4%93r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*swestēr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sister&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M190.62,-426C190.62,-426 100.38,-426 100.38,-426 94.38,-426 88.38,-420 88.38,-414 88.38,-414 88.38,-396 88.38,-396 88.38,-390 94.38,-384 100.38,-384 100.38,-384 190.62,-384 190.62,-384 196.62,-384 202.62,-390 202.62,-396 202.62,-396 202.62,-414 202.62,-414 202.62,-420 196.62,-426 190.62,-426"/>
 <text xml:space="preserve" text-anchor="start" x="96.38" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="112.5" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*swestēr</text>
 <text xml:space="preserve" text-anchor="start" x="136.12" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sister</text>
@@ -103,15 +98,14 @@
 <!-- sw_s_r_ine_pro_sister_noun&#45;&gt;swest_r_gem_pro_noun -->
 <g id="edge7" class="edge">
 <title>sw_s_r_ine_pro_sister_noun&#45;&gt;swest_r_gem_pro_noun</title>
-<path fill="none" stroke="#666666" d="M145.5,-473.59C145.5,-462.93 145.5,-449.64 145.5,-437.68"/>
-<polygon fill="#666666" stroke="#666666" points="149,-437.81 145.5,-427.81 142,-437.81 149,-437.81"/>
+<path fill="none" stroke="#666666" d="M145.5,-474.03C145.5,-463.12 145.5,-449.36 145.5,-437.07"/>
+<polygon fill="#666666" stroke="#666666" points="149,-437.4 145.5,-427.4 142,-437.4 149,-437.4"/>
 <text xml:space="preserve" text-anchor="middle" x="181.12" y="-446.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/inherited</text>
 </g>
 <!-- swester_gmw_pro_noun -->
 <g id="node7" class="node">
 <title>swester_gmw_pro_noun</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/swester" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*swester&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;sister&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M203.38,-336C203.38,-336 87.62,-336 87.62,-336 81.62,-336 75.62,-330 75.62,-324 75.62,-324 75.62,-306 75.62,-306 75.62,-300 81.62,-294 87.62,-294 87.62,-294 203.38,-294 203.38,-294 209.38,-294 215.38,-300 215.38,-306 215.38,-306 215.38,-324 215.38,-324 215.38,-330 209.38,-336 203.38,-336"/>
 <text xml:space="preserve" text-anchor="start" x="83.62" y="-323.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="112.5" y="-307.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*swester</text>
 <text xml:space="preserve" text-anchor="start" x="136.12" y="-299.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">sister</text>
@@ -121,22 +115,21 @@
 <!-- swest_r_gem_pro_noun&#45;&gt;swester_gmw_pro_noun -->
 <g id="edge8" class="edge">
 <title>swest_r_gem_pro_noun&#45;&gt;swester_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M145.5,-383.59C145.5,-372.93 145.5,-359.64 145.5,-347.68"/>
-<polygon fill="#666666" stroke="#666666" points="149,-347.81 145.5,-337.81 142,-347.81 149,-347.81"/>
+<path fill="none" stroke="#666666" d="M145.5,-384.03C145.5,-373.12 145.5,-359.36 145.5,-347.07"/>
+<polygon fill="#666666" stroke="#666666" points="149,-347.4 145.5,-337.4 142,-347.4 149,-347.4"/>
 <text xml:space="preserve" text-anchor="middle" x="163.88" y="-356.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- swester_gmw_pro_noun&#45;&gt;sweostor_ang_noun -->
 <g id="edge4" class="edge">
 <title>swester_gmw_pro_noun&#45;&gt;sweostor_ang_noun</title>
-<path fill="none" stroke="#666666" d="M145.5,-293.59C145.5,-282.93 145.5,-269.64 145.5,-257.68"/>
-<polygon fill="#666666" stroke="#666666" points="149,-257.81 145.5,-247.81 142,-257.81 149,-257.81"/>
+<path fill="none" stroke="#666666" d="M145.5,-294.03C145.5,-283.12 145.5,-269.36 145.5,-257.07"/>
+<polygon fill="#666666" stroke="#666666" points="149,-257.4 145.5,-247.4 142,-257.4 149,-257.4"/>
 <text xml:space="preserve" text-anchor="middle" x="163.88" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sw_ine_pro_self_pron -->
 <g id="node8" class="node">
 <title>sw_ine_pro_self_pron</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/sw%C3%A9" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · pron&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*swé&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;self (reflexive pronoun)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M121,-606C121,-606 12,-606 12,-606 6,-606 0,-600 0,-594 0,-594 0,-576 0,-576 0,-570 6,-564 12,-564 12,-564 121,-564 121,-564 127,-564 133,-570 133,-576 133,-576 133,-594 133,-594 133,-600 127,-606 121,-606"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-593.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · pron</text>
 <text xml:space="preserve" text-anchor="start" x="48.12" y="-577.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*swé</text>
 <text xml:space="preserve" text-anchor="start" x="25.62" y="-569.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">self (reflexive pronoun)</text>
@@ -146,15 +139,14 @@
 <!-- sw_ine_pro_self_pron&#45;&gt;sw_s_r_ine_pro_sister_noun -->
 <g id="edge5" class="edge">
 <title>sw_ine_pro_self_pron&#45;&gt;sw_s_r_ine_pro_sister_noun</title>
-<path fill="none" stroke="#666666" d="M84.82,-563.59C95.19,-552.04 108.33,-537.41 119.72,-524.72"/>
-<polygon fill="#666666" stroke="#666666" points="122.19,-527.21 126.27,-517.43 116.98,-522.53 122.19,-527.21"/>
+<path fill="none" stroke="#666666" d="M84.43,-564.03C94.93,-552.33 108.37,-537.36 119.97,-524.44"/>
+<polygon fill="#666666" stroke="#666666" points="122.56,-526.8 126.63,-517.02 117.35,-522.12 122.56,-526.8"/>
 <text xml:space="preserve" text-anchor="middle" x="131.73" y="-536.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- h_sh_r_ine_pro_blood_noun -->
 <g id="node9" class="node">
 <title>h_sh_r_ine_pro_blood_noun</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9sh%E2%82%82r%CC%A5" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁ésh₂r̥&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;blood&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-606C281.12,-606 169.88,-606 169.88,-606 163.88,-606 157.88,-600 157.88,-594 157.88,-594 157.88,-576 157.88,-576 157.88,-570 163.88,-564 169.88,-564 169.88,-564 281.12,-564 281.12,-564 287.12,-564 293.12,-570 293.12,-576 293.12,-576 293.12,-594 293.12,-594 293.12,-600 287.12,-606 281.12,-606"/>
 <text xml:space="preserve" text-anchor="start" x="165.88" y="-593.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="183.5" y="-577.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁ésh₂r̥</text>
 <text xml:space="preserve" text-anchor="start" x="215.75" y="-569.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">blood</text>
@@ -164,8 +156,8 @@
 <!-- h_sh_r_ine_pro_blood_noun&#45;&gt;sw_s_r_ine_pro_sister_noun -->
 <g id="edge6" class="edge">
 <title>h_sh_r_ine_pro_blood_noun&#45;&gt;sw_s_r_ine_pro_sister_noun</title>
-<path fill="none" stroke="#666666" d="M206.95,-563.59C196.44,-552.04 183.14,-537.41 171.61,-524.72"/>
-<polygon fill="#666666" stroke="#666666" points="174.29,-522.46 164.97,-517.42 169.11,-527.17 174.29,-522.46"/>
+<path fill="none" stroke="#666666" d="M207.35,-564.03C196.61,-552.22 182.84,-537.07 171.02,-524.07"/>
+<polygon fill="#666666" stroke="#666666" points="173.92,-522.05 164.6,-517.01 168.74,-526.76 173.92,-522.05"/>
 <text xml:space="preserve" text-anchor="middle" x="211.29" y="-536.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 </g>

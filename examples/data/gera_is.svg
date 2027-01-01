@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>gera_is_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/gera" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Icelandic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;gera&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do; 2. to make; 3.&lt;BR/&gt;to arbitrate, to…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M353,-50C353,-50 280.75,-50 280.75,-50 274.75,-50 268.75,-44 268.75,-38 268.75,-38 268.75,-12 268.75,-12 268.75,-6 274.75,0 280.75,0 280.75,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-38 365,-38 365,-44 359,-50 353,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M353,-50C353,-50 280.75,-50 280.75,-50 274.75,-50 268.75,-44 268.75,-38 268.75,-38 268.75,-12 268.75,-12 268.75,-6 274.75,0 280.75,0 280.75,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-38 365,-38 365,-44 359,-50 353,-50"/>
 <text xml:space="preserve" text-anchor="start" x="283.5" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Icelandic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="300" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">gera</text>
 <text xml:space="preserve" text-anchor="start" x="276.75" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do; 2. to make; 3.</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>gera_non_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/gera" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;gera&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to do, make&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M348.88,-140C348.88,-140 284.88,-140 284.88,-140 278.88,-140 272.88,-134 272.88,-128 272.88,-128 272.88,-110 272.88,-110 272.88,-104 278.88,-98 284.88,-98 284.88,-98 348.88,-98 348.88,-98 354.88,-98 360.88,-104 360.88,-110 360.88,-110 360.88,-128 360.88,-128 360.88,-134 354.88,-140 348.88,-140"/>
 <text xml:space="preserve" text-anchor="start" x="280.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · verb</text>
 <text xml:space="preserve" text-anchor="start" x="300" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">gera</text>
 <text xml:space="preserve" text-anchor="start" x="295.88" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to do, make</text>
@@ -34,15 +33,14 @@
 <!-- gera_non_verb&#45;&gt;gera_is_verb -->
 <g id="edge1" class="edge">
 <title>gera_non_verb&#45;&gt;gera_is_verb</title>
-<path fill="none" stroke="#666666" d="M316.88,-97.58C316.88,-86.99 316.88,-73.75 316.88,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="320.38,-61.79 316.88,-51.79 313.38,-61.79 320.38,-61.79"/>
+<path fill="none" stroke="#666666" d="M316.88,-98.04C316.88,-87.62 316.88,-74.56 316.88,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="320.38,-62.7 316.88,-52.7 313.38,-62.7 320.38,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="335.25" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- garwijan_gem_pro_verb -->
 <g id="node3" class="node">
 <title>garwijan_gem_pro_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/garwijan%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*garwijaną&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to prepare&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M360.88,-230C360.88,-230 272.88,-230 272.88,-230 266.88,-230 260.88,-224 260.88,-218 260.88,-218 260.88,-200 260.88,-200 260.88,-194 266.88,-188 272.88,-188 272.88,-188 360.88,-188 360.88,-188 366.88,-188 372.88,-194 372.88,-200 372.88,-200 372.88,-218 372.88,-218 372.88,-224 366.88,-230 360.88,-230"/>
 <text xml:space="preserve" text-anchor="start" x="268.88" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="276.75" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*garwijaną</text>
 <text xml:space="preserve" text-anchor="start" x="298.12" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to prepare</text>
@@ -52,15 +50,14 @@
 <!-- garwijan_gem_pro_verb&#45;&gt;gera_non_verb -->
 <g id="edge2" class="edge">
 <title>garwijan_gem_pro_verb&#45;&gt;gera_non_verb</title>
-<path fill="none" stroke="#666666" d="M316.88,-187.59C316.88,-176.93 316.88,-163.64 316.88,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="320.38,-151.81 316.88,-141.81 313.38,-151.81 320.38,-151.81"/>
+<path fill="none" stroke="#666666" d="M316.88,-188.03C316.88,-177.12 316.88,-163.36 316.88,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="320.38,-151.4 316.88,-141.4 313.38,-151.4 320.38,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="335.25" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- garwaz_gem_pro_adj -->
 <g id="node4" class="node">
 <title>garwaz_gem_pro_adj</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/garwaz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*garwaz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;ready, prepared&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M357.88,-320C357.88,-320 275.88,-320 275.88,-320 269.88,-320 263.88,-314 263.88,-308 263.88,-308 263.88,-290 263.88,-290 263.88,-284 269.88,-278 275.88,-278 275.88,-278 357.88,-278 357.88,-278 363.88,-278 369.88,-284 369.88,-290 369.88,-290 369.88,-308 369.88,-308 369.88,-314 363.88,-320 357.88,-320"/>
 <text xml:space="preserve" text-anchor="start" x="271.88" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="286.5" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*garwaz</text>
 <text xml:space="preserve" text-anchor="start" x="288" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">ready, prepared</text>
@@ -70,15 +67,14 @@
 <!-- garwaz_gem_pro_adj&#45;&gt;garwijan_gem_pro_verb -->
 <g id="edge3" class="edge">
 <title>garwaz_gem_pro_adj&#45;&gt;garwijan_gem_pro_verb</title>
-<path fill="none" stroke="#666666" d="M316.88,-277.59C316.88,-266.93 316.88,-253.64 316.88,-241.68"/>
-<polygon fill="#666666" stroke="#666666" points="320.38,-241.81 316.88,-231.81 313.38,-241.81 320.38,-241.81"/>
+<path fill="none" stroke="#666666" d="M316.88,-278.03C316.88,-267.12 316.88,-253.36 316.88,-241.07"/>
+<polygon fill="#666666" stroke="#666666" points="320.38,-241.4 316.88,-231.4 313.38,-241.4 320.38,-241.4"/>
 <text xml:space="preserve" text-anchor="middle" x="337.88" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- ga_gem_pro_together_prefix -->
 <g id="node5" class="node">
 <title>ga_gem_pro_together_prefix</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/ga-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · prefix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ga&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Indicates association&lt;BR/&gt;or togetherness; co&#45;.;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M282.5,-418C282.5,-418 189.25,-418 189.25,-418 183.25,-418 177.25,-412 177.25,-406 177.25,-406 177.25,-380 177.25,-380 177.25,-374 183.25,-368 189.25,-368 189.25,-368 282.5,-368 282.5,-368 288.5,-368 294.5,-374 294.5,-380 294.5,-380 294.5,-406 294.5,-406 294.5,-412 288.5,-418 282.5,-418"/>
 <text xml:space="preserve" text-anchor="start" x="185.25" y="-405.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · prefix</text>
 <text xml:space="preserve" text-anchor="start" x="220.88" y="-389.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ga&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="195" y="-381.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Indicates association</text>
@@ -89,15 +85,14 @@
 <!-- ga_gem_pro_together_prefix&#45;&gt;garwaz_gem_pro_adj -->
 <g id="edge4" class="edge">
 <title>ga_gem_pro_together_prefix&#45;&gt;garwaz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M257.16,-367.83C267.74,-355.8 280.61,-341.19 291.69,-328.61"/>
-<polygon fill="#666666" stroke="#666666" points="294.04,-331.23 298.02,-321.41 288.79,-326.61 294.04,-331.23"/>
+<path fill="none" stroke="#666666" d="M256.73,-368.31C267.47,-356.11 280.65,-341.15 291.92,-328.34"/>
+<polygon fill="#666666" stroke="#666666" points="294.39,-330.83 298.37,-321.02 289.14,-326.21 294.39,-330.83"/>
 <text xml:space="preserve" text-anchor="middle" x="290.22" y="-340.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- arwaz_gem_pro_ready_adj -->
 <g id="node6" class="node">
 <title>arwaz_gem_pro_ready_adj</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/arwaz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*arwaz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;ready, fast&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M439.88,-414C439.88,-414 357.88,-414 357.88,-414 351.88,-414 345.88,-408 345.88,-402 345.88,-402 345.88,-384 345.88,-384 345.88,-378 351.88,-372 357.88,-372 357.88,-372 439.88,-372 439.88,-372 445.88,-372 451.88,-378 451.88,-384 451.88,-384 451.88,-402 451.88,-402 451.88,-408 445.88,-414 439.88,-414"/>
 <text xml:space="preserve" text-anchor="start" x="353.88" y="-401.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="373.38" y="-385.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*arwaz</text>
 <text xml:space="preserve" text-anchor="start" x="380.12" y="-377.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">ready, fast</text>
@@ -107,15 +102,14 @@
 <!-- arwaz_gem_pro_ready_adj&#45;&gt;garwaz_gem_pro_adj -->
 <g id="edge5" class="edge">
 <title>arwaz_gem_pro_ready_adj&#45;&gt;garwaz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M380.68,-371.58C369.42,-358.96 354.81,-342.56 342.41,-328.65"/>
-<polygon fill="#666666" stroke="#666666" points="345.3,-326.63 336.03,-321.49 340.07,-331.28 345.3,-326.63"/>
+<path fill="none" stroke="#666666" d="M381.08,-372.04C369.69,-359.26 354.74,-342.48 342.13,-328.33"/>
+<polygon fill="#666666" stroke="#666666" points="344.91,-326.19 335.64,-321.05 339.68,-330.85 344.91,-326.19"/>
 <text xml:space="preserve" text-anchor="middle" x="381.33" y="-340.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- m_ine_pro_beside_adv -->
 <g id="node7" class="node">
 <title>m_ine_pro_beside_adv</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%E1%B8%B1%C3%B3m" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · adv&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ḱóm&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;beside, near, by, with&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.88,-516C125.88,-516 19.88,-516 19.88,-516 13.88,-516 7.88,-510 7.88,-504 7.88,-504 7.88,-486 7.88,-486 7.88,-480 13.88,-474 19.88,-474 19.88,-474 125.88,-474 125.88,-474 131.88,-474 137.88,-480 137.88,-486 137.88,-486 137.88,-504 137.88,-504 137.88,-510 131.88,-516 125.88,-516"/>
 <text xml:space="preserve" text-anchor="start" x="15.88" y="-503.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · adv</text>
 <text xml:space="preserve" text-anchor="start" x="53.38" y="-487.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ḱóm</text>
 <text xml:space="preserve" text-anchor="start" x="35.38" y="-479.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">beside, near, by, with</text>
@@ -125,15 +119,14 @@
 <!-- m_ine_pro_beside_adv&#45;&gt;ga_gem_pro_together_prefix -->
 <g id="edge6" class="edge">
 <title>m_ine_pro_beside_adv&#45;&gt;ga_gem_pro_together_prefix</title>
-<path fill="none" stroke="#666666" d="M101.4,-473.69C117.87,-462.23 139.12,-447.86 158.62,-436 165.35,-431.91 172.5,-427.76 179.63,-423.75"/>
-<polygon fill="#666666" stroke="#666666" points="180.94,-427.03 187.98,-419.11 177.54,-420.91 180.94,-427.03"/>
+<path fill="none" stroke="#666666" d="M100.62,-474.23C117.2,-462.68 138.82,-448.05 158.62,-436 165.53,-431.8 172.88,-427.54 180.2,-423.43"/>
+<polygon fill="#666666" stroke="#666666" points="181.75,-426.57 188.79,-418.66 178.35,-420.45 181.75,-426.57"/>
 <text xml:space="preserve" text-anchor="middle" x="194.25" y="-438.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/inherited</text>
 </g>
 <!-- g_e_ine_pro_intensifier_particle -->
 <g id="node8" class="node">
 <title>g_e_ine_pro_intensifier_particle</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B0e" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · particle&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʰe&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Postpositional&lt;BR/&gt;intensifying particle:&lt;BR/&gt;indeed, at…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M296.75,-524C296.75,-524 175,-524 175,-524 169,-524 163,-518 163,-512 163,-512 163,-478 163,-478 163,-472 169,-466 175,-466 175,-466 296.75,-466 296.75,-466 302.75,-466 308.75,-472 308.75,-478 308.75,-478 308.75,-512 308.75,-512 308.75,-518 302.75,-524 296.75,-524"/>
 <text xml:space="preserve" text-anchor="start" x="171" y="-511.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · particle</text>
 <text xml:space="preserve" text-anchor="start" x="220.5" y="-495.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʰe</text>
 <text xml:space="preserve" text-anchor="start" x="211.5" y="-487.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Postpositional</text>
@@ -145,15 +138,14 @@
 <!-- g_e_ine_pro_intensifier_particle&#45;&gt;ga_gem_pro_together_prefix -->
 <g id="edge7" class="edge">
 <title>g_e_ine_pro_intensifier_particle&#45;&gt;ga_gem_pro_together_prefix</title>
-<path fill="none" stroke="#666666" d="M235.88,-465.61C235.88,-454.44 235.88,-441.48 235.88,-429.69"/>
-<polygon fill="#666666" stroke="#666666" points="239.38,-429.9 235.88,-419.9 232.38,-429.9 239.38,-429.9"/>
+<path fill="none" stroke="#666666" d="M235.88,-466.14C235.88,-454.79 235.88,-441.52 235.88,-429.49"/>
+<polygon fill="#666666" stroke="#666666" points="239.38,-429.49 235.88,-419.49 232.38,-429.49 239.38,-429.49"/>
 <text xml:space="preserve" text-anchor="middle" x="251.62" y="-438.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- h_er_ine_pro_to_fit_root -->
 <g id="node9" class="node">
 <title>h_er_ine_pro_to_fit_root</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82er-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₂er&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to fit, to fix, to put&lt;BR/&gt;together, to slot&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M452.25,-520C452.25,-520 345.5,-520 345.5,-520 339.5,-520 333.5,-514 333.5,-508 333.5,-508 333.5,-482 333.5,-482 333.5,-476 339.5,-470 345.5,-470 345.5,-470 452.25,-470 452.25,-470 458.25,-470 464.25,-476 464.25,-482 464.25,-482 464.25,-508 464.25,-508 464.25,-514 458.25,-520 452.25,-520"/>
 <text xml:space="preserve" text-anchor="start" x="341.5" y="-507.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="372.25" y="-491.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₂er&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="368.5" y="-483.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to fit, to fix, to put</text>
@@ -164,15 +156,14 @@
 <!-- h_er_ine_pro_to_fit_root&#45;&gt;arwaz_gem_pro_ready_adj -->
 <g id="edge8" class="edge">
 <title>h_er_ine_pro_to_fit_root&#45;&gt;arwaz_gem_pro_ready_adj</title>
-<path fill="none" stroke="#666666" d="M398.88,-469.54C398.88,-456.26 398.88,-439.69 398.88,-425.46"/>
-<polygon fill="#666666" stroke="#666666" points="402.38,-425.69 398.88,-415.69 395.38,-425.69 402.38,-425.69"/>
+<path fill="none" stroke="#666666" d="M398.88,-470.05C398.88,-456.6 398.88,-439.65 398.88,-425.18"/>
+<polygon fill="#666666" stroke="#666666" points="402.38,-425.24 398.88,-415.24 395.38,-425.24 402.38,-425.24"/>
 <text xml:space="preserve" text-anchor="middle" x="414.62" y="-438.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- h_er_ine_pro_move_root -->
 <g id="node10" class="node">
 <title>h_er_ine_pro_move_root</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83er-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₃er&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to move, to stir; 2.&lt;BR/&gt;to rise, to spring&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M608.25,-520C608.25,-520 501.5,-520 501.5,-520 495.5,-520 489.5,-514 489.5,-508 489.5,-508 489.5,-482 489.5,-482 489.5,-476 495.5,-470 501.5,-470 501.5,-470 608.25,-470 608.25,-470 614.25,-470 620.25,-476 620.25,-482 620.25,-482 620.25,-508 620.25,-508 620.25,-514 614.25,-520 608.25,-520"/>
 <text xml:space="preserve" text-anchor="start" x="497.5" y="-507.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="528.25" y="-491.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₃er&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="518.5" y="-483.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to move, to stir; 2.</text>
@@ -183,15 +174,14 @@
 <!-- h_er_ine_pro_move_root&#45;&gt;arwaz_gem_pro_ready_adj -->
 <g id="edge9" class="edge">
 <title>h_er_ine_pro_move_root&#45;&gt;arwaz_gem_pro_ready_adj</title>
-<path fill="none" stroke="#666666" d="M516.71,-469.54C493.48,-454.65 463.81,-435.63 440.05,-420.4"/>
-<polygon fill="#666666" stroke="#666666" points="442.19,-417.61 431.88,-415.16 438.41,-423.5 442.19,-417.61"/>
+<path fill="none" stroke="#666666" d="M517.51,-470.05C493.98,-454.96 463.61,-435.49 439.48,-420.03"/>
+<polygon fill="#666666" stroke="#666666" points="441.48,-417.16 431.18,-414.71 437.71,-423.05 441.48,-417.16"/>
 <text xml:space="preserve" text-anchor="middle" x="497.3" y="-438.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- e_ine_pro_here_particle -->
 <g id="node11" class="node">
 <title>e_ine_pro_here_particle</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%E1%B8%B1e" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · particle&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ḱe&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Deictic particle,&lt;BR/&gt;here; 2. Post&#45;positional…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M133.75,-622C133.75,-622 12,-622 12,-622 6,-622 0,-616 0,-610 0,-610 0,-584 0,-584 0,-578 6,-572 12,-572 12,-572 133.75,-572 133.75,-572 139.75,-572 145.75,-578 145.75,-584 145.75,-584 145.75,-610 145.75,-610 145.75,-616 139.75,-622 133.75,-622"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-609.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · particle</text>
 <text xml:space="preserve" text-anchor="start" x="60.88" y="-593.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ḱe</text>
 <text xml:space="preserve" text-anchor="start" x="41.75" y="-585.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Deictic particle,</text>
@@ -202,8 +192,8 @@
 <!-- e_ine_pro_here_particle&#45;&gt;m_ine_pro_beside_adv -->
 <g id="edge10" class="edge">
 <title>e_ine_pro_here_particle&#45;&gt;m_ine_pro_beside_adv</title>
-<path fill="none" stroke="#666666" d="M72.88,-571.54C72.88,-558.26 72.88,-541.69 72.88,-527.46"/>
-<polygon fill="#666666" stroke="#666666" points="76.38,-527.69 72.88,-517.69 69.38,-527.69 76.38,-527.69"/>
+<path fill="none" stroke="#666666" d="M72.88,-572.05C72.88,-558.6 72.88,-541.65 72.88,-527.18"/>
+<polygon fill="#666666" stroke="#666666" points="76.38,-527.24 72.88,-517.24 69.38,-527.24 76.38,-527.24"/>
 <text xml:space="preserve" text-anchor="middle" x="88.62" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

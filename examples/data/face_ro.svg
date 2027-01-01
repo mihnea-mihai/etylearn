@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>face_ro_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/face" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;face&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do, act; 2. to make&lt;BR/&gt;(construct, build,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M299.38,-50C299.38,-50 223.38,-50 223.38,-50 217.38,-50 211.38,-44 211.38,-38 211.38,-38 211.38,-12 211.38,-12 211.38,-6 217.38,0 223.38,0 223.38,0 299.38,0 299.38,0 305.38,0 311.38,-6 311.38,-12 311.38,-12 311.38,-38 311.38,-38 311.38,-44 305.38,-50 299.38,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M299.38,-50C299.38,-50 223.38,-50 223.38,-50 217.38,-50 211.38,-44 211.38,-38 211.38,-38 211.38,-12 211.38,-12 211.38,-6 217.38,0 223.38,0 223.38,0 299.38,0 299.38,0 305.38,0 311.38,-6 311.38,-12 311.38,-12 311.38,-38 311.38,-38 311.38,-44 305.38,-50 299.38,-50"/>
 <text xml:space="preserve" text-anchor="start" x="225.38" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · verb</text>
 <text xml:space="preserve" text-anchor="start" x="245.25" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">face</text>
 <text xml:space="preserve" text-anchor="start" x="219.38" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do, act; 2. to make</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>facio_la_to_do_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/facio" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;facio&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do (particularly as&lt;BR/&gt;a specific instance or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M238.25,-148C238.25,-148 164.5,-148 164.5,-148 158.5,-148 152.5,-142 152.5,-136 152.5,-136 152.5,-110 152.5,-110 152.5,-104 158.5,-98 164.5,-98 164.5,-98 238.25,-98 238.25,-98 244.25,-98 250.25,-104 250.25,-110 250.25,-110 250.25,-136 250.25,-136 250.25,-142 244.25,-148 238.25,-148"/>
 <text xml:space="preserve" text-anchor="start" x="177" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="182.62" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">facio</text>
 <text xml:space="preserve" text-anchor="start" x="160.88" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do (particularly as</text>
@@ -35,15 +34,14 @@
 <!-- facio_la_to_do_verb&#45;&gt;face_ro_verb -->
 <g id="edge1" class="edge">
 <title>facio_la_to_do_verb&#45;&gt;face_ro_verb</title>
-<path fill="none" stroke="#666666" d="M216.67,-97.53C223.79,-86.13 232.39,-72.38 240.13,-60"/>
-<polygon fill="#666666" stroke="#666666" points="242.97,-62.05 245.3,-51.71 237.04,-58.34 242.97,-62.05"/>
+<path fill="none" stroke="#666666" d="M216.21,-98.27C223.22,-87.05 231.73,-73.44 239.46,-61.06"/>
+<polygon fill="#666666" stroke="#666666" points="242.32,-63.09 244.65,-52.76 236.38,-59.38 242.32,-63.09"/>
 <text xml:space="preserve" text-anchor="middle" x="253.34" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- node_el_verb -->
 <g id="node3" class="node">
 <title>node_el_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/%CE%BA%CE%AC%CE%BD%CF%89" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Greek · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;κάνω&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do; 2. to make; 3.&lt;BR/&gt;to cost; 4. to start or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M359.5,-148C359.5,-148 287.25,-148 287.25,-148 281.25,-148 275.25,-142 275.25,-136 275.25,-136 275.25,-110 275.25,-110 275.25,-104 281.25,-98 287.25,-98 287.25,-98 359.5,-98 359.5,-98 365.5,-98 371.5,-104 371.5,-110 371.5,-110 371.5,-136 371.5,-136 371.5,-142 365.5,-148 359.5,-148"/>
 <text xml:space="preserve" text-anchor="start" x="296.38" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Greek · verb</text>
 <text xml:space="preserve" text-anchor="start" x="303.12" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">κάνω</text>
 <text xml:space="preserve" text-anchor="start" x="283.25" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do; 2. to make; 3.</text>
@@ -54,15 +52,14 @@
 <!-- node_el_verb&#45;&gt;face_ro_verb -->
 <g id="edge2" class="edge">
 <title>node_el_verb&#45;&gt;face_ro_verb</title>
-<path fill="none" stroke="#666666" d="M307.57,-97.53C300.21,-86.13 291.33,-72.38 283.33,-60"/>
-<polygon fill="#666666" stroke="#666666" points="286.34,-58.2 277.97,-51.7 280.46,-62 286.34,-58.2"/>
+<path fill="none" stroke="#666666" d="M308.05,-98.27C300.81,-87.05 292.01,-73.44 284.02,-61.06"/>
+<polygon fill="#666666" stroke="#666666" points="287.01,-59.25 278.65,-52.75 281.13,-63.04 287.01,-59.25"/>
 <text xml:space="preserve" text-anchor="middle" x="310.34" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">calque</text>
 </g>
 <!-- d_eh_ine_pro_do_root -->
 <g id="node4" class="node">
 <title>d_eh_ine_pro_do_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0eh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dʰeh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do; 2. to put,&lt;BR/&gt;place&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-250C118.75,-250 12,-250 12,-250 6,-250 0,-244 0,-238 0,-238 0,-212 0,-212 0,-206 6,-200 12,-200 12,-200 118.75,-200 118.75,-200 124.75,-200 130.75,-206 130.75,-212 130.75,-212 130.75,-238 130.75,-238 130.75,-244 124.75,-250 118.75,-250"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-237.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-221.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dʰeh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-213.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do; 2. to put,</text>
@@ -73,15 +70,14 @@
 <!-- d_eh_ine_pro_do_root&#45;&gt;facio_la_to_do_verb -->
 <g id="edge3" class="edge">
 <title>d_eh_ine_pro_do_root&#45;&gt;facio_la_to_do_verb</title>
-<path fill="none" stroke="#666666" d="M98.64,-199.54C116.89,-186.12 139.7,-169.35 159.18,-155.02"/>
-<polygon fill="#666666" stroke="#666666" points="161.25,-157.85 167.23,-149.11 157.1,-152.21 161.25,-157.85"/>
+<path fill="none" stroke="#666666" d="M97.95,-200.05C116.54,-186.38 140.03,-169.11 159.92,-154.48"/>
+<polygon fill="#666666" stroke="#666666" points="161.86,-157.4 167.85,-148.65 157.72,-151.76 161.86,-157.4"/>
 <text xml:space="preserve" text-anchor="middle" x="159.89" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- fakj_itc_pro_to_make_verb -->
 <g id="node5" class="node">
 <title>fakj_itc_pro_to_make_verb</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/fakj%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*fakjō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to make&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M234.88,-246C234.88,-246 167.88,-246 167.88,-246 161.88,-246 155.88,-240 155.88,-234 155.88,-234 155.88,-216 155.88,-216 155.88,-210 161.88,-204 167.88,-204 167.88,-204 234.88,-204 234.88,-204 240.88,-204 246.88,-210 246.88,-216 246.88,-216 246.88,-234 246.88,-234 246.88,-240 240.88,-246 234.88,-246"/>
 <text xml:space="preserve" text-anchor="start" x="163.88" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="179.62" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*fakjō</text>
 <text xml:space="preserve" text-anchor="start" x="187.12" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to make</text>
@@ -91,15 +87,14 @@
 <!-- fakj_itc_pro_to_make_verb&#45;&gt;facio_la_to_do_verb -->
 <g id="edge4" class="edge">
 <title>fakj_itc_pro_to_make_verb&#45;&gt;facio_la_to_do_verb</title>
-<path fill="none" stroke="#666666" d="M201.38,-203.76C201.38,-191.15 201.38,-174.57 201.38,-159.8"/>
-<polygon fill="#666666" stroke="#666666" points="204.88,-159.96 201.38,-149.96 197.88,-159.96 204.88,-159.96"/>
+<path fill="none" stroke="#666666" d="M201.38,-204.24C201.38,-191.36 201.38,-174.19 201.38,-159.04"/>
+<polygon fill="#666666" stroke="#666666" points="204.88,-159.46 201.38,-149.46 197.88,-159.46 204.88,-159.46"/>
 <text xml:space="preserve" text-anchor="middle" x="219.75" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- node_grc_verb -->
 <g id="node6" class="node">
 <title>node_grc_verb</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/%CE%BA%CE%AC%CE%BC%CE%BD%CF%89" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Ancient Greek · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;κάμνω&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to exert oneself,&lt;BR/&gt;labour, work hard; 2. to&lt;BR/&gt;be…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M366.38,-254C366.38,-254 284.38,-254 284.38,-254 278.38,-254 272.38,-248 272.38,-242 272.38,-242 272.38,-208 272.38,-208 272.38,-202 278.38,-196 284.38,-196 284.38,-196 366.38,-196 366.38,-196 372.38,-196 378.38,-202 378.38,-208 378.38,-208 378.38,-242 378.38,-242 378.38,-248 372.38,-254 366.38,-254"/>
 <text xml:space="preserve" text-anchor="start" x="280.38" y="-241.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Ancient Greek · verb</text>
 <text xml:space="preserve" text-anchor="start" x="300.25" y="-225.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">κάμνω</text>
 <text xml:space="preserve" text-anchor="start" x="292.38" y="-217.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to exert oneself,</text>
@@ -111,15 +106,14 @@
 <!-- node_grc_verb&#45;&gt;node_el_verb -->
 <g id="edge5" class="edge">
 <title>node_grc_verb&#45;&gt;node_el_verb</title>
-<path fill="none" stroke="#666666" d="M324.81,-195.61C324.58,-184.44 324.32,-171.48 324.09,-159.69"/>
-<polygon fill="#666666" stroke="#666666" points="327.59,-159.83 323.89,-149.9 320.59,-159.97 327.59,-159.83"/>
+<path fill="none" stroke="#666666" d="M324.82,-196.14C324.59,-184.79 324.33,-171.52 324.08,-159.49"/>
+<polygon fill="#666666" stroke="#666666" points="327.58,-159.42 323.88,-149.49 320.59,-159.56 327.58,-159.42"/>
 <text xml:space="preserve" text-anchor="middle" x="342.81" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- emh_ine_pro_tired_root -->
 <g id="node7" class="node">
 <title>emh_ine_pro_tired_root</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%E1%B8%B1emh%E2%82%82-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ḱemh₂&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to become tired&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M378.75,-344C378.75,-344 272,-344 272,-344 266,-344 260,-338 260,-332 260,-332 260,-314 260,-314 260,-308 266,-302 272,-302 272,-302 378.75,-302 378.75,-302 384.75,-302 390.75,-308 390.75,-314 390.75,-314 390.75,-332 390.75,-332 390.75,-338 384.75,-344 378.75,-344"/>
 <text xml:space="preserve" text-anchor="start" x="268" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="290.12" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ḱemh₂&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="297.62" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to become tired</text>
@@ -129,8 +123,8 @@
 <!-- emh_ine_pro_tired_root&#45;&gt;node_grc_verb -->
 <g id="edge6" class="edge">
 <title>emh_ine_pro_tired_root&#45;&gt;node_grc_verb</title>
-<path fill="none" stroke="#666666" d="M325.38,-301.64C325.38,-291.21 325.38,-278.15 325.38,-265.82"/>
-<polygon fill="#666666" stroke="#666666" points="328.88,-265.85 325.38,-255.85 321.88,-265.85 328.88,-265.85"/>
+<path fill="none" stroke="#666666" d="M325.38,-302.11C325.38,-291.43 325.38,-277.88 325.38,-265.19"/>
+<polygon fill="#666666" stroke="#666666" points="328.88,-265.39 325.38,-255.39 321.88,-265.39 328.88,-265.39"/>
 <text xml:space="preserve" text-anchor="middle" x="350.88" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 </g>

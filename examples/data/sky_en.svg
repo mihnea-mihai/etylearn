@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>sky_en_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/sky" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sky&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. The atmosphere above a&lt;BR/&gt;given point, especially…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M110.88,-50C110.88,-50 19.88,-50 19.88,-50 13.88,-50 7.88,-44 7.88,-38 7.88,-38 7.88,-12 7.88,-12 7.88,-6 13.88,0 19.88,0 19.88,0 110.88,0 110.88,0 116.88,0 122.88,-6 122.88,-12 122.88,-12 122.88,-38 122.88,-38 122.88,-44 116.88,-50 110.88,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M110.88,-50C110.88,-50 19.88,-50 19.88,-50 13.88,-50 7.88,-44 7.88,-38 7.88,-38 7.88,-12 7.88,-12 7.88,-6 13.88,0 19.88,0 19.88,0 110.88,0 110.88,0 116.88,0 122.88,-6 122.88,-12 122.88,-12 122.88,-38 122.88,-38 122.88,-44 116.88,-50 110.88,-50"/>
 <text xml:space="preserve" text-anchor="start" x="34.25" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="51.88" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sky</text>
 <text xml:space="preserve" text-anchor="start" x="15.88" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. The atmosphere above a</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>sky_enm_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/sky" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle English · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sky&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. The atmosphere or sky;&lt;BR/&gt;that which lies above…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M108.25,-148C108.25,-148 22.5,-148 22.5,-148 16.5,-148 10.5,-142 10.5,-136 10.5,-136 10.5,-110 10.5,-110 10.5,-104 16.5,-98 22.5,-98 22.5,-98 108.25,-98 108.25,-98 114.25,-98 120.25,-104 120.25,-110 120.25,-110 120.25,-136 120.25,-136 120.25,-142 114.25,-148 108.25,-148"/>
 <text xml:space="preserve" text-anchor="start" x="18.5" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle English · noun</text>
 <text xml:space="preserve" text-anchor="start" x="51.88" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sky</text>
 <text xml:space="preserve" text-anchor="start" x="18.5" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. The atmosphere or sky;</text>
@@ -35,15 +34,14 @@
 <!-- sky_enm_noun&#45;&gt;sky_en_noun -->
 <g id="edge1" class="edge">
 <title>sky_enm_noun&#45;&gt;sky_en_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-97.53C65.38,-86.69 65.38,-73.74 65.38,-61.85"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-61.94 65.38,-51.94 61.88,-61.94 68.88,-61.94"/>
+<path fill="none" stroke="#666666" d="M65.38,-98.27C65.38,-87.61 65.38,-74.78 65.38,-62.91"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-62.99 65.38,-52.99 61.88,-62.99 68.88,-62.99"/>
 <text xml:space="preserve" text-anchor="middle" x="83.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sk_non_noun -->
 <g id="node3" class="node">
 <title>sk_non_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/sk%C3%BD" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;ský&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. cloud; 2. sky&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M98.5,-238C98.5,-238 32.25,-238 32.25,-238 26.25,-238 20.25,-232 20.25,-226 20.25,-226 20.25,-208 20.25,-208 20.25,-202 26.25,-196 32.25,-196 32.25,-196 98.5,-196 98.5,-196 104.5,-196 110.5,-202 110.5,-208 110.5,-208 110.5,-226 110.5,-226 110.5,-232 104.5,-238 98.5,-238"/>
 <text xml:space="preserve" text-anchor="start" x="28.25" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="51.88" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">ský</text>
 <text xml:space="preserve" text-anchor="start" x="39.12" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. cloud; 2. sky</text>
@@ -53,15 +51,14 @@
 <!-- sk_non_noun&#45;&gt;sky_enm_noun -->
 <g id="edge2" class="edge">
 <title>sk_non_noun&#45;&gt;sky_enm_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-195.58C65.38,-184.99 65.38,-171.75 65.38,-159.54"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-159.79 65.38,-149.79 61.88,-159.79 68.88,-159.79"/>
+<path fill="none" stroke="#666666" d="M65.38,-196.04C65.38,-185.3 65.38,-171.75 65.38,-159.3"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-159.35 65.38,-149.35 61.88,-159.35 68.88,-159.35"/>
 <text xml:space="preserve" text-anchor="middle" x="85.25" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">borrowed</text>
 </g>
 <!-- skiwj_gem_pro_noun -->
 <g id="node4" class="node">
 <title>skiwj_gem_pro_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/skiwj%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*skiwją&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. cloud; 2. sky&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M110.5,-328C110.5,-328 20.25,-328 20.25,-328 14.25,-328 8.25,-322 8.25,-316 8.25,-316 8.25,-298 8.25,-298 8.25,-292 14.25,-286 20.25,-286 20.25,-286 110.5,-286 110.5,-286 116.5,-286 122.5,-292 122.5,-298 122.5,-298 122.5,-316 122.5,-316 122.5,-322 116.5,-328 110.5,-328"/>
 <text xml:space="preserve" text-anchor="start" x="16.25" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="38" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*skiwją</text>
 <text xml:space="preserve" text-anchor="start" x="39.12" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. cloud; 2. sky</text>
@@ -71,15 +68,14 @@
 <!-- skiwj_gem_pro_noun&#45;&gt;sk_non_noun -->
 <g id="edge3" class="edge">
 <title>skiwj_gem_pro_noun&#45;&gt;sk_non_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-285.59C65.38,-274.93 65.38,-261.64 65.38,-249.68"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-249.81 65.38,-239.81 61.88,-249.81 68.88,-249.81"/>
+<path fill="none" stroke="#666666" d="M65.38,-286.03C65.38,-275.12 65.38,-261.36 65.38,-249.07"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-249.4 65.38,-239.4 61.88,-249.4 68.88,-249.4"/>
 <text xml:space="preserve" text-anchor="middle" x="83.75" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- s_kewH_ine_pro_to_cover_root -->
 <g id="node5" class="node">
 <title>s_kewH_ine_pro_to_cover_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%28s%29kewH-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*(s)kewH&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to cover, conceal,&lt;BR/&gt;hide; 2. hide, skin&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-426C118.75,-426 12,-426 12,-426 6,-426 0,-420 0,-414 0,-414 0,-388 0,-388 0,-382 6,-376 12,-376 12,-376 118.75,-376 118.75,-376 124.75,-376 130.75,-382 130.75,-388 130.75,-388 130.75,-414 130.75,-414 130.75,-420 124.75,-426 118.75,-426"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="29" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*(s)kewH&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="30.12" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to cover, conceal,</text>
@@ -90,8 +86,8 @@
 <!-- s_kewH_ine_pro_to_cover_root&#45;&gt;skiwj_gem_pro_noun -->
 <g id="edge4" class="edge">
 <title>s_kewH_ine_pro_to_cover_root&#45;&gt;skiwj_gem_pro_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-375.83C65.38,-364.73 65.38,-351.42 65.38,-339.54"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-339.79 65.38,-329.79 61.88,-339.79 68.88,-339.79"/>
+<path fill="none" stroke="#666666" d="M65.38,-376.31C65.38,-365.05 65.38,-351.43 65.38,-339.33"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-339.39 65.38,-329.39 61.88,-339.39 68.88,-339.39"/>
 <text xml:space="preserve" text-anchor="middle" x="73.62" y="-348.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">root</text>
 </g>
 </g>

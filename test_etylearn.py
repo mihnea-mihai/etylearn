@@ -1670,7 +1670,8 @@ class LiteSyncTests(unittest.TestCase):
             if edges:
                 edges = etylearn.transitive_reduction(order, edges)
             dot = etylearn.emit_dot(
-                source_id, order, edges, langs, conn=conn)
+                source_id, order, edges, langs, conn=conn,
+                highlight_root=True)
             return dot, code
         finally:
             conn.close()
@@ -2477,14 +2478,25 @@ class IntegerIdSchemaTests(unittest.TestCase):
         dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn,
                                 direction='TB', highlight_root=True)
         self.assertIn('rankdir=TB', dot)
+        # default nodes are bare text: no border, no background
+        self.assertIn('node [shape=plaintext', dot)
+        # the root (trigger) node keeps a border + yellow background
         self.assertIn('penwidth=3', dot)
         self.assertIn('color="#333333"', dot)
+        self.assertIn('fillcolor="#fff3cd"', dot)
+        self.assertIn('shape=box', dot)
+        # reconstructed nodes are plain text too, marked only by '*'
+        self.assertNotIn('dashed', dot)
+        self.assertIn('*mōdēr', dot)
 
     def test_emit_dot_no_highlight(self):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)
         dot = etylearn.emit_dot(1, order, edges, {}, conn=self.conn,
                                 direction='BT', highlight_root=False)
+        self.assertIn('node [shape=plaintext', dot)
         self.assertNotIn('penwidth=3', dot)
+        self.assertNotIn('fillcolor="#fff3cd"', dot)
+        self.assertNotIn('shape=box', dot)
 
     def test_emit_dot_node_url_func_overrides_wiktionary(self):
         order, edges = etylearn.bfs_ancestry(self.conn, 1, 40, 400)

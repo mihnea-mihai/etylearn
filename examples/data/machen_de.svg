@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>machen_de_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/machen" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;machen&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to make, to produce,&lt;BR/&gt;to create (an object,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M106,-50C106,-50 31.5,-50 31.5,-50 25.5,-50 19.5,-44 19.5,-38 19.5,-38 19.5,-12 19.5,-12 19.5,-6 25.5,0 31.5,0 31.5,0 106,0 106,0 112,0 118,-6 118,-12 118,-12 118,-38 118,-38 118,-44 112,-50 106,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M106,-50C106,-50 31.5,-50 31.5,-50 25.5,-50 19.5,-44 19.5,-38 19.5,-38 19.5,-12 19.5,-12 19.5,-6 25.5,0 31.5,0 31.5,0 106,0 106,0 112,0 118,-6 118,-12 118,-12 118,-38 118,-38 118,-44 112,-50 106,-50"/>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="38.38" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">machen</text>
 <text xml:space="preserve" text-anchor="start" x="27.5" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to make, to produce,</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>machen_gmh_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/machen" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;machen&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to make; 2. to do&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M123.25,-140C123.25,-140 14.25,-140 14.25,-140 8.25,-140 2.25,-134 2.25,-128 2.25,-128 2.25,-110 2.25,-110 2.25,-104 8.25,-98 14.25,-98 14.25,-98 123.25,-98 123.25,-98 129.25,-98 135.25,-104 135.25,-110 135.25,-110 135.25,-128 135.25,-128 135.25,-134 129.25,-140 123.25,-140"/>
 <text xml:space="preserve" text-anchor="start" x="10.25" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="38.38" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">machen</text>
 <text xml:space="preserve" text-anchor="start" x="34.25" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to make; 2. to do</text>
@@ -34,15 +33,14 @@
 <!-- machen_gmh_verb&#45;&gt;machen_de_verb -->
 <g id="edge1" class="edge">
 <title>machen_gmh_verb&#45;&gt;machen_de_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-97.58C68.75,-86.99 68.75,-73.75 68.75,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-61.79 68.75,-51.79 65.25,-61.79 72.25,-61.79"/>
+<path fill="none" stroke="#666666" d="M68.75,-98.04C68.75,-87.62 68.75,-74.56 68.75,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-62.7 68.75,-52.7 65.25,-62.7 72.25,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- mak_n_gmw_pro_verb -->
 <g id="node3" class="node">
 <title>mak_n_gmw_pro_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/mak%C5%8Dn" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*makōn&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to make suitable;&lt;BR/&gt;prepare; arrange; 2. to…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.5,-328C125.5,-328 12,-328 12,-328 6,-328 0,-322 0,-316 0,-316 0,-290 0,-290 0,-284 6,-278 12,-278 12,-278 125.5,-278 125.5,-278 131.5,-278 137.5,-284 137.5,-290 137.5,-290 137.5,-316 137.5,-316 137.5,-322 131.5,-328 125.5,-328"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="39.88" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*makōn</text>
 <text xml:space="preserve" text-anchor="start" x="34.25" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to make suitable;</text>
@@ -54,7 +52,6 @@
 <g id="node4" class="node">
 <title>mahhon_goh_verb</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/mahhon" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;mahhon&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to make; 2. to do&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M116.5,-230C116.5,-230 21,-230 21,-230 15,-230 9,-224 9,-218 9,-218 9,-200 9,-200 9,-194 15,-188 21,-188 21,-188 116.5,-188 116.5,-188 122.5,-188 128.5,-194 128.5,-200 128.5,-200 128.5,-218 128.5,-218 128.5,-224 122.5,-230 116.5,-230"/>
 <text xml:space="preserve" text-anchor="start" x="17" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">mahhon</text>
 <text xml:space="preserve" text-anchor="start" x="34.25" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to make; 2. to do</text>
@@ -64,22 +61,21 @@
 <!-- mak_n_gmw_pro_verb&#45;&gt;mahhon_goh_verb -->
 <g id="edge4" class="edge">
 <title>mak_n_gmw_pro_verb&#45;&gt;mahhon_goh_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-277.83C68.75,-266.73 68.75,-253.42 68.75,-241.54"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-241.79 68.75,-231.79 65.25,-241.79 72.25,-241.79"/>
+<path fill="none" stroke="#666666" d="M68.75,-278.31C68.75,-267.05 68.75,-253.43 68.75,-241.33"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-241.39 68.75,-231.39 65.25,-241.39 72.25,-241.39"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- mahhon_goh_verb&#45;&gt;machen_gmh_verb -->
 <g id="edge2" class="edge">
 <title>mahhon_goh_verb&#45;&gt;machen_gmh_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-187.59C68.75,-176.93 68.75,-163.64 68.75,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-151.81 68.75,-141.81 65.25,-151.81 72.25,-151.81"/>
+<path fill="none" stroke="#666666" d="M68.75,-188.03C68.75,-177.12 68.75,-163.36 68.75,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-151.4 68.75,-141.4 65.25,-151.4 72.25,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- mak_gmw_pro_adj -->
 <g id="node5" class="node">
 <title>mak_gmw_pro_adj</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/mak" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*mak&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;fit, suitable, agreeable,&lt;BR/&gt;comfortable&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M122.5,-426C122.5,-426 15,-426 15,-426 9,-426 3,-420 3,-414 3,-414 3,-388 3,-388 3,-382 9,-376 15,-376 15,-376 122.5,-376 122.5,-376 128.5,-376 134.5,-382 134.5,-388 134.5,-388 134.5,-414 134.5,-414 134.5,-420 128.5,-426 122.5,-426"/>
 <text xml:space="preserve" text-anchor="start" x="11" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*mak</text>
 <text xml:space="preserve" text-anchor="start" x="28.62" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">fit, suitable, agreeable,</text>
@@ -90,15 +86,14 @@
 <!-- mak_gmw_pro_adj&#45;&gt;mak_n_gmw_pro_verb -->
 <g id="edge3" class="edge">
 <title>mak_gmw_pro_adj&#45;&gt;mak_n_gmw_pro_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-375.53C68.75,-364.69 68.75,-351.74 68.75,-339.85"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-339.94 68.75,-329.94 65.25,-339.94 72.25,-339.94"/>
+<path fill="none" stroke="#666666" d="M68.75,-376.27C68.75,-365.08 68.75,-351.5 68.75,-339.14"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-339.3 68.75,-329.3 65.25,-339.3 72.25,-339.3"/>
 <text xml:space="preserve" text-anchor="middle" x="89.75" y="-348.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- makaz_gem_pro_fit_adj -->
 <g id="node6" class="node">
 <title>makaz_gem_pro_fit_adj</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/makaz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*makaz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;fit, suitable, agreeable,&lt;BR/&gt;comfortable&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M109.75,-524C109.75,-524 27.75,-524 27.75,-524 21.75,-524 15.75,-518 15.75,-512 15.75,-512 15.75,-486 15.75,-486 15.75,-480 21.75,-474 27.75,-474 27.75,-474 109.75,-474 109.75,-474 115.75,-474 121.75,-480 121.75,-486 121.75,-486 121.75,-512 121.75,-512 121.75,-518 115.75,-524 109.75,-524"/>
 <text xml:space="preserve" text-anchor="start" x="23.75" y="-511.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="41" y="-495.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*makaz</text>
 <text xml:space="preserve" text-anchor="start" x="28.62" y="-487.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">fit, suitable, agreeable,</text>
@@ -109,8 +104,8 @@
 <!-- makaz_gem_pro_fit_adj&#45;&gt;mak_gmw_pro_adj -->
 <g id="edge5" class="edge">
 <title>makaz_gem_pro_fit_adj&#45;&gt;mak_gmw_pro_adj</title>
-<path fill="none" stroke="#666666" d="M68.75,-473.53C68.75,-462.69 68.75,-449.74 68.75,-437.85"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-437.94 68.75,-427.94 65.25,-437.94 72.25,-437.94"/>
+<path fill="none" stroke="#666666" d="M68.75,-474.27C68.75,-463.08 68.75,-449.5 68.75,-437.14"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-437.3 68.75,-427.3 65.25,-437.3 72.25,-437.3"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-446.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

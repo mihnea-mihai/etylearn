@@ -12,8 +12,8 @@
 <g id="node1" class="node">
 <title>t_mi_is_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/t%C3%ADmi" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Icelandic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;tími&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. time (inevitable&lt;BR/&gt;passing of events); 2.&lt;BR/&gt;time…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M91,-58C91,-58 23.25,-58 23.25,-58 17.25,-58 11.25,-52 11.25,-46 11.25,-46 11.25,-12 11.25,-12 11.25,-6 17.25,0 23.25,0 23.25,0 91,0 91,0 97,0 103,-6 103,-12 103,-12 103,-46 103,-46 103,-52 97,-58 91,-58"/>
-<text xml:space="preserve" text-anchor="start" x="22.63" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Icelandic · noun</text>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M91,-58C91,-58 23.25,-58 23.25,-58 17.25,-58 11.25,-52 11.25,-46 11.25,-46 11.25,-12 11.25,-12 11.25,-6 17.25,0 23.25,0 23.25,0 91,0 91,0 97,0 103,-6 103,-12 103,-12 103,-46 103,-46 103,-52 97,-58 91,-58"/>
+<text xml:space="preserve" text-anchor="start" x="22.62" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Icelandic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="42.88" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">tími</text>
 <text xml:space="preserve" text-anchor="start" x="26" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. time (inevitable</text>
 <text xml:space="preserve" text-anchor="start" x="19.25" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">passing of events); 2.</text>
@@ -25,25 +25,23 @@
 <g id="node2" class="node">
 <title>t_mi_non_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/t%C3%ADmi" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;tími&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;time&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M90.25,-148C90.25,-148 24,-148 24,-148 18,-148 12,-142 12,-136 12,-136 12,-118 12,-118 12,-112 18,-106 24,-106 24,-106 90.25,-106 90.25,-106 96.25,-106 102.25,-112 102.25,-118 102.25,-118 102.25,-136 102.25,-136 102.25,-142 96.25,-148 90.25,-148"/>
 <text xml:space="preserve" text-anchor="start" x="20" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="42.88" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">tími</text>
-<text xml:space="preserve" text-anchor="start" x="49.63" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">time</text>
+<text xml:space="preserve" text-anchor="start" x="49.62" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">time</text>
 </a>
 </g>
 </g>
 <!-- t_mi_non_noun&#45;&gt;t_mi_is_noun -->
 <g id="edge1" class="edge">
 <title>t_mi_non_noun&#45;&gt;t_mi_is_noun</title>
-<path fill="none" stroke="#666666" d="M57.13,-105.64C57.13,-95.21 57.13,-82.15 57.13,-69.82"/>
-<polygon fill="#666666" stroke="#666666" points="60.63,-69.85 57.13,-59.85 53.63,-69.85 60.63,-69.85"/>
+<path fill="none" stroke="#666666" d="M57.12,-106.11C57.12,-95.87 57.12,-83 57.12,-70.77"/>
+<polygon fill="#666666" stroke="#666666" points="60.63,-70.86 57.13,-60.86 53.63,-70.86 60.63,-70.86"/>
 <text xml:space="preserve" text-anchor="middle" x="75.5" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- t_m_gem_pro_time_noun -->
 <g id="node3" class="node">
 <title>t_m_gem_pro_time_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/t%C4%ABm%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*tīmô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. a division, period (of&lt;BR/&gt;time); interval; 2. time&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M102.25,-246C102.25,-246 12,-246 12,-246 6,-246 0,-240 0,-234 0,-234 0,-208 0,-208 0,-202 6,-196 12,-196 12,-196 102.25,-196 102.25,-196 108.25,-196 114.25,-202 114.25,-208 114.25,-208 114.25,-234 114.25,-234 114.25,-240 108.25,-246 102.25,-246"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="37.25" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*tīmô</text>
 <text xml:space="preserve" text-anchor="start" x="17" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. a division, period (of</text>
@@ -54,8 +52,8 @@
 <!-- t_m_gem_pro_time_noun&#45;&gt;t_mi_non_noun -->
 <g id="edge2" class="edge">
 <title>t_m_gem_pro_time_noun&#45;&gt;t_mi_non_noun</title>
-<path fill="none" stroke="#666666" d="M57.13,-195.83C57.13,-184.73 57.13,-171.42 57.13,-159.54"/>
-<polygon fill="#666666" stroke="#666666" points="60.63,-159.79 57.13,-149.79 53.63,-159.79 60.63,-159.79"/>
+<path fill="none" stroke="#666666" d="M57.12,-196.31C57.12,-185.05 57.12,-171.43 57.12,-159.33"/>
+<polygon fill="#666666" stroke="#666666" points="60.63,-159.39 57.13,-149.39 53.63,-159.39 60.63,-159.39"/>
 <text xml:space="preserve" text-anchor="middle" x="75.5" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>ir_es_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/ir" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Spanish · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;ir&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to go (away from&lt;BR/&gt;speaker and listener); 2.&lt;BR/&gt;to…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M391.5,-58C391.5,-58 313.25,-58 313.25,-58 307.25,-58 301.25,-52 301.25,-46 301.25,-46 301.25,-12 301.25,-12 301.25,-6 307.25,0 313.25,0 313.25,0 391.5,0 391.5,0 397.5,0 403.5,-6 403.5,-12 403.5,-12 403.5,-46 403.5,-46 403.5,-52 397.5,-58 391.5,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M391.5,-58C391.5,-58 313.25,-58 313.25,-58 307.25,-58 301.25,-52 301.25,-46 301.25,-46 301.25,-12 301.25,-12 301.25,-6 307.25,0 313.25,0 313.25,0 391.5,0 391.5,0 397.5,0 403.5,-6 403.5,-12 403.5,-12 403.5,-46 403.5,-46 403.5,-52 397.5,-58 391.5,-58"/>
 <text xml:space="preserve" text-anchor="start" x="320.88" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Spanish · verb</text>
 <text xml:space="preserve" text-anchor="start" x="347.12" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">ir</text>
 <text xml:space="preserve" text-anchor="start" x="317.5" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to go (away from</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>eo_la_go_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/eo" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;eo&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to go, to fare, to&lt;BR/&gt;move (oneself) (any kind&lt;BR/&gt;of…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M242.25,-164C242.25,-164 162.5,-164 162.5,-164 156.5,-164 150.5,-158 150.5,-152 150.5,-152 150.5,-118 150.5,-118 150.5,-112 156.5,-106 162.5,-106 162.5,-106 242.25,-106 242.25,-106 248.25,-106 254.25,-112 254.25,-118 254.25,-118 254.25,-152 254.25,-152 254.25,-158 248.25,-164 242.25,-164"/>
 <text xml:space="preserve" text-anchor="start" x="178" y="-151.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="193" y="-135.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">eo</text>
 <text xml:space="preserve" text-anchor="start" x="169.38" y="-127.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to go, to fare, to</text>
@@ -37,15 +36,14 @@
 <!-- eo_la_go_verb&#45;&gt;ir_es_verb -->
 <g id="edge1" class="edge">
 <title>eo_la_go_verb&#45;&gt;ir_es_verb</title>
-<path fill="none" stroke="#666666" d="M243.36,-105.58C261.47,-93.03 282.93,-78.15 302,-64.93"/>
-<polygon fill="#666666" stroke="#666666" points="303.97,-67.82 310.19,-59.25 299.98,-62.07 303.97,-67.82"/>
+<path fill="none" stroke="#666666" d="M242.57,-106.13C260.39,-93.78 281.57,-79.09 300.56,-65.93"/>
+<polygon fill="#666666" stroke="#666666" points="302.5,-68.84 308.72,-60.26 298.51,-63.09 302.5,-68.84"/>
 <text xml:space="preserve" text-anchor="middle" x="300.25" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- sum_la_be_verb -->
 <g id="node3" class="node">
 <title>sum_la_be_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/sum" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;sum&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to be, exist; 2. to&lt;BR/&gt;be, exist; 3. to belong;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M391.5,-160C391.5,-160 313.25,-160 313.25,-160 307.25,-160 301.25,-154 301.25,-148 301.25,-148 301.25,-122 301.25,-122 301.25,-116 307.25,-110 313.25,-110 313.25,-110 391.5,-110 391.5,-110 397.5,-110 403.5,-116 403.5,-122 403.5,-122 403.5,-148 403.5,-148 403.5,-154 397.5,-160 391.5,-160"/>
 <text xml:space="preserve" text-anchor="start" x="328" y="-147.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="335.88" y="-131.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">sum</text>
 <text xml:space="preserve" text-anchor="start" x="318.62" y="-123.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to be, exist; 2. to</text>
@@ -56,15 +54,14 @@
 <!-- sum_la_be_verb&#45;&gt;ir_es_verb -->
 <g id="edge2" class="edge">
 <title>sum_la_be_verb&#45;&gt;ir_es_verb</title>
-<path fill="none" stroke="#666666" d="M352.38,-109.62C352.38,-97.73 352.38,-83.13 352.38,-69.69"/>
-<polygon fill="#666666" stroke="#666666" points="355.88,-69.79 352.38,-59.79 348.88,-69.79 355.88,-69.79"/>
+<path fill="none" stroke="#666666" d="M352.38,-110.14C352.38,-98.45 352.38,-84.05 352.38,-70.69"/>
+<polygon fill="#666666" stroke="#666666" points="355.88,-70.83 352.38,-60.83 348.88,-70.83 355.88,-70.83"/>
 <text xml:space="preserve" text-anchor="middle" x="370.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- vado_la_ford_verb -->
 <g id="node4" class="node">
 <title>vado_la_ford_verb</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/vado" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;vado&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to ford, wade through&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M587,-156C587,-156 517.75,-156 517.75,-156 511.75,-156 505.75,-150 505.75,-144 505.75,-144 505.75,-126 505.75,-126 505.75,-120 511.75,-114 517.75,-114 517.75,-114 587,-114 587,-114 593,-114 599,-120 599,-126 599,-126 599,-144 599,-144 599,-150 593,-156 587,-156"/>
 <text xml:space="preserve" text-anchor="start" x="528" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="533.62" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">vado</text>
 <text xml:space="preserve" text-anchor="start" x="513.75" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to ford, wade through</text>
@@ -74,15 +71,14 @@
 <!-- vado_la_ford_verb&#45;&gt;ir_es_verb -->
 <g id="edge3" class="edge">
 <title>vado_la_ford_verb&#45;&gt;ir_es_verb</title>
-<path fill="none" stroke="#666666" d="M513.34,-113.7C485.01,-98.97 446.12,-78.75 413.66,-61.87"/>
-<polygon fill="#666666" stroke="#666666" points="415.65,-58.96 405.16,-57.45 412.42,-65.17 415.65,-58.96"/>
+<path fill="none" stroke="#666666" d="M514.29,-114.19C486.14,-99.56 447.21,-79.32 414.58,-62.35"/>
+<polygon fill="#666666" stroke="#666666" points="416.51,-59.4 406.02,-57.89 413.28,-65.61 416.51,-59.4"/>
 <text xml:space="preserve" text-anchor="middle" x="476.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- e_itc_pro_verb -->
 <g id="node5" class="node">
 <title>e_itc_pro_verb</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/e%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*eō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M98.88,-262C98.88,-262 31.88,-262 31.88,-262 25.88,-262 19.88,-256 19.88,-250 19.88,-250 19.88,-232 19.88,-232 19.88,-226 25.88,-220 31.88,-220 31.88,-220 98.88,-220 98.88,-220 104.88,-220 110.88,-226 110.88,-232 110.88,-232 110.88,-250 110.88,-250 110.88,-256 104.88,-262 98.88,-262"/>
 <text xml:space="preserve" text-anchor="start" x="27.88" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="53" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*eō</text>
 <text xml:space="preserve" text-anchor="start" x="56.38" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -92,15 +88,14 @@
 <!-- e_itc_pro_verb&#45;&gt;eo_la_go_verb -->
 <g id="edge4" class="edge">
 <title>e_itc_pro_verb&#45;&gt;eo_la_go_verb</title>
-<path fill="none" stroke="#666666" d="M92.12,-219.7C110.31,-205.89 134.85,-187.26 156.17,-171.08"/>
-<polygon fill="#666666" stroke="#666666" points="158.02,-174.06 163.87,-165.23 153.79,-168.49 158.02,-174.06"/>
+<path fill="none" stroke="#666666" d="M91.47,-220.19C109.81,-206.27 134.84,-187.27 156.48,-170.84"/>
+<polygon fill="#666666" stroke="#666666" points="158.46,-173.73 164.31,-164.9 154.23,-168.16 158.46,-173.73"/>
 <text xml:space="preserve" text-anchor="middle" x="156.36" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_yti_ine_pro_to_go_verb -->
 <g id="node6" class="node">
 <title>h_yti_ine_pro_to_go_verb</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9yti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁éyti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, to be going&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M256.88,-262C256.88,-262 147.88,-262 147.88,-262 141.88,-262 135.88,-256 135.88,-250 135.88,-250 135.88,-232 135.88,-232 135.88,-226 141.88,-220 147.88,-220 147.88,-220 256.88,-220 256.88,-220 262.88,-220 268.88,-226 268.88,-232 268.88,-232 268.88,-250 268.88,-250 268.88,-256 262.88,-262 256.88,-262"/>
 <text xml:space="preserve" text-anchor="start" x="143.88" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · verb</text>
 <text xml:space="preserve" text-anchor="start" x="172" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁éyti</text>
 <text xml:space="preserve" text-anchor="start" x="171.25" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, to be going</text>
@@ -110,15 +105,14 @@
 <!-- h_yti_ine_pro_to_go_verb&#45;&gt;eo_la_go_verb -->
 <g id="edge5" class="edge">
 <title>h_yti_ine_pro_to_go_verb&#45;&gt;eo_la_go_verb</title>
-<path fill="none" stroke="#666666" d="M202.38,-219.95C202.38,-207.34 202.38,-190.65 202.38,-175.47"/>
-<polygon fill="#666666" stroke="#666666" points="205.88,-175.76 202.38,-165.76 198.88,-175.76 205.88,-175.76"/>
+<path fill="none" stroke="#666666" d="M202.38,-220.44C202.38,-207.68 202.38,-190.6 202.38,-175.13"/>
+<polygon fill="#666666" stroke="#666666" points="205.88,-175.23 202.38,-165.23 198.88,-175.23 205.88,-175.23"/>
 <text xml:space="preserve" text-anchor="middle" x="220.75" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_sti_ine_pro_be_verb -->
 <g id="node7" class="node">
 <title>h_sti_ine_pro_be_verb</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9sti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁ésti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to be&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M276.88,-368C276.88,-368 167.88,-368 167.88,-368 161.88,-368 155.88,-362 155.88,-356 155.88,-356 155.88,-338 155.88,-338 155.88,-332 161.88,-326 167.88,-326 167.88,-326 276.88,-326 276.88,-326 282.88,-326 288.88,-332 288.88,-338 288.88,-338 288.88,-356 288.88,-356 288.88,-362 282.88,-368 276.88,-368"/>
 <text xml:space="preserve" text-anchor="start" x="163.88" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · verb</text>
 <text xml:space="preserve" text-anchor="start" x="192" y="-339.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁ésti</text>
 <text xml:space="preserve" text-anchor="start" x="213.38" y="-331.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to be</text>
@@ -129,7 +123,6 @@
 <g id="node8" class="node">
 <title>esom_itc_pro_verb</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/esom" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*esom&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to be&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M385.88,-262C385.88,-262 318.88,-262 318.88,-262 312.88,-262 306.88,-256 306.88,-250 306.88,-250 306.88,-232 306.88,-232 306.88,-226 312.88,-220 318.88,-220 318.88,-220 385.88,-220 385.88,-220 391.88,-220 397.88,-226 397.88,-232 397.88,-232 397.88,-250 397.88,-250 397.88,-256 391.88,-262 385.88,-262"/>
 <text xml:space="preserve" text-anchor="start" x="314.88" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="328.38" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*esom</text>
 <text xml:space="preserve" text-anchor="start" x="343.38" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to be</text>
@@ -139,22 +132,21 @@
 <!-- h_sti_ine_pro_be_verb&#45;&gt;esom_itc_pro_verb -->
 <g id="edge12" class="edge">
 <title>h_sti_ine_pro_be_verb&#45;&gt;esom_itc_pro_verb</title>
-<path fill="none" stroke="#666666" d="M247.75,-325.7C267.88,-309.59 296.22,-286.93 318.32,-269.24"/>
-<polygon fill="#666666" stroke="#666666" points="320.26,-272.17 325.88,-263.19 315.89,-266.71 320.26,-272.17"/>
+<path fill="none" stroke="#666666" d="M247.13,-326.19C267.46,-309.93 296.45,-286.74 318.86,-268.81"/>
+<polygon fill="#666666" stroke="#666666" points="320.91,-271.66 326.53,-262.68 316.53,-266.19 320.91,-271.66"/>
 <text xml:space="preserve" text-anchor="middle" x="309.65" y="-290.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- esom_itc_pro_verb&#45;&gt;sum_la_be_verb -->
 <g id="edge6" class="edge">
 <title>esom_itc_pro_verb&#45;&gt;sum_la_be_verb</title>
-<path fill="none" stroke="#666666" d="M352.38,-219.95C352.38,-206.27 352.38,-187.77 352.38,-171.62"/>
-<polygon fill="#666666" stroke="#666666" points="355.88,-171.9 352.38,-161.9 348.88,-171.9 355.88,-171.9"/>
+<path fill="none" stroke="#666666" d="M352.38,-220.44C352.38,-206.61 352.38,-187.69 352.38,-171.27"/>
+<polygon fill="#666666" stroke="#666666" points="355.88,-171.37 352.38,-161.37 348.88,-171.37 355.88,-171.37"/>
 <text xml:space="preserve" text-anchor="middle" x="370.75" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- o_la_denominative_suffix -->
 <g id="node9" class="node">
 <title>o_la_denominative_suffix</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/-o" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;o&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;suffixed to nouns or&lt;BR/&gt;adjectives. Originally…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M588.12,-266C588.12,-266 516.62,-266 516.62,-266 510.62,-266 504.62,-260 504.62,-254 504.62,-254 504.62,-228 504.62,-228 504.62,-222 510.62,-216 516.62,-216 516.62,-216 588.12,-216 588.12,-216 594.12,-216 600.12,-222 600.12,-228 600.12,-228 600.12,-254 600.12,-254 600.12,-260 594.12,-266 588.12,-266"/>
 <text xml:space="preserve" text-anchor="start" x="525.75" y="-253.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="544.88" y="-237.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;o</text>
 <text xml:space="preserve" text-anchor="start" x="517.5" y="-229.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">suffixed to nouns or</text>
@@ -165,15 +157,14 @@
 <!-- o_la_denominative_suffix&#45;&gt;vado_la_ford_verb -->
 <g id="edge7" class="edge">
 <title>o_la_denominative_suffix&#45;&gt;vado_la_ford_verb</title>
-<path fill="none" stroke="#666666" d="M552.38,-215.62C552.38,-201.26 552.38,-182.96 552.38,-167.52"/>
-<polygon fill="#666666" stroke="#666666" points="555.88,-167.9 552.38,-157.9 548.88,-167.9 555.88,-167.9"/>
+<path fill="none" stroke="#666666" d="M552.38,-216.14C552.38,-201.61 552.38,-182.89 552.38,-167.2"/>
+<polygon fill="#666666" stroke="#666666" points="555.88,-167.42 552.38,-157.42 548.88,-167.42 555.88,-167.42"/>
 <text xml:space="preserve" text-anchor="middle" x="561.38" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- vadum_la_noun -->
 <g id="node10" class="node">
 <title>vadum_la_noun</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/vadum" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;vadum&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. A shallow, ford,&lt;BR/&gt;shoal; 2. A body of&lt;BR/&gt;water;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M699.38,-270C699.38,-270 641.38,-270 641.38,-270 635.38,-270 629.38,-264 629.38,-258 629.38,-258 629.38,-224 629.38,-224 629.38,-218 635.38,-212 641.38,-212 641.38,-212 699.38,-212 699.38,-212 705.38,-212 711.38,-218 711.38,-224 711.38,-224 711.38,-258 711.38,-258 711.38,-264 705.38,-270 699.38,-270"/>
 <text xml:space="preserve" text-anchor="start" x="644.88" y="-257.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="644.5" y="-241.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">vadum</text>
 <text xml:space="preserve" text-anchor="start" x="638.88" y="-233.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. A shallow, ford,</text>
@@ -185,15 +176,14 @@
 <!-- vadum_la_noun&#45;&gt;vado_la_ford_verb -->
 <g id="edge8" class="edge">
 <title>vadum_la_noun&#45;&gt;vado_la_ford_verb</title>
-<path fill="none" stroke="#666666" d="M638.13,-211.58C621.28,-196.73 600.73,-178.62 583.98,-163.85"/>
-<polygon fill="#666666" stroke="#666666" points="586.55,-161.46 576.74,-157.47 581.92,-166.71 586.55,-161.46"/>
+<path fill="none" stroke="#666666" d="M638.75,-212.13C621.55,-196.96 600.35,-178.28 583.25,-163.22"/>
+<polygon fill="#666666" stroke="#666666" points="585.69,-160.69 575.87,-156.71 581.06,-165.95 585.69,-160.69"/>
 <text xml:space="preserve" text-anchor="middle" x="635.91" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- h_ey_ine_pro_go_root -->
 <g id="node11" class="node">
 <title>h_ey_ine_pro_go_root</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81ey-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁ey&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-368C118.75,-368 12,-368 12,-368 6,-368 0,-362 0,-356 0,-356 0,-338 0,-338 0,-332 6,-326 12,-326 12,-326 118.75,-326 118.75,-326 124.75,-326 130.75,-332 130.75,-338 130.75,-338 130.75,-356 130.75,-356 130.75,-362 124.75,-368 118.75,-368"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="37.25" y="-339.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁ey&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="56.38" y="-331.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -203,22 +193,21 @@
 <!-- h_ey_ine_pro_go_root&#45;&gt;e_itc_pro_verb -->
 <g id="edge9" class="edge">
 <title>h_ey_ine_pro_go_root&#45;&gt;e_itc_pro_verb</title>
-<path fill="none" stroke="#666666" d="M65.38,-325.95C65.38,-311.08 65.38,-290.53 65.38,-273.48"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-273.86 65.38,-263.86 61.88,-273.86 68.88,-273.86"/>
+<path fill="none" stroke="#666666" d="M65.38,-326.44C65.38,-311.43 65.38,-290.41 65.38,-273.1"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-273.34 65.38,-263.34 61.88,-273.34 68.88,-273.34"/>
 <text xml:space="preserve" text-anchor="middle" x="93.5" y="-290.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited/root</text>
 </g>
 <!-- h_ey_ine_pro_go_root&#45;&gt;h_yti_ine_pro_to_go_verb -->
 <g id="edge10" class="edge">
 <title>h_ey_ine_pro_go_root&#45;&gt;h_yti_ine_pro_to_go_verb</title>
-<path fill="none" stroke="#666666" d="M93.24,-325.51C103.95,-317.59 116.26,-308.42 127.38,-300 140.57,-290 154.98,-278.91 167.6,-269.12"/>
-<polygon fill="#666666" stroke="#666666" points="169.49,-272.08 175.25,-263.19 165.2,-266.56 169.49,-272.08"/>
+<path fill="none" stroke="#666666" d="M92.32,-326.19C103.24,-318.12 115.94,-308.66 127.38,-300 140.68,-289.92 155.21,-278.73 167.91,-268.89"/>
+<polygon fill="#666666" stroke="#666666" points="169.84,-271.82 175.59,-262.92 165.55,-266.29 169.84,-271.82"/>
 <text xml:space="preserve" text-anchor="middle" x="167.31" y="-290.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 <!-- h_es_ine_pro_be_root -->
 <g id="node12" class="node">
 <title>h_es_ine_pro_be_root</title>
 <g id="a_node12"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81es-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁es&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to be&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M245.75,-474C245.75,-474 139,-474 139,-474 133,-474 127,-468 127,-462 127,-462 127,-444 127,-444 127,-438 133,-432 139,-432 139,-432 245.75,-432 245.75,-432 251.75,-432 257.75,-438 257.75,-444 257.75,-444 257.75,-462 257.75,-462 257.75,-468 251.75,-474 245.75,-474"/>
 <text xml:space="preserve" text-anchor="start" x="135" y="-461.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="164.25" y="-445.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁es&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="183.38" y="-437.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to be</text>
@@ -228,15 +217,14 @@
 <!-- h_es_ine_pro_be_root&#45;&gt;h_sti_ine_pro_be_verb -->
 <g id="edge11" class="edge">
 <title>h_es_ine_pro_be_root&#45;&gt;h_sti_ine_pro_be_verb</title>
-<path fill="none" stroke="#666666" d="M198.16,-431.95C202.49,-416.94 208.49,-396.13 213.44,-378.98"/>
-<polygon fill="#666666" stroke="#666666" points="216.68,-380.38 216.09,-369.8 209.95,-378.44 216.68,-380.38"/>
+<path fill="none" stroke="#666666" d="M198.02,-432.44C202.39,-417.28 208.53,-396.01 213.55,-378.6"/>
+<polygon fill="#666666" stroke="#666666" points="216.83,-379.86 216.24,-369.28 210.1,-377.92 216.83,-379.86"/>
 <text xml:space="preserve" text-anchor="middle" x="224.02" y="-396.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- b_Ht_ine_pro_become_verb -->
 <g id="node13" class="node">
 <title>b_Ht_ine_pro_become_verb</title>
 <g id="a_node13"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0%C3%BAHt" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bʰúHt&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to become&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M434.88,-368C434.88,-368 325.88,-368 325.88,-368 319.88,-368 313.88,-362 313.88,-356 313.88,-356 313.88,-338 313.88,-338 313.88,-332 319.88,-326 325.88,-326 325.88,-326 434.88,-326 434.88,-326 440.88,-326 446.88,-332 446.88,-338 446.88,-338 446.88,-356 446.88,-356 446.88,-362 440.88,-368 434.88,-368"/>
 <text xml:space="preserve" text-anchor="start" x="321.88" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · verb</text>
 <text xml:space="preserve" text-anchor="start" x="356.38" y="-339.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bʰúHt</text>
 <text xml:space="preserve" text-anchor="start" x="361.62" y="-331.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to become</text>
@@ -246,15 +234,14 @@
 <!-- b_Ht_ine_pro_become_verb&#45;&gt;esom_itc_pro_verb -->
 <g id="edge13" class="edge">
 <title>b_Ht_ine_pro_become_verb&#45;&gt;esom_itc_pro_verb</title>
-<path fill="none" stroke="#666666" d="M374.98,-325.95C370.94,-310.94 365.33,-290.13 360.72,-272.98"/>
-<polygon fill="#666666" stroke="#666666" points="364.23,-272.55 358.25,-263.81 357.47,-274.37 364.23,-272.55"/>
+<path fill="none" stroke="#666666" d="M375.11,-326.44C371.03,-311.28 365.3,-290.01 360.61,-272.6"/>
+<polygon fill="#666666" stroke="#666666" points="364.09,-272.04 358.11,-263.29 357.33,-273.86 364.09,-272.04"/>
 <text xml:space="preserve" text-anchor="middle" x="385.59" y="-290.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- node_itc_pro_suf_suffix -->
 <g id="node14" class="node">
 <title>node_itc_pro_suf_suffix</title>
 <g id="a_node14"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/-%C4%81%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;āō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Forms primarily&lt;BR/&gt;denominative verbs.; 2.&lt;BR/&gt;Forms…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M589.62,-376C589.62,-376 515.12,-376 515.12,-376 509.12,-376 503.12,-370 503.12,-364 503.12,-364 503.12,-330 503.12,-330 503.12,-324 509.12,-318 515.12,-318 515.12,-318 589.62,-318 589.62,-318 595.62,-318 601.62,-324 601.62,-330 601.62,-330 601.62,-364 601.62,-364 601.62,-370 595.62,-376 589.62,-376"/>
 <text xml:space="preserve" text-anchor="start" x="512.62" y="-363.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="537.38" y="-347.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;āō</text>
 <text xml:space="preserve" text-anchor="start" x="520.12" y="-339.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Forms primarily</text>
@@ -266,15 +253,14 @@
 <!-- node_itc_pro_suf_suffix&#45;&gt;o_la_denominative_suffix -->
 <g id="edge14" class="edge">
 <title>node_itc_pro_suf_suffix&#45;&gt;o_la_denominative_suffix</title>
-<path fill="none" stroke="#666666" d="M552.38,-317.58C552.38,-305.33 552.38,-290.87 552.38,-277.89"/>
-<polygon fill="#666666" stroke="#666666" points="555.88,-278.01 552.38,-268.01 548.88,-278.01 555.88,-278.01"/>
+<path fill="none" stroke="#666666" d="M552.38,-318.13C552.38,-305.47 552.38,-290.36 552.38,-276.95"/>
+<polygon fill="#666666" stroke="#666666" points="555.88,-277.23 552.38,-267.23 548.88,-277.23 555.88,-277.23"/>
 <text xml:space="preserve" text-anchor="middle" x="570.75" y="-290.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- wa_om_itc_pro_noun -->
 <g id="node15" class="node">
 <title>wa_om_itc_pro_noun</title>
 <g id="a_node15"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/wa%C3%B0om" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*waðom&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;ford, shallow water&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M708,-368C708,-368 638.75,-368 638.75,-368 632.75,-368 626.75,-362 626.75,-356 626.75,-356 626.75,-338 626.75,-338 626.75,-332 632.75,-326 638.75,-326 638.75,-326 708,-326 708,-326 714,-326 720,-332 720,-338 720,-338 720,-356 720,-356 720,-362 714,-368 708,-368"/>
 <text xml:space="preserve" text-anchor="start" x="634.75" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="642.62" y="-339.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*waðom</text>
 <text xml:space="preserve" text-anchor="start" x="639.62" y="-331.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">ford, shallow water</text>
@@ -284,15 +270,14 @@
 <!-- wa_om_itc_pro_noun&#45;&gt;vadum_la_noun -->
 <g id="edge15" class="edge">
 <title>wa_om_itc_pro_noun&#45;&gt;vadum_la_noun</title>
-<path fill="none" stroke="#666666" d="M672.8,-325.95C672.43,-313.34 671.95,-296.65 671.51,-281.47"/>
-<polygon fill="#666666" stroke="#666666" points="675.02,-281.65 671.23,-271.76 668.02,-281.86 675.02,-281.65"/>
+<path fill="none" stroke="#666666" d="M672.81,-326.44C672.44,-313.68 671.95,-296.6 671.5,-281.13"/>
+<polygon fill="#666666" stroke="#666666" points="675.01,-281.12 671.22,-271.23 668.01,-281.33 675.01,-281.12"/>
 <text xml:space="preserve" text-anchor="middle" x="690.34" y="-290.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- b_uH_ine_pro_be_root -->
 <g id="node16" class="node">
 <title>b_uH_ine_pro_be_root</title>
 <g id="a_node16"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0uH-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bʰuH&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to be, become, grow,&lt;BR/&gt;appear&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M401.75,-478C401.75,-478 295,-478 295,-478 289,-478 283,-472 283,-466 283,-466 283,-440 283,-440 283,-434 289,-428 295,-428 295,-428 401.75,-428 401.75,-428 407.75,-428 413.75,-434 413.75,-440 413.75,-440 413.75,-466 413.75,-466 413.75,-472 407.75,-478 401.75,-478"/>
 <text xml:space="preserve" text-anchor="start" x="291" y="-465.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="324.38" y="-449.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bʰuH&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="310.88" y="-441.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to be, become, grow,</text>
@@ -303,15 +288,14 @@
 <!-- b_uH_ine_pro_be_root&#45;&gt;b_Ht_ine_pro_become_verb -->
 <g id="edge16" class="edge">
 <title>b_uH_ine_pro_be_root&#45;&gt;b_Ht_ine_pro_become_verb</title>
-<path fill="none" stroke="#666666" d="M355.88,-427.62C360.34,-413.12 366.04,-394.6 370.82,-379.06"/>
-<polygon fill="#666666" stroke="#666666" points="374.06,-380.42 373.66,-369.83 367.37,-378.36 374.06,-380.42"/>
+<path fill="none" stroke="#666666" d="M355.72,-428.14C360.23,-413.47 366.06,-394.52 370.92,-378.74"/>
+<polygon fill="#666666" stroke="#666666" points="374.21,-379.94 373.8,-369.35 367.52,-377.88 374.21,-379.94"/>
 <text xml:space="preserve" text-anchor="middle" x="386.33" y="-396.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- t_ine_pro_aorist_suffix -->
 <g id="node17" class="node">
 <title>t_ine_pro_aorist_suffix</title>
 <g id="a_node17"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-t" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;t&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Forms athematic&lt;BR/&gt;perfective verbs from&lt;BR/&gt;roots.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M564.12,-482C564.12,-482 450.62,-482 450.62,-482 444.62,-482 438.62,-476 438.62,-470 438.62,-470 438.62,-436 438.62,-436 438.62,-430 444.62,-424 450.62,-424 450.62,-424 564.12,-424 564.12,-424 570.12,-424 576.12,-430 576.12,-436 576.12,-436 576.12,-470 576.12,-470 576.12,-476 570.12,-482 564.12,-482"/>
 <text xml:space="preserve" text-anchor="start" x="446.62" y="-469.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="499.12" y="-453.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;t</text>
 <text xml:space="preserve" text-anchor="start" x="477.38" y="-445.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Forms athematic</text>
@@ -323,15 +307,14 @@
 <!-- t_ine_pro_aorist_suffix&#45;&gt;b_Ht_ine_pro_become_verb -->
 <g id="edge17" class="edge">
 <title>t_ine_pro_aorist_suffix&#45;&gt;b_Ht_ine_pro_become_verb</title>
-<path fill="none" stroke="#666666" d="M472.67,-423.58C454.37,-408.59 432.02,-390.29 413.89,-375.45"/>
-<polygon fill="#666666" stroke="#666666" points="416.5,-373.06 406.54,-369.43 412.06,-378.47 416.5,-373.06"/>
+<path fill="none" stroke="#666666" d="M473.34,-424.13C454.65,-408.82 431.59,-389.94 413.1,-374.8"/>
+<polygon fill="#666666" stroke="#666666" points="415.57,-372.29 405.61,-368.67 411.13,-377.71 415.57,-372.29"/>
 <text xml:space="preserve" text-anchor="middle" x="456.68" y="-396.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- eh_y_ti_ine_pro_suf_suffix -->
 <g id="node18" class="node">
 <title>eh_y_ti_ine_pro_suf_suffix</title>
 <g id="a_node18"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-eh%E2%82%82y%C3%A9ti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;eh₂yéti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Creates iterative,&lt;BR/&gt;frequentative, or&lt;BR/&gt;intensive…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M727.12,-482C727.12,-482 613.62,-482 613.62,-482 607.62,-482 601.62,-476 601.62,-470 601.62,-470 601.62,-436 601.62,-436 601.62,-430 607.62,-424 613.62,-424 613.62,-424 727.12,-424 727.12,-424 733.12,-424 739.12,-430 739.12,-436 739.12,-436 739.12,-470 739.12,-470 739.12,-476 733.12,-482 727.12,-482"/>
 <text xml:space="preserve" text-anchor="start" x="609.62" y="-469.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="632.88" y="-453.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;eh₂yéti</text>
 <text xml:space="preserve" text-anchor="start" x="635.5" y="-445.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Creates iterative,</text>
@@ -343,15 +326,14 @@
 <!-- eh_y_ti_ine_pro_suf_suffix&#45;&gt;node_itc_pro_suf_suffix -->
 <g id="edge18" class="edge">
 <title>eh_y_ti_ine_pro_suf_suffix&#45;&gt;node_itc_pro_suf_suffix</title>
-<path fill="none" stroke="#666666" d="M638.13,-423.58C624.21,-411.31 607.77,-396.83 593.03,-383.83"/>
-<polygon fill="#666666" stroke="#666666" points="595.53,-381.37 585.72,-377.38 590.9,-386.62 595.53,-381.37"/>
+<path fill="none" stroke="#666666" d="M638.75,-424.13C624.6,-411.66 607.75,-396.8 592.7,-383.54"/>
+<polygon fill="#666666" stroke="#666666" points="595.04,-380.93 585.22,-376.95 590.41,-386.19 595.04,-380.93"/>
 <text xml:space="preserve" text-anchor="middle" x="633.29" y="-396.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- y_ti_ine_pro_intransitive_verbs_suffix -->
 <g id="node19" class="node">
 <title>y_ti_ine_pro_intransitive_verbs_suffix</title>
 <g id="a_node19"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-y%C3%A9ti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;yéti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates intransitive,&lt;BR/&gt;often deponent,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M674.12,-580C674.12,-580 560.62,-580 560.62,-580 554.62,-580 548.62,-574 548.62,-568 548.62,-568 548.62,-542 548.62,-542 548.62,-536 554.62,-530 560.62,-530 560.62,-530 674.12,-530 674.12,-530 680.12,-530 686.12,-536 686.12,-542 686.12,-542 686.12,-568 686.12,-568 686.12,-574 680.12,-580 674.12,-580"/>
 <text xml:space="preserve" text-anchor="start" x="556.62" y="-567.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="597.88" y="-551.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;yéti</text>
 <text xml:space="preserve" text-anchor="start" x="582.12" y="-543.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates intransitive,</text>
@@ -362,15 +344,14 @@
 <!-- y_ti_ine_pro_intransitive_verbs_suffix&#45;&gt;eh_y_ti_ine_pro_suf_suffix -->
 <g id="edge19" class="edge">
 <title>y_ti_ine_pro_intransitive_verbs_suffix&#45;&gt;eh_y_ti_ine_pro_suf_suffix</title>
-<path fill="none" stroke="#666666" d="M630.34,-529.54C636.23,-518.42 643.34,-505.01 649.92,-492.59"/>
-<polygon fill="#666666" stroke="#666666" points="652.99,-494.27 654.58,-483.8 646.81,-491 652.99,-494.27"/>
+<path fill="none" stroke="#666666" d="M630.07,-530.05C636.16,-518.56 643.6,-504.52 650.42,-491.65"/>
+<polygon fill="#666666" stroke="#666666" points="653.42,-493.46 655.01,-482.99 647.24,-490.18 653.42,-493.46"/>
 <text xml:space="preserve" text-anchor="middle" x="654.46" y="-502.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- h_ine_pro_collective_nouns_suffix -->
 <g id="node20" class="node">
 <title>h_ine_pro_collective_nouns_suffix</title>
 <g id="a_node20"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C3%A9h%E2%82%82" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;éh₂&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates collective nouns&lt;BR/&gt;and mass nouns,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M837.12,-580C837.12,-580 723.62,-580 723.62,-580 717.62,-580 711.62,-574 711.62,-568 711.62,-568 711.62,-542 711.62,-542 711.62,-536 717.62,-530 723.62,-530 723.62,-530 837.12,-530 837.12,-530 843.12,-530 849.12,-536 849.12,-542 849.12,-542 849.12,-568 849.12,-568 849.12,-574 843.12,-580 837.12,-580"/>
 <text xml:space="preserve" text-anchor="start" x="719.62" y="-567.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="756.75" y="-551.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;éh₂</text>
 <text xml:space="preserve" text-anchor="start" x="737.25" y="-543.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates collective nouns</text>
@@ -381,15 +362,14 @@
 <!-- h_ine_pro_collective_nouns_suffix&#45;&gt;eh_y_ti_ine_pro_suf_suffix -->
 <g id="edge20" class="edge">
 <title>h_ine_pro_collective_nouns_suffix&#45;&gt;eh_y_ti_ine_pro_suf_suffix</title>
-<path fill="none" stroke="#666666" d="M753.47,-529.54C740.39,-517.65 724.41,-503.12 709.97,-490"/>
-<polygon fill="#666666" stroke="#666666" points="712.56,-487.62 702.8,-483.48 707.85,-492.8 712.56,-487.62"/>
+<path fill="none" stroke="#666666" d="M754.03,-530.05C740.64,-517.88 724.11,-502.85 709.28,-489.37"/>
+<polygon fill="#666666" stroke="#666666" points="711.66,-486.81 701.91,-482.67 706.96,-491.98 711.66,-486.81"/>
 <text xml:space="preserve" text-anchor="middle" x="752.96" y="-502.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- h_ine_pro_collective_nouns_suffix_1 -->
 <g id="node21" class="node">
 <title>h_ine_pro_collective_nouns_suffix_1</title>
 <g id="a_node21"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-h%E2%82%82" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;h₂&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates collective nouns,&lt;BR/&gt;which refer to groups…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M837.12,-678C837.12,-678 723.62,-678 723.62,-678 717.62,-678 711.62,-672 711.62,-666 711.62,-666 711.62,-640 711.62,-640 711.62,-634 717.62,-628 723.62,-628 723.62,-628 837.12,-628 837.12,-628 843.12,-628 849.12,-634 849.12,-640 849.12,-640 849.12,-666 849.12,-666 849.12,-672 843.12,-678 837.12,-678"/>
 <text xml:space="preserve" text-anchor="start" x="719.62" y="-665.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="761.25" y="-649.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;h₂</text>
 <text xml:space="preserve" text-anchor="start" x="736.12" y="-641.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates collective nouns,</text>
@@ -400,8 +380,8 @@
 <!-- h_ine_pro_collective_nouns_suffix_1&#45;&gt;h_ine_pro_collective_nouns_suffix -->
 <g id="edge21" class="edge">
 <title>h_ine_pro_collective_nouns_suffix_1&#45;&gt;h_ine_pro_collective_nouns_suffix</title>
-<path fill="none" stroke="#666666" d="M780.38,-627.53C780.38,-616.69 780.38,-603.74 780.38,-591.85"/>
-<polygon fill="#666666" stroke="#666666" points="783.88,-591.94 780.38,-581.94 776.88,-591.94 783.88,-591.94"/>
+<path fill="none" stroke="#666666" d="M780.38,-628.27C780.38,-617.08 780.38,-603.5 780.38,-591.14"/>
+<polygon fill="#666666" stroke="#666666" points="783.88,-591.3 780.38,-581.3 776.88,-591.3 783.88,-591.3"/>
 <text xml:space="preserve" text-anchor="middle" x="796.12" y="-600.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>
