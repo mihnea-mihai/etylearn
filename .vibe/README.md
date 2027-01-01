@@ -303,3 +303,60 @@ dot -V
 Known limitation: SVGs render ~39% wider than committed artifacts (sandbox
 lacks proper fonts). Byte-identity tests still pass (main and lite DBs
 render consistently with the same font metrics).
+
+## Language-family graph + ancestor mapping (build_lang_ancestors.py)
+
+`build_lang_ancestors.py` aggregates the inh-family edges (rel `inherited`,
+from the inh/inh+ templates) of `etym.db` to the language level. User spec
+2027-01-02 (v2): entry-based counting, ALL parents counted (an entry counts
+toward every parent lang it has an inh edge to; ~20% of entries carry
+chained inh templates storing the whole chain as direct edges, e.g. en
+'cat' -> enm + ang + gem-pro + gmw-pro). A fixed 75% share cutoff was
+rejected ("75% is not a good metric"). Instead:
+
+1. CERTAIN DIRECT PARENTS: parent P is a certain direct parent of lang L
+   iff P is L's raw top parent by distinct-entry count and its lead over
+   the runner-up (raw margin = top share - runner-up share) is >=
+   `--margin` (default 0.25).
+2. ONE-PASS EXCLUSION: for each lang L, parent P is removed from L's
+   candidate list iff a certain child C of P (cert[C] == P) is also in L's
+   raw list (optionally only when C's share in L's list is >=
+   `--min-child-share`, default 0). Example (user spec): es has la 0.87 /
+   osp 0.23; osp has la 0.99 (margin 0.95), so la is a certain parent of
+   osp; la is therefore excluded from es's list and osp wins for es.
+3. ANCESTOR = top of the filtered list (no margin re-applied at the end;
+   every lang with inh edges gets one). All support columns are stored
+   (raw stats, certain_parent, excluded_parents, filtered runner-up and
+   margin), so stricter rules can be re-applied later with pure SQL.
+
+Outputs (re-run after every `build_db.py` — the tables are dropped and
+rebuilt each run, and a full DB rebuild wipes them):
+- `input/lang_inh_edges.csv` — the family graph: one row per
+  (child lang, parent lang) pair (n_edges, n_entries, entry_share,
+  excluded flag).
+- `input/lang_ancestors.csv` — the ancestor mapping + support columns.
+- DB tables `lang_inh_edges` + `lang_ancestors` in `input/etym.db`, plus
+  `meta` keys `lang_ancestors_built_at` / `lang_ancestors_margin` /
+  `lang_ancestors_min_child_share` / `lang_ancestors_rule`.
+
+Full-DB state 2027-01-02 (margin 0.25, min-child-share 0): 2,058 langs
+with inh edges, 4,412 lang pairs, 1,735 pairs excluded by the rule;
+ancestor differs from the raw top parent for 521 langs. Notable results:
+es->osp, fr->frm, en->enm, pt->roa-opt, ru/uk/be->orv, hi->pra,
+sa->iir-pro, nl->dum, it/fro/osp->la, la->itc-pro, ang->gmw-pro,
+enm->ang, pl->zlw-opl, tr->ota, el->grc. Known weakness: when the certain
+child is only a tiny minority path, the raw top still gets excluded — 72
+picks have raw share < 10% (e.g. kk->qwm 1%, ca->roa-oca 2%, uk->orv 7%);
+re-run with `--min-child-share 0.10` to suppress those (0 low-share picks,
+es->osp and ru->orv preserved, 446 langs still re-parented). de stays at
+gmw-pro because neither goh nor gmh is itself a certain child. A fixpoint
+variant (recomputing certain parents on filtered lists) was prototyped in
+`scratchpad/proto_exclusion.py` and rejected: it cascades and collapses
+candidate lists (cim->bar at 0.1% raw share, 552 picks backed by one
+entry). Tiny langs (n_inh_entries=1) can still get spurious ancestors
+(e.g. ine-pro->sit-pro); filter via `n_inh_entries` /
+`ancestor_n_entries`. Self-loops (1 edge) excluded. Point
+`--db input/etym.lite.db` at the lite DB to capture the mapping there too
+(computed from lite edges only). Exploration scripts in `scratchpad/`
+(explore_inh_*.py, margin_sweep.py, proto_exclusion.py, scan_exclusion.py,
+scan_onepass.py).
