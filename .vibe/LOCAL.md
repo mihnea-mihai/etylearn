@@ -1,29 +1,36 @@
 # Local session tasks
 
-## OPTIONAL local verification/sync (cloud session 2026-12-31: triggers.json refactor + example audit)
+## DONE (local session 2027-01-01): full DB rebuild, lite sync + verification
 
-The trigger list moved from make_lite.py to `triggers.json` (objects with
-word/lang/render/reason). The initial refactor preserved all 99 pairs with
-render=true/reason=""; the follow-up audit now marks **26 OK** entries
-render=false/reason="all good" and keeps **73 BAD** entries render=true with
-specific reasons. Full evidence and judgment calls: `scratchpad/example_audit.md`;
-raw evidence generator: `scratchpad/audit_examples.py`; repeatable classifier:
-`scratchpad/review_examples.py`.
-
-Cloud verified after the audit: 239 tests OK, raw audit regeneration covered
-99 triggers with 0 errors, check_dot.py passed all existing examples, and JSON
-validation confirmed unchanged pair order plus the exact 26/73 split. Existing
-`examples/*.md` were intentionally NOT regenerated in the cloud session.
-
-When the full DB is available, run `python logs/verify_lite.py` and optionally
-`python make_lite.py` against the existing `input/etym.db` (or plain
-`python build_db.py`). The next sync will **intentionally remove the 26 OK
-example .md/SVG files and retain the 73 BAD examples**; all 99 triggers still
-contribute their ascendant closure to the lite dump. Review those expected
-deletions rather than expecting byte-identical examples. No extraction/edge
-code changed in the refactor or audit. Parser/graph fixes for the documented
-BAD classes remain open, including de:groß's wrong MHG verb parent; the audit
-did not implement the previously discussed disambiguation fix.
+- Rebuilt `input/etym.db` from `input/data.pruned.jsonl` with plain
+  `python build_db.py` (11,121,531 lines, 383.6s): 5,162 langs,
+  11,071,367 entries, 9,093,444 edges. Pass 2: 9,409,783 resolved,
+  1,112,918 dangling skipped, 1,636,260 disambiguated, 1,120,576
+  secondary-affix suppressed. The actual pre-build local baseline was also
+  9,093,444 edges / 5,666,588 form_of; the post-build form_of count is
+  unchanged at 5,666,588.
+- Verified la:carnem source_id 2914940 now has form_of -> 182590 (lemma),
+  not 182591. This completes the pending 4d199e9 rebuild. Evidence script:
+  `scratchpad/query_carnem.py`.
+- The initial build command exited 1 only when post-build lite sync could not
+  find Graphviz on PATH; the main DB was complete and the sentinel removed.
+  Graphviz is at `C:\Program Files\Graphviz\bin` (16.1.3). Re-ran
+  `python make_lite.py` with that directory on PATH; no second full build
+  was needed.
+- Final lite sync includes webapp-added `seară`/`ro`: 100 triggers (74
+  render=true, 26 render=false), 548 closure nodes, 793 dump lines/entries,
+  1,206 lite edges, and 74 Markdown + 74 SVG examples. Exactly the 26
+  render=false .md/SVG pairs were deleted; no unexpected deletions or extras.
+- Fixed `logs/verify_lite.py` to use the same first-root semantics as
+  make_lite (commit 6d9bb4b), and made source-aware test fixtures independent
+  of single-root closure size (commit 2335082). Final verification:
+  `logs/verify_lite.py` 100/100 PASS; `check_dot.py` 75/75 OK (74 examples +
+  architecture.md); full suite 239 tests OK. Webapp `/api/status` is
+  responsive and no rebuild sentinel remains.
+- Audit evidence remains in `scratchpad/example_audit.md`,
+  `scratchpad/audit_examples.py`, and `scratchpad/review_examples.py`.
+  Parser/graph fixes for the documented BAD classes remain OPEN, including
+  de:groß's wrong MHG verb parent; no extraction/edge code changed here.
 
 ## DONE (cloud session 2026-12-31, pushed to main as 4817823): example regeneration
 
@@ -32,17 +39,8 @@ is DONE — performed cloud-side via the lite-DB trick (repoint meta.dump_path a
 local input/data.lite.jsonl, call make_lite.write_examples directly; script at
 scratchpad/regenerate_examples.py). All 99 examples regenerated, check_dot.py
 clean, 234 tests OK, pushed to main. SVGs render wider than the old artifacts
-(sandbox font metrics) — known cloud limitation. A local session may optionally
-regenerate again against the full DB for pixel-perfect font metrics, but this
-is NOT required (content is correct; main/lite byte-identity holds within any
-single environment).
-
-## PENDING local verification (full DB only)
-
-- The cloud checkout has no `input/etym.db`, so the full-DB comparison in
-  `logs/verify_lite.py` could not run. Run
-  `python logs/verify_lite.py` from the project root when the full DB is
-  available. No DB rebuild is needed for this rendering-only migration.
+(sandbox font metrics) — known cloud limitation. Local regeneration against
+the full DB completed 2027-01-01; see the DONE section above.
 
 ## PARKED (per user 2026-12-30): inh+ primary / subsequent inh secondary suppression analysis
 
@@ -169,30 +167,7 @@ wait on this session for rebuild coordination.
   variety codes to base lang at extraction/resolution. Unassigned; the
   m-fallback session was informed and may fold it in.
 - The "la:ossum etymology link" session is CONCLUDED/archived — do not wait on
-  it for rebuild coordination (see updated note in the PENDING rebuild section
-  below).
-
-## PENDING: full DB rebuild for form_of lemma disambiguation (user decision 2026-12-30: batch later)
-
-- **Fix implemented + committed** (`4d199e9`, session "la:carnem form_of
-  lemma disambiguation"): `_disambiguate_at_build` gained a form_of-only
-  tier (between etym_id match and gloss similarity) preferring candidates
-  that are not themselves form_of entries; pass-1 lookup tuples gained a
-  5th `is_form` element. Fixes la:carnem's form_of edge pointing at
-  la:caro 182591 ("dative/ablative singular of caros") instead of the
-  lemma 182590 ("flesh, meat"). Suite: 230 tests, 0 failures.
-- **NOT yet rebuilt**: `input/etym.db` still stores the wrong edge
-  (carnem 2914940 -> 182591). When batching a rebuild: coordinate with
-  the "No-edge m template fallback" session (may also need a rebuild;
-  the "la:ossum etymology link" session concluded 2026-12-30 with no
-  changes — see PENDING section above), check the build sentinel, run
-  plain `python build_db.py` (background, ~8-10 min), then verify:
-  - carnem (source_id 2914940) form_of edge -> parent 182590;
-  - form_of edge-count / disambiguation stats vs the previous build
-    (9,175,921 edges total baseline; 1,870,923 disambiguated);
-  - lite auto-sync runs automatically after the build; re-run the suite.
-- Scratchpad evidence script: `scratchpad/query_carnem.py` (DB + dump
-  inspection, old-vs-new disambiguation path on the real candidates).
+  it for rebuild coordination.
 
 ## Done (2026-12-30 evening, local session: form_of upward-only + sync robustness)
 

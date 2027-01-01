@@ -592,5 +592,11 @@
     "lang": "enm",
     "render": false,
     "reason": "all good"
+  },
+  {
+    "word": "seară",
+    "lang": "ro",
+    "render": true,
+    "reason": "webapp-queried"
   }
 ]

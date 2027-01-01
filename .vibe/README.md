@@ -1,5 +1,30 @@
 # etylearn — project breadcrumbs
 
+## Session note (2027-01-01, local: full DB rebuild + lite sync — committed, not pushed)
+
+- Rebuilt `input/etym.db` from `input/data.pruned.jsonl`: 11,121,531 lines,
+  5,162 langs, 11,071,367 entries, 9,093,444 edges (5,666,588 form_of).
+  Pass 2 resolved 9,409,783 edges, skipped 1,112,918 dangling refs,
+  disambiguated 1,636,260, and suppressed 1,120,576 secondary affixes.
+  la:carnem 2914940 now correctly points form_of -> 182590, completing the
+  previously pending 4d199e9 rebuild.
+- Graphviz 16.1.3 is installed at `C:\Program Files\Graphviz\bin` but was not
+  on the default PATH. The main build succeeded; only its first post-build
+  lite sync failed for that reason. Re-running `python make_lite.py` with
+  `export PATH="/c/Program Files/Graphviz/bin:$PATH"` completed the sync;
+  no second full build was needed.
+- Final artifacts include webapp-added `seară`/`ro`: 100 triggers (74 render,
+  26 skip), 548 closure nodes, 793 lite dump lines/entries, 1,206 lite edges,
+  and exactly 74 Markdown + 74 SVG examples. The 52 deleted files are exactly
+  the 26 render=false .md/SVG pairs.
+- Commit 6d9bb4b aligns `logs/verify_lite.py` with single-root example
+  semantics. Commit 2335082 keeps source-aware test fixtures independent of
+  the intentionally reduced single-root lite closure.
+- Final checks: `logs/verify_lite.py` 100/100 PASS; `check_dot.py` 75/75 OK
+  (74 examples + architecture.md); full suite 239 tests OK; webapp status
+  responsive with no rebuild sentinel. Parser fixes for audited BAD graphs,
+  parked inh+ analysis, and on-hold etymology_links work remain untouched.
+
 ## Session note (2026-12-31, cloud: triggers.json refactor + example audit — committed, not pushed)
 
 - **TRIGGERS moved out of make_lite.py into `triggers.json`** (repo root).
@@ -42,9 +67,8 @@
 - **Scope**: audit metadata only; no graph construction or parser code was
   changed. The original de:groß wrong-parent issue is documented as BAD but
   NOT fixed.
-- **Optional local follow-up** (in LOCAL.md): full-DB `logs/verify_lite.py`
-  and sync/regeneration. Example deletions for the 26 OK entries are
-  intentional; parser fixes for the documented BAD classes remain open.
+- **Local follow-up**: completed 2027-01-01; see the session note above and
+  `.vibe/LOCAL.md`. Parser fixes for the documented BAD classes remain open.
 
 ## Cloud session: Graphviz setup without root (2026-12-31, verified working)
 
@@ -108,12 +132,9 @@ requires modifying `render_dot_svg` to shell out to a Node wrapper.
 - **Dependency**: example regeneration and tests that render SVG require
   Graphviz on `PATH`. Browser rendering uses Viz.js from a CDN and does not
   require server-side Graphviz.
-- **Verification**: 234 tests pass; all 99 examples plus `architecture.md`
-  pass `check_dot.py`; CLI DOT/SVG and Viz.js rendering smoke tests pass.
-- **Cloud verification limit**: only `input/etym.lite.db` is available, so
-  `logs/verify_lite.py` still needs a local full-DB run. Examples can be
-  regenerated without a full rebuild by pointing a temporary copy of the lite
-  DB's `meta.dump_path` at the local `input/data.lite.jsonl`.
+- **Verification (updated 2027-01-01)**: 239 tests pass; all 74 current
+  renderable examples plus `architecture.md` pass `check_dot.py`;
+  `logs/verify_lite.py` passes 100/100 against the local full DB.
 
 ## Session conclusion (2026-12-30 evening, "No-edge m template fallback" local session — NO code changes)
 
@@ -205,9 +226,9 @@ SQLite graph index + CLI + webapp.
   Fields kept are driven dynamically by `specs/dump-lite.schema.jsonc`.
 - **build**: `data.pruned.jsonl` → `input/etym.db` (~1.07 GB, gitignored).
   `build_db.py` is a thin wrapper over `etylearn.py build`.
-- **lite**: computes ascendant closure of TRIGGERS (95 word/lang pairs),
+- **lite**: computes ascendant closure of TRIGGERS (100 word/lang pairs),
   copies matching lines byte-identically → `input/data.lite.jsonl` (committed,
-  758 lines). Builds `etym.lite.db` + `examples/*.md`. Auto-syncs after full
+  793 lines). Builds `etym.lite.db` + `examples/*.md`. Auto-syncs after full
   builds unless `--no-sync-lite`.
 - **webapp**: `webapp.py` queries `etym.db`, serves ancestry graphs + pruned
   JSON at `/ancestry`. Warns when a DB rebuild is in progress (sentinel file).
@@ -324,7 +345,7 @@ SQLite graph index + CLI + webapp.
 - `examples/`: Markdown with absolute SVG URLs, fenced DOT, pruned JSON, and `data/*.svg`
 - `input/`: gitignored except `data.lite.jsonl` and `.gitkeep`
 
-## Current state (2026-12-30, form_of lemma disambiguation shipped — rebuild PENDING)
+## Current state (2027-01-01, form_of lemma disambiguation shipped + rebuild verified)
 
 - **User report**: la:carnem (acc. sg. of carō) had its form_of edge
   pointing at la:caro source_id 182591 ("dative/ablative singular of
@@ -345,12 +366,10 @@ SQLite graph index + CLI + webapp.
 - **Tests**: +5 FormOfLemmaDisambiguationTests incl. an end-to-end
   two-pass build of the carnem scenario. Suite: **230 tests, 0
   failures**.
-- **PENDING full rebuild** (user decision 2026-12-30: batch later; the
-  ossum session concluded 2026-12-30 with no code changes — coordinate
-  with the "No-edge m template fallback" session only): `input/etym.db`
-  still stores the wrong edge until `python build_db.py` runs. Verify
-  after: carnem 2914940 -> 182590; form_of edge-count delta vs the
-  9,175,921 baseline. Details in `.vibe/LOCAL.md`.
+- **Full rebuild DONE 2027-01-01**: `input/etym.db` now stores carnem
+  2914940 -> 182590. Final DB: 9,093,444 edges / 5,666,588 form_of;
+  pass 2 disambiguated 1,636,260 refs. Full suite: 239 tests OK. Details
+  in `.vibe/LOCAL.md` and the top session note.
 - **Session concluded 2026-12-30**: commits 4d199e9 + 753bbe9 are on
   origin/main (pushed by the ossum session's conclude push,
   3f2daa5..4f2d471). Uncommitted at conclusion: the webapp-auto-appended
@@ -483,10 +502,9 @@ SQLite graph index + CLI + webapp.
   once its first affix-family template stored an edge; same-template
   multi-edges all kept, dangling first template does not trigger,
   non-affix templates untouched (es:ir keeps 3 origins). The
-  `--drop-secondary-affix` flag was removed everywhere. Committed
-  `etym.lite.db` has 1168 edges (was 1192 pre-adoption); examples
-  regenerated. Local session still needs a plain `python build_db.py`
-  full rebuild so the local etym.db matches (see `.vibe/LOCAL.md`).
+  `--drop-secondary-affix` flag was removed everywhere. The full local
+  rebuild completed 2027-01-01; current lite artifacts are described in
+  the top session note.
 - **Dangling parent refs** (TODO #2, parked): measured 2026-12-30 on the
   integer-ids build — 1,096,598 refs (~18.6% of all parent refs) skipped
   at build time (was ~26.5% silently dropped at query time on the old
@@ -506,7 +524,7 @@ SQLite graph index + CLI + webapp.
 
 ## Conventions & rules (from AGENTS.md)
 - **Never back up** `input/etym.db` or `input/data.jsonl` — regenerate instead.
-- **Cloud sessions**: no `input/data.jsonl`; use `data.lite.jsonl` (758 lines).
+- **Cloud sessions**: no `input/data.jsonl`; use `data.lite.jsonl` (793 lines).
   Full-dump work needs a local session. Test blindly if needed; evening local
   session verifies.
 - **All scripts log** to `logs/etylearn.log` via `logsetup.py`.
