@@ -294,3 +294,37 @@ dot -V
 Known limitation: SVGs render ~39% wider than committed artifacts (sandbox
 lacks proper fonts). Byte-identity tests still pass (main and lite DBs
 render consistently with the same font metrics).
+
+## Language-family graph + ancestor mapping (build_lang_ancestors.py)
+
+`build_lang_ancestors.py` aggregates the inh-family edges (rel `inherited`,
+from the inh/inh+ templates) of `etym.db` to the language level. User spec
+2027-01-02: entry-based counting, ALL parents counted (an entry counts
+toward every parent lang it has an inh edge to; ~20% of entries carry
+chained inh templates storing the whole chain as direct edges, e.g. en
+'cat' -> enm + ang + gem-pro + gmw-pro). A fixed 75% share cutoff was
+rejected ("75% is not a good metric"): the ancestor is the TOP parent by
+distinct-entry count, assigned only when its lead over the runner-up
+(margin = top share - runner-up share, share points) is >= `--margin`
+(default 0.25). Every lang's top/runner-up/margin is stored, so any
+threshold can be re-applied later with pure SQL.
+
+Outputs (re-run after every `build_db.py` — the tables are dropped and
+rebuilt each run, and a full DB rebuild wipes them):
+- `input/lang_inh_edges.csv` — the family graph: one row per
+  (child lang, parent lang) pair (n_edges, n_entries, entry_share).
+- `input/lang_ancestors.csv` — the ancestor mapping + support columns.
+- DB tables `lang_inh_edges` + `lang_ancestors` in `input/etym.db`, plus
+  `meta` keys `lang_ancestors_built_at` / `lang_ancestors_margin` /
+  `lang_ancestors_rule`.
+
+Full-DB state 2027-01-02: 2,058 langs with inh edges, 4,412 lang pairs,
+1,644 ancestors assigned at margin 0.25 (sweep: 1,770 @0.10, 1,733 @0.15,
+1,692 @0.20, 1,584 @0.30, 1,415 @0.50). Big langs often do NOT qualify
+(en->enm margin 0.17, fr->fro 0.07, de->gmw-pro 0.10, nl 0.02) —
+Wiktionary etymologies genuinely skip stages. Known noise: tiny langs
+(n_inh_entries=1) can get spurious ancestors (e.g. ine-pro->sit-pro);
+filter via `n_inh_entries`. Self-loops (1 edge) excluded. Point
+`--db input/etym.lite.db` at the lite DB to capture the mapping there too
+(computed from lite edges only). Exploration scripts in `scratchpad/`
+(explore_inh_*.py, margin_sweep.py).

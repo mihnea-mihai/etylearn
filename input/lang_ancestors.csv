@@ -1,0 +1,2059 @@
+lang,lang_name,ancestor_lang,ancestor_name,top_parent,top_share,runner_up,runner_up_share,margin,qualifies,n_inh_entries,n_inh_edges
+aa,Afar,cus-pro,Proto-Cushitic,cus-pro,0.750000,afa-pro,0.500000,0.250000,1,4,5
+aaa,Ghotuo,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,2,2
+aaf,Aranadan,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,2,2
+aap,Arára (Pará),sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+aaq,Penobscot,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.125000,0.875000,1,8,9
+aas,Aasax,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,1,1
+ab,Abkhaz,cau-abz-pro,Proto-Abkhaz-Abaza,cau-abz-pro,0.916667,cau-nwc-pro,0.166667,0.750000,1,60,65
+abb,Bankon,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+abc,Ambala Ayta,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+abe,Abenaki,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.055556,0.944444,1,18,19
+abj,Aka-Bea,qfa-adm-pro,Proto-Great Andamanese,qfa-adm-pro,1.000000,,0.000000,1.000000,1,1,1
+abl,Abung,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+abp,Abenlen Ayta,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,6
+abq,Abaza,cau-abz-pro,Proto-Abkhaz-Abaza,cau-abz-pro,0.933333,cau-nwc-pro,0.116667,0.816667,1,60,63
+abs,Ambonese Malay,ms,Malay,ms,1.000000,,0.000000,1.000000,1,6,6
+abx,Inabaknon,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.750000,0.250000,1,4,7
+ace,Acehnese,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.880952,map-pro,0.511905,0.369048,1,84,149
+aci,Aka-Cari,qfa-adm-pro,Proto-Great Andamanese,qfa-adm-pro,1.000000,,0.000000,1.000000,1,1,1
+acm,Iraqi Arabic,ar,Arabic,ar,1.000000,sem-wes-pro,0.071429,0.928571,1,14,16
+acn,Achang,sit-pro,Proto-Sino-Tibetan,sit-pro,0.988889,grc,0.011111,0.977778,1,90,91
+acr,Achi,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,1,1
+acw,Hijazi Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,2,2
+acy,Cypriot Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,2,2
+adl,Galo,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,5,5
+ado,Sabu,poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-cet-pro,0.750000,map-pro,0.500000,0.250000,1,4,7
+ady,West Circassian,cau-cir-pro,Proto-Circassian,cau-cir-pro,0.988372,cau-nwc-pro,0.058140,0.930233,1,86,90
+ae,Avestan,,,iir-pro,0.742647,ine-pro,0.551471,0.191176,0,272,435
+aeb,Tunisian Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,6,6
+aek,Haeke,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.500000,0.500000,1,2,6
+aem,Arem,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,0.750000,aav-pro,0.431818,0.318182,1,44,53
+af,Afrikaans,nl,Dutch,nl,0.994827,gem-pro,0.161655,0.833172,1,3093,4543
+afb,Gulf Arabic,ar,Arabic,ar,0.800000,sem-pro,0.200000,0.600000,1,10,10
+agj,Argobba,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,5,5
+agn,Agutaynen,,,map-pro,1.000000,poz-pro,0.857143,0.142857,0,7,16
+agt,Central Cagayan Agta,map-pro,Proto-Austronesian,map-pro,1.000000,poz-pro,0.500000,0.500000,1,2,3
+agu,Aguacateca,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,2,2
+agv,Remontado Agta,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.909091,map-pro,0.454545,0.454545,1,11,18
+agx,Aghul,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,,0.000000,1.000000,1,2,2
+aho,Ahom,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,90,90
+ahr,Ahirani,,,sa,0.714286,pra,0.571429,0.142857,0,14,23
+aht,Ahtna,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.007220,0.992780,1,277,279
+aia,Arosi,,,poz-oce-pro,0.800000,map-pro,0.600000,0.200000,0,5,11
+aig,Antigua and Barbuda Creole English,en,English,en,1.000000,,0.000000,1.000000,1,32,33
+aii,Assyrian Neo-Aramaic,arc,Aramaic,arc,0.986286,sem-pro,0.052571,0.933714,1,875,918
+aij,Lishanid Noshan,arc,Aramaic,arc,1.000000,,0.000000,1.000000,1,1,1
+aio,Aiton,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,10,10
+aji,Ajië,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ajp,South Levantine Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,19,19
+akb,Angkola Batak,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+ake,Akawaio,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,3,3
+akg,Anakalangu,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+akk,Akkadian,sem-pro,Proto-Semitic,sem-pro,1.000000,afa-pro,0.018868,0.981132,1,159,163
+akl,Aklanon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.883871,map-pro,0.329032,0.554839,1,155,209
+akr,Araki,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,2,2
+akv,Akhvakh,cau-ava-pro,Proto-Avaro-Andian,cau-ava-pro,1.000000,,0.000000,1.000000,1,1,1
+akx,Aka-Kede,qfa-adm-pro,Proto-Great Andamanese,qfa-adm-pro,1.000000,,0.000000,1.000000,1,1,1
+akz,Alabama,nai-mus-pro,Proto-Muskogean,nai-mus-pro,1.000000,,0.000000,1.000000,1,42,42
+alg-pro,Proto-Algonquian,aql-pro,Proto-Algic,aql-pro,1.000000,,0.000000,1.000000,1,25,25
+alj,Alangan,,,poz-pro,0.916667,map-pro,0.750000,0.166667,0,24,50
+alk,Alak,mkh-pro,Proto-Mon-Khmer,mkh-pro,1.000000,,0.000000,1.000000,1,1,1
+alp,Alune,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+alq,Algonquin,alg-pro,Proto-Algonquian,alg-pro,1.000000,oj,0.428571,0.571429,1,7,11
+alr,Alutor,qfa-cka-pro,Proto-Chukotko-Kamchatkan,qfa-cka-pro,1.000000,,0.000000,1.000000,1,15,15
+alt,Southern Altai,trk-pro,Proto-Turkic,trk-pro,0.994048,qwm,0.009921,0.984127,1,504,509
+alu,'Are'are,,,poz-oce-pro,0.869565,poz-pro,0.826087,0.043478,0,23,57
+alv-edo-pro,Proto-Edoid,alv-pro,Proto-Atlantic-Congo,alv-pro,1.000000,,0.000000,1.000000,1,2,2
+alv-yor-pro,Proto-Yoruba,,,alv-edk-pro,0.500000,alv-yrd-pro,0.500000,0.000000,0,4,4
+am,Amharic,sem-pro,Proto-Semitic,sem-pro,0.928571,sem-wes-pro,0.081633,0.846939,1,98,99
+amf,Hamer-Banna,omv-aro-pro,Proto-Aroid,omv-aro-pro,1.000000,,0.000000,1.000000,1,3,3
+ami,Amis,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,68,68
+ams,Southern Amami Ōshima,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.250000,0.750000,1,4,5
+amw,Western Neo-Aramaic,sem-pro,Proto-Semitic,sem-pro,0.736842,arc,0.315789,0.421053,1,19,20
+an,Aragonese,la,Latin,la,0.996364,ine-pro,0.020000,0.976364,1,550,584
+and,Ansus,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ane,Xârâcùù,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.714286,0.285714,1,7,16
+ang,Old English,,,gmw-pro,0.653513,gem-pro,0.607208,0.046305,0,4384,5709
+ani,Andi,,,cau-and-pro,0.600000,cau-ava-pro,0.400000,0.200000,0,5,5
+aoa,Angolar,pt,Portuguese,pt,1.000000,,0.000000,1.000000,1,1,1
+aoc,Pemon,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,2,2
+aot,Atong (India),sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,16,16
+aoz,Uab Meto,,,poz-pro,0.800000,map-pro,0.600000,0.200000,0,5,8
+apb,Sa'a,poz-oce-pro,Proto-Oceanic,poz-oce-pro,0.857143,map-pro,0.571429,0.285714,1,7,16
+apc,North Levantine Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,8,8
+apf,Pahanan Agta,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+apj,Jicarilla,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.012195,0.987805,1,82,83
+apk,Plains Apache,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+apl,Lipan,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+apm,Chiricahua,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+apn,Apinayé,sai-nje-pro,Proto-Northern Jê,sai-nje-pro,1.000000,,0.000000,1.000000,1,4,4
+apq,A-Pucikwar,qfa-adm-pro,Proto-Great Andamanese,qfa-adm-pro,1.000000,,0.000000,1.000000,1,20,20
+apt,Apatani,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,2,2
+apw,Western Apache,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.035714,0.964286,1,28,29
+apy,Apalaí,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,9,9
+aqc,Archi,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,cau-nec-pro,0.333333,0.666667,1,3,4
+ar,Arabic,sem-pro,Proto-Semitic,sem-pro,0.878453,sem-wes-pro,0.093923,0.784530,1,362,370
+arc,Aramaic,sem-pro,Proto-Semitic,sem-pro,0.946746,sem-wes-pro,0.053254,0.893491,1,169,171
+arp,Arapaho,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,29,29
+arq,Algerian Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,3,3
+ars,Najdi Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,2,4
+aru,Arua,auf-pro,Proto-Arawan,auf-pro,1.000000,,0.000000,1.000000,1,1,1
+arw,Lokono,,,awd-pro,1.000000,awd-taa-pro,1.000000,0.000000,0,1,2
+ary,Moroccan Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,28,28
+arz,Egyptian Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,50,50
+as,Assamese,sa,Sanskrit,sa,0.854388,inc-oas,0.164899,0.689489,1,1037,1375
+asa,Asu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+asb,Assiniboine,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,1,1
+ask,Ashkun,iir-pro,Proto-Indo-Iranian,iir-pro,0.851852,ine-pro,0.592593,0.259259,1,54,97
+asl,Asilulu,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,1,1
+asn,Xingú Asuriní,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,2,2
+ast,Asturian,la,Latin,la,0.946385,roa-ole,0.099106,0.847279,1,1231,1324
+atd,Ata Manobo,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,2,6
+ath-pro,Proto-Athabaskan,xnd-pro,Proto-Na-Dene,xnd-pro,1.000000,,0.000000,1.000000,1,13,13
+atj,Atikamekw,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,14,14
+atr,Waimiri-Atroari,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+ats,Gros Ventre,,,alg-pro,1.000000,aql-pro,1.000000,0.000000,0,1,2
+att,Pamplona Atta,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,3,7
+atv,Northern Altai,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,399,404
+atz,Arta,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+aud,Anuta,,,poz-oce-pro,0.714286,poz-pol-pro,0.714286,0.000000,0,7,19
+auh,Aushi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+auj,Awjila,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,1,1
+aus-cww-pro,Proto-Central New South Wales,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,2,2
+av,Avar,,,cau-ava-pro,0.636364,cau-nec-pro,0.454545,0.181818,0,11,12
+avd,Alviri-Vidari,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,2,2
+awa,Awadhi,sa,Sanskrit,sa,0.758621,pra,0.379310,0.379310,1,29,37
+awd-mpr,Maipure,awd-pro,Proto-Arawak,awd-pro,1.000000,,0.000000,1.000000,1,1,1
+awd-nwk-pro,Proto-Nawiki,awd-pro,Proto-Arawak,awd-pro,1.000000,,0.000000,1.000000,1,11,11
+awd-taa-pro,Proto-Ta-Arawak,awd-pro,Proto-Arawak,awd-pro,1.000000,,0.000000,1.000000,1,9,9
+awt,Araweté,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,2,2
+axk,Aka (Central Africa),bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,4
+axm,Middle Armenian,xcl,Old Armenian,xcl,0.950000,ine-pro,0.080000,0.870000,1,100,103
+axx,Xârâgurè,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ayl,Libyan Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,3,3
+az,Azerbaijani,trk-pro,Proto-Turkic,trk-pro,0.750923,trk-oat,0.324723,0.426199,1,542,586
+azc-nah-pro,Proto-Nahuan,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,19,19
+azc-num-pro,Proto-Numic,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,4,4
+azc-tak-pro,Proto-Takic,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,1,1
+azg,San Pedro Amuzgos Amuzgo,omq-pro,Proto-Oto-Manguean,omq-pro,1.000000,,0.000000,1.000000,1,2,2
+azz,Highland Puebla Nahuatl,,,azc-nah-pro,1.000000,azc-pro,1.000000,0.000000,0,2,4
+ba,Bashkir,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,443,447
+bac,Baduy,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+bal,Baluchi,,,ira-pro,0.670732,iir-pro,0.634146,0.036585,0,82,153
+ban,Balinese,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.985714,map-pro,0.485714,0.500000,1,70,103
+bar,Bavarian,,,gmw-pro,0.654195,gem-pro,0.588435,0.065760,0,882,1900
+bas,Basaa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+bbc,Toba Batak,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.767442,btk-pro,0.348837,0.418605,1,43,62
+bbl,Bats,cau-nkh-pro,Proto-Nakh,cau-nkh-pro,1.000000,,0.000000,1.000000,1,231,231
+bbn,Uneapa,,,poz-pro,0.829545,poz-oce-pro,0.647727,0.181818,0,88,186
+bca,Central Bai,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,2,2
+bch,Bariai,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+bcl,Central Bikol,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.863454,map-pro,0.469880,0.393574,1,249,385
+bcr,Babine-Witsuwit'en,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,17,17
+bdb,Basap,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bdd,Bunama,,,poz-oce-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bdg,Bonggi,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,3,5
+bdk,Budukh,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,,0.000000,1.000000,1,4,4
+bdp,Bende,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.050000,0.950000,1,20,21
+bdq,Bahnar,mkh-ban-pro,Proto-Bahnaric,mkh-ban-pro,0.700000,mkh-pro,0.266667,0.433333,1,30,31
+bdr,West Coast Bajau,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.969697,map-pro,0.545455,0.424242,1,33,50
+bdu,Bima,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,3,7
+bdy,Bandjalang,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+be,Belarusian,sla-pro,Proto-Slavic,sla-pro,0.937809,orv,0.124382,0.813428,1,1415,1708
+bea,Beaver,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,6,6
+beg,Belait,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,5
+bej,Beja,cus-pro,Proto-Cushitic,cus-pro,0.800000,afa-pro,0.400000,0.400000,1,5,6
+bem,Bemba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.055556,0.944444,1,54,57
+beq,Bembe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,11,11
+ber-pro,Proto-Berber,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,5,5
+bew,Betawi,,,ms,0.615385,poz-mly-pro,0.576923,0.038462,0,26,47
+bez,Kibena,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+bfq,Badaga,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,3,3
+bft,Balti,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,3,3
+bfw,Bondo,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+bfy,Bagheli,sa,Sanskrit,sa,0.600000,iir-pro,0.200000,0.400000,1,5,5
+bg,Bulgarian,sla-pro,Proto-Slavic,sla-pro,0.911714,cu,0.127046,0.784668,1,2322,2473
+bgc,Haryanvi,sa,Sanskrit,sa,0.666667,pra,0.400000,0.266667,1,15,16
+bgj,Bangolan,nic-grf-pro,Proto-Grassfields,nic-grf-pro,1.000000,,0.000000,1.000000,1,1,1
+bgs,Tagabawa,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.875000,map-pro,0.625000,0.250000,1,8,16
+bgt,Bughotu,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+bgz,Banggai,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,5,10
+bh,Bhojpuri,sa,Sanskrit,sa,0.783505,pra,0.340206,0.443299,1,97,130
+bhb,Bhili,pra,Prakrit,pra,1.000000,,0.000000,1.000000,1,1,1
+bhd,Bhadrawahi,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,5,5
+bhh,Bukhari,tg,Tajik,tg,1.000000,,0.000000,1.000000,1,272,272
+bhi,Bhilali,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,1,1
+bhm,Bathari,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+bhw,Biak,,,map-pro,0.500000,poz-cet-pro,0.500000,0.000000,0,2,4
+bhy,Bhele,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+bi,Bislama,en,English,en,1.000000,,0.000000,1.000000,1,158,158
+bin,Edo,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,alv-pro,0.222222,0.777778,1,9,11
+biy,Birhor,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+bji,Burji,cus-pro,Proto-Cushitic,cus-pro,1.000000,,0.000000,1.000000,1,2,2
+bjn,Banjarese,,,poz-mly-pro,0.795918,poz-pro,0.673469,0.122449,0,49,95
+bkd,Binukid,,,phi-pro,0.833333,poz-pro,0.833333,0.000000,0,6,13
+bkq,Bakairí,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+bkr,Bakumpai,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.136364,0.863636,1,22,25
+bks,Masbate Sorsogon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.769231,map-pro,0.384615,0.384615,1,13,20
+bku,Buhid,map-pro,Proto-Austronesian,map-pro,1.000000,poz-pro,0.750000,0.250000,1,4,7
+bkz,Bungku,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+bla,Blackfoot,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,2,2
+blf,Buol,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.250000,0.750000,1,4,6
+blg,Balau,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,,0.000000,1.000000,1,1,1
+blj,Bulungan,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.041667,0.958333,1,24,25
+blk,Pa'o Karen,sit-pro,Proto-Sino-Tibetan,sit-pro,0.950000,kar-pro,0.250000,0.700000,1,20,24
+bll,Biloxi,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,1,1
+bln,Southern Catanduanes Bikol,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.818182,map-pro,0.454545,0.363636,1,22,35
+blq,Baluan-Pam,,,poz-cet-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+blt,Tai Dam,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,55,55
+blw,Balangao,,,phi-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+blx,Mag-Indi Ayta,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+blz,Balantak,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,14,21
+bn,Bengali,sa,Sanskrit,sa,0.851816,pra,0.207066,0.644750,1,1019,1308
+bnb,Bookan,,,map-pro,0.500000,poz-pro,0.500000,0.000000,0,2,2
+bnd,Banda,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bnf,Masiwang,,,map-pro,1.000000,poz-cet-pro,1.000000,0.000000,0,1,3
+bng,Benga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.200000,0.800000,1,5,6
+bni,Bangi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.022727,0.977273,1,44,45
+bnn,Bunun,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,32,32
+bno,Asi,,,poz-pro,0.911765,map-pro,0.735294,0.176471,0,34,65
+bnp,Bola,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.333333,0.666667,1,3,5
+bnq,Bantik,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bns,Bundeli,sa,Sanskrit,sa,0.909091,inc-ohi,0.636364,0.272727,1,11,25
+bnt-cmw,Chimwiini,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+bnt-lal,Lala (South Africa),bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,30,30
+bnt-ngu-pro,Proto-Nguni,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,57,57
+bnt-phu,Phuthi,bnt-pro,Proto-Bantu,bnt-pro,0.834483,bnt-ngu-pro,0.165517,0.668966,1,145,149
+bnt-pro,Proto-Bantu,alv-pro,Proto-Atlantic-Congo,alv-pro,0.950000,nic-bco-pro,0.050000,0.900000,1,20,20
+bnt-sab-pro,Proto-Sabaki,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,56,56
+bny,Bintulu,,,poz-pro,1.000000,map-pro,0.857143,0.142857,0,7,14
+bo,Tibetan,sit-pro,Proto-Sino-Tibetan,sit-pro,0.817073,sit-bdi-pro,0.378049,0.439024,1,246,294
+bou,Bondei,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+bph,Botlikh,cau-ava-pro,Proto-Avaro-Andian,cau-ava-pro,1.000000,,0.000000,1.000000,1,1,1
+bps,Sarangani Blaan,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+bpy,Bishnupriya Manipuri,pra,Prakrit,pra,0.750000,sa,0.500000,0.250000,1,4,6
+bpz,Bilba,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,3,6
+bqh,Baima,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+bqi,Bakhtiari,,,iir-pro,0.562500,ine-pro,0.500000,0.062500,0,16,30
+bqr,Burusu,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bqt,Bamukumbit,,,alv-pro,1.000000,nic-grf-pro,1.000000,0.000000,0,1,2
+br,Breton,,,cel-pro,0.712707,cel-bry-pro,0.674033,0.038674,0,362,574
+bra,Braj,sa,Sanskrit,sa,0.927273,pra,0.200000,0.727273,1,55,66
+brc,Berbice Creole Dutch,nl,Dutch,nl,1.000000,,0.000000,1.000000,1,5,5
+brh,Brahui,dra-pro,Proto-Dravidian,dra-pro,1.000000,dra-nor-pro,0.050000,0.950000,1,60,64
+brk,Birgid,nub-pro,Proto-Nubian,nub-pro,1.000000,,0.000000,1.000000,1,2,2
+brs,Ende,poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-cet-pro,1.000000,,0.000000,1.000000,1,1,1
+brw,Bellari,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+brx,Bodo (India),sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+brz,Bilbil,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,2
+bsb,Brunei Bisaya,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+bsh,Kamkata-viri,iir-pro,Proto-Indo-Iranian,iir-pro,0.864516,ine-pro,0.580645,0.283871,1,155,246
+bss,Akoose,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+bsy,Sabah Bisaya,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,3,3
+btd,Dairi Batak,,,map-pro,0.666667,poz-pro,0.666667,0.000000,0,3,5
+btk-pro,Proto-Batak,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,7,7
+btm,Mandailing Batak,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+btn,Ratagnon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.875000,map-pro,0.625000,0.250000,1,32,60
+bto,Rinconada Bikol,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.909091,map-pro,0.545455,0.363636,1,22,39
+bts,Simalungun Batak,,,btk-pro,0.730769,poz-pro,0.500000,0.230769,0,26,38
+btw,Butuanon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.750000,map-pro,0.500000,0.250000,1,12,20
+btx,Karo Batak,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.694444,btk-pro,0.444444,0.250000,1,36,54
+btz,Alas-Kluet Batak,,,btk-pro,1.000000,map-pro,1.000000,0.000000,0,1,3
+bua,Buryat,xgn-pro,Proto-Mongolic,xgn-pro,0.968750,xng,0.125000,0.843750,1,64,70
+bug,Buginese,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.833333,map-pro,0.555556,0.277778,1,18,32
+bui,Bongili,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+bvk,Bukat,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bvm,Bamunka,,,alv-pro,1.000000,nic-grf-pro,1.000000,0.000000,0,3,6
+bvx,Babole,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+bvy,Baybayanon,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+bwc,Bwile,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.500000,0.500000,1,2,3
+bwd,Bwaidoka,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+bwf,Boselewa,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+bxa,Bauro,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+bxd,Pela,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,tbq-lob-pro,0.027778,0.972222,1,36,38
+bya,Palawan Batak,,,map-pro,0.833333,poz-pro,0.833333,0.000000,0,6,13
+byn,Blin,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,1,1
+byq,Basay,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,14,14
+byv,Medumba,nic-grf-pro,Proto-Grassfields,nic-grf-pro,1.000000,alv-pro,0.666667,0.333333,1,3,5
+bzg,Babuza,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,2,2
+bzj,Belizean Creole,en,English,en,1.000000,,0.000000,1.000000,1,5,5
+bzq,Buli (Indonesia),,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,3
+ca,Catalan,la,Latin,la,0.991575,itc-pro,0.037911,0.953665,1,2374,2578
+caa,Ch'orti',myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,15,15
+cac,Chuj,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,6,6
+cak,Kaqchikel,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,38,38
+cam,Cèmuhî,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+car,Kari'na,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,70,70
+cau-abz-pro,Proto-Abkhaz-Abaza,cau-nwc-pro,Proto-Northwest Caucasian,cau-nwc-pro,1.000000,,0.000000,1.000000,1,9,9
+cau-and-pro,Proto-Andian,cau-ava-pro,Proto-Avaro-Andian,cau-ava-pro,1.000000,,0.000000,1.000000,1,4,4
+cau-ava-pro,Proto-Avaro-Andian,cau-nec-pro,Proto-Northeast Caucasian,cau-nec-pro,1.000000,,0.000000,1.000000,1,3,3
+cau-cir-pro,Proto-Circassian,cau-nwc-pro,Proto-Northwest Caucasian,cau-nwc-pro,1.000000,,0.000000,1.000000,1,8,8
+cau-drg-pro,Proto-Dargwa,cau-nec-pro,Proto-Northeast Caucasian,cau-nec-pro,1.000000,,0.000000,1.000000,1,3,3
+cau-lzg-pro,Proto-Lezghian,cau-nec-pro,Proto-Northeast Caucasian,cau-nec-pro,1.000000,,0.000000,1.000000,1,2,2
+cau-tsz-pro,Proto-Tsezian,cau-nec-pro,Proto-Northeast Caucasian,cau-nec-pro,1.000000,,0.000000,1.000000,1,3,3
+cay,Cayuga,iro-nor-pro,Proto-North Iroquoian,iro-nor-pro,1.000000,iro-pro,0.333333,0.666667,1,12,16
+cbd,Carijona,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+cbk,Chavacano,es,Spanish,es,1.000000,la,0.020031,0.979969,1,1298,1335
+cbn,Nyah Kur,mkh-pro,Proto-Mon-Khmer,mkh-pro,0.666667,aav-pro,0.333333,0.333333,1,3,3
+cce,Chopi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ccm,Malaccan Creole Malay,ms,Malay,ms,1.000000,,0.000000,1.000000,1,1,1
+ccp,Chakma,sa,Sanskrit,sa,0.857143,iir-pro,0.285714,0.571429,1,7,11
+cdc-pro,Proto-Chadic,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,1,1
+cdm,Chepang,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,11,11
+ce,Chechen,cau-nkh-pro,Proto-Nakh,cau-nkh-pro,1.000000,,0.000000,1.000000,1,314,314
+ceb,Cebuano,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.853026,map-pro,0.438040,0.414986,1,347,519
+cel-bry-pro,Proto-Brythonic,cel-pro,Proto-Celtic,cel-pro,0.992611,ine-pro,0.162562,0.830049,1,406,469
+cel-gau,Gaulish,cel-pro,Proto-Celtic,cel-pro,0.962500,ine-pro,0.137500,0.825000,1,80,93
+cel-pro,Proto-Celtic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,279,280
+cfm,Falam Chin,,,sit-pro,0.500000,tbq-kuk-pro,0.500000,0.000000,0,2,2
+cgc,Kagayanen,,,poz-pro,0.875000,map-pro,0.750000,0.125000,0,16,32
+cgg,Rukiga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ch,Chamorro,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.973333,map-pro,0.653333,0.320000,1,75,122
+chg,Chagatai,trk-pro,Proto-Turkic,trk-pro,0.961538,zkh,0.057692,0.903846,1,104,110
+chk,Chuukese,,,poz-mic-pro,0.833333,poz-oce-pro,0.833333,0.000000,0,6,18
+chl,Cahuilla,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,azc-tak-pro,0.058824,0.941176,1,17,18
+chm-pro,Proto-Mari,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,86,86
+cho,Choctaw,nai-mus-pro,Proto-Muskogean,nai-mus-pro,1.000000,,0.000000,1.000000,1,73,73
+chp,Chipewyan,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,16,16
+chr,Cherokee,iro-pro,Proto-Iroquoian,iro-pro,1.000000,,0.000000,1.000000,1,53,53
+chw,Chuabo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.100000,0.900000,1,10,11
+chy,Cheyenne,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.100000,0.900000,1,10,11
+cia,Cia-Cia,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,8,16
+cic,Chickasaw,nai-mus-pro,Proto-Muskogean,nai-mus-pro,1.000000,,0.000000,1.000000,1,61,61
+cim,Cimbrian,,,gem-pro,0.710303,goh,0.602424,0.107879,0,825,1740
+ciy,Chaima,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+cja,Western Cham,,,poz-pro,0.833333,cmc-pro,0.666667,0.166667,0,18,39
+cje,Chru,,,cmc-pro,0.750000,map-pro,0.750000,0.000000,0,4,9
+cji,Chamalal,cau-and-pro,Proto-Andian,cau-and-pro,1.000000,,0.000000,1.000000,1,2,2
+cjm,Eastern Cham,,,poz-pro,0.844444,cmc-pro,0.711111,0.133333,0,45,102
+cjs,Shor,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,64,64
+ckb,Central Kurdish,,,iir-pro,0.678947,ira-pro,0.605263,0.073684,0,190,340
+cks,Tayo,fr,French,fr,1.000000,,0.000000,1.000000,1,2,2
+ckt,Chukchi,qfa-cka-pro,Proto-Chukotko-Kamchatkan,qfa-cka-pro,1.000000,,0.000000,1.000000,1,18,18
+cku,Koasati,nai-mus-pro,Proto-Muskogean,nai-mus-pro,1.000000,,0.000000,1.000000,1,21,21
+ckv,Kavalan,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,55,55
+clc,Chilcotin,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,2,2
+clm,Klallam,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,1,1
+clt,Lutuv,,,sit-pro,0.500000,tbq-kuk-pro,0.500000,0.000000,0,8,8
+clw,Chulym,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,13,13
+cmc-pro,Proto-Chamic,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.937500,map-pro,0.062500,0.875000,1,48,51
+cmg,Classical Mongolian,,,xgn-pro,1.000000,xng,1.000000,0.000000,0,1,2
+cms,Messapic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,2,2
+cnh,Lai,,,sit-pro,0.500000,tbq-kuk-pro,0.500000,0.000000,0,2,2
+cnk,Khumi Chin,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,tbq-kuk-pro,0.076923,0.923077,1,26,28
+cnu,Chenoua,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,1,1
+cnx,Middle Cornish,cel-pro,Proto-Celtic,cel-pro,1.000000,cel-bry-pro,0.666667,0.333333,1,3,6
+co,Corsican,la,Latin,la,0.996416,ine-pro,0.146953,0.849462,1,279,355
+coa,Cocos Islands Malay,,,map-pro,1.000000,ms,1.000000,0.000000,0,1,4
+cog,Chong,mkh-pro,Proto-Mon-Khmer,mkh-pro,1.000000,,0.000000,1.000000,1,3,3
+col,Columbia-Wenatchi,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,2,2
+com,Comanche,azc-num-pro,Proto-Numic,azc-num-pro,1.000000,azc-pro,0.666667,0.333333,1,3,5
+coo,Comox,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,1,1
+cop,Coptic,egy,Egyptian,egy,0.982642,egx-dem,0.036644,0.945998,1,1037,1069
+cpg,Cappadocian Greek,grc,Ancient Greek,grc,1.000000,ine-pro,0.333333,0.666667,1,3,4
+cpi,Chinese Pidgin English,en,English,en,1.000000,,0.000000,1.000000,1,11,11
+cps,Capiznon,,,poz-pro,0.818182,map-pro,0.636364,0.181818,0,11,19
+cr,Cree,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,13,13
+crh,Crimean Tatar,trk-pro,Proto-Turkic,trk-pro,0.989305,qwm,0.026738,0.962567,1,187,191
+crk,Plains Cree,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,58,58
+crl,Northern East Cree,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,1,1
+crn,Cora,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,5,5
+cro,Crow,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,9,9
+crp-bip,Basque-Icelandic Pidgin,eu,Basque,eu,1.000000,,0.000000,1.000000,1,2,2
+crp-cpr,Chinese Pidgin Russian,ru,Russian,ru,1.000000,,0.000000,1.000000,1,41,41
+crp-mpp,Macau Pidgin Portuguese,pt,Portuguese,pt,1.000000,,0.000000,1.000000,1,2,2
+crp-rsn,Russenorsk,,,ru,0.552381,nn,0.485714,0.066667,0,105,111
+crp-slb,Solombala English,en,English,en,0.636364,ru,0.363636,0.272727,1,22,23
+crp-spp,Samoan Plantation Pidgin,en,English,en,1.000000,,0.000000,1.000000,1,5,5
+crp-tpr,Taimyr Pidgin Russian,ru,Russian,ru,1.000000,,0.000000,1.000000,1,2,2
+crs,Seychellois Creole,fr,French,fr,1.000000,frm,0.030303,0.969697,1,66,74
+crx,Carrier,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,6,6
+cs,Czech,,,zlw-ocs,0.618069,sla-pro,0.507949,0.110120,0,2579,3065
+csb,Kashubian,sla-pro,Proto-Slavic,sla-pro,1.000000,ine-bsl-pro,0.001623,0.998377,1,616,617
+cta,Tataltepec Chatino,omq-cha-pro,Proto-Chatino,omq-cha-pro,0.882353,omq-zap-pro,0.411765,0.470588,1,17,24
+ctc,Tututni,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+ctd,Tedim Chin,sit-pro,Proto-Sino-Tibetan,sit-pro,0.937500,tbq-kuk-pro,0.250000,0.687500,1,16,19
+ctg,Chittagonian,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,2,2
+ctp,Western Highland Chatino,omq-cha-pro,Proto-Chatino,omq-cha-pro,1.000000,omq-pro,0.333333,0.666667,1,3,4
+cts,Northern Catanduanes Bikol,,,poz-pro,0.777778,map-pro,0.555556,0.222222,0,27,46
+ctz,Zacatepec Chatino,omq-cha-pro,Proto-Chatino,omq-cha-pro,0.812500,omq-zap-pro,0.437500,0.375000,1,16,23
+cu,Old Church Slavonic,sla-pro,Proto-Slavic,sla-pro,0.986193,ine-pro,0.067061,0.919132,1,1521,1708
+cup,Cupeño,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,4,4
+cus-pro,Proto-Cushitic,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,2,2
+cus-sou-pro,Proto-South Cushitic,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,1,1
+cv,Chuvash,trk-pro,Proto-Turkic,trk-pro,0.991597,xbo,0.012605,0.978992,1,238,240
+cvg,Chug,sit-khw-pro,Proto-Western Kho-Bwa,sit-khw-pro,1.000000,,0.000000,1.000000,1,1,1
+cwa,Kabwa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.126984,0.873016,1,63,71
+cwe,Kwere,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+cy,Welsh,,,cel-pro,0.692181,cel-bry-pro,0.457613,0.234568,0,1215,1886
+cyo,Cuyunon,,,poz-pro,0.851852,map-pro,0.666667,0.185185,0,27,52
+czk,Knaanic,zlw-ocs,Old Czech,zlw-ocs,1.000000,sla-pro,0.600000,0.400000,1,5,8
+czt,Zotung Chin,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,tbq-kuk-pro,0.200000,0.800000,1,5,6
+da,Danish,,,non,0.747764,gem-pro,0.648181,0.099583,0,1677,2571
+dak,Dakota,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,5,5
+dal,Dahalo,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,1,1
+dao,Daai Chin,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+dar,Dargwa,cau-drg-pro,Proto-Dargwa,cau-drg-pro,1.000000,cau-nec-pro,0.333333,0.666667,1,3,4
+dav,Taita,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.500000,0.500000,1,2,3
+dbj,Ida'an,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,6,9
+dcc,Deccani,,,inc-apa,1.000000,inc-ohi,1.000000,0.000000,0,1,4
+dcr,Negerhollands,nl,Dutch,nl,1.000000,,0.000000,1.000000,1,1,1
+ddi,Diodio,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ddo,Tsez,cau-tsz-pro,Proto-Tsezian,cau-tsz-pro,1.000000,,0.000000,1.000000,1,16,16
+de,German,,,gmw-pro,0.579253,gem-pro,0.481946,0.097307,0,3268,5649
+deg,Degema,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,1,1
+dgc,Casiguran Dumagat Agta,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.583333,0.416667,1,12,25
+dgr,Dogrib,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.022222,0.977778,1,45,46
+dhd,Dhundhari,pra,Prakrit,pra,1.000000,inc-apa,0.375000,0.625000,1,8,18
+dhm,Zemba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.166667,0.833333,1,6,7
+dhv,Drehu,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+dif,Dieri,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,2,2
+dig,Digo,bnt-pro,Proto-Bantu,bnt-pro,0.894737,bnt-sab-pro,0.526316,0.368421,1,19,28
+dil,Dilling,nub-pro,Proto-Nubian,nub-pro,1.000000,,0.000000,1.000000,1,1,1
+djk,Aukan,en,English,en,1.000000,,0.000000,1.000000,1,2,2
+dlg,Dolgan,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,95,96
+dlk,Dahalik,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+dlm,Dalmatian,la,Latin,la,1.000000,ine-pro,0.006849,0.993151,1,730,745
+dma,Duma,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+dmg,Upper Kinabatangan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+dne,Ndendeule,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.333333,0.666667,1,6,8
+dng,Dungan,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+dny,Dení,auf-pro,Proto-Arawan,auf-pro,1.000000,,0.000000,1.000000,1,1,1
+doe,Doe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+doi,Dogri,sa,Sanskrit,sa,0.956522,pra,0.130435,0.826087,1,23,29
+dpp,Papar,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+dra-mkn,Middle Kannada,dra-okn,Old Kannada,dra-okn,0.857143,dra-pro,0.571429,0.285714,1,7,10
+dra-nor-pro,Proto-North Dravidian,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,2,2
+dra-okn,Old Kannada,dra-pro,Proto-Dravidian,dra-pro,0.916667,dra-sdo-pro,0.083333,0.833333,1,48,48
+dra-ote,Old Telugu,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,10,10
+dra-sdo-pro,Proto-South Dravidian,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,2,2
+drg,Rungus,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.555556,0.444444,1,9,14
+drl,Baagandji,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,2,2
+drn,West Damar,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,5
+dru,Rukai,,,dru-pro,0.950000,map-pro,0.725000,0.225000,0,40,67
+dru-pro,Proto-Rukai,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,70,70
+dsb,Lower Sorbian,sla-pro,Proto-Slavic,sla-pro,0.985621,ine-pro,0.120261,0.865359,1,765,899
+dta,Daur,xgn-pro,Proto-Mongolic,xgn-pro,0.916667,xng,0.083333,0.833333,1,12,12
+dtb,Labuk-Kinabatangan Kadazan,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.250000,0.750000,1,4,5
+dtp,Central Dusun,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.961538,map-pro,0.557692,0.403846,1,52,79
+dtr,Lotud,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.333333,0.666667,1,6,8
+dty,Doteli,,,sa,0.600000,pra,0.400000,0.200000,0,10,11
+dua,Duala,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.071429,0.928571,1,14,15
+dum,Middle Dutch,,,odt,0.551282,gem-pro,0.526496,0.024786,0,1170,1886
+dun,Dusun Deyah,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.666667,map-pro,0.333333,0.333333,1,6,6
+duo,Dupaningan Agta,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.850000,map-pro,0.525000,0.325000,1,40,64
+duu,Drung,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,22,22
+dv,Dhivehi,sa,Sanskrit,sa,0.978910,pra,0.098418,0.880492,1,569,633
+dz,Dzongkha,sit-pro,Proto-Sino-Tibetan,sit-pro,0.900000,sit-bdi-pro,0.150000,0.750000,1,40,42
+ebk,Eastern Bontoc,,,poz-pro,0.777778,map-pro,0.611111,0.166667,0,18,29
+ebu,Embu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+egl,Emilian,la,Latin,la,0.998906,ine-pro,0.017505,0.981400,1,914,935
+egx-dem,Demotic Egyptian,egy,Egyptian,egy,1.000000,,0.000000,1.000000,1,43,44
+egy,Egyptian,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,47,47
+el,Greek,grc,Ancient Greek,grc,0.995918,ine-pro,0.032993,0.962925,1,2940,3097
+emb,Embaloh,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,3,5
+emi,Mussau-Emira,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+ems,Alutiiq,esx-esk-pro,Proto-Eskimo,esx-esk-pro,1.000000,,0.000000,1.000000,1,7,7
+emx,Erromintxela,rom,Romani,rom,1.000000,,0.000000,1.000000,1,2,2
+emy,Epigraphic Mayan,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,4,4
+en,English,,,enm,0.730279,ang,0.562314,0.167966,0,15783,28911
+enf,Forest Enets,syd-pro,Proto-Samoyedic,syd-pro,0.928571,urj-pro,0.428571,0.500000,1,14,19
+enh,Tundra Enets,syd-pro,Proto-Samoyedic,syd-pro,1.000000,urj-pro,0.250000,0.750000,1,4,5
+enm,Middle English,ang,Old English,ang,0.964330,gem-pro,0.383701,0.580629,1,4037,7130
+enn,Engenni,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,1,1
+eno,Enggano,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+epi,Epie,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,1,1
+erk,South Efate,,,poz-pro,1.000000,poz-oce-pro,0.888889,0.111111,0,9,26
+es,Spanish,la,Latin,la,0.875469,osp,0.237171,0.638298,1,3196,3756
+esu,Yup'ik,esx-esk-pro,Proto-Eskimo,esx-esk-pro,1.000000,,0.000000,1.000000,1,2,2
+esx-inu-pro,Proto-Inuit,esx-esk-pro,Proto-Eskimo,esx-esk-pro,1.000000,,0.000000,1.000000,1,7,7
+esx-tut,Tunumiisut,esx-inu-pro,Proto-Inuit,esx-inu-pro,1.000000,,0.000000,1.000000,1,1,1
+et,Estonian,urj-fin-pro,Proto-Finnic,urj-fin-pro,0.998591,urj-pro,0.047216,0.951374,1,1419,1500
+eto,Eton (Cameroon),bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ets,Yekhee,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,1,1
+eu,Basque,euq-pro,Proto-Basque,euq-pro,1.000000,,0.000000,1.000000,1,131,131
+eve,Even,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,126,126
+evn,Evenki,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,142,142
+ewo,Ewondo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ext,Extremaduran,la,Latin,la,0.946429,itc-pro,0.053571,0.892857,1,56,61
+fa,Persian,,,ine-pro,0.450292,iir-pro,0.345029,0.105263,0,684,1024
+fab,Annobonese,pt,Portuguese,pt,1.000000,,0.000000,1.000000,1,1,1
+fax,Fala,,,roa-opt,0.733333,la,0.560000,0.173333,0,225,306
+fbl,West Miraya Bikol,,,poz-pro,0.920000,map-pro,0.680000,0.240000,0,25,47
+fi,Finnish,urj-fin-pro,Proto-Finnic,urj-fin-pro,0.995993,urj-pro,0.071403,0.924590,1,2745,2935
+fia,Nobiin,onw,Old Nubian,onw,1.000000,,0.000000,1.000000,1,22,22
+fip,Fipa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+fit,Meänkieli,fi,Finnish,fi,1.000000,urj-fin-pro,0.080000,0.920000,1,25,27
+fj,Fijian,,,poz-pro,0.829787,poz-oce-pro,0.822695,0.007092,0,141,325
+fkv,Kven,fi,Finnish,fi,1.000000,urj-fin-pro,0.680851,0.319149,1,47,95
+fla,Montana Salish,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,1,1
+fng,Fanagalo,zu,Zulu,zu,1.000000,bnt-pro,0.325203,0.674797,1,123,164
+fo,Faroese,,,non,0.840827,gem-pro,0.595324,0.245504,0,1112,1676
+fos,Siraya,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,18,18
+fpe,Pichinglis,en,English,en,1.000000,,0.000000,1.000000,1,221,221
+fr,French,,,fro,0.603782,la,0.533090,0.070692,0,4654,7197
+frd,Fordata,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.600000,0.400000,1,5,8
+frm,Middle French,fro,Old French,fro,0.923763,la,0.266018,0.657745,1,1233,1487
+fro,Old French,la,Latin,la,0.999384,ine-pro,0.009242,0.990142,1,1623,1676
+frp,Franco-Provençal,la,Latin,la,1.000000,,0.000000,1.000000,1,436,437
+frr,North Frisian,,,gem-pro,0.744298,gmw-pro,0.527011,0.217287,0,833,1642
+fud,East Futuna,,,poz-pol-pro,1.000000,poz-oce-pro,0.888889,0.111111,0,9,28
+fur,Friulian,la,Latin,la,1.000000,ine-pro,0.007563,0.992437,1,1190,1206
+fut,Futuna-Aniwa,,,poz-oce-pro,1.000000,poz-pol-pro,1.000000,0.000000,0,3,11
+fwa,Fwâi,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+fwe,Fwe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,22,22
+fy,West Frisian,,,gmw-pro,0.589744,gem-pro,0.568151,0.021592,0,741,1128
+ga,Irish,sga,Old Irish,sga,0.816316,cel-pro,0.297297,0.519019,1,1998,2721
+gad,Gaddang,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+gag,Gagauz,,,trk-pro,0.646586,trk-oat,0.522088,0.124498,0,249,295
+gak,Gamkonora,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,1,1
+gal,Galoli,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.142857,0.857143,1,7,8
+gay,Gayo,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+gbi,Galela,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,1,1
+gbj,Bodo Gadaba,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+gbm,Garhwali,sa,Sanskrit,sa,0.857143,pra,0.214286,0.642857,1,28,39
+gce,Galice,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+gcf,Antillean Creole,fr,French,fr,1.000000,,0.000000,1.000000,1,80,80
+gcr,Guianese Creole,fr,French,fr,1.000000,,0.000000,1.000000,1,385,385
+gd,Scottish Gaelic,sga,Old Irish,sga,0.847796,cel-pro,0.253444,0.594353,1,1452,1932
+gdb,Ollari,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,2,2
+gdd,Gedaged,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.666667,0.333333,1,3,6
+gdg,Ga'dang,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+gdo,Godoberi,cau-ava-pro,Proto-Avaro-Andian,cau-ava-pro,0.666667,cau-and-pro,0.333333,0.333333,1,3,4
+gdq,Mehri,sem-pro,Proto-Semitic,sem-pro,1.000000,afa-pro,0.100000,0.900000,1,10,11
+geh,Hutterisch,gmw-pro,Proto-West Germanic,gmw-pro,0.666667,gmh,0.333333,0.333333,1,3,3
+gem-pro,Proto-Germanic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,472,494
+ges,Geser-Gorom,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+gez,Ge'ez,sem-pro,Proto-Semitic,sem-pro,0.927835,sem-wes-pro,0.072165,0.855670,1,97,97
+gfk,Patpatar,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+gft,Gafat,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+gha,Ghadames,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,1,1
+ghc,Classical Gaelic,sga,Old Irish,sga,0.750000,mga,0.250000,0.500000,1,4,4
+gho,Ghomara,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,20,20
+gil,Gilbertese,,,map-pro,0.812500,poz-oce-pro,0.812500,0.000000,0,16,49
+gin,Hinukh,cau-tsz-pro,Proto-Tsezian,cau-tsz-pro,1.000000,,0.000000,1.000000,1,12,12
+gju,Gojri,,,pra,0.615385,sa,0.576923,0.038462,0,26,47
+gl,Galician,la,Latin,la,0.799411,roa-opt,0.368421,0.430990,1,2717,3275
+gld,Nanai,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,189,189
+glk,Gilaki,ine-pro,Proto-Indo-European,ine-pro,1.000000,iir-pro,0.200000,0.800000,1,5,7
+gme-bur,Burgundian,gem-pro,Proto-Germanic,gem-pro,1.000000,,0.000000,1.000000,1,3,3
+gme-cgo,Crimean Gothic,gem-pro,Proto-Germanic,gem-pro,1.000000,ine-pro,0.215385,0.784615,1,65,80
+gmh,Middle High German,,,goh,0.755187,gmw-pro,0.508299,0.246888,0,482,797
+gml,Middle Low German,,,osx,0.694915,gem-pro,0.474576,0.220339,0,118,196
+gmq-gut,Gutnish,non,Old Norse,non,0.923077,gem-pro,0.576923,0.346154,1,26,43
+gmq-jmk,Jamtish,,,non,0.847826,gem-pro,0.673913,0.173913,0,46,72
+gmq-mno,Middle Norwegian,non,Old Norse,non,0.942308,gem-pro,0.615385,0.326923,1,52,86
+gmq-oda,Old Danish,non,Old Norse,non,0.923810,gem-pro,0.542857,0.380952,1,105,160
+gmq-ogt,Old Gutnish,gem-pro,Proto-Germanic,gem-pro,0.857143,gmq-pro,0.285714,0.571429,1,7,10
+gmq-osw,Old Swedish,,,gem-pro,0.868020,non,0.776650,0.091371,0,788,1318
+gmq-pro,Proto-Norse,gem-pro,Proto-Germanic,gem-pro,0.981651,ine-pro,0.183486,0.798165,1,109,136
+gmq-scy,Scanian,,,non,0.903226,gem-pro,0.720430,0.182796,0,93,152
+gmw-cfr,Central Franconian,,,goh,0.473373,gem-pro,0.414201,0.059172,0,507,797
+gmw-ecg,East Central German,,,goh,0.560694,gmw-pro,0.543353,0.017341,0,173,306
+gmw-fin,Fingallian,enm,Middle English,enm,1.000000,ang,0.260870,0.739130,1,23,31
+gmw-gts,Gottscheerish,,,gmh,1.000000,goh,1.000000,0.000000,0,1,2
+gmw-jdt,Jersey Dutch,nl,Dutch,nl,0.941489,gem-pro,0.239362,0.702128,1,188,316
+gmw-msc,Middle Scots,,,enm,0.583333,ang,0.520833,0.062500,0,48,95
+gmw-pro,Proto-West Germanic,gem-pro,Proto-Germanic,gem-pro,0.997239,ine-pro,0.006901,0.990338,1,2898,2922
+gmw-rfr,Rhine Franconian,,,goh,0.750000,gmh,0.666667,0.083333,0,12,23
+gmw-stm,Sathmar Swabian,,,gem-pro,0.750000,gmw-pro,0.750000,0.000000,0,4,10
+gmw-tsx,Transylvanian Saxon,,,gem-pro,0.666667,gmw-pro,0.555556,0.111111,0,18,39
+gmw-vog,Volga German,gem-pro,Proto-Germanic,gem-pro,0.666667,gmh,0.333333,0.333333,1,3,5
+gmw-zps,Zipser German,goh,Old High German,goh,1.000000,,0.000000,1.000000,1,2,2
+gmy,Mycenaean Greek,grk-pro,Proto-Hellenic,grk-pro,0.901961,ine-pro,0.352941,0.549020,1,51,64
+gn-cls,Classical Guarani,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,6,6
+goh,Old High German,,,gmw-pro,0.744882,gem-pro,0.515748,0.229134,0,1270,1652
+gon,Gondi,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,4,4
+gor,Gorontalo,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.944444,map-pro,0.333333,0.611111,1,18,28
+got,Gothic,gem-pro,Proto-Germanic,gem-pro,0.994964,ine-pro,0.071223,0.923741,1,1390,1482
+grc,Ancient Greek,ine-pro,Proto-Indo-European,ine-pro,0.824000,grk-pro,0.382400,0.441600,1,625,763
+grk-cal,Calabrian Greek,,,grc,1.000000,grk-pro,1.000000,0.000000,0,1,3
+grk-ita,Italiot Greek,grc,Ancient Greek,grc,1.000000,ine-pro,0.047170,0.952830,1,106,115
+grk-mar,Mariupol Greek,grc,Ancient Greek,grc,0.995283,grk-pro,0.023585,0.971698,1,212,221
+grk-pro,Proto-Hellenic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,164,166
+grt,Garo,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,30,30
+gsw,Alemannic German,,,goh,0.696011,gem-pro,0.563961,0.132050,0,727,1385
+gu,Gujarati,sa,Sanskrit,sa,0.789030,pra,0.308017,0.481013,1,948,1309
+gub,Guajajára,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,8,8
+guc,Wayuu,awd-pro,Proto-Arawak,awd-pro,1.000000,,0.000000,1.000000,1,4,4
+gug,Paraguayan Guarani,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,0.833333,gn-cls,0.111111,0.722222,1,54,57
+gul,Gullah,en,English,en,1.000000,,0.000000,1.000000,1,4,4
+gun,Mbya Guarani,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,26,26
+guz,Gusii,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.200000,0.800000,1,5,6
+gv,Manx,sga,Old Irish,sga,0.873096,cel-pro,0.269036,0.604061,1,788,1079
+gvo,Gavião do Jiparaná,tup-pro,Proto-Tupian,tup-pro,1.000000,,0.000000,1.000000,1,1,1
+gwc,Kalami,sa,Sanskrit,sa,0.882353,inc-ash,0.117647,0.764706,1,17,17
+gwi,Gwich'in,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,11,11
+gwr,Gwere,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,8,8
+gyr,Guarayu,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,5,5
+ha,Hausa,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,cdc-pro,0.250000,0.750000,1,4,5
+haa,Hän,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,4,4
+hac,Gurani,,,ira-pro,0.933333,ine-pro,0.733333,0.200000,0,15,35
+hah,Hahon,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+haj,Hajong,,,sa,0.833333,pra,0.666667,0.166667,0,6,10
+hao,Hakö,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+har,Harari,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,10,10
+haw,Hawaiian,,,poz-pol-pro,0.721612,poz-pro,0.626374,0.095238,0,273,627
+hay,Haya,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+hch,Huichol,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,10,10
+hdn,Northern Haida,hai,Haida,hai,1.000000,,0.000000,1.000000,1,1,1
+he,Hebrew,sem-pro,Proto-Semitic,sem-pro,0.926829,sem-wes-pro,0.070461,0.856369,1,369,379
+heg,Helong,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+heh,Hehe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,7,7
+hi,Hindi,sa,Sanskrit,sa,0.769761,pra,0.341645,0.428117,1,1885,2446
+hif,Fiji Hindi,sa,Sanskrit,sa,0.666667,awa,0.333333,0.333333,1,3,5
+hil,Hiligaynon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.859155,map-pro,0.528169,0.330986,1,142,235
+hit,Hittite,ine-pro,Proto-Indo-European,ine-pro,0.905660,ine-ana-pro,0.235849,0.669811,1,106,124
+hiw,Hiw,poz-oce-pro,Proto-Oceanic,poz-oce-pro,0.833333,map-pro,0.333333,0.500000,1,6,8
+hix,Hixkaryana,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+hlt,Nga La,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,3,3
+hmd,A-Hmao,hmx-pro,Proto-Hmong-Mien,hmx-pro,1.000000,,0.000000,1.000000,1,1,1
+hne,Chhattisgarhi,,,sa,0.777778,pra,0.666667,0.111111,0,9,24
+hnn,Hanunoo,,,poz-pro,0.660000,map-pro,0.600000,0.060000,0,50,78
+hno,Northern Hindko,,,inc-ash,1.000000,pra,1.000000,0.000000,0,1,3
+hns,Caribbean Hindustani,awa,Awadhi,awa,0.666667,pra,0.333333,0.333333,1,3,4
+ho,Hiri Motu,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.875000,map-pro,0.625000,0.250000,1,8,14
+hoc,Ho,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,2,2
+hoi,Holikachuk,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,11,11
+hoj,Hadoti,,,inc-apa,1.000000,inc-ash,1.000000,0.000000,0,1,3
+hop,Hopi,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,19,19
+hra,Hrangkhol,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+hre,Hrê,mkh-ban-pro,Proto-Bahnaric,mkh-ban-pro,1.000000,,0.000000,1.000000,1,1,1
+hro,Haroi,,,cmc-pro,1.000000,poz-pro,1.000000,0.000000,0,2,5
+hrt,Hértevin,,,arc,1.000000,sem-wes-pro,1.000000,0.000000,0,1,2
+hrx,Hunsrik,,,goh,0.490760,gmw-pro,0.459959,0.030801,0,487,892
+hsb,Upper Sorbian,sla-pro,Proto-Slavic,sla-pro,0.981481,ine-pro,0.046296,0.935185,1,324,341
+hss,Harsusi,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+ht,Haitian Creole,fr,French,fr,1.000000,fro,0.008247,0.991753,1,970,1000
+hu,Hungarian,urj-pro,Proto-Uralic,urj-pro,0.826484,urj-ugr-pro,0.173516,0.652968,1,219,219
+hup,Hupa,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,56,56
+huq,Tsat,,,poz-pro,0.833333,map-pro,0.738095,0.095238,0,42,89
+hus,Wastek,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,2,2
+huy,Hulaulá,arc,Aramaic,arc,0.980000,sem-pro,0.120000,0.860000,1,50,57
+huz,Hunzib,cau-tsz-pro,Proto-Tsezian,cau-tsz-pro,1.000000,,0.000000,1.000000,1,14,14
+hy,Armenian,xcl,Old Armenian,xcl,0.858246,axm,0.178947,0.679298,1,1425,1486
+hz,Herero,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.093750,0.906250,1,32,35
+iai,Iaai,poz-oce-pro,Proto-Oceanic,poz-oce-pro,0.750000,poz-pro,0.500000,0.250000,1,4,5
+iba,Iban,,,poz-pro,0.750000,poz-mly-pro,0.715686,0.034314,0,204,374
+ibg,Ibanag,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.967742,map-pro,0.451613,0.516129,1,31,53
+ibh,Bih,,,cmc-pro,0.714286,poz-pro,0.714286,0.000000,0,7,13
+ibl,Ibaloi,,,map-pro,0.857143,poz-pro,0.809524,0.047619,0,21,40
+id,Indonesian,ms,Malay,ms,0.992529,poz-pro,0.094861,0.897668,1,4417,5323
+idb,Indo-Portuguese,pt,Portuguese,pt,1.000000,,0.000000,1.000000,1,8,8
+idd,Ede Idaca,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,0.666667,alv-yor-pro,0.333333,0.333333,1,3,3
+ifa,Amganad Ifugao,,,phi-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ifb,Batad Ifugao,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,3,8
+ife,Ifè,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,0.800000,alv-yor-pro,0.200000,0.600000,1,5,5
+ifk,Tuwali Ifugao,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,3,5
+ifu,Mayoyao Ifugao,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,4,11
+ify,Keley-I Kallahan,,,phi-pro,1.000000,poz-pro,1.000000,0.000000,0,2,5
+igl,Igala,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,1.000000,,0.000000,1.000000,1,28,28
+ii,Nuosu,sit-pro,Proto-Sino-Tibetan,sit-pro,0.980000,tbq-lob-pro,0.080000,0.900000,1,50,54
+iir-nur-pro,Proto-Nuristani,iir-pro,Proto-Indo-Iranian,iir-pro,0.973684,ine-pro,0.052632,0.921053,1,38,39
+iir-pro,Proto-Indo-Iranian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,354,358
+ik,Inupiaq,esx-inu-pro,Proto-Inuit,esx-inu-pro,0.750000,esx-esk-pro,0.375000,0.375000,1,8,9
+ikz,Ikizu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.093023,0.906977,1,43,47
+ilb,Ila,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ili,Ili Turki,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,4,4
+ilk,Ilongot,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,3,8
+ill,Iranun,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.863636,phi-pro,0.318182,0.545455,1,22,32
+ilo,Ilocano,,,poz-pro,0.780488,map-pro,0.560976,0.219512,0,123,195
+ims,Marsian,itc-pro,Proto-Italic,itc-pro,1.000000,ine-pro,0.250000,0.750000,1,4,5
+inc-apa,Apabhramsa,,,sa,0.783582,pra,0.746269,0.037313,0,134,223
+inc-ash,Ashokan Prakrit,sa,Sanskrit,sa,0.985507,iir-pro,0.152174,0.833333,1,138,179
+inc-dng-pro,Proto-Dangari,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,2,2
+inc-kam,Kamarupi Prakrit,sa,Sanskrit,sa,1.000000,pra,0.750000,0.250000,1,4,7
+inc-kho,Kholosi,sa,Sanskrit,sa,0.909091,pra,0.090909,0.818182,1,44,47
+inc-mas,Middle Assamese,sa,Sanskrit,sa,0.900000,inc-oas,0.600000,0.300000,1,10,15
+inc-mbn,Middle Bengali,,,pra,0.750000,sa,0.625000,0.125000,0,16,30
+inc-mgu,Middle Gujarati,pra,Prakrit,pra,0.625000,inc-ogu,0.375000,0.250000,1,8,14
+inc-oas,Early Assamese,sa,Sanskrit,sa,0.945652,iir-pro,0.108696,0.836957,1,92,114
+inc-oaw,Old Awadhi,sa,Sanskrit,sa,0.766667,pra,0.466667,0.300000,1,30,44
+inc-obn,Old Bengali,sa,Sanskrit,sa,0.833333,iir-pro,0.500000,0.333333,1,6,15
+inc-ogu,Old Gujarati,sa,Sanskrit,sa,0.684211,pra,0.394737,0.289474,1,76,114
+inc-ohi,Old Hindi,,,pra,0.725000,sa,0.625000,0.100000,0,40,63
+inc-opa,Old Punjabi,,,pra,0.696970,sa,0.666667,0.030303,0,66,100
+inc-pro,Proto-Indo-Aryan,,,iir-pro,0.666667,ine-pro,0.666667,0.000000,0,3,4
+ine-ana-pro,Proto-Anatolian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,28,28
+ine-bsl-pro,Proto-Balto-Slavic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,229,233
+ine-pro,Proto-Indo-European,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+ine-toc-pro,Proto-Tocharian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,47,48
+ing,Deg Xinag,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,72,72
+inh,Ingush,cau-nkh-pro,Proto-Nakh,cau-nkh-pro,1.000000,,0.000000,1.000000,1,272,272
+inm,Minaean,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,9,9
+ira-pat-pro,Proto-Pathan,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,1,1
+ira-pro,Proto-Iranian,iir-pro,Proto-Indo-Iranian,iir-pro,0.905000,ine-pro,0.415000,0.490000,1,200,265
+ira-sgc-pro,Proto-Sogdic,,,ira-pro,0.888889,iir-pro,0.666667,0.222222,0,9,19
+ira-shr-pro,Proto-Shughni-Roshani,ira-shy-pro,Proto-Shughni-Yazghulami,ira-shy-pro,0.900000,ira-pro,0.500000,0.400000,1,10,16
+ira-shy-pro,Proto-Shughni-Yazghulami,,,ira-sym-pro,0.777778,ira-pro,0.555556,0.222222,0,9,13
+ira-sym-pro,Proto-Shughni-Yazghulami-Munji,ira-pro,Proto-Iranian,ira-pro,0.900000,ine-pro,0.200000,0.700000,1,10,12
+irh,Irarutu,poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-cet-pro,1.000000,,0.000000,1.000000,1,1,1
+irk,Iraqw,,,afa-pro,0.500000,cus-sou-pro,0.500000,0.000000,0,2,2
+iro-nor-pro,Proto-North Iroquoian,iro-pro,Proto-Iroquoian,iro-pro,1.000000,,0.000000,1.000000,1,33,33
+iru,Irula,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,21,21
+iry,Iraya,phi-pro,Proto-Philippine,phi-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+is,Icelandic,non,Old Norse,non,0.833747,gem-pro,0.452322,0.381425,1,2821,3750
+isd,Isnag,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.954545,map-pro,0.318182,0.636364,1,22,31
+ish,Esan,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,1,1
+isk,Ishkashimi,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,1,1
+iso,Isoko,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,alv-pro,0.034483,0.965517,1,29,30
+ist,Istriot,la,Latin,la,1.000000,ine-pro,0.005236,0.994764,1,382,389
+it,Italian,la,Latin,la,0.997289,ine-pro,0.033268,0.964022,1,4058,4355
+itb,Binongan Itneg,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+itc-pro,Proto-Italic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,297,306
+itc-psa,Pre-Samnite,itc-pro,Proto-Italic,itc-pro,1.000000,,0.000000,1.000000,1,8,9
+itd,Southern Tidung,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+iti,Inlaod Itneg,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+itk,Judeo-Italian,itc-pro,Proto-Italic,itc-pro,0.746269,ine-pro,0.447761,0.298507,1,67,107
+itl,Itelmen,qfa-cka-pro,Proto-Chukotko-Kamchatkan,qfa-cka-pro,1.000000,,0.000000,1.000000,1,9,9
+its,Itsekiri,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,0.909091,alv-edk-pro,0.090909,0.818182,1,11,11
+itv,Itawit,,,poz-pro,1.000000,map-pro,0.875000,0.125000,0,8,19
+itz,Itza',myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,1,1
+iu,Inuktitut,esx-inu-pro,Proto-Inuit,esx-inu-pro,0.833333,esx-esk-pro,0.500000,0.333333,1,6,8
+ium,Iu Mien,hmx-pro,Proto-Hmong-Mien,hmx-pro,1.000000,,0.000000,1.000000,1,25,25
+ivb,Ibatan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.909091,map-pro,0.590909,0.318182,1,22,39
+izh,Ingrian,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,urj-pro,0.018785,0.981215,1,1810,1846
+ja,Japanese,jpx-pro,Proto-Japonic,jpx-pro,0.779412,ojp,0.275210,0.504202,1,476,503
+jaa,Jamamadí,auf-pro,Proto-Arawan,auf-pro,1.000000,,0.000000,1.000000,1,2,2
+jac,Jakaltek,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,9,9
+jah,Jah Hut,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,1,1
+jam,Jamaican Creole,en,English,en,1.000000,,0.000000,1.000000,1,463,465
+jaz,Jawe,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+jbn,Nefusa,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,2,2
+jct,Krymchak,,,qwm,0.500000,trk-pro,0.500000,0.000000,0,2,2
+jii,Jiiddu,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,1,1
+jit,Jita,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.111111,0.888889,1,9,10
+jje,Jeju,,,okm,0.651163,oko,0.418605,0.232558,0,43,46
+jmd,Yamdena,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,3,5
+jmx,Western Juxtlahuaca Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,13,13
+jpr,Judeo-Persian,fa,Persian,fa,0.666667,ine-pro,0.333333,0.333333,1,3,6
+jpx-hcj,Hachijō,jpx-pro,Proto-Japonic,jpx-pro,1.000000,ojp,0.333333,0.666667,1,3,4
+jpx-ryu-pro,Proto-Ryukyuan,jpx-pro,Proto-Japonic,jpx-pro,1.000000,,0.000000,1.000000,1,324,324
+jra,Jarai,,,poz-pro,0.840909,cmc-pro,0.795455,0.045455,0,44,103
+juc,Jurchen,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,9,9
+jun,Juang,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+jv,Javanese,kaw,Old Javanese,kaw,0.939759,poz-pro,0.141566,0.798193,1,1328,1559
+jvn,Caribbean Javanese,jv,Javanese,jv,1.000000,,0.000000,1.000000,1,1,1
+ka,Georgian,oge,Old Georgian,oge,0.797639,ccs-pro,0.271501,0.526138,1,593,769
+kaa,Karakalpak,trk-pro,Proto-Turkic,trk-pro,1.000000,qwm,0.028571,0.971429,1,35,36
+kab,Kabyle,ber-pro,Proto-Berber,ber-pro,1.000000,afa-pro,0.044444,0.955556,1,45,47
+kac,Jingpho,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,21,21
+kae,Ketangalan,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,2,2
+kak,Kayapa Kallahan,,,poz-pro,0.900000,map-pro,0.700000,0.200000,0,10,20
+kam,Kamba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.153846,0.846154,1,13,15
+kap,Bezhta,cau-tsz-pro,Proto-Tsezian,cau-tsz-pro,1.000000,,0.000000,1.000000,1,20,20
+kar-pro,Proto-Karen,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,7,7
+kaw,Old Javanese,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.939914,map-pro,0.309013,0.630901,1,233,293
+kbb,Kaxuyana,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,3,3
+kbd,East Circassian,cau-cir-pro,Proto-Circassian,cau-cir-pro,0.985507,cau-nwc-pro,0.057971,0.927536,1,69,72
+kbt,Gabadi,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+kca-eas,Eastern Khanty,,,urj-pro,0.666667,kca-pro,0.623656,0.043011,0,93,133
+kca-nor,Northern Khanty,,,kca-pro,0.687500,urj-pro,0.609375,0.078125,0,64,91
+kca-pro,Proto-Khanty,urj-pro,Proto-Uralic,urj-pro,0.889831,urj-ugr-pro,0.127119,0.762712,1,118,120
+kca-sou,Southern Khanty,,,kca-pro,0.782609,urj-pro,0.782609,0.000000,0,23,40
+kcl,Gela,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.666667,0.333333,1,3,6
+kcn,Nubi,apd,Sudanese Arabic,apd,1.000000,,0.000000,1.000000,1,2,2
+kde,Makonde,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.333333,0.666667,1,3,4
+kdn,Kunda,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.076923,0.923077,1,13,14
+kdr,Karaim,trk-pro,Proto-Turkic,trk-pro,0.990741,qwm,0.009259,0.981481,1,108,109
+kdu,Kadaru,nub-pro,Proto-Nubian,nub-pro,1.000000,,0.000000,1.000000,1,3,3
+kea,Kabuverdianu,pt,Portuguese,pt,1.000000,la,0.034483,0.965517,1,116,124
+ked,Kerewe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+kek,Q'eqchi,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,3,3
+kem,Kemak,,,map-pro,1.000000,poz-cet-pro,1.000000,0.000000,0,1,3
+ket,Ket,qfa-yen-pro,Proto-Yeniseian,qfa-yen-pro,1.000000,,0.000000,1.000000,1,72,72
+kfa,Kodava,dra-pro,Proto-Dravidian,dra-pro,0.937500,dra-sdo-pro,0.062500,0.875000,1,16,16
+kfb,Kolami,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,82,82
+kfc,Konda-Dora,,,dra-pro,0.500000,dra-sdt-pro,0.500000,0.000000,0,2,2
+kfd,Korra Koraga,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+kfe,Kota (India),dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,4,4
+kfh,Kurichiya,dra-pro,Proto-Dravidian,dra-pro,0.666667,dra-sdo-pro,0.333333,0.333333,1,3,3
+kfk,Kinnauri,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+kfp,Korwa,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+kfq,Korku,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+kfr,Kachchi,,,sa,0.882353,pra,0.647059,0.235294,0,17,30
+kfs,Bilaspuri,sa,Sanskrit,sa,1.000000,iir-pro,0.500000,0.500000,1,4,6
+kfy,Kumaoni,sa,Sanskrit,sa,0.818182,pra,0.272727,0.545455,1,11,16
+kg,Kongo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.024691,0.975309,1,81,83
+kge,Komering,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+kgj,Gamale Kham,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+kha,Khasi,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,6,6
+khb,Lü,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,90,90
+khl,Lusi,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+kho,Khotanese,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,3,3
+khr,Kharia,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+kht,Khamti,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,16,16
+khv,Khvarshi,cau-tsz-pro,Proto-Tsezian,cau-tsz-pro,1.000000,,0.000000,1.000000,1,26,26
+khw,Khowar,sa,Sanskrit,sa,0.992188,ine-pro,0.234375,0.757812,1,128,186
+khz,Keapara,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ki,Kikuyu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.070423,0.929577,1,71,76
+kic,Kickapoo,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.125000,0.875000,1,8,9
+kij,Kilivila,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+kim,Tofa,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,11,11
+kip,Sheshi Kham,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+kj,Kwanyama,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.115385,0.884615,1,26,29
+kjb,Q'anjob'al,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,3,3
+kjc,Coastal Konjo,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.333333,0.666667,1,3,4
+kje,Kisar,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+kjg,Khmu,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,13,13
+kjh,Khakas,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,72,72
+kjj,Khinalug,cau-nec-pro,Proto-Northeast Caucasian,cau-nec-pro,1.000000,,0.000000,1.000000,1,1,1
+kjp,Eastern Pwo,sit-pro,Proto-Sino-Tibetan,sit-pro,0.800000,kar-pro,0.333333,0.466667,1,15,17
+kjz,Bumthangkha,sit-bdi-pro,Proto-Bodish,sit-bdi-pro,1.000000,,0.000000,1.000000,1,1,1
+kk,Kazakh,trk-pro,Proto-Turkic,trk-pro,0.993220,qwm,0.010169,0.983051,1,590,595
+kky,Guugu Yimidhirr,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,2,2
+kkz,Kaska,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+kl,Greenlandic,esx-inu-pro,Proto-Inuit,esx-inu-pro,1.000000,,0.000000,1.000000,1,11,11
+kld,Gamilaraay,aus-cww-pro,Proto-Central New South Wales,aus-cww-pro,1.000000,aus-pam-pro,0.266667,0.733333,1,15,19
+klg,Tagakaulu Kalagan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.937500,map-pro,0.625000,0.312500,1,16,29
+klj,Khalaj,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,196,196
+klr,Khaling,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,7,7
+kls,Kalasha,sa,Sanskrit,sa,0.861842,ine-pro,0.368421,0.493421,1,152,224
+klw,Lindu,,,poz-pro,0.941176,map-pro,0.705882,0.235294,0,17,28
+klx,Koluwawa,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+km,Khmer,okz,Old Khmer,okz,0.737828,aav-pro,0.314607,0.423221,1,267,296
+kmb,Kimbundu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.026316,0.973684,1,38,39
+kmj,Kumarbhag Paharia,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,2,2
+kmk,Limos Kalinga,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.869565,map-pro,0.608696,0.260870,1,46,79
+kml,Tanudan Kalinga,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+kmr,Northern Kurdish,,,ine-pro,0.608187,iir-pro,0.561404,0.046784,0,171,287
+kmv,Karipúna Creole French,fr,French,fr,1.000000,,0.000000,1.000000,1,1,1
+kmw,Komo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+kn,Kannada,dra-pro,Proto-Dravidian,dra-pro,0.709804,dra-okn,0.396078,0.313725,1,255,293
+knb,Lubuagan Kalinga,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.869565,map-pro,0.565217,0.304348,1,23,43
+kne,Kankanaey,,,poz-pro,0.812500,map-pro,0.656250,0.156250,0,32,60
+knj,Akatek,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,1,1
+knl,Keninjal,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,,0.000000,1.000000,1,1,1
+kns,Kensiu,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,1,1
+knx,Kendayan,poz-mly-pro,Proto-Malayic,poz-mly-pro,0.900000,poz-pro,0.500000,0.400000,1,10,18
+ko,Korean,oko,Old Korean,oko,0.888889,okm,0.111111,0.777778,1,126,136
+ko-ear,Early Modern Korean,okm,Middle Korean,okm,0.833333,oko,0.166667,0.666667,1,6,6
+koh,Koyo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+koi,Komi-Permyak,urj-prm-pro,Proto-Permic,urj-prm-pro,0.909574,urj-pro,0.441489,0.468085,1,188,254
+kok,Konkani,sa,Sanskrit,sa,0.856250,pra,0.171875,0.684375,1,320,404
+kos,Kosraean,,,poz-pro,0.888889,poz-mic-pro,0.666667,0.222222,0,9,27
+koy,Koyukon,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,4,4
+kpb,Mullu Kurumba,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+kpg,Kapingamarangi,,,poz-pol-pro,0.800000,poz-oce-pro,0.600000,0.200000,0,10,28
+kpt,Karata,cau-and-pro,Proto-Andian,cau-and-pro,1.000000,,0.000000,1.000000,1,1,1
+kpv,Komi-Zyrian,urj-prm-pro,Proto-Permic,urj-prm-pro,0.903226,urj-pro,0.412903,0.490323,1,310,410
+kpy,Koryak,qfa-cka-pro,Proto-Chukotko-Kamchatkan,qfa-cka-pro,1.000000,,0.000000,1.000000,1,6,6
+kqe,Kalagan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+kqn,Kaonde,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+kqr,Kimaragang,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.437500,0.562500,1,16,23
+krc,Karachay-Balkar,trk-pro,Proto-Turkic,trk-pro,0.955556,qwm,0.088889,0.866667,1,45,47
+krf,Koro (Vanuatu),poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+kri,Krio,en,English,en,1.000000,,0.000000,1.000000,1,32,33
+krj,Kinaray-a,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.870968,map-pro,0.612903,0.258065,1,31,58
+krk,Kerek,qfa-cka-pro,Proto-Chukotko-Kamchatkan,qfa-cka-pro,1.000000,,0.000000,1.000000,1,11,11
+krl,Karelian,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,urj-pro,0.021053,0.978947,1,570,582
+kru,Kurux,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,40,40
+kry,Kryts,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,,0.000000,1.000000,1,1,1
+ks,Kashmiri,sa,Sanskrit,sa,0.988571,ine-pro,0.081905,0.906667,1,525,586
+ksb,Shambala,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.375000,0.625000,1,8,11
+ksc,Southern Kalinga,,,poz-pro,0.571429,phi-pro,0.428571,0.142857,0,7,7
+ksd,Tolai,,,poz-oce-pro,1.000000,map-pro,0.857143,0.142857,0,7,19
+ksk,Kansa,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,1,1
+ksw,S'gaw Karen,sit-pro,Proto-Sino-Tibetan,sit-pro,0.975610,kar-pro,0.195122,0.780488,1,41,48
+ksx,Kedang,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ktu,Kituba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ktv,Eastern Katu,mkh-pro,Proto-Mon-Khmer,mkh-pro,1.000000,,0.000000,1.000000,1,1,1
+ktw,Kato,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,2,2
+kui,Kuikúro,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+kuj,Kuria,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+kum,Kumyk,trk-pro,Proto-Turkic,trk-pro,0.986207,qwm,0.027586,0.958621,1,145,147
+kuu,Upper Kuskokwim,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,37,37
+kva,Bagvalal,,,cau-and-pro,0.500000,cau-ava-pro,0.500000,0.000000,0,2,2
+kvc,Kove,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+kve,Kalabakan,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+kvh,Komodo,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+kvo,Dobel,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,1,1
+kvr,Kerinci,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,map-pro,0.333333,0.666667,1,6,10
+kw,Cornish,,,cel-pro,0.783751,cel-bry-pro,0.561529,0.222222,0,837,1248
+kwd,Kwaio,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+kwn,Kwangali,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,6,6
+kxa,Kairiru,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+kxd,Brunei Malay,,,poz-pro,0.784810,poz-mly-pro,0.696203,0.088608,0,79,155
+kxi,Keningau Murut,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.955556,map-pro,0.622222,0.333333,1,45,71
+kxm,Northern Khmer,okz,Old Khmer,okz,1.000000,,0.000000,1.000000,1,1,1
+kxs,Kangjia,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,11,11
+kxu,Kui (India),dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,5,5
+kxv,Kuvi,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,10,10
+ky,Kyrgyz,trk-pro,Proto-Turkic,trk-pro,0.991781,qwm,0.013699,0.978082,1,365,368
+kya,Kwaya,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+kyi,Kiput,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.166667,0.833333,1,6,8
+kyj,Karao,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.894737,map-pro,0.552632,0.342105,1,38,68
+kyk,Kamayo,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+kyn,Karolanos,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+kys,Baram Kayan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,3,6
+kyu,Western Kayah,sit-pro,Proto-Sino-Tibetan,sit-pro,0.950000,kar-pro,0.150000,0.800000,1,20,22
+kzg,Kikai,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.142857,0.857143,1,7,8
+kzh,Dongolawi,nub-pro,Proto-Nubian,nub-pro,1.000000,,0.000000,1.000000,1,2,2
+kzi,Kelabit,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.583333,0.416667,1,12,20
+kzj,Coastal Kadazan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.976744,map-pro,0.511628,0.465116,1,43,64
+kzx,Kamarian,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+la,Latin,itc-pro,Proto-Italic,itc-pro,0.788442,ine-pro,0.413829,0.374613,1,969,1193
+laa,Lapuyan Subanun,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.970588,map-pro,0.588235,0.382353,1,34,67
+lac,Lacandon,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,7,7
+lad,Ladino,,,la,0.831758,osp,0.584121,0.247637,0,529,820
+lai,Lambya,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.111111,0.888889,1,9,10
+lam,Lamba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+lb,Luxembourgish,,,gem-pro,0.557530,goh,0.451777,0.105753,0,1182,1855
+lbc,Lakkia,qfa-tak-pro,Proto-Kra-Dai,qfa-tak-pro,1.000000,,0.000000,1.000000,1,1,1
+lbe,Lak,cau-nec-pro,Proto-Northeast Caucasian,cau-nec-pro,1.000000,,0.000000,1.000000,1,3,3
+lbj,Ladakhi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,2,2
+lbk,Central Bontoc,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,9,22
+lbl,Libon Bikol,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.800000,map-pro,0.500000,0.300000,1,10,16
+lbx,Lawangan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+lcp,Western Lawa,mkh-pro,Proto-Mon-Khmer,mkh-pro,1.000000,,0.000000,1.000000,1,1,1
+leb,Lala-Bisa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.062500,0.937500,1,16,17
+leh,Lenje,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+leo,Leti,,,map-pro,0.857143,poz-pro,0.857143,0.000000,0,7,16
+lep,Lepcha,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,36,36
+lew,Ledo Kaili,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+lez,Lezgi,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,cau-nec-pro,0.200000,0.800000,1,5,6
+lg,Luganda,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.145833,0.854167,1,48,55
+lgr,Lengo,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+lgu,Longgu,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+lhs,Mlahsö,,,arc,1.000000,sem-wes-pro,1.000000,0.000000,0,1,2
+lht,Lo-Toga,poz-oce-pro,Proto-Oceanic,poz-oce-pro,0.800000,map-pro,0.200000,0.600000,1,5,5
+lhu,Lahu,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,5,5
+li,Limburgish,,,gem-pro,0.767308,gmw-pro,0.763462,0.003846,0,520,1093
+lif,Limbu,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,3,3
+lij,Ligurian,la,Latin,la,1.000000,ine-pro,0.139053,0.860947,1,338,432
+lis,Lisu,sit-pro,Proto-Sino-Tibetan,sit-pro,0.958333,tbq-lob-pro,0.083333,0.875000,1,24,26
+liv,Livonian,urj-fin-pro,Proto-Finnic,urj-fin-pro,0.999086,urj-pro,0.012797,0.986289,1,1094,1107
+ljp,Lampung Api,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,6,11
+lki,Laki,ira-pro,Proto-Iranian,ira-pro,1.000000,iir-pro,0.750000,0.250000,1,4,10
+lkj,Remun,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,map-pro,0.333333,0.666667,1,3,5
+lkn,Lakon,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+lkt,Lakota,sio-pro,Proto-Siouan,sio-pro,1.000000,nai-sca-pro,0.100000,0.900000,1,10,11
+lld,Ladin,la,Latin,la,1.000000,ine-pro,0.005882,0.994118,1,340,350
+llp,North Efate,,,poz-cet-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+llu,Lau,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,2,6
+lmb,Merei,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+lml,Raga,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.333333,0.666667,1,3,6
+lmo,Lombard,la,Latin,la,0.996296,ine-pro,0.029630,0.966667,1,270,283
+lmy,Laboya,,,poz-pro,0.750000,map-pro,0.700000,0.050000,0,20,29
+ln,Lingala,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,12,12
+lnb,Mbalanhu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+lnd,Lun Bawang,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,5,5
+lo,Lao,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,123,123
+loa,Loloda,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,3,3
+loc,Inonhan,,,poz-pro,1.000000,map-pro,0.888889,0.111111,0,9,21
+lod,Berawan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+loe,Saluan,,,poz-pro,1.000000,map-pro,0.818182,0.181818,0,11,20
+loj,Lou,,,poz-cet-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+lon,Malawi Lomwe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.102564,0.897436,1,39,44
+lou,Louisiana Creole,fr,French,fr,1.000000,fro,0.008432,0.991568,1,593,618
+loz,Lozi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+lpo,Lipo,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,3,3
+lrc,Northern Luri,,,ine-pro,0.666667,iir-pro,0.583333,0.083333,0,12,29
+lre,Laurentian,iro-nor-pro,Proto-North Iroquoian,iro-nor-pro,1.000000,iro-pro,0.461538,0.538462,1,13,19
+lrr,Yamphu,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+lsd,Lishana Deni,arc,Aramaic,arc,1.000000,sem-pro,0.041667,0.958333,1,72,76
+lsi,Lashi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,tbq-lob-pro,0.045455,0.954545,1,22,23
+lt,Lithuanian,,,ine-bsl-pro,0.726962,ine-pro,0.515358,0.211604,0,293,368
+ltg,Latgalian,ine-bsl-pro,Proto-Balto-Slavic,ine-bsl-pro,0.788889,ine-pro,0.377778,0.411111,1,90,105
+lu,Luba-Katanga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+lua,Luba-Kasai,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.250000,0.750000,1,12,15
+lud,Ludian,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,urj-pro,0.013825,0.986175,1,434,440
+lun,Lunda,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+lus,Mizo,sit-pro,Proto-Sino-Tibetan,sit-pro,0.957895,tbq-kuk-pro,0.115789,0.842105,1,95,102
+luy,Luhya,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,5,5
+lv,Latvian,,,ine-bsl-pro,0.759162,ine-pro,0.528796,0.230366,0,191,247
+lwg,Wanga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+lwl,Eastern Lawa,,,mkh-pal-pro,1.000000,mkh-pro,1.000000,0.000000,0,3,6
+lzz,Laz,,,ccs-pro,0.556017,ccs-gzn-pro,0.452282,0.103734,0,241,243
+mad,Madurese,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,18,28
+mag,Magahi,sa,Sanskrit,sa,0.949045,pra,0.133758,0.815287,1,157,187
+mai,Maithili,sa,Sanskrit,sa,0.730769,pra,0.384615,0.346154,1,26,33
+mak,Makasar,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.950276,map-pro,0.408840,0.541436,1,181,257
+mam,Mam,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,7,7
+map-ata-pro,Proto-Atayalic,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,58,58
+mas,Maasai,sdv-nil-pro,Proto-Nilotic,sdv-nil-pro,1.000000,,0.000000,1.000000,1,1,1
+max,North Moluccan Malay,ms,Malay,ms,1.000000,,0.000000,1.000000,1,51,51
+maz,Central Mazahua,oto-pro,Proto-Otomian,oto-pro,1.000000,omq-otp-pro,0.250000,0.750000,1,8,10
+mba,Higaonon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.807692,map-pro,0.442308,0.365385,1,52,76
+mbb,Western Bukidnon Manobo,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.857143,map-pro,0.238095,0.619048,1,21,26
+mbc,Macushi,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+mbd,Dibabawon Manobo,,,poz-pro,0.760000,map-pro,0.560000,0.200000,0,25,43
+mbf,Baba Malay,ms,Malay,ms,1.000000,poz-mly-pro,0.043478,0.956522,1,23,26
+mbi,Ilianen Manobo,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+mbs,Sarangani Manobo,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+mbt,Matigsalug Manobo,,,poz-pro,0.923077,map-pro,0.769231,0.153846,0,13,30
+mcg,Mapoyo,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+mch,Ye'kwana,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,60,60
+mcm,Kristang,pt,Portuguese,pt,1.000000,la,0.024390,0.975610,1,41,42
+mdf,Moksha,urj-pro,Proto-Uralic,urj-pro,0.840426,urj-mdv-pro,0.542553,0.297872,1,94,132
+mdh,Maguindanao,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.884615,map-pro,0.480769,0.403846,1,52,90
+mdn,Mbati,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+mdr,Mandar,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.903226,map-pro,0.645161,0.258065,1,62,101
+mei,Midob,nub-pro,Proto-Nubian,nub-pro,1.000000,,0.000000,1.000000,1,3,3
+mel,Central Melanau,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.750000,0.250000,1,20,36
+meo,Kedah Malay,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,map-pro,0.285714,0.714286,1,7,13
+meu,Motu,map-pro,Proto-Austronesian,map-pro,0.750000,poz-oce-pro,0.500000,0.250000,1,4,7
+mez,Menominee,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,45,45
+mfa,Pattani Malay,poz-mly-pro,Proto-Malayic,poz-mly-pro,0.929825,poz-pro,0.622807,0.307018,1,114,226
+mfb,Bangka,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,,0.000000,1.000000,1,4,4
+mfe,Mauritian Creole,fr,French,fr,1.000000,fro,0.002801,0.997199,1,1071,1082
+mfy,Mayo,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,21,21
+mg,Malagasy,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.909091,map-pro,0.579545,0.329545,1,88,131
+mga,Middle Irish,sga,Old Irish,sga,0.857143,cel-pro,0.446429,0.410714,1,168,247
+mgh,Makhuwa-Meetto,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.300000,0.700000,1,10,13
+mgm,Mambae,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.100000,0.900000,1,10,11
+mgr,Mambwe-Lungu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.333333,0.666667,1,3,4
+mgv,Matengo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.052632,0.947368,1,19,20
+mgw,Matumbi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+mh,Marshallese,,,poz-pro,0.693548,poz-mic-pro,0.645161,0.048387,0,62,152
+mha,Manda (India),dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,4,4
+mhd,Mbugu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+mhj,Mogholi,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,5,5
+mhn,Mòcheno,,,gem-pro,0.738916,goh,0.709360,0.029557,0,203,524
+mhq,Mandan,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,2,2
+mhr,Eastern Mari,,,urj-pro,0.838235,chm-pro,0.639706,0.198529,0,136,201
+mhw,Mbukushu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.062500,0.937500,1,16,17
+mhx,Lhao Vo,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+mhy,Ma'anyan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+mi,Māori,,,poz-pol-pro,0.693603,poz-pro,0.632997,0.060606,0,297,672
+mia,Miami,alg-pro,Proto-Algonquian,alg-pro,0.976744,aql-pro,0.023256,0.953488,1,43,43
+mic,Mi'kmaq,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,14,14
+mid,Mandaic,myz,Classical Mandaic,myz,1.000000,arc,0.500000,0.500000,1,2,4
+mig,San Miguel el Grande Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,40,40
+mih,Chayuco Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,20,20
+min,Minangkabau,,,poz-mly-pro,0.750000,poz-pro,0.687500,0.062500,0,96,172
+mis-tnw,Tangwang,sce,Dongxiang,sce,1.000000,,0.000000,1.000000,1,1,1
+miy,Ayutla Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,6,6
+mjc,San Juan Colorado Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,19,19
+mjg-mgl,Mongghul,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,8,8
+mjg-mgr,Mangghuer,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,4,4
+mji,Kim Mun,hmx-pro,Proto-Hmong-Mien,hmx-pro,1.000000,,0.000000,1.000000,1,2,2
+mjk,Matukar,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,2
+mjl,Mandeali,,,iir-pro,1.000000,ine-pro,1.000000,0.000000,0,1,3
+mjp,Malapandaram,dra-sdo-pro,Proto-South Dravidian,dra-sdo-pro,1.000000,,0.000000,1.000000,1,1,1
+mjr,Malavedan,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,4,4
+mjv,Mannan,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+mjw,Karbi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,2,2
+mk,Macedonian,sla-pro,Proto-Slavic,sla-pro,0.992485,ine-bsl-pro,0.040864,0.951620,1,2129,2297
+mkh-ban-pro,Proto-Bahnaric,mkh-pro,Proto-Mon-Khmer,mkh-pro,1.000000,,0.000000,1.000000,1,2,2
+mkh-mmn,Middle Mon,omx,Old Mon,omx,1.000000,,0.000000,1.000000,1,1,1
+mkh-mvi,Middle Vietnamese,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,1.000000,aav-pro,0.111111,0.888889,1,18,22
+mkh-vie-pro,Proto-Vietic,aav-pro,Proto-Austroasiatic,aav-pro,0.807692,mkh-pro,0.192308,0.615385,1,26,26
+mkj,Mokilese,,,poz-mic-pro,0.670732,poz-oce-pro,0.512195,0.158537,0,82,164
+mkx,Cinamiguin Manobo,,,phi-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ml,Malayalam,dra-pro,Proto-Dravidian,dra-pro,0.971649,dra-sdo-pro,0.028351,0.943299,1,388,388
+mlc,Caolan,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,2,2
+mlk,Ilwana,bnt-sab-pro,Proto-Sabaki,bnt-sab-pro,1.000000,,0.000000,1.000000,1,1,1
+mln,Malango,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+mlu,To'abaita,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.600000,0.400000,1,5,10
+mlv,Mwotlap,poz-oce-pro,Proto-Oceanic,poz-oce-pro,0.928571,map-pro,0.571429,0.357143,1,14,29
+mmn,Mamanwa,,,poz-pro,0.800000,phi-pro,0.600000,0.200000,0,5,9
+mmr,Western Xiangxi Miao,hmx-pro,Proto-Hmong-Mien,hmx-pro,1.000000,,0.000000,1.000000,1,1,1
+mmw,Emae,,,poz-cet-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,4
+mn,Mongolian,xgn-pro,Proto-Mongolic,xgn-pro,0.678756,xng,0.393782,0.284974,1,193,219
+mnb,Muna,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.888889,map-pro,0.444444,0.444444,1,9,12
+mnc,Manchu,tuw-pro,Proto-Tungusic,tuw-pro,0.985437,juc,0.048544,0.936893,1,206,214
+mng,Eastern Mnong,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,1,1
+mni,Manipuri,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,24,24
+mnj,Munji,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,1,1
+mnr,Mono (California),azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,1,1
+mns-cen,Central Mansi,,,urj-pro,0.718519,mns-pro,0.629630,0.088889,0,135,200
+mns-nor,Northern Mansi,urj-pro,Proto-Uralic,urj-pro,0.714286,mns-pro,0.392857,0.321429,1,168,210
+mns-pro,Proto-Mansi,urj-pro,Proto-Uralic,urj-pro,0.794872,urj-ugr-pro,0.217949,0.576923,1,78,79
+mns-sou,Southern Mansi,,,urj-pro,0.777778,mns-pro,0.555556,0.222222,0,27,38
+mnv,Rennellese,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-oce-pro,0.600000,0.400000,1,5,12
+mnw,Mon,,,omx,0.391304,mkh-pro,0.347826,0.043478,0,23,24
+mod,Mobilian,,,cho,0.400000,cic,0.400000,0.000000,0,5,5
+moe,Montagnais,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,22,22
+mog,Mongondow,,,poz-pro,0.833333,map-pro,0.750000,0.083333,0,12,25
+moh,Mohawk,iro-nor-pro,Proto-North Iroquoian,iro-nor-pro,0.913043,iro-pro,0.500000,0.413043,1,46,65
+mop,Mopan Maya,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,2,2
+mox,Molima,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+mpa,Mpoto,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.428571,0.571429,1,7,10
+mpm,Yosondúa Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,70,70
+mqm,South Marquesan,,,poz-pol-pro,1.000000,poz-pro,0.785714,0.214286,0,14,45
+mqo,Modole,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,1,1
+mqs,West Makian,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,1,1
+mqy,Manggarai,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.900000,map-pro,0.500000,0.400000,1,10,17
+mqz,Malasanga,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,1,1
+mr,Marathi,sa,Sanskrit,sa,0.827907,pra,0.156977,0.670930,1,860,1064
+mrh,Mara Chin,,,sit-pro,0.500000,tbq-kuk-pro,0.500000,0.000000,0,2,2
+mrj,Western Mari,,,urj-pro,0.851351,chm-pro,0.824324,0.027027,0,74,125
+mrn,Cheke Holo,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+mrq,North Marquesan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-oce-pro,0.750000,0.250000,1,4,13
+mrv,Mangarevan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-pro,0.400000,0.600000,1,10,23
+mrw,Maranao,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.894737,map-pro,0.333333,0.561404,1,114,167
+ms,Malay,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.790186,poz-mly-pro,0.539763,0.250423,1,591,1011
+msb,Masbatenyo,,,poz-pro,0.825397,map-pro,0.587302,0.238095,0,63,114
+msk,Mansaka,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.849057,map-pro,0.245283,0.603774,1,106,133
+msm,Agusan Manobo,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+msn,Vurës,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.375000,0.625000,1,8,13
+msq,Caac,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+mt,Maltese,ar,Arabic,ar,0.951220,sem-pro,0.048780,0.902439,1,41,42
+mta,Cotabato Manobo,phi-pro,Proto-Philippine,phi-pro,1.000000,,0.000000,1.000000,1,1,1
+mtd,Mualang,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,poz-pro,0.545455,0.454545,1,11,20
+mte,Alu,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+mtm,Mator,,,syd-pro,0.947368,urj-pro,0.947368,0.000000,0,19,36
+mtq,Muong,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,0.940000,aav-pro,0.120000,0.820000,1,50,55
+mtr,Mewari,,,sa,0.583333,pra,0.500000,0.083333,0,12,18
+mtt,Mota,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.400000,0.600000,1,5,8
+mtw,Magahat,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+mud,Mednyj Aleut,ru,Russian,ru,1.000000,,0.000000,1.000000,1,1,1
+mui,Musi,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,map-pro,0.400000,0.600000,1,5,9
+mul,Translingual,,,fro,1.000000,la,1.000000,0.000000,0,1,2
+mun-pro,Proto-Munda,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,2,2
+mup,Malvi,,,sa,0.695652,pra,0.478261,0.217391,0,23,47
+mus,Creek,nai-mus-pro,Proto-Muskogean,nai-mus-pro,1.000000,,0.000000,1.000000,1,29,29
+mva,Manam,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.333333,0.666667,1,3,5
+mvd,Mamboru,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+mvi,Miyako,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,0.931034,jpx-pro,0.620690,0.310345,1,29,45
+mvn,Minaveha,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+mvv,Tagal Murut,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.357143,0.642857,1,14,19
+mvy,Indus Kohistani,,,ine-pro,1.000000,sa,1.000000,0.000000,0,1,2
+mwe,Mwera,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.230769,0.769231,1,13,16
+mwl,Mirandese,la,Latin,la,0.951872,roa-ole,0.149733,0.802139,1,187,222
+mwn,Nyamwanga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.086957,0.913043,1,23,25
+mwq,Mün Chin,tbq-kuk-pro,Proto-Kuki-Chin,tbq-kuk-pro,1.000000,,0.000000,1.000000,1,1,1
+mwr,Marwari,sa,Sanskrit,sa,0.741379,pra,0.413793,0.327586,1,58,97
+mwt,Moken,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,10,15
+mwv,Mentawai,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,6,10
+mww,White Hmong,hmx-pro,Proto-Hmong-Mien,hmx-pro,0.965517,hmn-pro,0.034483,0.931034,1,29,29
+mxb,Tezoatlán Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,17,17
+mxe,Mele-Fila,,,poz-oce-pro,1.000000,poz-pol-pro,1.000000,0.000000,0,1,3
+mxi,Mozarabic,la,Latin,la,1.000000,,0.000000,1.000000,1,53,53
+my,Burmese,sit-pro,Proto-Sino-Tibetan,sit-pro,0.966887,obr,0.046358,0.920530,1,302,315
+myv,Erzya,,,urj-pro,0.758621,urj-mdv-pro,0.537931,0.220690,0,145,189
+myx,Masaba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.500000,0.500000,1,2,3
+myz,Classical Mandaic,arc,Aramaic,arc,0.772727,sem-pro,0.454545,0.318182,1,22,27
+mzn,Mazanderani,ira-pro,Proto-Iranian,ira-pro,0.730769,iir-pro,0.384615,0.346154,1,26,38
+mzs,Macanese,pt,Portuguese,pt,0.967742,la,0.032258,0.935484,1,62,63
+na,Nauruan,,,poz-mic-pro,0.750000,poz-oce-pro,0.750000,0.000000,0,4,13
+nag,Naga Pidgin,as,Assamese,as,1.000000,sa,0.053571,0.946429,1,56,61
+nak,Nakanai,,,poz-oce-pro,1.000000,poz-pro,1.000000,0.000000,0,4,10
+nap,Neapolitan,la,Latin,la,1.000000,ine-pro,0.010554,0.989446,1,379,386
+nb,Norwegian Bokmål,non,Old Norse,non,0.712033,gem-pro,0.430705,0.281328,1,1205,2033
+nch,Central Huasteca Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.250000,0.750000,1,4,5
+nci,Classical Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,0.931818,azc-pro,0.522727,0.409091,1,44,64
+ncj,Northern Puebla Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.500000,0.500000,1,2,3
+ncl,Michoacán Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,0.800000,azc-pro,0.400000,0.400000,1,5,6
+ncn,Nauna,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ncr,Ncane,nhu,Noone,nhu,1.000000,,0.000000,1.000000,1,2,2
+nd,Northern Ndebele,bnt-pro,Proto-Bantu,bnt-pro,0.867647,bnt-ngu-pro,0.132353,0.735294,1,136,139
+ndg,Ndengereko,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ndh,Ndali,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ndj,Ndamba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,6,6
+ndn,Ngundi,,,alv-pro,1.000000,bnt-pro,1.000000,0.000000,0,1,2
+nds,Low German,,,osx,0.528443,gem-pro,0.507485,0.020958,0,668,1116
+ne,Nepali,sa,Sanskrit,sa,0.815476,pra,0.315476,0.500000,1,336,394
+nee,Kumak,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+neg,Negidal,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,20,20
+nem,Nemi,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+new,Newar,sit-pro,Proto-Sino-Tibetan,sit-pro,0.944444,nwc,0.055556,0.888889,1,18,18
+nfl,Äiwoo,,,poz-pro,0.823529,poz-oce-pro,0.794118,0.029412,0,34,75
+ng,Ndonga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.051724,0.948276,1,58,61
+ngc,Ngombe (Congo),bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+ngl,Lomwe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.181818,0.818182,1,11,13
+ngo,Ngoni,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.250000,0.750000,1,4,5
+ngt,Ngeq,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,14,14
+ngu,Guerrero Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,,0.000000,1.000000,1,1,1
+nhe,Eastern Huasteca Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.285714,0.714286,1,7,9
+nhg,Tetelcingo Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.500000,0.500000,1,12,18
+nhi,Zacatlán-Ahuacatlán-Tepetzintla Nahuatl,,,azc-nah-pro,0.800000,azc-pro,0.600000,0.200000,0,5,7
+nhm,Morelos Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.333333,0.666667,1,3,4
+nhn,Central Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.333333,0.666667,1,3,4
+nho,Takuu,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-oce-pro,0.500000,0.500000,1,4,11
+nhq,Huaxcaleca Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,,0.000000,1.000000,1,1,1
+nhv,Temascaltepec Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,,0.000000,1.000000,1,2,2
+nhw,Western Huasteca Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.500000,0.500000,1,2,3
+nhx,Mecayapan Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.214286,0.785714,1,14,17
+nhy,Northern Oaxaca Nahuatl,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,,0.000000,1.000000,1,1,1
+nia,Nias,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.437500,0.562500,1,48,69
+nic-grf-pro,Proto-Grassfields,alv-pro,Proto-Atlantic-Congo,alv-pro,1.000000,,0.000000,1.000000,1,3,3
+nih,Nyiha,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+nij,Ngaju,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.968750,map-pro,0.312500,0.656250,1,32,41
+nim,Nilamba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+nio,Nganasan,syd-pro,Proto-Samoyedic,syd-pro,1.000000,urj-pro,0.460000,0.540000,1,50,73
+nit,Southeastern Kolami,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,5,5
+niu,Niuean,,,poz-pol-pro,0.907407,poz-pro,0.666667,0.240741,0,54,157
+njh,Lotha Naga,sit-pro,Proto-Sino-Tibetan,sit-pro,0.967213,sit-aao-pro,0.196721,0.770492,1,61,71
+njn,Liangmai Naga,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+njo-jgl,Chungli Ao,sit-pro,Proto-Sino-Tibetan,sit-pro,0.951807,sit-aao-pro,0.168675,0.783133,1,83,93
+njz,Nyishi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,5,5
+nka,Nkoya,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.142857,0.857143,1,7,8
+nkk,Nokuku,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+nkn,Nkangala,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.333333,0.666667,1,3,4
+nkp,Niuatoputapu,,,poz-pol-pro,1.000000,poz-oce-pro,0.833333,0.166667,0,6,21
+nkr,Nukuoro,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-oce-pro,0.666667,0.333333,1,3,10
+nl,Dutch,,,gem-pro,0.544363,dum,0.523865,0.020498,0,3415,6645
+nle,East Nyala,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,7,7
+nlv,Orizaba Nahuatl,,,azc-nah-pro,1.000000,azc-pro,1.000000,0.000000,0,1,2
+nmb,Big Nambas,,,poz-pro,0.785714,poz-oce-pro,0.714286,0.071429,0,14,35
+nmc,Ngam,csu-sar-pro,Proto-Sara,csu-sar-pro,1.000000,,0.000000,1.000000,1,1,1
+nmq,Nambya,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+nmy,Namuyi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,18,18
+nn,Norwegian Nynorsk,non,Old Norse,non,0.906317,gem-pro,0.420713,0.485604,1,2327,3254
+nnt,Nanticoke,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,1,1
+no,Norwegian,non,Old Norse,non,0.875000,gem-pro,0.500000,0.375000,1,8,15
+nod,Northern Thai,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,50,50
+noe,Nimadi,,,sa,0.666667,inc-ogu,0.555556,0.111111,0,9,14
+nog,Nogai,trk-pro,Proto-Turkic,trk-pro,0.989899,qwm,0.015152,0.974747,1,198,199
+non,Old Norse,gem-pro,Proto-Germanic,gem-pro,0.979582,ine-pro,0.068851,0.910731,1,2106,2339
+nqg,Ede Nago,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,1.000000,,0.000000,1.000000,1,1,2
+nr,Southern Ndebele,bnt-pro,Proto-Bantu,bnt-pro,0.893939,bnt-ngu-pro,0.106061,0.787879,1,132,138
+nrc,Noric,cel-pro,Proto-Celtic,cel-pro,1.000000,,0.000000,1.000000,1,1,1
+nrf,Norman,,,fro,0.820178,la,0.625257,0.194921,0,1457,2164
+nrk,Ngarla,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+nrn,Norn,,,gem-pro,0.764706,non,0.764706,0.000000,0,34,61
+nru,Narua,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,7,7
+nse,Nsenga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.166667,0.833333,1,12,14
+nsk,Naskapi,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,35,35
+nso,Northern Sotho,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.024096,0.975904,1,83,87
+ntk,Ikoma,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+ntp,Northern Tepehuan,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,7,7
+ntw,Nottoway,,,iro-nor-pro,1.000000,iro-pro,1.000000,0.000000,0,2,4
+nua,Yuanga,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+nuj,Nyole (Uganda),bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.092105,0.907895,1,76,83
+num,Niuafo'ou,,,map-pro,0.500000,poz-cet-pro,0.500000,0.000000,0,2,6
+nuo,Nguôn,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,1.000000,,0.000000,1.000000,1,5,5
+nur,Nuguria,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,map-pro,0.500000,0.500000,1,2,5
+nut,Nùng,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,4,4
+nv,Navajo,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.008197,0.991803,1,244,246
+nxg,Ngadha,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+nxq,Naxi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,sit-nas-pro,0.200000,0.800000,1,10,12
+ny,Chichewa,bnt-pro,Proto-Bantu,bnt-pro,0.996923,alv-pro,0.036923,0.960000,1,325,340
+nyf,Giryama,bnt-pro,Proto-Bantu,bnt-pro,0.750000,bnt-sab-pro,0.250000,0.500000,1,4,4
+nym,Nyamwezi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+nyn,Nyankole,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,17,17
+nyo,Nyoro,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.100000,0.900000,1,20,22
+nys,Nyunga,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+nyu,Nyungwe,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.038462,0.961538,1,26,27
+nyw,Nyaw,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,1,1
+nyy,Nyakyusa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.090909,0.909091,1,11,12
+nzd,Nzadi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.027027,0.972973,1,37,38
+oaa,Orok,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,38,38
+oac,Oroch,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,7,7
+obk,Southern Bontoc,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+obm,Moabite,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,12,12
+obr,Old Burmese,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+obt,Old Breton,cel-pro,Proto-Celtic,cel-pro,1.000000,cel-bry-pro,0.666667,0.333333,1,3,5
+oc,Occitan,la,Latin,la,0.925926,pro,0.263263,0.662663,1,999,1211
+oco,Old Cornish,cel-pro,Proto-Celtic,cel-pro,0.818182,cel-bry-pro,0.545455,0.272727,1,11,17
+odt,Old Dutch,gmw-pro,Proto-West Germanic,gmw-pro,0.824859,gem-pro,0.534302,0.290557,1,1239,1695
+ofs,Old Frisian,gmw-pro,Proto-West Germanic,gmw-pro,0.774854,gem-pro,0.500000,0.274854,1,342,456
+oge,Old Georgian,,,ccs-pro,0.524862,ccs-gzn-pro,0.475138,0.049724,0,181,181
+oj,Ojibwe,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.011765,0.988235,1,85,86
+ojp,Old Japanese,jpx-pro,Proto-Japonic,jpx-pro,1.000000,,0.000000,1.000000,1,58,58
+ojv,Ontong Java,,,poz-cet-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,5
+ojw,Western Ojibwa,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,1,1
+oka,Okanagan,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,1,1
+okm,Middle Korean,oko,Old Korean,oko,1.000000,,0.000000,1.000000,1,45,46
+okn,Okinoerabu,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.500000,0.500000,1,4,6
+oko,Old Korean,qfa-kor-pro,Proto-Koreanic,qfa-kor-pro,1.000000,,0.000000,1.000000,1,1,1
+okz,Old Khmer,aav-pro,Proto-Austroasiatic,aav-pro,0.896552,mkh-pro,0.103448,0.793103,1,29,29
+olo,Livvi,urj-fin-pro,Proto-Finnic,urj-fin-pro,0.996212,urj-pro,0.022727,0.973485,1,264,269
+olr,Olrat,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+olt,Old Lithuanian,ine-bsl-pro,Proto-Balto-Slavic,ine-bsl-pro,1.000000,ine-pro,0.250000,0.750000,1,4,5
+om,Oromo,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,2,2
+omk,Omok,qfa-yuk-pro,Proto-Yukaghir,qfa-yuk-pro,1.000000,,0.000000,1.000000,1,9,9
+omq-cha-pro,Proto-Chatino,omq-zap-pro,Proto-Zapotecan,omq-zap-pro,0.818182,omq-pro,0.363636,0.454545,1,11,13
+omq-otp-pro,Proto-Oto-Pamean,omq-pro,Proto-Oto-Manguean,omq-pro,1.000000,,0.000000,1.000000,1,2,2
+omq-tel,Teposcolula Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,37,37
+omq-teo,Teojomulco Chatino,omq-cha-pro,Proto-Chatino,omq-cha-pro,1.000000,omq-zap-pro,0.500000,0.500000,1,4,7
+omq-tri-pro,Proto-Triqui,omq-pro,Proto-Oto-Manguean,omq-pro,1.000000,,0.000000,1.000000,1,2,2
+omq-zap-pro,Proto-Zapotecan,omq-pro,Proto-Oto-Manguean,omq-pro,1.000000,,0.000000,1.000000,1,2,2
+omq-zpc-pro,Proto-Zapotec,omq-zap-pro,Proto-Zapotecan,omq-zap-pro,1.000000,omq-pro,0.133333,0.866667,1,15,17
+omr,Old Marathi,sa,Sanskrit,sa,0.734177,pra,0.278481,0.455696,1,79,111
+onb,Lingao,qfa-tak-pro,Proto-Kra-Dai,qfa-tak-pro,1.000000,,0.000000,1.000000,1,1,1
+one,Oneida,iro-nor-pro,Proto-North Iroquoian,iro-nor-pro,1.000000,iro-pro,0.428571,0.571429,1,7,10
+ono,Onondaga,iro-nor-pro,Proto-North Iroquoian,iro-nor-pro,1.000000,iro-pro,0.083333,0.916667,1,12,13
+onw,Old Nubian,nub-pro,Proto-Nubian,nub-pro,1.000000,,0.000000,1.000000,1,3,3
+ood,O'odham,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,11,11
+or,Odia,sa,Sanskrit,sa,0.856220,pra,0.214863,0.641357,1,619,686
+orh,Oroqen,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,45,45
+oru,Ormuri,ira-pro,Proto-Iranian,ira-pro,1.000000,iir-pro,0.750000,0.250000,1,4,8
+orv,Old East Slavic,sla-pro,Proto-Slavic,sla-pro,0.957647,ine-pro,0.091765,0.865882,1,425,477
+os,Ossetian,,,ine-pro,0.612360,iir-pro,0.511236,0.101124,0,178,304
+osa,Osage,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,6,6
+osc,Oscan,itc-pro,Proto-Italic,itc-pro,0.991803,ine-pro,0.139344,0.852459,1,122,142
+osn,Old Sundanese,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.916667,map-pro,0.333333,0.583333,1,24,30
+osp,Old Spanish,la,Latin,la,0.996055,ine-pro,0.041420,0.954635,1,507,562
+osx,Old Saxon,,,gmw-pro,0.672160,gem-pro,0.563747,0.108413,0,1153,1473
+ota,Ottoman Turkish,trk-pro,Proto-Turkic,trk-pro,0.783178,trk-oat,0.300935,0.482243,1,535,585
+otd,Ot Danum,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ote,Mezquital Otomi,oto-otm-pro,Proto-Otomi,oto-otm-pro,0.882353,oto-pro,0.294118,0.588235,1,17,26
+otk,Old Turkic,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,141,142
+oto-otm-pro,Proto-Otomi,,,omq-otp-pro,0.625000,oto-pro,0.625000,0.000000,0,8,12
+oto-pro,Proto-Otomian,omq-otp-pro,Proto-Oto-Pamean,omq-otp-pro,1.000000,,0.000000,1.000000,1,2,2
+ots,Estado de México Otomi,oto-otm-pro,Proto-Otomi,oto-otm-pro,1.000000,,0.000000,1.000000,1,1,1
+otw,Ottawa,alg-pro,Proto-Algonquian,alg-pro,0.750000,oj,0.250000,0.500000,1,8,8
+oty,Old Tamil,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,31,31
+oui,Old Uyghur,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,112,116
+ovd,Elfdalian,,,non,0.859813,gem-pro,0.644860,0.214953,0,107,183
+owl,Old Welsh,,,cel-pro,0.833333,cel-bry-pro,0.750000,0.083333,0,24,45
+ozm,Koonzime,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+pa,Punjabi,sa,Sanskrit,sa,0.747513,pra,0.305279,0.442234,1,1307,1662
+pac,Pacoh,,,aav-pro,0.500000,mkh-pro,0.500000,0.000000,0,6,6
+pag,Pangasinan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.888889,map-pro,0.527778,0.361111,1,36,63
+pal,Middle Persian,,,peo,0.527027,ira-pro,0.324324,0.202703,0,74,106
+pam,Kapampangan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.843137,map-pro,0.496732,0.346405,1,153,249
+pao,Northern Paiute,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,2,2
+pap,Papiamentu,pt,Portuguese,pt,0.956522,la,0.043478,0.913043,1,23,23
+paq,Parya,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,3,3
+par,Panamint,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,1,1
+pau,Palauan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.947917,map-pro,0.614583,0.333333,1,96,150
+pbg,Paraujano,,,awd-pro,1.000000,awd-taa-pro,1.000000,0.000000,0,1,2
+pbh,Panare,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+pbr,Pangwa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+pcc,Bouyei,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,44,44
+pcd,Picard,la,Latin,la,0.840909,fro,0.488636,0.352273,1,88,117
+pcg,Paniya,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+pci,Duruwa,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,6,6
+pcm,Nigerian Pidgin,en,English,en,1.000000,,0.000000,1.000000,1,49,50
+pdc,Pennsylvania German,,,goh,0.668712,gmw-pro,0.438650,0.230061,0,326,554
+pdo,Padoe,,,map-pro,1.000000,poz-btk-pro,1.000000,0.000000,0,1,3
+pdt,Plautdietsch,,,gmw-pro,0.678225,osx,0.445215,0.233010,0,721,1028
+pea,Peranakan Indonesian,ms,Malay,ms,1.000000,,0.000000,1.000000,1,11,11
+peg,Pengo,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+peh,Bonan,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,11,11
+peo,Old Persian,,,ira-pro,0.609929,iir-pro,0.531915,0.078014,0,141,191
+pga,Juba Arabic,apd,Sudanese Arabic,apd,1.000000,,0.000000,1.000000,1,1,1
+pgd,Gandhari,sa,Sanskrit,sa,0.968750,ine-pro,0.140625,0.828125,1,64,78
+pgg,Pangwali,sa,Sanskrit,sa,1.000000,iir-pro,0.333333,0.666667,1,3,4
+pgl,Primitive Irish,cel-pro,Proto-Celtic,cel-pro,0.857143,ine-pro,0.571429,0.285714,1,14,20
+pgn,Paelignian,itc-pro,Proto-Italic,itc-pro,1.000000,,0.000000,1.000000,1,17,18
+pgu,Pagu,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,2,2
+pha,Pa-Hng,hmx-pro,Proto-Hmong-Mien,hmx-pro,1.000000,,0.000000,1.000000,1,1,1
+phi-din,Dinapigue Agta,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+phi-nag,Nagtipunan Agta,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+phi-pro,Proto-Philippine,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.056338,0.943662,1,71,75
+phk,Phake,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,5,5
+phl,Palula,sa,Sanskrit,sa,0.977273,inc-dng-pro,0.013636,0.963636,1,220,223
+phn,Phoenician,sem-pro,Proto-Semitic,sem-pro,0.914286,sem-wes-pro,0.085714,0.828571,1,70,70
+phr,Pahari-Potwari,sa,Sanskrit,sa,0.868421,pra,0.315789,0.552632,1,114,166
+pi,Pali,sa,Sanskrit,sa,0.987179,iir-pro,0.051282,0.935897,1,1248,1359
+pih,Pitcairn-Norfolk,en,English,en,1.000000,,0.000000,1.000000,1,37,37
+pis,Pijin,en,English,en,1.000000,,0.000000,1.000000,1,130,130
+pit,Pitta-Pitta,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,2,2
+piv,Pileni,,,poz-pol-pro,1.000000,poz-oce-pro,0.833333,0.166667,0,6,20
+piz,Pije,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.500000,0.500000,1,2,6
+pkp,Pukapukan,,,poz-pol-pro,0.884615,poz-pro,0.769231,0.115385,0,52,153
+pkt,Maleng,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,0.750000,aav-pro,0.250000,0.500000,1,4,4
+pl,Polish,,,zlw-opl,0.606770,sla-pro,0.396939,0.209831,0,4313,4367
+plc,Central Palawano,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+ple,Palu'e,,,poz-pro,0.857143,map-pro,0.714286,0.142857,0,7,14
+plh,Paulohi,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+plk,Kohistani Shina,sa,Sanskrit,sa,1.000000,iir-pro,0.111111,0.888889,1,9,11
+pln,Palenquero,es,Spanish,es,1.000000,,0.000000,1.000000,1,5,5
+plo,Oluta Popoluca,nai-miz-pro,Proto-Mixe-Zoquean,nai-miz-pro,1.000000,,0.000000,1.000000,1,2,2
+plv,Southwest Palawano,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,1,3
+plw,Brooke's Point Palawano,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.954545,map-pro,0.636364,0.318182,1,22,42
+pme,Pwaamèi,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+pmf,Pamona,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,4,6
+pmj,Southern Pumi,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,2,2
+pms,Piedmontese,la,Latin,la,1.000000,itc-pro,0.085714,0.914286,1,105,115
+pmt,Tuamotuan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-pro,0.615385,0.384615,1,13,31
+pmy,Papuan Malay,ms,Malay,ms,1.000000,,0.000000,1.000000,1,9,9
+pnh,Penrhyn,,,poz-oce-pro,1.000000,poz-pol-pro,1.000000,0.000000,0,4,16
+pns,Ponosakan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.792453,map-pro,0.377358,0.415094,1,53,79
+pnt,Pontic Greek,grc,Ancient Greek,grc,1.000000,ine-pro,0.088235,0.911765,1,34,38
+pnw,Panyjima,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+poc,Poqomam,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,1,1
+poi,Highland Popoluca,nai-miz-pro,Proto-Mixe-Zoquean,nai-miz-pro,1.000000,,0.000000,1.000000,1,7,7
+pon,Pohnpeian,poz-mic-pro,Proto-Micronesian,poz-mic-pro,0.863636,poz-oce-pro,0.500000,0.363636,1,44,87
+pos,Sayula Popoluca,nai-miz-pro,Proto-Mixe-Zoquean,nai-miz-pro,1.000000,,0.000000,1.000000,1,1,1
+pot,Potawatomi,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,110,110
+pov,Guinea-Bissau Creole,pt,Portuguese,pt,1.000000,roa-opt,0.061224,0.938776,1,49,54
+pox,Polabian,sla-pro,Proto-Slavic,sla-pro,0.933962,ine-pro,0.108491,0.825472,1,212,242
+poz-bal,Baliledo,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+poz-btk-pro,Proto-Bungku-Tolaki,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,15,15
+poz-hce-pro,Proto-Halmahera-Cenderawasih,pqe-pro,Proto-Eastern Malayo-Polynesian,pqe-pro,1.000000,map-pro,0.333333,0.666667,1,3,6
+poz-lgx-pro,Proto-Lampungic,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,2,3
+poz-mcm-pro,Proto-Malayo-Chamic,poz-msa-pro,Proto-Malayo-Sumbawan,poz-msa-pro,1.000000,,0.000000,1.000000,1,16,16
+poz-mic-pro,Proto-Micronesian,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.017241,0.982759,1,58,60
+poz-mly-pro,Proto-Malayic,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.902062,poz-mcm-pro,0.087629,0.814433,1,194,207
+poz-msa-pro,Proto-Malayo-Sumbawan,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,12,12
+poz-oce-pro,Proto-Oceanic,pqe-pro,Proto-Eastern Malayo-Polynesian,pqe-pro,0.782609,poz-pro,0.217391,0.565217,1,23,25
+poz-pep-pro,Proto-Eastern Polynesian,,,poz-oce-pro,1.000000,poz-pnp-pro,1.000000,0.000000,0,2,10
+poz-pnp-pro,Proto-Nuclear Polynesian,,,poz-oce-pro,0.750000,poz-pro,0.750000,0.000000,0,4,11
+poz-pol-pro,Proto-Polynesian,,,poz-oce-pro,0.959350,poz-pro,0.723577,0.235772,0,123,269
+poz-pro,Proto-Malayo-Polynesian,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,310,311
+poz-sml,Sarawak Malay,,,poz-mly-pro,0.727273,poz-pro,0.727273,0.000000,0,55,105
+poz-ssw-pro,Proto-South Sulawesi,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,4,4
+poz-swa-pro,Proto-North Sarawak,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.333333,0.666667,1,3,4
+ppk,Uma,,,map-pro,1.000000,poz-pro,0.857143,0.142857,0,7,13
+ppl,Pipil,azc-nah-pro,Proto-Nahuan,azc-nah-pro,1.000000,azc-pro,0.375000,0.625000,1,24,33
+ppn,Papapana,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ppu,Papora,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,2,2
+pqe-pro,Proto-Eastern Malayo-Polynesian,poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-cet-pro,1.000000,,0.000000,1.000000,1,15,15
+pqm,Malecite-Passamaquoddy,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,27,27
+pra,Prakrit,sa,Sanskrit,sa,0.939982,inc-ash,0.108033,0.831948,1,1083,1198
+pra-niy,Niya Prakrit,sa,Sanskrit,sa,0.968421,inc-ash,0.031579,0.936842,1,95,98
+prg,Old Prussian,,,ine-bsl-pro,0.707317,ine-pro,0.670732,0.036585,0,82,113
+prh,Porohanon,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,6,15
+pri,Paicî,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+prn,Prasuni,,,iir-pro,0.900000,ine-pro,0.800000,0.100000,0,70,120
+pro,Old Occitan,la,Latin,la,1.000000,ine-pro,0.010453,0.989547,1,287,295
+ps,Pashto,,,ira-pro,0.642105,iir-pro,0.610526,0.031579,0,95,167
+pse,Central Malay,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,map-pro,0.285714,0.714286,1,7,11
+psi,Southeast Pashayi,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,1,1
+pt,Portuguese,la,Latin,la,0.737313,roa-opt,0.437148,0.300166,1,3015,3775
+pto,Zo'é,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,1,1
+ptq,Pattapu,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+ptr,Piamatsina,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+puj,Punan Tubu,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+puu,Punu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.125000,0.875000,1,8,9
+puw,Puluwat,poz-mic-pro,Proto-Micronesian,poz-mic-pro,0.750000,map-pro,0.250000,0.500000,1,4,6
+pwm,Molbog,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.750000,map-pro,0.500000,0.250000,1,4,5
+pwn,Paiwan,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,59,59
+pwo,Western Pwo,sit-pro,Proto-Sino-Tibetan,sit-pro,0.958333,kar-pro,0.208333,0.750000,1,24,28
+pyu,Puyuma,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,34,34
+pyx,Pyu (Myanmar),sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+qfa-kra-pro,Proto-Kra,qfa-tak-pro,Proto-Kra-Dai,qfa-tak-pro,1.000000,,0.000000,1.000000,1,2,2
+qu,Quechua,qwe-pro,Proto-Quechuan,qwe-pro,1.000000,,0.000000,1.000000,1,5,5
+qua,Quapaw,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,3,3
+quc,K'iche',myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,15,15
+qwc,Classical Quechua,qwe-pro,Proto-Quechuan,qwe-pro,1.000000,,0.000000,1.000000,1,1,1
+qwm,Kipchak,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,17,17
+qwt,Kwalhioqua-Tlatskanai,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+qyp,Quiripi,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,5,5
+rad,Rade,,,poz-pro,0.883333,cmc-pro,0.683333,0.200000,0,60,130
+rag,Logooli,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+rah,Rabha,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+ral,Ralte,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+ram,Canela,sai-nje-pro,Proto-Northern Jê,sai-nje-pro,1.000000,,0.000000,1.000000,1,3,3
+rap,Rapa Nui,poz-pol-pro,Proto-Polynesian,poz-pol-pro,0.870968,poz-pro,0.430108,0.440860,1,93,176
+rar,Rarotongan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,0.933333,poz-pro,0.666667,0.266667,1,30,83
+rau,Raute,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+raw,Rawang,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,8,8
+ray,Rapa,,,poz-oce-pro,1.000000,poz-pol-pro,1.000000,0.000000,0,1,3
+rbl,East Miraya Bikol,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.785714,map-pro,0.500000,0.285714,1,14,24
+rcf,Réunion Creole French,fr,French,fr,1.000000,,0.000000,1.000000,1,281,281
+rej,Rejang,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.166667,0.833333,1,6,7
+rel,Rendille,cus-som-pro,Proto-Somaloid,cus-som-pro,1.000000,,0.000000,1.000000,1,1,1
+rgn,Romagnol,la,Latin,la,1.000000,ine-pro,0.002717,0.997283,1,368,455
+rhg,Rohingya,sa,Sanskrit,sa,0.894737,pra,0.157895,0.736842,1,19,26
+rif,Tarifit,ber-pro,Proto-Berber,ber-pro,1.000000,afa-pro,0.006849,0.993151,1,146,147
+rim,Nyaturu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+rjs,Rajbanshi,,,sa,0.600000,pra,0.400000,0.200000,0,5,5
+rkh,Rakahanga-Manihiki,,,poz-oce-pro,1.000000,poz-pol-pro,1.000000,0.000000,0,1,3
+rki,Rakhine,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+rkt,Kamta,sa,Sanskrit,sa,0.818182,pra,0.181818,0.636364,1,11,13
+rm,Romansh,la,Latin,la,1.000000,ine-pro,0.053812,0.946188,1,892,953
+rme,Angloromani,rom,Romani,rom,1.000000,sa,0.200000,0.800000,1,20,25
+rmf,Kalo Finnish Romani,,,sa,1.000000,iir-pro,0.875000,0.125000,0,8,23
+rmg,Traveller Norwegian,rom,Romani,rom,1.000000,sa,0.085714,0.914286,1,35,40
+rmo,Sinte Romani,sa,Sanskrit,sa,1.000000,pra,0.500000,0.500000,1,2,3
+rmq,Caló,rom,Romani,rom,0.833333,sa,0.388889,0.444444,1,18,30
+rmt,Domari,sa,Sanskrit,sa,1.000000,iir-pro,0.050000,0.950000,1,20,22
+rmu,Tavringer Romani,rom,Romani,rom,1.000000,,0.000000,1.000000,1,1,1
+rng,Ronga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+rnw,Rungwa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+ro,Romanian,la,Latin,la,0.997290,itc-pro,0.035230,0.962060,1,2214,2394
+roa-ang,Angevin,,,fro,1.000000,la,0.800000,0.200000,0,5,9
+roa-bbn,Bourbonnais-Berrichon,fro,Old French,fro,1.000000,la,0.500000,0.500000,1,2,3
+roa-brg,Bourguignon,la,Latin,la,0.851852,fro,0.307407,0.544444,1,270,313
+roa-cha,Champenois,,,fro,0.728395,la,0.711934,0.016461,0,243,353
+roa-fcm,Franc-Comtois,la,Latin,la,0.815534,fro,0.553398,0.262136,1,103,141
+roa-gal,Gallo,,,fro,0.882353,la,0.725490,0.156863,0,51,90
+roa-gis,Gallo-Italic of Sicily,la,Latin,la,1.000000,,0.000000,1.000000,1,6,6
+roa-leo,Leonese,la,Latin,la,0.979452,roa-ole,0.089041,0.890411,1,146,163
+roa-lor,Lorrain,fro,Old French,fro,0.863636,la,0.272727,0.590909,1,22,25
+roa-oca,Old Catalan,la,Latin,la,1.000000,,0.000000,1.000000,1,44,44
+roa-ole,Old Leonese,la,Latin,la,1.000000,itc-pro,0.020833,0.979167,1,96,98
+roa-ona,Old Navarro-Aragonese,la,Latin,la,1.000000,itc-pro,0.071429,0.928571,1,14,15
+roa-opt,Old Galician-Portuguese,la,Latin,la,1.000000,ine-pro,0.043544,0.956456,1,666,732
+roa-poi,Poitevin-Saintongeais,,,fro,0.859155,la,0.690141,0.169014,0,71,111
+roa-tar,Tarantino,la,Latin,la,1.000000,itc-pro,0.136364,0.863636,1,44,53
+rob,Tae',poz-pro,Proto-Malayo-Polynesian,poz-pro,0.800000,map-pro,0.400000,0.400000,1,5,8
+roe,Ronji,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,2
+rog,Northern Roglai,,,cmc-pro,0.875000,poz-pro,0.750000,0.125000,0,8,18
+rol,Romblomanon,,,poz-pro,0.857143,phi-pro,0.714286,0.142857,0,7,15
+rom,Romani,sa,Sanskrit,sa,0.874372,pra,0.231156,0.643216,1,199,259
+rop,Australian Kriol,en,English,en,1.000000,,0.000000,1.000000,1,56,56
+rro,Roro,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+rsk,Pannonian Rusyn,sla-pro,Proto-Slavic,sla-pro,0.846523,zlw-osk,0.187050,0.659472,1,417,441
+rth,Ratahan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+rtm,Rotuman,,,poz-oce-pro,0.923077,poz-pro,0.846154,0.076923,0,26,71
+ru,Russian,sla-pro,Proto-Slavic,sla-pro,0.936066,orv,0.148363,0.787703,1,3269,3869
+rub,Gungu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.307692,0.692308,1,13,17
+ruc,Ruuli,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+rue,Carpathian Rusyn,sla-pro,Proto-Slavic,sla-pro,0.884058,orv,0.311594,0.572464,1,138,200
+ruf,Luguru,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.200000,0.800000,1,5,6
+rug,Roviana,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+ruo,Istro-Romanian,la,Latin,la,1.000000,ine-pro,0.178082,0.821918,1,73,97
+rup,Aromanian,la,Latin,la,0.997632,ine-pro,0.018946,0.978686,1,1689,1750
+ruq,Megleno-Romanian,la,Latin,la,1.000000,ine-pro,0.010526,0.989474,1,285,289
+rut,Rutul,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,,0.000000,1.000000,1,1,1
+rw,Rwanda-Rundi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.025157,0.974843,1,159,163
+ryn,Northern Amami Ōshima,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,0.909091,jpx-pro,0.454545,0.454545,1,11,15
+rys,Yaeyama,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.607143,0.392857,1,28,45
+ryu,Okinawan,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,0.950980,jpx-pro,0.627451,0.323529,1,102,161
+sa,Sanskrit,,,ine-pro,0.713243,iir-pro,0.491137,0.222106,0,1918,2340
+sac,Fox,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.052632,0.947368,1,19,20
+sah,Yakut,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,359,361
+sai-opo,Opón,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+sai-pur,Purukotó,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+sai-pyk,Pykobjê,sai-nje-pro,Proto-Northern Jê,sai-nje-pro,1.000000,,0.000000,1.000000,1,2,2
+sai-sap,Sapará,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+sai-tap,Tapayuna,sai-nje-pro,Proto-Northern Jê,sai-nje-pro,1.000000,,0.000000,1.000000,1,3,3
+sai-tar-pro,Proto-Taranoan,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+sai-way,Wayumara,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,2,2
+sai-yao,Yao (South America),sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,27,27
+saj,Sahu,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,6,6
+sam,Samaritan Aramaic,sem-pro,Proto-Semitic,sem-pro,0.666667,arc,0.333333,0.333333,1,6,6
+saq,Samburu,sdv-nil-pro,Proto-Nilotic,sdv-nil-pro,1.000000,,0.000000,1.000000,1,1,1
+sas,Sasak,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.647059,0.352941,1,17,28
+sat,Santali,aav-pro,Proto-Austroasiatic,aav-pro,0.875000,mun-pro,0.125000,0.750000,1,16,16
+saz,Saurashtra,sa,Sanskrit,sa,0.791667,pra,0.458333,0.333333,1,24,37
+sbl,Botolan Sambal,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.750000,0.250000,1,4,9
+sbv,Sabine,,,ine-pro,1.000000,itc-pro,1.000000,0.000000,0,1,2
+sbx,Seberuang,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,,0.000000,1.000000,1,1,1
+sc,Sardinian,la,Latin,la,0.993344,itc-pro,0.106489,0.886855,1,601,712
+scb,Chut,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,1.000000,,0.000000,1.000000,1,7,7
+sce,Dongxiang,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,32,32
+scl,Shina,sa,Sanskrit,sa,0.945946,ine-pro,0.432432,0.513514,1,37,59
+scn,Sicilian,la,Latin,la,0.995890,ine-pro,0.012329,0.983562,1,730,755
+sco,Scots,,,enm,0.728833,ang,0.667048,0.061785,0,874,1730
+scx,Sicel,itc-pro,Proto-Italic,itc-pro,1.000000,,0.000000,1.000000,1,2,2
+sd,Sindhi,sa,Sanskrit,sa,0.821317,pra,0.343260,0.478056,1,638,789
+sda,Toraja-Sa'dan,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.375000,0.625000,1,8,12
+sdc,Sassarese,la,Latin,la,0.858586,itc-pro,0.444444,0.414141,1,99,151
+sdg,Savi,sa,Sanskrit,sa,1.000000,,0.000000,1.000000,1,7,7
+sdh,Southern Kurdish,iir-pro,Proto-Indo-Iranian,iir-pro,0.750000,ine-pro,0.500000,0.250000,1,4,7
+sdn,Gallurese,la,Latin,la,0.689655,itc-pro,0.275862,0.413793,1,29,33
+sdo,Bukar-Sadung Bidayuh,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+se,Northern Sami,smi-pro,Proto-Sami,smi-pro,0.996075,urj-pro,0.040031,0.956044,1,1274,1321
+sea,Semai,mkh-pro,Proto-Mon-Khmer,mkh-pro,1.000000,,0.000000,1.000000,1,7,7
+sed,Sedang,mkh-ban-pro,Proto-Bahnaric,mkh-ban-pro,1.000000,,0.000000,1.000000,1,1,1
+see,Seneca,iro-nor-pro,Proto-North Iroquoian,iro-nor-pro,1.000000,iro-pro,0.500000,0.500000,1,2,3
+seh,Sena,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.083333,0.916667,1,24,26
+sek,Sekani,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,5,5
+sel-nor,Northern Selkup,,,syd-pro,0.850000,urj-pro,0.800000,0.050000,0,20,37
+sel-pro,Proto-Selkup,,,syd-pro,0.800000,urj-pro,0.750000,0.050000,0,20,31
+sel-sou,Southern Selkup,syd-pro,Proto-Samoyedic,syd-pro,0.901639,urj-pro,0.459016,0.442623,1,61,92
+sem-amm,Ammonite,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,3,3
+sem-dum,Dumaitic,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+sem-pro,Proto-Semitic,afa-pro,Proto-Afroasiatic,afa-pro,1.000000,,0.000000,1.000000,1,23,23
+sem-saf,Safaitic,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,5,5
+sem-srb,Old South Arabian,sem-pro,Proto-Semitic,sem-pro,0.962963,sem-wes-pro,0.037037,0.925926,1,27,27
+sem-tay,Taymanitic,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,4,4
+sem-wes-pro,Proto-West Semitic,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,6,6
+ser,Kitanemuk,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,2,2
+sga,Old Irish,cel-pro,Proto-Celtic,cel-pro,0.951372,ine-pro,0.213217,0.738155,1,802,960
+sgb,Mag-Anchi Ayta,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+sgd,Surigaonon,,,poz-pro,0.882353,map-pro,0.705882,0.176471,0,17,37
+sgh,Shughni,,,ira-pro,0.571429,iir-pro,0.476190,0.095238,0,21,42
+sgi,Suga,alv-pro,Proto-Atlantic-Congo,alv-pro,1.000000,,0.000000,1.000000,1,1,1
+sgp,Singpho,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+sgs,Samogitian,ine-bsl-pro,Proto-Balto-Slavic,ine-bsl-pro,1.000000,ine-pro,0.600000,0.400000,1,10,16
+sh,Serbo-Croatian,sla-pro,Proto-Slavic,sla-pro,0.989110,ine-pro,0.064196,0.924914,1,5234,5835
+shh,Shoshone,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,1,1
+shi,Tashelhit,ber-pro,Proto-Berber,ber-pro,0.976190,afa-pro,0.029762,0.946429,1,168,169
+shn,Shan,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,88,88
+shs,Shuswap,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,1,1
+shu,Chadian Arabic,ar,Arabic,ar,1.000000,,0.000000,1.000000,1,1,1
+shy,Tachawit,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,2,2
+si,Sinhalese,sa,Sanskrit,sa,0.954416,pra,0.125356,0.829060,1,351,393
+sia,Akkala Sami,smi-pro,Proto-Sami,smi-pro,1.000000,urj-pro,0.083969,0.916031,1,131,142
+sid,Sidamo,cus-pro,Proto-Cushitic,cus-pro,1.000000,afa-pro,0.500000,0.500000,1,2,3
+sij,Numbami,,,map-pro,1.000000,poz-cet-pro,1.000000,0.000000,0,1,5
+sio-pro,Proto-Siouan,nai-sca-pro,Proto-Siouan-Catawban,nai-sca-pro,1.000000,,0.000000,1.000000,1,2,2
+sip,Sikkimese,,,sit-pro,0.815789,sit-bdi-pro,0.578947,0.236842,0,38,53
+sit-aao-pro,Proto-Central Naga,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,11,11
+sit-bdi-pro,Proto-Bodish,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,82,82
+sit-bok,Bokar,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+sit-jap,Japhug,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,15,15
+sit-khp-pro,Proto-Puroik,sit-khb-pro,Proto-Kho-Bwa,sit-khb-pro,0.666667,sit-pro,0.333333,0.333333,1,3,3
+sit-khw-pro,Proto-Western Kho-Bwa,,,sit-khb-pro,0.500000,sit-pro,0.500000,0.000000,0,4,4
+sit-nas-pro,Proto-Naish,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,96,96
+sit-sit,Situ,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,10,10
+sit-tam-pro,Proto-Tamangic,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+sit-tgm,Tangam,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,3,3
+sit-tsh,Tshobdun,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+sit-zbu,Zbu,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+sjd,Kildin Sami,smi-pro,Proto-Sami,smi-pro,0.995739,urj-pro,0.076705,0.919034,1,704,755
+sje,Pite Sami,smi-pro,Proto-Sami,smi-pro,0.997840,urj-pro,0.028078,0.969762,1,463,475
+sjk,Kemi Sami,smi-pro,Proto-Sami,smi-pro,1.000000,,0.000000,1.000000,1,8,8
+sjm,Mapun,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,4,6
+sjo,Xibe,mnc,Manchu,mnc,0.952381,tuw-pro,0.095238,0.857143,1,21,22
+sjs,Senhaja de Srair,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,33,33
+sjt,Ter Sami,smi-pro,Proto-Sami,smi-pro,0.975610,urj-pro,0.162602,0.813008,1,123,140
+sju,Ume Sami,smi-pro,Proto-Sami,smi-pro,1.000000,urj-pro,0.019802,0.980198,1,101,103
+sjw,Shawnee,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.500000,0.500000,1,2,3
+sk,Slovak,sla-pro,Proto-Slavic,sla-pro,0.860304,zlw-osk,0.144537,0.715768,1,1446,1508
+skb,Saek,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,29,29
+ski,Sika,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,2,4
+skr,Saraiki,sa,Sanskrit,sa,0.872483,pra,0.315436,0.557047,1,149,241
+sky,Sikaiana,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-pro,0.428571,0.571429,1,7,14
+skz,Sekar,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+sl,Slovene,sla-pro,Proto-Slavic,sla-pro,0.992580,ine-bsl-pro,0.065952,0.926628,1,1213,1369
+sla-pro,Proto-Slavic,,,ine-bsl-pro,0.644101,ine-pro,0.557060,0.087041,0,517,628
+sle,Sholaga,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,10,10
+slm,Pangutaran Sama,,,map-pro,0.714286,poz-pro,0.714286,0.000000,0,7,10
+slp,Lamaholot,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+slr,Salar,trk-pro,Proto-Turkic,trk-pro,0.986111,trk-eog,0.013889,0.972222,1,288,289
+sm,Samoan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,0.836735,poz-pro,0.537415,0.299320,1,147,335
+sma,Southern Sami,smi-pro,Proto-Sami,smi-pro,0.993976,urj-pro,0.054217,0.939759,1,166,174
+smi-pro,Proto-Sami,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,175,175
+smj,Lule Sami,smi-pro,Proto-Sami,smi-pro,0.998557,urj-pro,0.027417,0.971140,1,693,711
+smk,Bolinao,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.714286,0.285714,1,7,17
+sml,Central Sama,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+smn,Inari Sami,smi-pro,Proto-Sami,smi-pro,1.000000,urj-pro,0.033898,0.966102,1,354,366
+smp,Samaritan Hebrew,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+smr,Simeulue,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,4,8
+sms,Skolt Sami,smi-pro,Proto-Sami,smi-pro,1.000000,urj-pro,0.089783,0.910217,1,323,352
+smw,Sumbawa,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+sn,Shona,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.034247,0.965753,1,146,153
+snb,Sebuyau,poz-mly-pro,Proto-Malayic,poz-mly-pro,1.000000,map-pro,0.500000,0.500000,1,2,4
+snc,Sinaugoro,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.500000,0.500000,1,2,3
+sne,Bau Bidayuh,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.700000,0.300000,1,10,17
+so,Somali,afa-pro,Proto-Afroasiatic,afa-pro,0.600000,cus-som-pro,0.333333,0.266667,1,15,15
+sob,Sobei,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+sog,Sogdian,ira-pro,Proto-Iranian,ira-pro,0.909091,iir-pro,0.181818,0.727273,1,11,13
+spx,South Picene,itc-pro,Proto-Italic,itc-pro,0.894737,ine-pro,0.105263,0.789474,1,19,19
+sq,Albanian,,,ine-pro,0.623563,sqj-pro,0.497126,0.126437,0,348,403
+sqj-pro,Proto-Albanian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,51,52
+sqt,Soqotri,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,7,7
+squ,Squamish,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,4,4
+srb,Sora,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,mun-pro,0.117647,0.882353,1,17,19
+srh,Sarikoli,,,ine-pro,1.000000,ira-pro,1.000000,0.000000,0,3,8
+srk,Serudung Murut,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+srn,Sranan Tongo,en,English,en,1.000000,,0.000000,1.000000,1,1,1
+srs,Tsuut'ina,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,5,5
+srv,Waray Sorsogon,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.769231,map-pro,0.461538,0.307692,1,13,22
+ss,Swazi,bnt-pro,Proto-Bantu,bnt-pro,0.856436,bnt-ngu-pro,0.143564,0.712871,1,202,206
+ssb,Southern Sama,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+ssc,Suba-Simbiti,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.142857,0.857143,1,7,8
+ssf,Thao,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,39,39
+ssq,So'a,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+st,Sotho,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.035398,0.964602,1,113,119
+stn,Owa,,,poz-oce-pro,1.000000,pqe-pro,1.000000,0.000000,0,1,2
+stp,Southeastern Tepehuan,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,8,8
+stq,Saterland Frisian,gmw-pro,Proto-West Germanic,gmw-pro,0.710390,gem-pro,0.405195,0.305195,1,770,1077
+str,Saanich,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,1,1
+stv,Silt'e,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,1,1
+stw,Satawalese,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+sty,Siberian Tatar,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,1,1
+su,Sundanese,,,poz-pro,0.564220,osn,0.412844,0.151376,0,218,267
+suv,Puroik,sit-khp-pro,Proto-Puroik,sit-khp-pro,1.000000,,0.000000,1.000000,1,1,1
+suy,Suyá,sai-nje-pro,Proto-Northern Jê,sai-nje-pro,1.000000,,0.000000,1.000000,1,1,1
+sv,Swedish,,,non,0.690501,gem-pro,0.664927,0.025574,0,1916,3587
+sva,Svan,ccs-pro,Proto-Kartvelian,ccs-pro,1.000000,,0.000000,1.000000,1,89,90
+svm,Slavomolisano,sh,Serbo-Croatian,sh,0.953846,sla-pro,0.076923,0.876923,1,65,70
+sw,Swahili,,,bnt-pro,0.593023,bnt-sab-pro,0.432171,0.160853,0,516,538
+swb,Maore Comorian,bnt-pro,Proto-Bantu,bnt-pro,1.000000,bnt-sab-pro,0.222222,0.777778,1,9,12
+swg,Swabian,,,goh,0.833333,gem-pro,0.666667,0.166667,0,6,16
+swn,Fogaha,ber-pro,Proto-Berber,ber-pro,1.000000,,0.000000,1.000000,1,1,1
+sxb,Suba,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.166667,0.833333,1,6,7
+sxn,Sangir,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,6,12
+sxr,Saaroa,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,20,20
+syc,Classical Syriac,,,sem-pro,0.592760,arc,0.361991,0.230769,0,221,228
+syd-pro,Proto-Samoyedic,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,188,188
+syl,Sylheti,sa,Sanskrit,sa,0.887500,pra,0.200000,0.687500,1,160,211
+sza,Semelai,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,2,2
+szd,Seru,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+szl,Silesian,zlw-opl,Old Polish,zlw-opl,0.926471,sla-pro,0.076471,0.850000,1,1020,1023
+szv,Isubu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+szy,Sakizaya,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,47,47
+ta,Tamil,dra-pro,Proto-Dravidian,dra-pro,0.810316,oty,0.216306,0.594010,1,601,634
+taa,Lower Tanana,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.003571,0.996429,1,280,281
+tab,Tabasaran,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,cau-nec-pro,0.333333,0.666667,1,3,4
+tai-pro,Proto-Tai,qfa-tak-pro,Proto-Kra-Dai,qfa-tak-pro,1.000000,,0.000000,1.000000,1,9,9
+tai-swe-pro,Proto-Southwestern Tai,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,2,2
+tao,Yami,,,poz-pro,0.821429,map-pro,0.732143,0.089286,0,56,105
+tar,Central Tarahumara,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,11,11
+tau,Upper Tanana,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,3,3
+tay,Atayal,map-ata-pro,Proto-Atayalic,map-ata-pro,0.941176,map-pro,0.529412,0.411765,1,17,25
+tbc,Takia,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,2
+tbk,Calamian Tagbanwa,,,map-pro,1.000000,phi-pro,1.000000,0.000000,0,2,6
+tbl,Tboli,,,map-pro,0.857143,poz-pro,0.857143,0.000000,0,7,15
+tbq-blg,Bailang,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+tbq-kuk-pro,Proto-Kuki-Chin,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,7,7
+tbt,Kitembo,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+tbw,Aborlan Tagbanwa,phi-pro,Proto-Philippine,phi-pro,1.000000,map-pro,0.333333,0.666667,1,3,5
+tby,Tabaru,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,9,9
+tcb,Tanacross,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,117,117
+tcs,Torres Strait Creole,en,English,en,1.000000,,0.000000,1.000000,1,26,26
+tcx,Toda,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,7,7
+tcy,Tulu,dra-pro,Proto-Dravidian,dra-pro,0.945455,dra-sdo-pro,0.054545,0.890909,1,55,55
+tdd,Tai Nüa,tai-pro,Proto-Tai,tai-pro,1.000000,tai-swe-pro,0.014286,0.985714,1,70,71
+tdg,Western Tamang,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,2,2
+tdh,Thulung,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+tdj,Tajio,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+tdy,Tadyawan,,,map-pro,0.666667,phi-pro,0.666667,0.000000,0,3,6
+te,Telugu,dra-pro,Proto-Dravidian,dra-pro,0.898462,dra-ote,0.135385,0.763077,1,325,338
+tea,Temiar,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,1,1
+teg,Teke-Tege,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,8,8
+tet,Tetum,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.976000,map-pro,0.192000,0.784000,1,125,148
+tfn,Dena'ina,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,150,150
+tft,Ternate,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,17,17
+tg,Tajik,iir-pro,Proto-Indo-Iranian,iir-pro,0.611111,ine-pro,0.333333,0.277778,1,18,27
+tgb,Tobilung,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,6,9
+tgn,Tandaganon,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,6,13
+tgp,Tangoa,,,poz-oce-pro,1.000000,pqe-pro,1.000000,0.000000,0,1,2
+tgx,Tagish,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+th,Thai,tai-pro,Proto-Tai,tai-pro,1.000000,qfa-tak-pro,0.004237,0.995763,1,236,238
+thm,Thavung,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,0.777778,aav-pro,0.111111,0.666667,1,9,9
+thp,Thompson,sal-pro,Proto-Salish,sal-pro,1.000000,,0.000000,1.000000,1,2,2
+tht,Tahltan,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,1,1
+ti,Tigrinya,sem-pro,Proto-Semitic,sem-pro,0.900000,sem-wes-pro,0.100000,0.800000,1,60,60
+tig,Tigre,sem-pro,Proto-Semitic,sem-pro,0.827586,sem-wes-pro,0.172414,0.655172,1,58,58
+tih,Timugon Murut,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.400000,0.600000,1,5,7
+tik,Tikar,alv-pro,Proto-Atlantic-Congo,alv-pro,1.000000,,0.000000,1.000000,1,2,2
+tin,Tindi,cau-and-pro,Proto-Andian,cau-and-pro,0.666667,cau-ava-pro,0.333333,0.333333,1,3,3
+tiy,Tiruray,,,poz-pro,0.727273,map-pro,0.545455,0.181818,0,11,19
+tji,Northern Tujia,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+tjl,Tai Laing,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,1,1
+tk,Turkmen,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,177,177
+tkd,Tukudede,poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-cet-pro,1.000000,,0.000000,1.000000,1,1,1
+tke,Takwane,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+tkl,Tokelauan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,0.961165,poz-pro,0.203883,0.757282,1,103,152
+tkn,Tokunoshima,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.333333,0.666667,1,3,4
+tkp,Tikopia,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-oce-pro,0.500000,0.500000,1,8,20
+tkr,Tsakhur,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,,0.000000,1.000000,1,1,1
+tkw,Teanu,,,poz-oce-pro,0.882353,poz-pro,0.764706,0.117647,0,34,80
+tl,Tagalog,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.795964,map-pro,0.208520,0.587444,1,446,538
+tlb,Tobelo,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,1,1
+tli,Tlingit,xnd-pro,Proto-Na-Dene,xnd-pro,1.000000,,0.000000,1.000000,1,3,3
+tlj,Talinga-Bwisi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.312500,0.687500,1,16,21
+tll,Tetela,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,4,4
+tlm,Tolomako,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.500000,0.500000,1,2,3
+tly,Talysh,ira-pro,Proto-Iranian,ira-pro,0.711864,ine-pro,0.203390,0.508475,1,59,60
+tmh,Tuareg,ber-pro,Proto-Berber,ber-pro,0.937500,afa-pro,0.125000,0.812500,1,16,17
+tmo,Temoq,aav-pro,Proto-Austroasiatic,aav-pro,1.000000,,0.000000,1.000000,1,1,1
+tmz,Tamanaku,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+tn,Tswana,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.035088,0.964912,1,114,120
+tnq,Taíno,awd-pro,Proto-Arawak,awd-pro,1.000000,awd-taa-pro,0.400000,0.600000,1,5,7
+tnt,Tontemboan,phi-pro,Proto-Philippine,phi-pro,1.000000,map-pro,0.750000,0.250000,1,4,10
+to,Tongan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,0.855670,poz-oce-pro,0.556701,0.298969,1,97,240
+tog,Tonga (Malawi),bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.029412,0.970588,1,34,35
+toh,Tonga (Mozambique),bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+toi,Tonga (Zambia),bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.045455,0.954545,1,22,23
+toj,Tojolabal,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,1,1
+tol,Tolowa,ath-pro,Proto-Athabaskan,ath-pro,1.000000,,0.000000,1.000000,1,27,27
+tom,Tombulu,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+tou,Tho,mkh-vie-pro,Proto-Vietic,mkh-vie-pro,1.000000,,0.000000,1.000000,1,21,21
+tox,Tobian,,,map-pro,0.500000,poz-mic-pro,0.500000,0.000000,0,2,2
+tpi,Tok Pisin,en,English,en,1.000000,enm,0.004320,0.995680,1,463,475
+tpw,Old Tupi,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,0.932735,tup-pro,0.152466,0.780269,1,223,242
+tr,Turkish,ota,Ottoman Turkish,ota,0.954717,trk-pro,0.096415,0.858302,1,5300,5823
+trg,Lishán Didán,arc,Aramaic,arc,1.000000,afa-pro,0.142857,0.857143,1,7,8
+tri,Trió,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,sai-tar-pro,0.062500,0.937500,1,16,17
+trk-dkh,Dukhan,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,1,1
+trk-eog,Early Old Oghuz,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,13,13
+trk-oat,Old Anatolian Turkish,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,148,148
+trm,Tregami,,,iir-pro,1.000000,ine-pro,0.857143,0.142857,0,14,35
+trp,Kokborok,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+trq,San Martín Itunyoso Triqui,omq-tri-pro,Proto-Triqui,omq-tri-pro,1.000000,,0.000000,1.000000,1,2,2
+tru,Turoyo,arc,Aramaic,arc,0.913978,sem-pro,0.139785,0.774194,1,93,100
+trv,Taroko,,,map-ata-pro,0.900000,map-pro,0.800000,0.100000,0,20,34
+trw,Torwali,sa,Sanskrit,sa,0.982143,iir-pro,0.303571,0.678571,1,56,88
+ts,Tsonga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.043478,0.956522,1,69,73
+tsc,Tswa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+tsd,Tsakonian,grc,Ancient Greek,grc,0.793103,ine-pro,0.206897,0.586207,1,29,34
+tsg,Tausug,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.893401,map-pro,0.243655,0.649746,1,197,247
+tsu,Tsou,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,26,26
+tt,Tatar,trk-pro,Proto-Turkic,trk-pro,0.986301,qwm,0.022831,0.963470,1,219,221
+tte,Bwanabwana,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ttg,Tutong,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+tti,Tobati,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-pro,0.500000,0.500000,1,4,6
+ttj,Tooro,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.046980,0.953020,1,149,156
+ttr,Tera,cdc-cbm-pro,Proto-Central Chadic,cdc-cbm-pro,1.000000,,0.000000,1.000000,1,2,2
+tts,Isan,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,10,10
+ttt,Tat,,,ine-pro,0.500000,iir-pro,0.428571,0.071429,0,14,25
+ttv,Titan,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,1,1
+tub,Tübatulabal,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,13,13
+tum,Tumbuka,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.050633,0.949367,1,237,250
+tup-gua-pro,Proto-Tupi-Guarani,tup-pro,Proto-Tupian,tup-pro,1.000000,,0.000000,1.000000,1,35,35
+tus,Tuscarora,,,iro-nor-pro,1.000000,iro-pro,1.000000,0.000000,0,1,2
+tuw-bal,Bala,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,8,8
+tuw-kkl,Kyakala,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,6,6
+tuw-sol,Solon,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,31,31
+tvl,Tuvaluan,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,poz-oce-pro,0.636364,0.363636,1,33,96
+tvn,Tavoyan,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+tvo,Tidore,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,3,3
+tvx,Taivoan,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,6,6
+twh,Tai Dón,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,10,10
+twu,Termanu,poz-cet-pro,Proto-Central-Eastern Malayo-Polynesian,poz-cet-pro,1.000000,,0.000000,1.000000,1,1,1
+twy,Tawoyan,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+txb,Tocharian B,,,ine-toc-pro,0.601852,ine-pro,0.583333,0.018519,0,216,258
+txe,Totoli,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.500000,0.500000,1,2,3
+txg,Tangut,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,28,28
+txh,Thracian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,11,11
+txm,Tomini,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+txs,Tonsea,map-pro,Proto-Austronesian,map-pro,1.000000,poz-pro,0.666667,0.333333,1,3,6
+txu,Kayapó,sai-nje-pro,Proto-Northern Jê,sai-nje-pro,1.000000,,0.000000,1.000000,1,4,4
+txx,Tatana,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+ty,Tahitian,poz-pol-pro,Proto-Polynesian,poz-pol-pro,0.794872,poz-pro,0.512821,0.282051,1,78,178
+tyj,Tai Do,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,10,10
+tyv,Tuvan,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,147,147
+tyx,Teke-Tyee,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.066667,0.933333,1,15,16
+tyz,Tày,tai-pro,Proto-Tai,tai-pro,1.000000,qfa-tak-pro,0.017857,0.982143,1,56,57
+tzh,Tzeltal,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,4,4
+tzj,Tz'utujil,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,1,1
+tzm,Central Atlas Tamazight,ber-pro,Proto-Berber,ber-pro,0.960526,afa-pro,0.078947,0.881579,1,76,79
+tzo,Tzotzil,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,11,11
+ubl,Buhi'non Bikol,,,poz-pro,0.857143,map-pro,0.666667,0.190476,0,21,39
+uby,Ubykh,cau-nwc-pro,Proto-Northwest Caucasian,cau-nwc-pro,1.000000,,0.000000,1.000000,1,5,5
+ude,Udihe,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,35,35
+udg,Muduga,dra-sdo-pro,Proto-South Dravidian,dra-sdo-pro,1.000000,,0.000000,1.000000,1,1,1
+udi,Udi,xag,Aghwan,xag,1.000000,cau-lzg-pro,0.040541,0.959459,1,74,78
+udm,Udmurt,urj-prm-pro,Proto-Permic,urj-prm-pro,0.899666,urj-pro,0.491639,0.408027,1,299,416
+ug,Uyghur,,,trk-pro,0.668317,chg,0.443069,0.225248,0,404,459
+uga,Ugaritic,sem-pro,Proto-Semitic,sem-pro,0.907407,sem-wes-pro,0.111111,0.796296,1,162,166
+uk,Ukrainian,sla-pro,Proto-Slavic,sla-pro,0.934303,orv,0.069665,0.864638,1,2268,2493
+ulb,Olukumi,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,0.882353,alv-yor-pro,0.117647,0.764706,1,17,18
+ulc,Ulch,tuw-pro,Proto-Tungusic,tuw-pro,1.000000,,0.000000,1.000000,1,40,40
+uli,Ulithian,poz-mic-pro,Proto-Micronesian,poz-mic-pro,1.000000,,0.000000,1.000000,1,14,14
+uln,Unserdeutsch,,,de,1.000000,gmh,1.000000,0.000000,0,1,3
+umb,Umbundu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.333333,0.666667,1,6,8
+umc,Marrucinian,itc-pro,Proto-Italic,itc-pro,1.000000,ine-pro,0.125000,0.875000,1,16,18
+umu,Munsee,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,40,40
+une,Uneme,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,1,1
+unm,Unami,alg-pro,Proto-Algonquian,alg-pro,0.981308,aql-pro,0.028037,0.953271,1,107,108
+unr,Mundari,mun-pro,Proto-Munda,mun-pro,1.000000,,0.000000,1.000000,1,1,1
+uon,Kulon,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,1,1
+ur,Urdu,sa,Sanskrit,sa,0.810160,pra,0.271390,0.538770,1,748,979
+urb,Urubú-Kaapor,tup-gua-pro,Proto-Tupi-Guarani,tup-gua-pro,1.000000,,0.000000,1.000000,1,3,3
+urh,Urhobo,alv-edo-pro,Proto-Edoid,alv-edo-pro,1.000000,,0.000000,1.000000,1,10,10
+urj-fin-pro,Proto-Finnic,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,228,228
+urj-koo,Old Komi,urj-prm-pro,Proto-Permic,urj-prm-pro,1.000000,urj-pro,0.222222,0.777778,1,9,11
+urj-kuk,Kukkuzi,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,,0.000000,1.000000,1,1,1
+urj-kya,Komi-Yazva,urj-prm-pro,Proto-Permic,urj-prm-pro,0.988764,urj-pro,0.539326,0.449438,1,89,136
+urj-mdv-pro,Proto-Mordvinic,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,61,61
+urj-prm-pro,Proto-Permic,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,183,184
+urj-ugr-pro,Proto-Ugric,urj-pro,Proto-Uralic,urj-pro,1.000000,,0.000000,1.000000,1,3,3
+urk,Urak Lawoi',,,poz-mly-pro,0.799163,poz-pro,0.573222,0.225941,0,239,379
+ush,Ushojo,sa,Sanskrit,sa,1.000000,ine-pro,0.500000,0.500000,1,2,3
+ute,Ute,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,1,1
+uum,Urum,trk-pro,Proto-Turkic,trk-pro,0.964286,qwm,0.035714,0.928571,1,56,56
+uun,Pazeh,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,32,32
+uve,West Uvean,,,poz-oce-pro,1.000000,poz-pol-pro,1.000000,0.000000,0,1,3
+uz,Uzbek,,,chg,0.592834,trk-pro,0.576547,0.016287,0,307,366
+vah,Varhadi,sa,Sanskrit,sa,0.789474,omr,0.368421,0.421053,1,19,31
+vav,Varli,sa,Sanskrit,sa,1.000000,pra,0.500000,0.500000,1,2,3
+ve,Venda,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.039216,0.960784,1,102,108
+vec,Venetan,la,Latin,la,1.000000,ine-pro,0.026846,0.973154,1,596,628
+vep,Veps,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,urj-pro,0.018286,0.981714,1,875,891
+vgr,Vaghri,,,pra,0.777778,sa,0.666667,0.111111,0,9,19
+vi,Vietnamese,,,mkh-vie-pro,0.676667,aav-pro,0.430000,0.246667,0,300,368
+vid,Vidunda,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.500000,0.500000,1,4,6
+vlp,Valpei,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+vls,West Flemish,,,dum,0.729412,gem-pro,0.541176,0.188235,0,85,162
+vma,Martuthunira,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,3,3
+vmf,East Franconian,,,gmw-pro,1.000000,goh,1.000000,0.000000,0,2,6
+vmk,Makhuwa-Shirima,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+vmw,Makhuwa,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.333333,0.666667,1,6,8
+vnk,Lovono,,,map-pro,0.500000,poz-oce-pro,0.500000,0.000000,0,2,2
+vnp,Vunapu,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+vot,Votic,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,urj-pro,0.016429,0.983571,1,1400,1425
+vra,Vera'a,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+vro,Võro,urj-fin-pro,Proto-Finnic,urj-fin-pro,1.000000,urj-pro,0.037415,0.962585,1,294,305
+wa,Walloon,,,fro,0.795987,la,0.742475,0.053512,0,299,480
+wab,Wab,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,2
+wam,Massachusett,alg-pro,Proto-Algonquian,alg-pro,1.000000,aql-pro,0.333333,0.666667,1,3,4
+war,Waray-Waray,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.847059,map-pro,0.576471,0.270588,1,85,141
+waw,Waiwai,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+way,Wayana,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,3,3
+wbk,Waigali,iir-pro,Proto-Indo-Iranian,iir-pro,0.935484,ine-pro,0.677419,0.258065,1,31,65
+wbl,Wakhi,,,iir-pro,0.500000,ine-pro,0.500000,0.000000,0,4,5
+wbp,Warlpiri,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+win,Winnebago,sio-pro,Proto-Siouan,sio-pro,1.000000,,0.000000,1.000000,1,1,1
+wiv,Muduapa,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.666667,0.333333,1,3,7
+wiy,Wiyot,aql-pro,Proto-Algic,aql-pro,1.000000,,0.000000,1.000000,1,3,3
+wkd,Mo,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,,0.000000,1.000000,1,1,1
+wlc,Mwali Comorian,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,3,3
+wli,Waioli,paa-nha-pro,Proto-North Halmahera,paa-nha-pro,1.000000,,0.000000,1.000000,1,1,1
+wlk,Wailaki,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.035714,0.964286,1,28,29
+wlm,Middle Welsh,,,cel-bry-pro,0.639344,cel-pro,0.606557,0.032787,0,61,105
+wlo,Wolio,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.958333,map-pro,0.583333,0.375000,1,24,37
+wls,Wallisian,poz-pol-pro,Proto-Polynesian,poz-pol-pro,1.000000,map-pro,0.571429,0.428571,1,7,18
+wmw,Mwani,bnt-pro,Proto-Bantu,bnt-pro,0.979592,alv-pro,0.081633,0.897959,1,49,56
+wne,Waneci,,,iir-pro,1.000000,ine-pro,1.000000,0.000000,0,1,3
+wni,Ndzwani Comorian,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.250000,0.750000,1,4,6
+wnk,Wanukaka,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+woc,Wogeo,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+woe,Woleaian,,,poz-mic-pro,0.842105,poz-oce-pro,0.631579,0.210526,0,19,50
+wrh,Wiradjuri,aus-cww-pro,Proto-Central New South Wales,aus-cww-pro,0.923077,aus-pam-pro,0.230769,0.692308,1,13,15
+wth,Wathaurong,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+wtm,Mewati,pra,Prakrit,pra,1.000000,sa,0.600000,0.400000,1,5,11
+wun,Bungu,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+wuv,Wuvulu-Aua,map-pro,Proto-Austronesian,map-pro,1.000000,poz-oce-pro,0.500000,0.500000,1,2,5
+wwo,Dorig,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,2,2
+wyb,Ngiyambaa,aus-cww-pro,Proto-Central New South Wales,aus-cww-pro,0.909091,aus-pam-pro,0.272727,0.636364,1,11,13
+wyi,Woiwurrung,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+wym,Vilamovian,,,goh,0.682692,gem-pro,0.653846,0.028846,0,416,1012
+wyy,Western Fijian,,,map-pro,1.000000,poz-oce-pro,1.000000,0.000000,0,1,3
+xae,Aequian,itc-pro,Proto-Italic,itc-pro,1.000000,,0.000000,1.000000,1,1,1
+xag,Aghwan,cau-lzg-pro,Proto-Lezghian,cau-lzg-pro,1.000000,cau-nec-pro,0.090909,0.909091,1,11,12
+xal,Kalmyk,xgn-pro,Proto-Mongolic,xgn-pro,0.866667,xwo,0.186667,0.680000,1,75,82
+xas,Kamassian,syd-pro,Proto-Samoyedic,syd-pro,0.942308,urj-pro,0.461538,0.480769,1,52,73
+xaw,Kawaiisu,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,1,1
+xbc,Bactrian,,,iir-pro,0.843750,ira-pro,0.718750,0.125000,0,64,136
+xbo,Bulgar,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,38,39
+xbr,Kambera,,,map-pro,0.857143,poz-pro,0.714286,0.142857,0,7,13
+xcb,Cumbric,,,cel-bry-pro,0.810811,cel-pro,0.783784,0.027027,0,37,69
+xce,Celtiberian,,,ine-pro,0.833333,cel-pro,0.666667,0.166667,0,6,9
+xcl,Old Armenian,ine-pro,Proto-Indo-European,ine-pro,0.996795,cel-pro,0.003205,0.993590,1,312,320
+xco,Khwarezmian,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,1,1
+xcr,Carian,,,ine-ana-pro,1.000000,ine-pro,1.000000,0.000000,0,1,2
+xcv,Chuvan,qfa-yuk-pro,Proto-Yukaghir,qfa-yuk-pro,1.000000,,0.000000,1.000000,1,2,2
+xda,Darkinjung,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+xdc,Dacian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,1,1
+xdk,Dharug,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+xdm,Edomite,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,3,3
+xeb,Eblaite,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,8,8
+xfa,Faliscan,itc-pro,Proto-Italic,itc-pro,0.926829,ine-pro,0.292683,0.634146,1,41,50
+xga,Galatian,cel-pro,Proto-Celtic,cel-pro,1.000000,,0.000000,1.000000,1,2,2
+xgf,Gabrielino-Fernandeño,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,3,3
+xgm,Darumbal,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,3,3
+xh,Xhosa,bnt-pro,Proto-Bantu,bnt-pro,0.884956,bnt-ngu-pro,0.115044,0.769912,1,226,231
+xhr,Hernican,itc-pro,Proto-Italic,itc-pro,1.000000,,0.000000,1.000000,1,4,4
+xhu,Hurrian,qfa-hur-pro,Proto-Hurro-Urartian,qfa-hur-pro,1.000000,,0.000000,1.000000,1,1,1
+xka,Kalkoti,sa,Sanskrit,sa,0.666667,inc-ash,0.250000,0.416667,1,12,12
+xkl,Bakung,,,poz-pro,1.000000,map-pro,0.800000,0.200000,0,10,20
+xkz,Kurtöp,,,sit-bdi-pro,0.700000,sit-pro,0.625000,0.075000,0,80,106
+xlc,Lycian,ine-pro,Proto-Indo-European,ine-pro,0.777778,ine-ana-pro,0.333333,0.444444,1,9,10
+xld,Lydian,ine-pro,Proto-Indo-European,ine-pro,1.000000,ine-ana-pro,0.142857,0.857143,1,7,8
+xln,Alanic,xsc-pro,Proto-Scythian,xsc-pro,0.750000,ira-pro,0.312500,0.437500,1,16,19
+xlp,Lepontic,cel-pro,Proto-Celtic,cel-pro,0.666667,ine-pro,0.333333,0.333333,1,3,3
+xls,Lusitanian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,2,2
+xlu,Luwian,ine-pro,Proto-Indo-European,ine-pro,0.826087,ine-ana-pro,0.347826,0.478261,1,23,27
+xly,Elymian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,1,1
+xme-ker,Kermanic,ira-pro,Proto-Iranian,ira-pro,0.884615,iir-pro,0.230769,0.653846,1,26,34
+xme-klt,Kilit,,,iir-pro,1.000000,ine-pro,1.000000,0.000000,0,1,2
+xme-old,Old Median,ira-pro,Proto-Iranian,ira-pro,0.800000,iir-pro,0.350000,0.450000,1,40,57
+xmf,Mingrelian,,,ccs-pro,0.537736,ccs-gzn-pro,0.471698,0.066038,0,212,214
+xmk,Ancient Macedonian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,2,2
+xmz,Mori Bawah,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+xnb,Kanakanabu,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,32,32
+xng,Middle Mongol,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,28,28
+xnt,Narragansett,alg-pro,Proto-Algonquian,alg-pro,1.000000,,0.000000,1.000000,1,11,11
+xog,Soga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.111111,0.888889,1,9,10
+xpg,Phrygian,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,29,30
+xpi,Pictish,cel-pro,Proto-Celtic,cel-pro,1.000000,cel-bry-pro,0.083333,0.916667,1,12,13
+xpm,Pumpokol,qfa-yen-pro,Proto-Yeniseian,qfa-yen-pro,1.000000,,0.000000,1.000000,1,35,35
+xpo,Pochutec,azc-nah-pro,Proto-Nahuan,azc-nah-pro,0.750000,azc-pro,0.416667,0.333333,1,12,14
+xpq,Mohegan-Pequot,alg-pro,Proto-Algonquian,alg-pro,0.950000,aql-pro,0.100000,0.850000,1,20,21
+xpr,Parthian,ira-pro,Proto-Iranian,ira-pro,0.909091,iir-pro,0.090909,0.818182,1,11,11
+xpu,Punic,phn,Phoenician,phn,0.982456,sem-pro,0.263158,0.719298,1,57,73
+xqa,Karakhanid,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,97,97
+xqt,Qatabanian,sem-pro,Proto-Semitic,sem-pro,1.000000,,0.000000,1.000000,1,6,6
+xrn,Arin,qfa-yen-pro,Proto-Yeniseian,qfa-yen-pro,1.000000,,0.000000,1.000000,1,22,22
+xsa,Sabaean,sem-pro,Proto-Semitic,sem-pro,0.973684,sem-wes-pro,0.026316,0.947368,1,38,38
+xsb,Sambali,,,poz-pro,0.821429,map-pro,0.642857,0.178571,0,28,52
+xsc-pro,Proto-Scythian,ira-pro,Proto-Iranian,ira-pro,0.925000,iir-pro,0.100000,0.825000,1,40,42
+xsc-sak-pro,Proto-Saka,,,ira-pro,0.666667,xsc-pro,0.666667,0.000000,0,3,4
+xsc-sar-pro,Proto-Sarmatian,,,ira-pro,0.500000,xsc-pro,0.500000,0.000000,0,10,13
+xsc-skw-pro,Proto-Saka-Wakhi,ira-pro,Proto-Iranian,ira-pro,1.000000,iir-pro,0.400000,0.600000,1,5,9
+xsl,South Slavey,ath-pro,Proto-Athabaskan,ath-pro,1.000000,xnd-pro,0.026316,0.973684,1,38,39
+xsr,Sherpa,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,sit-bdi-pro,0.022727,0.977273,1,44,45
+xsv,Sudovian,ine-bsl-pro,Proto-Balto-Slavic,ine-bsl-pro,0.928571,ine-pro,0.250000,0.678571,1,28,33
+xsy,Saisiyat,map-pro,Proto-Austronesian,map-pro,1.000000,,0.000000,1.000000,1,57,57
+xta,Alcozauca Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,16,16
+xti,Sinicahua Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,4,4
+xtm,Magdalena Peñasco Mixtec,omq-mxt-pro,Proto-Mixtec,omq-mxt-pro,1.000000,,0.000000,1.000000,1,12,12
+xto,Tocharian A,ine-toc-pro,Proto-Tocharian,ine-toc-pro,0.751678,ine-pro,0.476510,0.275168,1,149,184
+xua,Alu Kurumba,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,1,1
+xub,Betta Kurumba,dra-pro,Proto-Dravidian,dra-pro,0.750000,dra-sdo-pro,0.250000,0.500000,1,4,4
+xug,Kunigami,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.680000,0.320000,1,25,42
+xuj,Jennu Kurumba,dra-pro,Proto-Dravidian,dra-pro,1.000000,,0.000000,1.000000,1,4,4
+xum,Umbrian,itc-pro,Proto-Italic,itc-pro,0.945783,ine-pro,0.168675,0.777108,1,166,187
+xve,Venetic,ine-pro,Proto-Indo-European,ine-pro,1.000000,,0.000000,1.000000,1,7,7
+xvn,Vandalic,gem-pro,Proto-Germanic,gem-pro,1.000000,,0.000000,1.000000,1,28,30
+xvo,Volscian,itc-pro,Proto-Italic,itc-pro,1.000000,,0.000000,1.000000,1,7,7
+xvs,Vestinian,itc-pro,Proto-Italic,itc-pro,1.000000,ine-pro,0.333333,0.666667,1,3,4
+xwo,Written Oirat,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,6,6
+xyy,Yorta Yorta,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,3,3
+yah,Yazghulami,,,iir-pro,0.500000,ine-pro,0.500000,0.000000,0,4,8
+yai,Yaghnobi,,,ine-pro,0.913043,iir-pro,0.826087,0.086957,0,23,59
+yao,Yao (Africa),bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.054726,0.945274,1,201,212
+yap,Yapese,,,poz-oce-pro,0.833333,map-pro,0.666667,0.166667,0,6,12
+yaq,Yaqui,azc-pro,Proto-Uto-Aztecan,azc-pro,1.000000,,0.000000,1.000000,1,7,7
+yar,Yabarana,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+ybe,Western Yugur,trk-pro,Proto-Turkic,trk-pro,0.833333,oui,0.333333,0.500000,1,30,35
+ybh,Yakkha,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,4,4
+ycl,Lolopo,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,6,6
+ydg,Yidgha,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,2,2
+yej,Yevanic,grc,Ancient Greek,grc,1.000000,ine-pro,0.166667,0.833333,1,18,22
+yi,Yiddish,,,gem-pro,0.623518,goh,0.532609,0.090909,0,1012,2026
+yik,Dongshanba Lalo,tbq-lol-pro,Proto-Loloish,tbq-lol-pro,1.000000,,0.000000,1.000000,1,1,1
+yim,Yimchungru Naga,sit-pro,Proto-Sino-Tibetan,sit-pro,0.956522,sit-aao-pro,0.260870,0.695652,1,46,56
+yka,Yakan,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.812500,map-pro,0.437500,0.375000,1,16,20
+ykg,Northern Yukaghir,qfa-yuk-pro,Proto-Yukaghir,qfa-yuk-pro,1.000000,,0.000000,1.000000,1,98,98
+ykh,Khamnigan Mongol,xng,Middle Mongol,xng,0.800000,xgn-pro,0.400000,0.400000,1,5,6
+ykt,Kathu,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,1,1
+yly,Nyelâyu,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,poz-cet-pro,0.500000,0.500000,1,2,4
+yml,Iamalele,poz-oce-pro,Proto-Oceanic,poz-oce-pro,1.000000,,0.000000,1.000000,1,1,1
+ymr,Malasar,oty,Old Tamil,oty,1.000000,,0.000000,1.000000,1,1,1
+yns,Yansi,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,1,1
+yo,Yoruba,alv-yrd-pro,Proto-Yoruboid,alv-yrd-pro,0.883117,alv-yor-pro,0.103896,0.779221,1,154,160
+yog,Yogad,poz-pro,Proto-Malayo-Polynesian,poz-pro,0.810811,map-pro,0.513514,0.297297,1,37,64
+yoi,Yonaguni,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,0.959184,jpx-pro,0.591837,0.367347,1,49,76
+yol,Yola,enm,Middle English,enm,0.986957,ang,0.573913,0.413043,1,1380,2649
+yox,Yoron,jpx-ryu-pro,Proto-Ryukyuan,jpx-ryu-pro,1.000000,jpx-pro,0.375000,0.625000,1,8,11
+yrk-for,Forest Nenets,syd-pro,Proto-Samoyedic,syd-pro,0.800000,urj-pro,0.300000,0.500000,1,10,11
+yrk-tun,Tundra Nenets,syd-pro,Proto-Samoyedic,syd-pro,0.836158,urj-pro,0.474576,0.361582,1,177,232
+yrl,Nheengatu,tpw,Old Tupi,tpw,1.000000,tup-gua-pro,0.123529,0.876471,1,170,197
+ysc,Jassic,,,ine-pro,1.000000,ira-pro,1.000000,0.000000,0,1,2
+ysr,Sirenik,esx-esk-pro,Proto-Eskimo,esx-esk-pro,1.000000,,0.000000,1.000000,1,9,9
+yua,Yucatec Maya,myn-pro,Proto-Mayan,myn-pro,1.000000,,0.000000,1.000000,1,45,45
+yup,Yukpa,sai-car-pro,Proto-Cariban,sai-car-pro,1.000000,,0.000000,1.000000,1,1,1
+yur,Yurok,aql-pro,Proto-Algic,aql-pro,1.000000,,0.000000,1.000000,1,21,21
+yux,Southern Yukaghir,qfa-yuk-pro,Proto-Yukaghir,qfa-yuk-pro,1.000000,,0.000000,1.000000,1,29,29
+yuy,East Yugur,xgn-pro,Proto-Mongolic,xgn-pro,1.000000,,0.000000,1.000000,1,2,2
+ywl,Western Lalu,tbq-lol-pro,Proto-Loloish,tbq-lol-pro,1.000000,,0.000000,1.000000,1,1,1
+ywr,Yawuru,aus-nyu-pro,Proto-Nyulnyulan,aus-nyu-pro,1.000000,,0.000000,1.000000,1,3,3
+ywt,Xishanba Lalo,tbq-lol-pro,Proto-Loloish,tbq-lol-pro,1.000000,,0.000000,1.000000,1,1,1
+za,Zhuang,tai-pro,Proto-Tai,tai-pro,1.000000,,0.000000,1.000000,1,111,112
+zab,San Juan Guelavía Zapotec,omq-zpc-pro,Proto-Zapotec,omq-zpc-pro,1.000000,omq-zap-pro,0.687500,0.312500,1,16,27
+zad,Cajonos Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zaf,Ayoquesco Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zai,Isthmus Zapotec,omq-zpc-pro,Proto-Zapotec,omq-zpc-pro,1.000000,omq-zap-pro,0.571429,0.428571,1,7,13
+zak,Zanaki,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+zal,Zauzou,tbq-lol-pro,Proto-Loloish,tbq-lol-pro,1.000000,,0.000000,1.000000,1,1,1
+zav,Yatzachi Zapotec,omq-zpc-pro,Proto-Zapotec,omq-zpc-pro,1.000000,omq-zap-pro,0.750000,0.250000,1,4,7
+zaw,Mitla Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zbt,Batui,,,map-pro,1.000000,poz-pro,1.000000,0.000000,0,1,2
+zdj,Ngazidja Comorian,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.090909,0.909091,1,11,13
+zea,Zealandic,,,dum,0.888889,gem-pro,0.666667,0.222222,0,45,113
+zen,Zenaga,ber-pro,Proto-Berber,ber-pro,1.000000,afa-pro,0.058824,0.941176,1,17,18
+zga,Kinga,bnt-pro,Proto-Bantu,bnt-pro,1.000000,,0.000000,1.000000,1,2,2
+zh,Chinese,sit-pro,Proto-Sino-Tibetan,sit-pro,1.000000,,0.000000,1.000000,1,377,381
+zin,Zinza,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.125000,0.875000,1,8,9
+ziw,Zigula,bnt-pro,Proto-Bantu,bnt-pro,1.000000,alv-pro,0.172414,0.827586,1,29,34
+zkb,Koibal,syd-pro,Proto-Samoyedic,syd-pro,1.000000,urj-pro,0.750000,0.250000,1,4,7
+zkh,Khorezmian Turkic,trk-pro,Proto-Turkic,trk-pro,1.000000,,0.000000,1.000000,1,4,4
+zko,Kott,qfa-yen-pro,Proto-Yeniseian,qfa-yen-pro,1.000000,,0.000000,1.000000,1,29,29
+zku,Kaurna,aus-pam-pro,Proto-Pama-Nyungan,aus-pam-pro,1.000000,,0.000000,1.000000,1,1,1
+zle-ono,Old Novgorodian,sla-pro,Proto-Slavic,sla-pro,0.949686,ine-bsl-pro,0.075472,0.874214,1,159,175
+zle-ort,Old Ruthenian,,,sla-pro,0.522059,orv,0.477941,0.044118,0,136,184
+zls-chs,Church Slavonic,sla-pro,Proto-Slavic,sla-pro,0.925926,cu,0.111111,0.814815,1,27,31
+zlw-ocs,Old Czech,sla-pro,Proto-Slavic,sla-pro,1.000000,ine-pro,0.013562,0.986438,1,1106,1132
+zlw-opl,Old Polish,sla-pro,Proto-Slavic,sla-pro,0.998713,ine-bsl-pro,0.001287,0.997426,1,777,781
+zlw-osk,Old Slovak,sla-pro,Proto-Slavic,sla-pro,1.000000,ine-bsl-pro,0.016129,0.983871,1,124,129
+zlw-slv,Slovincian,sla-pro,Proto-Slavic,sla-pro,1.000000,,0.000000,1.000000,1,226,226
+zmi,Negeri Sembilan Malay,poz-pro,Proto-Malayo-Polynesian,poz-pro,1.000000,map-pro,0.750000,0.250000,1,4,10
+zoh,Chimalapa Zoque,nai-miz-pro,Proto-Mixe-Zoquean,nai-miz-pro,1.000000,,0.000000,1.000000,1,1,1
+zom,Zou,sit-pro,Proto-Sino-Tibetan,sit-pro,0.964286,tbq-kuk-pro,0.107143,0.857143,1,28,30
+zor,Rayón Zoque,nai-miz-pro,Proto-Mixe-Zoquean,nai-miz-pro,1.000000,,0.000000,1.000000,1,1,1
+zpf,San Pedro Quiatoni Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpi,Santa María Quiegolani Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpk,Tlacolulita Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpm,Mixtepec Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpo,Amatlán Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpq,Zoogocho Zapotec,omq-zpc-pro,Proto-Zapotec,omq-zpc-pro,1.000000,omq-zap-pro,0.636364,0.363636,1,11,18
+zpu,Yalálag Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpv,Chichicapan Zapotec,omq-zap-pro,Proto-Zapotecan,omq-zap-pro,1.000000,,0.000000,1.000000,1,2,2
+zpw,Zaniza Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zpz,Texmelucan Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zsr,Southern Rincon Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+ztg,Xanaguía Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+ztq,Quioquitani-Quierí Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zts,Tilquiapan Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zty,Yatee Zapotec,,,omq-zap-pro,1.000000,omq-zpc-pro,1.000000,0.000000,0,1,2
+zu,Zulu,bnt-pro,Proto-Bantu,bnt-pro,0.908475,bnt-ngu-pro,0.091525,0.816949,1,295,305
+zum,Kumzari,ira-pro,Proto-Iranian,ira-pro,1.000000,,0.000000,1.000000,1,1,1
+zza,Zazaki,,,ira-pro,0.608108,ine-pro,0.581081,0.027027,0,74,120
