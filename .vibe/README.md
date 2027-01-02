@@ -70,9 +70,14 @@ flowchart TB
 
 - `etylearn.py ancestry` emits Graphviz DOT. Use `dot -Tsvg graph.dot -o
   graph.svg` to render locally.
-- `make_lite.py` requires the Graphviz `dot` executable on `PATH` and writes
-  one `.md` file per example with an absolute `main`-branch image URL and
-  fenced DOT. SVG renderings are written to `examples/data/`.
+- `make_lite.py` needs the Graphviz `dot` executable, located via
+  `etylearn.find_dot()` (user spec 2027-01-02): `PATH` first, then
+  well-known install locations (`C:\Program Files\Graphviz\bin\dot.exe`,
+  `/usr/bin/dot`, `/opt/homebrew/bin/dot`, ...), so tests and the webapp
+  PDF endpoint work even when the process was started without Graphviz on
+  `PATH`. It writes one `.md` file per example with an absolute
+  `main`-branch image URL and fenced DOT. SVG renderings are written to
+  `examples/data/`.
 - The webapp renders the graph server-side to inline SVG via `dot -Tsvg`
   (no browser internet needed); when Graphviz is missing on the server it
   falls back to browser rendering with Viz.js (Graphviz compiled to
@@ -130,6 +135,26 @@ flowchart TB
   marks EXCEPT umlaut U+0308), LETTER_SUBSTITUTIONS (gmh/goh: ȥ→z, Ȥ→Z —
   extendable per-lang dict). grc keeps tonos+breathings. Unsafe langs pinned
   in tests: ar sh lt ro yo sa.
+- **Paren-strip lookup fallback (user spec 2027-01-02).** Last tiers of
+  `query_word_variants`, composed on every earlier tier: unwrap parens
+  (`(s)ten-` → `sten-`) then drop parenthesized groups (`(s)ten-` →
+  `ten-`). Exact/normalized/substitution matches always win first, so only
+  previously-dangling refs and queries change. Case: gem-pro:stunōną
+  (source_id 4541549) whose der template refs ine-pro:*(s)ten- — no exact
+  entry, so no parent edge; now resolves to ine-pro:sten- 'to groan' (the
+  ideal ine-pro:(s)tenh₂- 'to thunder' is unreachable — the ref itself
+  lacks the h₂). Measured on the full dump (scratchpad/scan_paren_refs.py):
+  8,952 distinct paren refs / 22,514 edge occurrences, 547 distinct already
+  resolve exactly; of the dangling occurrences drop-group fixes 6,359,
+  unwrap 337, both forms exist for 282 (152 distinct refs — unwrap tried
+  first, see the etylearn.py comment), 8,447 still dangle. Reverse
+  direction (entry carries the parens, ref does not — e.g. poz-pro ref
+  `aku` vs entry `(i-)aku`): 519 occurrences query-side stripping cannot
+  fix; would need entry-side aliasing at build time. Build-verified vs
+  base 046977d (full rebuild, scratchpad/diff_base_new.py): +7,151 edges
+  added, -1 removed — the removal is secondary-affix suppression on
+  es:estoconazo, which trades its secondary `-azo` edge for the correct
+  affix-base es:estocada now that `estoc(ada)` resolves.
 - **Language code aliases.** `LANG_ALIASES` dict + `lang_fallback_chain()`
   handle Wiktionary special codes (la-lat, en-US, de-AT, etc.). Fallback is
   transitive (la-eme → la-med → la) and cycle-safe. Original lang always
@@ -374,3 +399,20 @@ entry). Tiny langs (n_inh_entries=1) can still get spurious ancestors
 (computed from lite edges only). Exploration scripts in `scratchpad/`
 (explore_inh_*.py, margin_sweep.py, proto_exclusion.py, scan_exclusion.py,
 scan_onepass.py).
+
+## Pending (noted 2027-01-02, stuno-na-proto-germanic-source-id session)
+
+- **Rebuild main's `input/etym.db`.** The D:/etylearn DB is a 2027-01-01
+  19:48 build: it predates the lang-code aliases (e0f052b) and the
+  paren-strip tiers (eff759a). After merging, run `python build_db.py`
+  (auto-syncs lite) and re-run `python build_lang_ancestors.py` per the
+  section above. Build-verified effect of the paren tiers alone vs base
+  046977d: +7,151 edges, -1 (es:estoconazo secondary-affix suppression).
+- **Webapp servers need a restart** to pick up the persistent user PATH
+  that now includes `C:\Program Files\Graphviz\bin` (added 2027-01-02) so
+  `/api/ancestry/pdf` stops 500ing; `etylearn.find_dot()` also covers
+  processes started without it on PATH once this branch is merged.
+- **Optional follow-up:** reverse-direction paren refs (entry carries the
+  parens, ref does not — e.g. poz-pro ref `aku` vs entry `(i-)aku`, 519
+  edge occurrences) are not fixable query-side; they would need entry-side
+  aliasing at build time. Measured in `scratchpad/scan_paren_refs.py`.

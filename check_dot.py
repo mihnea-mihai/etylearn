@@ -1,10 +1,31 @@
 """Validate Graphviz DOT files and Markdown diagram references."""
 import os
 import re
+import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote
+
+# Same discovery as etylearn.find_dot (kept inline so this script stays
+# standalone): PATH first, then well-known install locations.
+_DOT_FALLBACK_PATHS = (
+    r'C:\Program Files\Graphviz\bin\dot.exe',
+    r'C:\Program Files (x86)\Graphviz\bin\dot.exe',
+    '/usr/bin/dot',
+    '/usr/local/bin/dot',
+    '/opt/homebrew/bin/dot',
+)
+
+
+def _find_dot():
+    found = shutil.which('dot')
+    if not found:
+        for path in _DOT_FALLBACK_PATHS:
+            if os.path.exists(path):
+                found = path
+                break
+    return found or 'dot'
 
 
 def check(path):
@@ -60,10 +81,11 @@ def check(path):
         return False
     try:
         result = subprocess.run(
-            ['dot', '-Tsvg'], input=dot_source, capture_output=True,
+            [_find_dot(), '-Tsvg'], input=dot_source, capture_output=True,
             text=True, encoding='utf-8')
     except FileNotFoundError:
-        print(f'{path}: Graphviz dot executable not found on PATH')
+        print(f'{path}: Graphviz dot executable not found on PATH '
+              'or in a well-known install location')
         return False
     except OSError as exc:
         print(f'{path}: cannot execute Graphviz dot: {exc}')

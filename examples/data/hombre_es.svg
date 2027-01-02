@@ -50,10 +50,27 @@
 <polygon fill="#666666" stroke="#666666" points="151.13,-257.3 147.63,-247.3 144.13,-257.3 151.13,-257.3"/>
 <text xml:space="preserve" text-anchor="middle" x="164.12" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
-<!-- omne_osp_noun -->
+<!-- hemo_la_human_noun -->
 <g id="node3" class="node">
+<title>hemo_la_human_noun</title>
+<g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/hemo" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;hemo&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alternative form of homō&lt;/I&gt;&lt;/FONT&gt;">
+<text xml:space="preserve" text-anchor="start" x="122.12" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
+<text xml:space="preserve" text-anchor="start" x="126.25" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">hemo</text>
+<text xml:space="preserve" text-anchor="start" x="104.12" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alternative form of homō</text>
+</a>
+</g>
+</g>
+<!-- hemo_la_human_noun&#45;&gt;homo_la_human_noun -->
+<g id="edge2" class="edge">
+<title>hemo_la_human_noun&#45;&gt;homo_la_human_noun</title>
+<path fill="none" stroke="#666666" d="M147.62,-392.04C147.62,-381.3 147.62,-367.75 147.62,-355.3"/>
+<polygon fill="#666666" stroke="#666666" points="151.13,-355.35 147.63,-345.35 144.13,-355.35 151.13,-355.35"/>
+<text xml:space="preserve" text-anchor="middle" x="163.38" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
+</g>
+<!-- omne_osp_noun -->
+<g id="node4" class="node">
 <title>omne_osp_noun</title>
-<g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/omne" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Spanish · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;omne&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;man&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/omne" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Spanish · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;omne&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;man&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="106" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Spanish · noun</text>
 <text xml:space="preserve" text-anchor="start" x="126.25" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">omne</text>
 <text xml:space="preserve" text-anchor="start" x="139.75" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">man</text>
@@ -68,9 +85,9 @@
 <text xml:space="preserve" text-anchor="middle" x="166" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- m_ine_pro_human_noun -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>m_ine_pro_human_noun</title>
-<g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ǵʰmṓ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;human (cf. Earthling)&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ǵʰmṓ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;human (cf. Earthling)&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="88" y="-601.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="124.75" y="-585.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ǵʰmṓ</text>
 <text xml:space="preserve" text-anchor="start" x="110.12" y="-577.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">human (cf. Earthling)</text>
@@ -94,32 +111,15 @@
 <polygon fill="#666666" stroke="#666666" points="151.13,-535.4 147.63,-525.4 144.13,-535.4 151.13,-535.4"/>
 <text xml:space="preserve" text-anchor="middle" x="166" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
-<!-- hemo_la_human_noun -->
-<g id="node5" class="node">
-<title>hemo_la_human_noun</title>
-<g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/hemo" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;hemo&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alternative form of homō&lt;/I&gt;&lt;/FONT&gt;">
-<text xml:space="preserve" text-anchor="start" x="122.12" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
-<text xml:space="preserve" text-anchor="start" x="126.25" y="-405.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">hemo</text>
-<text xml:space="preserve" text-anchor="start" x="104.12" y="-397.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alternative form of homō</text>
-</a>
-</g>
-</g>
-<!-- hemo_la_human_noun&#45;&gt;homo_la_human_noun -->
-<g id="edge2" class="edge">
-<title>hemo_la_human_noun&#45;&gt;homo_la_human_noun</title>
-<path fill="none" stroke="#666666" d="M147.62,-392.04C147.62,-381.3 147.62,-367.75 147.62,-355.3"/>
-<polygon fill="#666666" stroke="#666666" points="151.13,-355.35 147.63,-345.35 144.13,-355.35 151.13,-355.35"/>
-<text xml:space="preserve" text-anchor="middle" x="163.38" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
-</g>
 <!-- hem_itc_pro_man_noun&#45;&gt;hemo_la_human_noun -->
-<g id="edge6" class="edge">
+<g id="edge3" class="edge">
 <title>hem_itc_pro_man_noun&#45;&gt;hemo_la_human_noun</title>
 <path fill="none" stroke="#666666" d="M147.62,-482.03C147.62,-471.12 147.62,-457.36 147.62,-445.07"/>
 <polygon fill="#666666" stroke="#666666" points="151.13,-445.4 147.63,-435.4 144.13,-445.4 151.13,-445.4"/>
 <text xml:space="preserve" text-anchor="middle" x="166" y="-454.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- hominem_la_noun&#45;&gt;omne_osp_noun -->
-<g id="edge3" class="edge">
+<g id="edge4" class="edge">
 <title>hominem_la_noun&#45;&gt;omne_osp_noun</title>
 <path fill="none" stroke="#666666" d="M147.62,-196.31C147.62,-185.05 147.62,-171.43 147.62,-159.33"/>
 <polygon fill="#666666" stroke="#666666" points="151.13,-159.39 147.63,-149.39 144.13,-159.39 151.13,-159.39"/>
@@ -136,7 +136,7 @@
 </g>
 </g>
 <!-- d_m_ine_pro_earth_noun&#45;&gt;m_ine_pro_human_noun -->
-<g id="edge4" class="edge">
+<g id="edge5" class="edge">
 <title>d_m_ine_pro_earth_noun&#45;&gt;m_ine_pro_human_noun</title>
 <path fill="none" stroke="#666666" d="M84.98,-666.04C96.1,-653.26 110.68,-636.48 122.99,-622.33"/>
 <polygon fill="#666666" stroke="#666666" points="125.39,-624.91 129.31,-615.07 120.1,-620.32 125.39,-624.91"/>
@@ -154,7 +154,7 @@
 </g>
 </g>
 <!-- node_ine_pro_individualizing_nouns_suffix&#45;&gt;m_ine_pro_human_noun -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>node_ine_pro_individualizing_nouns_suffix&#45;&gt;m_ine_pro_human_noun</title>
 <path fill="none" stroke="#666666" d="M207.77,-662.31C197.03,-650.11 183.85,-635.15 172.58,-622.34"/>
 <polygon fill="#666666" stroke="#666666" points="175.36,-620.21 166.13,-615.02 170.11,-624.83 175.36,-620.21"/>

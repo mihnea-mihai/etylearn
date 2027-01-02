@@ -73,16 +73,33 @@
 <polygon fill="#666666" stroke="#666666" points="361.49,-55.89 351.53,-52.26 357.05,-61.3 361.49,-55.89"/>
 <text xml:space="preserve" text-anchor="middle" x="402.53" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
-<!-- aler_fro_go_verb -->
+<!-- alare_la_go_verb -->
 <g id="node5" class="node">
+<title>alare_la_go_verb</title>
+<g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/alare" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;alare&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
+<text xml:space="preserve" text-anchor="start" x="295.12" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
+<text xml:space="preserve" text-anchor="start" x="300.75" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">alare</text>
+<text xml:space="preserve" text-anchor="start" x="310.5" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
+</a>
+</g>
+</g>
+<!-- aler_fro_go_verb -->
+<g id="node6" class="node">
 <title>aler_fro_go_verb</title>
-<g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/aler" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;aler&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go (move, change&lt;BR/&gt;place)&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/aler" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;aler&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go (move, change&lt;BR/&gt;place)&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="281.62" y="-241.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old French · verb</text>
 <text xml:space="preserve" text-anchor="start" x="305.25" y="-225.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">aler</text>
 <text xml:space="preserve" text-anchor="start" x="282.75" y="-217.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go (move, change</text>
 <text xml:space="preserve" text-anchor="start" x="308.62" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">place)</text>
 </a>
 </g>
+</g>
+<!-- alare_la_go_verb&#45;&gt;aler_fro_go_verb -->
+<g id="edge9" class="edge">
+<title>alare_la_go_verb&#45;&gt;aler_fro_go_verb</title>
+<path fill="none" stroke="#666666" d="M319.5,-302.04C319.5,-291.3 319.5,-277.75 319.5,-265.3"/>
+<polygon fill="#666666" stroke="#666666" points="323,-265.35 319.5,-255.35 316,-265.35 323,-265.35"/>
+<text xml:space="preserve" text-anchor="middle" x="337.88" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- aler_fro_go_verb&#45;&gt;aller_frm_verb -->
 <g id="edge6" class="edge">
@@ -92,9 +109,9 @@
 <text xml:space="preserve" text-anchor="middle" x="337.88" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- e_itc_pro_verb -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>e_itc_pro_verb</title>
-<g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/e%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*eō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/e%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*eō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="8" y="-237.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="33.12" y="-221.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*eō</text>
 <text xml:space="preserve" text-anchor="start" x="36.5" y="-213.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
@@ -109,9 +126,9 @@
 <text xml:space="preserve" text-anchor="middle" x="136.48" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_yti_ine_pro_to_go_verb -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>h_yti_ine_pro_to_go_verb</title>
-<g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9yti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁éyti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, to be going&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81%C3%A9yti" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁éyti&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go, to be going&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="124" y="-237.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · verb</text>
 <text xml:space="preserve" text-anchor="start" x="152.12" y="-221.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁éyti</text>
 <text xml:space="preserve" text-anchor="start" x="151.38" y="-213.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go, to be going</text>
@@ -126,9 +143,9 @@
 <text xml:space="preserve" text-anchor="middle" x="200.88" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- w_itc_pro_verb -->
-<g id="node8" class="node">
+<g id="node9" class="node">
 <title>w_itc_pro_verb</title>
-<g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/w%C4%81%C3%B0%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*wāðō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to advance, proceed, go&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/w%C4%81%C3%B0%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*wāðō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to advance, proceed, go&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="404" y="-237.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="417.88" y="-221.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*wāðō</text>
 <text xml:space="preserve" text-anchor="start" x="398.38" y="-213.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to advance, proceed, go</text>
@@ -143,9 +160,9 @@
 <text xml:space="preserve" text-anchor="middle" x="459.88" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- weh_d_ine_pro_root -->
-<g id="node9" class="node">
+<g id="node10" class="node">
 <title>weh_d_ine_pro_root</title>
-<g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/weh%E2%82%82d%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*weh₂dʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to go, to proceed; 2.&lt;BR/&gt;to pass, to traverse&lt;/I&gt;&lt;/FONT&gt;">
+<g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/weh%E2%82%82d%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*weh₂dʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to go, to proceed; 2.&lt;BR/&gt;to pass, to traverse&lt;/I&gt;&lt;/FONT&gt;">
 <text xml:space="preserve" text-anchor="start" x="526.12" y="-241.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="545.62" y="-225.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*weh₂dʰ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="543" y="-217.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to go, to proceed; 2.</text>
@@ -161,28 +178,28 @@
 <text xml:space="preserve" text-anchor="middle" x="536.75" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- h_ey_ine_pro_go_root -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>h_ey_ine_pro_go_root</title>
-<g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81ey-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁ey&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
-<text xml:space="preserve" text-anchor="start" x="56.12" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
-<text xml:space="preserve" text-anchor="start" x="85.38" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁ey&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="104.5" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
+<g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81ey-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁ey&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to go&lt;/I&gt;&lt;/FONT&gt;">
+<text xml:space="preserve" text-anchor="start" x="51.12" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
+<text xml:space="preserve" text-anchor="start" x="80.38" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁ey&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="99.5" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to go</text>
 </a>
 </g>
 </g>
 <!-- h_ey_ine_pro_go_root&#45;&gt;e_itc_pro_verb -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>h_ey_ine_pro_go_root&#45;&gt;e_itc_pro_verb</title>
-<path fill="none" stroke="#666666" d="M96.61,-302.16C91.86,-296.39 86.76,-290.02 82.25,-284 76.35,-276.13 70.23,-267.39 64.72,-259.28"/>
-<polygon fill="#666666" stroke="#666666" points="67.67,-257.4 59.19,-251.05 61.86,-261.3 67.67,-257.4"/>
-<text xml:space="preserve" text-anchor="middle" x="110.38" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited/root</text>
+<path fill="none" stroke="#666666" d="M86,-302.32C80.41,-296.76 74.75,-290.45 70.25,-284 65.22,-276.79 60.79,-268.39 57.13,-260.4"/>
+<polygon fill="#666666" stroke="#666666" points="60.38,-259.1 53.22,-251.29 53.95,-261.86 60.38,-259.1"/>
+<text xml:space="preserve" text-anchor="middle" x="98.38" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited/root</text>
 </g>
 <!-- h_ey_ine_pro_go_root&#45;&gt;h_yti_ine_pro_to_go_verb -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>h_ey_ine_pro_go_root&#45;&gt;h_yti_ine_pro_to_go_verb</title>
-<path fill="none" stroke="#666666" d="M128.47,-302.04C137.97,-289.38 150.4,-272.8 160.95,-258.73"/>
-<polygon fill="#666666" stroke="#666666" points="163.45,-261.23 166.65,-251.13 157.85,-257.03 163.45,-261.23"/>
-<text xml:space="preserve" text-anchor="middle" x="175.57" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
+<path fill="none" stroke="#666666" d="M124.56,-302.04C134.74,-289.38 148.08,-272.8 159.39,-258.73"/>
+<polygon fill="#666666" stroke="#666666" points="161.99,-261.09 165.53,-251.1 156.53,-256.7 161.99,-261.09"/>
+<text xml:space="preserve" text-anchor="middle" x="173.22" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 </g>
 </svg>

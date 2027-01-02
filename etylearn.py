@@ -345,11 +345,57 @@ def normalize_query_word(lang, word):
     return _drop_marks(word, None)
 
 
+# PAREN-STRIP fallback tiers (user spec 2027-01-02, gem-pro:stunōną case):
+# parent refs and user queries sometimes carry Wiktionary's optional-letter
+# notation — ine-pro:*(s)ten- — while no entry exists under that exact
+# spelling (the entries are ine-pro:sten- 'to groan', ine-pro:ten- 'to
+# stretch', ine-pro:(s)tenh₂- 'to thunder'), so the ref dangles and no
+# parent edge is built. query_word_variants appends two LAST tiers,
+# composed on every earlier variant: unwrap the parens ((s)ten- -> sten-)
+# then drop the parenthesized groups ((s)ten- -> ten-). First variant with
+# rows still wins, so exact/normalized/substitution matches are never
+# reordered and only previously-dangling refs and queries change.
+# Measured on the full dump 2027-01-02 (scratchpad/scan_paren_refs.py):
+# 8,952 distinct paren refs / 22,514 edge occurrences; 547 distinct already
+# resolve exactly (untouched). Of the dangling occurrences: drop-group
+# fixes 6,359, unwrap 337, both forms exist for 282 (152 distinct refs —
+# tier order decides those; unwrap first because it risks landing on
+# alt-form entries that form_of-chain to the right lemma, while
+# drop-group-first risks unrelated lexemes, e.g. (s)ten- -> ten- 'stretch'
+# instead of sten- 'groan'; examples in scratchpad/scan_paren_both_report.txt),
+# and 8,447 still dangle (neither form exists). Reverse direction (entry
+# carries the parens, ref does not — e.g. poz-pro ref aku vs entry
+# (i-)aku): 519 occurrences query-side stripping cannot fix; that would
+# need entry-side aliasing at build time.
+# Build-verified on the full dump 2027-01-02 (base 046977d vs this change,
+# scratchpad/diff_base_new.py): +7,151 edges added, -1 removed. The single
+# removal is the documented secondary-affix suppression kicking in now that
+# a previously-dangling first affix template resolves: es:estoconazo lost
+# its secondary 'af es -azo' edge but gained affix-base -> es:estocada (the
+# semantically right base). gem-pro:stunōną gains parent ine-pro:sten-
+# 'to groan' (base: 0 parents).
+PAREN_UNWRAP_RE = re.compile(r'\(([^()]*)\)')
+PAREN_DROP_RE = re.compile(r'\([^()]*\)')
+
+
+def paren_strip_variants(word):
+    """Fallback forms of a paren-containing word: unwrap the parentheses
+    (keep the content) and drop the parenthesized groups entirely.
+    Whitespace-collapsed, non-empty, deduped; the original is excluded."""
+    out = []
+    for v in (PAREN_UNWRAP_RE.sub(r'\1', word), PAREN_DROP_RE.sub('', word)):
+        v = re.sub(r'\s+', ' ', v).strip()
+        if v and v != word and v not in out:
+            out.append(v)
+    return out
+
+
 def query_word_variants(lang, word):
     """Ordered lookup forms: exact word, then per-lang normalized fallbacks,
     then per-lang letter substitutions composed on top of every earlier
-    tier. First variant with rows wins, so later tiers never reorder
-    earlier ones."""
+    tier, then paren-strip fallbacks (unwrap, drop-group) composed on every
+    earlier tier. First variant with rows wins, so later tiers never
+    reorder earlier ones."""
     variants = [word]
     normalized = normalize_query_word(lang, word)
     if normalized != word:
@@ -364,6 +410,11 @@ def query_word_variants(lang, word):
             substituted = apply_letter_substitutions(base, subs)
             if substituted not in variants:
                 variants.append(substituted)
+    if any('(' in v for v in variants):
+        for base in list(variants):
+            for stripped in paren_strip_variants(base):
+                if stripped not in variants:
+                    variants.append(stripped)
     return tuple(variants)
 
 
@@ -1589,16 +1640,49 @@ def dot_quote(value):
     return f'"{text}"'
 
 
+# Graphviz dot discovery (user spec 2027-01-02): PATH first, then well-known
+# install locations, so tests, make_lite and the webapp PDF endpoint work even
+# when the process was started without Graphviz on PATH (Windows installs to
+# Program Files, which Git Bash and service-style launches often miss).
+_DOT_FALLBACK_PATHS = (
+    r'C:\Program Files\Graphviz\bin\dot.exe',
+    r'C:\Program Files (x86)\Graphviz\bin\dot.exe',
+    '/usr/bin/dot',
+    '/usr/local/bin/dot',
+    '/opt/homebrew/bin/dot',
+)
+_dot_exe = None
+
+
+def find_dot():
+    """Return the Graphviz dot executable path (cached).
+
+    shutil.which('dot') on PATH first, then well-known install locations;
+    falls back to bare 'dot' so subprocess raises FileNotFoundError and the
+    callers' RuntimeError message fires."""
+    global _dot_exe
+    if _dot_exe is None:
+        import shutil
+        found = shutil.which('dot')
+        if not found:
+            for path in _DOT_FALLBACK_PATHS:
+                if os.path.exists(path):
+                    found = path
+                    break
+        _dot_exe = found or 'dot'
+    return _dot_exe
+
+
 def render_dot_svg(dot_source):
     """Render Graphviz DOT to SVG, raising RuntimeError on failure."""
     try:
         result = subprocess.run(
-            ['dot', '-Tsvg'], input=dot_source, capture_output=True,
+            [find_dot(), '-Tsvg'], input=dot_source, capture_output=True,
             text=True, encoding='utf-8')
     except FileNotFoundError:
         raise RuntimeError(
             "Graphviz 'dot' executable not found; install Graphviz and ensure "
-            'it is on PATH') from None
+            'it is on PATH or in a well-known install location') from None
     if result.returncode:
         raise RuntimeError('Graphviz dot failed: ' + result.stderr.strip())
     return result.stdout
@@ -1608,12 +1692,12 @@ def render_dot_pdf(dot_source):
     """Render Graphviz DOT to PDF bytes, raising RuntimeError on failure."""
     try:
         result = subprocess.run(
-            ['dot', '-Tpdf'], input=dot_source.encode('utf-8'),
+            [find_dot(), '-Tpdf'], input=dot_source.encode('utf-8'),
             capture_output=True)
     except FileNotFoundError:
         raise RuntimeError(
             "Graphviz 'dot' executable not found; install Graphviz and ensure "
-            'it is on PATH') from None
+            'it is on PATH or in a well-known install location') from None
     if result.returncode:
         raise RuntimeError('Graphviz dot failed: '
                            + result.stderr.decode('utf-8', errors='replace').strip())

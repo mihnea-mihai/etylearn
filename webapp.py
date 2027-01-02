@@ -25,8 +25,8 @@ Serves two pages:
 
 JSON API: GET /api/status, GET /api/ancestry.
 PDF export: GET /api/ancestry/pdf (same params as /ancestry; returns
-application/pdf via server-side Graphviz dot -Tpdf; requires Graphviz on
-PATH on the server).
+application/pdf via server-side Graphviz dot -Tpdf; dot is located via
+etylearn.find_dot — PATH first, then well-known install locations).
 
 Usage:
     python webapp.py [--port 8000]
