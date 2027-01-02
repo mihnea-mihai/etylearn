@@ -385,3 +385,20 @@ entry). Tiny langs (n_inh_entries=1) can still get spurious ancestors
 (computed from lite edges only). Exploration scripts in `scratchpad/`
 (explore_inh_*.py, margin_sweep.py, proto_exclusion.py, scan_exclusion.py,
 scan_onepass.py).
+
+## Pending (noted 2027-01-02, stuno-na-proto-germanic-source-id session)
+
+- **Rebuild main's `input/etym.db`.** The D:/etylearn DB is a 2027-01-01
+  19:48 build: it predates the lang-code aliases (e0f052b) and the
+  paren-strip tiers (eff759a). After merging, run `python build_db.py`
+  (auto-syncs lite) and re-run `python build_lang_ancestors.py` per the
+  section above. Build-verified effect of the paren tiers alone vs base
+  046977d: +7,151 edges, -1 (es:estoconazo secondary-affix suppression).
+- **Webapp servers need a restart** to pick up the persistent user PATH
+  that now includes `C:\Program Files\Graphviz\bin` (added 2027-01-02) so
+  `/api/ancestry/pdf` stops 500ing; `etylearn.find_dot()` also covers
+  processes started without it on PATH once this branch is merged.
+- **Optional follow-up:** reverse-direction paren refs (entry carries the
+  parens, ref does not — e.g. poz-pro ref `aku` vs entry `(i-)aku`, 519
+  edge occurrences) are not fixable query-side; they would need entry-side
+  aliasing at build time. Measured in `scratchpad/scan_paren_refs.py`.
