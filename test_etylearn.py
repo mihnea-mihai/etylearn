@@ -1437,6 +1437,53 @@ class GraphvizGlossTests(unittest.TestCase):
         # dog has empty gloss -> not included; 3 doesn't exist -> not included
 
 
+class GraphvizDiscoveryTests(unittest.TestCase):
+    """find_dot: PATH first, then well-known install locations (user spec
+    2027-01-02 — tests and the webapp PDF endpoint must work even when the
+    process was started without Graphviz on PATH)."""
+
+    def setUp(self):
+        self._saved = etylearn._dot_exe
+        etylearn._dot_exe = None
+
+    def tearDown(self):
+        etylearn._dot_exe = self._saved
+
+    def test_find_dot_prefers_path(self):
+        with mock.patch('shutil.which', return_value='/usr/bin/dot'):
+            self.assertEqual(etylearn.find_dot(), '/usr/bin/dot')
+
+    def test_find_dot_falls_back_to_well_known_paths(self):
+        fallback = r'C:\Program Files\Graphviz\bin\dot.exe'
+        with mock.patch('shutil.which', return_value=None), \
+                mock.patch('os.path.exists',
+                           side_effect=lambda p: p == fallback):
+            self.assertEqual(etylearn.find_dot(), fallback)
+
+    def test_find_dot_bare_dot_when_nowhere_found(self):
+        with mock.patch('shutil.which', return_value=None), \
+                mock.patch('os.path.exists', return_value=False):
+            self.assertEqual(etylearn.find_dot(), 'dot')
+
+    def test_find_dot_caches(self):
+        with mock.patch('shutil.which', return_value='/usr/bin/dot') as which:
+            etylearn.find_dot()
+            etylearn.find_dot()
+            self.assertEqual(which.call_count, 1)
+
+    @unittest.skipUnless(
+        os.path.exists(r'C:\Program Files\Graphviz\bin\dot.exe'),
+        'Graphviz not installed at the well-known Windows location')
+    def test_render_works_without_dot_on_path(self):
+        # end-to-end: PATH has no dot, but the fallback location does
+        with mock.patch('shutil.which', return_value=None):
+            etylearn._dot_exe = None
+            svg = etylearn.render_dot_svg('digraph { a -> b; }')
+            self.assertIn('<svg', svg)
+            pdf = etylearn.render_dot_pdf('digraph { a -> b; }')
+            self.assertTrue(pdf.startswith(b'%PDF-'))
+
+
 class DisambiguationTests(unittest.TestCase):
     """gloss_similarity units + build-time disambiguation end-to-end.
 
@@ -1700,7 +1747,7 @@ class ReconstructionEntryScriptTests(unittest.TestCase):
             with open(dump, 'w', encoding='utf-8', newline='') as f:
                 f.write(json.dumps(obj, ensure_ascii=False))  # no final newline
             script = os.path.abspath(os.path.join(
-                os.path.dirname(__file__), 'scratchpad', 'list_reconstruction_entries.py'))
+                os.path.dirname(__file__), 'list_reconstruction_entries.py'))
             result = subprocess.run([
                 sys.executable, '-X', 'utf8', script,
                 '--dump', dump, '--lang', 'ine-pro', '--word=-éh₂',

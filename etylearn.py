@@ -1640,16 +1640,49 @@ def dot_quote(value):
     return f'"{text}"'
 
 
+# Graphviz dot discovery (user spec 2027-01-02): PATH first, then well-known
+# install locations, so tests, make_lite and the webapp PDF endpoint work even
+# when the process was started without Graphviz on PATH (Windows installs to
+# Program Files, which Git Bash and service-style launches often miss).
+_DOT_FALLBACK_PATHS = (
+    r'C:\Program Files\Graphviz\bin\dot.exe',
+    r'C:\Program Files (x86)\Graphviz\bin\dot.exe',
+    '/usr/bin/dot',
+    '/usr/local/bin/dot',
+    '/opt/homebrew/bin/dot',
+)
+_dot_exe = None
+
+
+def find_dot():
+    """Return the Graphviz dot executable path (cached).
+
+    shutil.which('dot') on PATH first, then well-known install locations;
+    falls back to bare 'dot' so subprocess raises FileNotFoundError and the
+    callers' RuntimeError message fires."""
+    global _dot_exe
+    if _dot_exe is None:
+        import shutil
+        found = shutil.which('dot')
+        if not found:
+            for path in _DOT_FALLBACK_PATHS:
+                if os.path.exists(path):
+                    found = path
+                    break
+        _dot_exe = found or 'dot'
+    return _dot_exe
+
+
 def render_dot_svg(dot_source):
     """Render Graphviz DOT to SVG, raising RuntimeError on failure."""
     try:
         result = subprocess.run(
-            ['dot', '-Tsvg'], input=dot_source, capture_output=True,
+            [find_dot(), '-Tsvg'], input=dot_source, capture_output=True,
             text=True, encoding='utf-8')
     except FileNotFoundError:
         raise RuntimeError(
             "Graphviz 'dot' executable not found; install Graphviz and ensure "
-            'it is on PATH') from None
+            'it is on PATH or in a well-known install location') from None
     if result.returncode:
         raise RuntimeError('Graphviz dot failed: ' + result.stderr.strip())
     return result.stdout
@@ -1659,12 +1692,12 @@ def render_dot_pdf(dot_source):
     """Render Graphviz DOT to PDF bytes, raising RuntimeError on failure."""
     try:
         result = subprocess.run(
-            ['dot', '-Tpdf'], input=dot_source.encode('utf-8'),
+            [find_dot(), '-Tpdf'], input=dot_source.encode('utf-8'),
             capture_output=True)
     except FileNotFoundError:
         raise RuntimeError(
             "Graphviz 'dot' executable not found; install Graphviz and ensure "
-            'it is on PATH') from None
+            'it is on PATH or in a well-known install location') from None
     if result.returncode:
         raise RuntimeError('Graphviz dot failed: '
                            + result.stderr.decode('utf-8', errors='replace').strip())

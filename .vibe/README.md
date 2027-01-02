@@ -70,9 +70,14 @@ flowchart TB
 
 - `etylearn.py ancestry` emits Graphviz DOT. Use `dot -Tsvg graph.dot -o
   graph.svg` to render locally.
-- `make_lite.py` requires the Graphviz `dot` executable on `PATH` and writes
-  one `.md` file per example with an absolute `main`-branch image URL and
-  fenced DOT. SVG renderings are written to `examples/data/`.
+- `make_lite.py` needs the Graphviz `dot` executable, located via
+  `etylearn.find_dot()` (user spec 2027-01-02): `PATH` first, then
+  well-known install locations (`C:\Program Files\Graphviz\bin\dot.exe`,
+  `/usr/bin/dot`, `/opt/homebrew/bin/dot`, ...), so tests and the webapp
+  PDF endpoint work even when the process was started without Graphviz on
+  `PATH`. It writes one `.md` file per example with an absolute
+  `main`-branch image URL and fenced DOT. SVG renderings are written to
+  `examples/data/`.
 - The webapp renders the graph server-side to inline SVG via `dot -Tsvg`
   (no browser internet needed); when Graphviz is missing on the server it
   falls back to browser rendering with Viz.js (Graphviz compiled to
