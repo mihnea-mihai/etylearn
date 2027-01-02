@@ -22,16 +22,19 @@ flowchart TB
     etym_db --> make_lite
     make_lite --> data_lite["data.lite.jsonl"]
     make_lite --> examples["examples/"]
-    data_lite --> build_lite["etylearn.py"]
+    data_lite --> build_lite["etylearn.py build"]
     build_lite --> etym_lite_db[("etym.lite.db")]
     etym_db <--> webapp["webapp.py"]
+    etym_db --> build_lang_anc["build_lang_ancestors.py"]
+    build_lang_anc --> lang_csv["lang_inh_edges.csv + lang_ancestors.csv"]
+    build_lang_anc --> lang_tables[("lang_inh_edges + lang_ancestors tables")]
 ```
 
 - **Dashed border** (in the original Graphviz) = gitignored (too big to
   commit). Only `data.lite.jsonl` and `etym.lite.db` are committed.
 - **Cylinders** are SQLite databases; **`examples/`** is a folder.
 - Scripts: `unzip_dump.py`, `make_pruned.py`, `build_db.py`, `make_lite.py`,
-  `etylearn.py` (build_lite), `webapp.py`.
+  `etylearn.py` (build_lite), `webapp.py`, `build_lang_ancestors.py`.
 
 ### Steps
 
