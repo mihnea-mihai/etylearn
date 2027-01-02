@@ -142,7 +142,11 @@ flowchart TB
   first, see the etylearn.py comment), 8,447 still dangle. Reverse
   direction (entry carries the parens, ref does not — e.g. poz-pro ref
   `aku` vs entry `(i-)aku`): 519 occurrences query-side stripping cannot
-  fix; would need entry-side aliasing at build time.
+  fix; would need entry-side aliasing at build time. Build-verified vs
+  base 046977d (full rebuild, scratchpad/diff_base_new.py): +7,151 edges
+  added, -1 removed — the removal is secondary-affix suppression on
+  es:estoconazo, which trades its secondary `-azo` edge for the correct
+  affix-base es:estocada now that `estoc(ada)` resolves.
 - **Language code aliases.** `LANG_ALIASES` dict + `lang_fallback_chain()`
   handle Wiktionary special codes (la-lat, en-US, de-AT, etc.). Fallback is
   transitive (la-eme → la-med → la) and cycle-safe. Original lang always

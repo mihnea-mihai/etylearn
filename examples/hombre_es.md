@@ -21,19 +21,19 @@ digraph ancestry {
     edge [color="#666666", fontname="Helvetica", fontsize=10, fontcolor="#333333"];
     "hombre_es_noun" [label=<<FONT POINT-SIZE="10">Spanish · noun</FONT><BR/><FONT POINT-SIZE="16"><B>hombre</B></FONT><BR/><FONT POINT-SIZE="8"><I>1. man (adult male<BR/>human); 2. man (all<BR/>humans…</I></FONT>>, URL="https://en.wiktionary.org/wiki/hombre"];
     "homo_la_human_noun" [label=<<FONT POINT-SIZE="10">Latin · noun</FONT><BR/><FONT POINT-SIZE="16"><B>homo</B></FONT><BR/><FONT POINT-SIZE="8"><I>1. human, person, man; 2.<BR/>male human being, man;…</I></FONT>>, URL="https://en.wiktionary.org/wiki/homo"];
+    "hemo_la_human_noun" [label=<<FONT POINT-SIZE="10">Latin · noun</FONT><BR/><FONT POINT-SIZE="16"><B>hemo</B></FONT><BR/><FONT POINT-SIZE="8"><I>alternative form of homō</I></FONT>>, URL="https://en.wiktionary.org/wiki/hemo"];
     "omne_osp_noun" [label=<<FONT POINT-SIZE="10">Old Spanish · noun</FONT><BR/><FONT POINT-SIZE="16"><B>omne</B></FONT><BR/><FONT POINT-SIZE="8"><I>man</I></FONT>>, URL="https://en.wiktionary.org/wiki/omne"];
     "m_ine_pro_human_noun" [label=<<FONT POINT-SIZE="10">Proto-Indo-European · noun</FONT><BR/><FONT POINT-SIZE="16"><B>*ǵʰmṓ</B></FONT><BR/><FONT POINT-SIZE="8"><I>human (cf. Earthling)</I></FONT>>, URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93", style="rounded,filled,dashed"];
-    "hemo_la_human_noun" [label=<<FONT POINT-SIZE="10">Latin · noun</FONT><BR/><FONT POINT-SIZE="16"><B>hemo</B></FONT><BR/><FONT POINT-SIZE="8"><I>alternative form of homō</I></FONT>>, URL="https://en.wiktionary.org/wiki/hemo"];
     "hem_itc_pro_man_noun" [label=<<FONT POINT-SIZE="10">Proto-Italic · noun</FONT><BR/><FONT POINT-SIZE="16"><B>*hemō</B></FONT><BR/><FONT POINT-SIZE="8"><I>man</I></FONT>>, URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/hem%C5%8D", style="rounded,filled,dashed"];
     "hominem_la_noun" [label=<<FONT POINT-SIZE="10">Latin · noun</FONT><BR/><FONT POINT-SIZE="16"><B>hominem</B></FONT><BR/><FONT POINT-SIZE="8"><I>accusative singular of<BR/>homō̆</I></FONT>>, URL="https://en.wiktionary.org/wiki/hominem"];
     "d_m_ine_pro_earth_noun" [label=<<FONT POINT-SIZE="10">Proto-Indo-European · noun</FONT><BR/><FONT POINT-SIZE="16"><B>*dʰéǵʰōm</B></FONT><BR/><FONT POINT-SIZE="8"><I>earth</I></FONT>>, URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0%C3%A9%C7%B5%CA%B0%C5%8Dm", style="rounded,filled,dashed"];
     "node_ine_pro_individualizing_nouns_suffix" [label=<<FONT POINT-SIZE="10">Proto-Indo-European · suffix</FONT><BR/><FONT POINT-SIZE="16"><B>*-ō</B></FONT><BR/><FONT POINT-SIZE="8"><I>1. Forms so-called<BR/>"individualizing" or…</I></FONT>>, URL="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D", style="rounded,filled,dashed"];
     "omne_osp_noun" -> "hombre_es_noun" [label="inherited"];
     "hemo_la_human_noun" -> "homo_la_human_noun" [label="derived"];
+    "hem_itc_pro_man_noun" -> "hemo_la_human_noun" [label="inherited"];
     "hominem_la_noun" -> "omne_osp_noun" [label="inherited"];
     "d_m_ine_pro_earth_noun" -> "m_ine_pro_human_noun" [label="affix-base"];
     "node_ine_pro_individualizing_nouns_suffix" -> "m_ine_pro_human_noun" [label="affix"];
-    "hem_itc_pro_man_noun" -> "hemo_la_human_noun" [label="inherited"];
     "m_ine_pro_human_noun" -> "hem_itc_pro_man_noun" [label="inherited"];
     "homo_la_human_noun" -> "hominem_la_noun" [label="form_of"];
 }

@@ -367,6 +367,13 @@ def normalize_query_word(lang, word):
 # carries the parens, ref does not — e.g. poz-pro ref aku vs entry
 # (i-)aku): 519 occurrences query-side stripping cannot fix; that would
 # need entry-side aliasing at build time.
+# Build-verified on the full dump 2027-01-02 (base 046977d vs this change,
+# scratchpad/diff_base_new.py): +7,151 edges added, -1 removed. The single
+# removal is the documented secondary-affix suppression kicking in now that
+# a previously-dangling first affix template resolves: es:estoconazo lost
+# its secondary 'af es -azo' edge but gained affix-base -> es:estocada (the
+# semantically right base). gem-pro:stunōną gains parent ine-pro:sten-
+# 'to groan' (base: 0 parents).
 PAREN_UNWRAP_RE = re.compile(r'\(([^()]*)\)')
 PAREN_DROP_RE = re.compile(r'\([^()]*\)')
 
