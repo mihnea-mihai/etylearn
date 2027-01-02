@@ -134,7 +134,7 @@ across 5,162 languages:
 2. **Run the pipeline**:
 
    ```bash
-   python unzip_dump.py                  # decompress to input/data.jsonl
+   bash unzip_dump.sh                    # decompress to input/data.jsonl
    python make_pruned.py                 # trim to input/data.pruned.jsonl (~4 GB)
    python build_db.py                    # build input/etym.db (~1 GB SQLite)
    python build_lang_ancestors.py        # language family tree (optional)
@@ -155,7 +155,7 @@ relationship is an edge.
 
 ```mermaid
 flowchart TB
-    raw_gz["raw-wiktextract-data.jsonl.gz"] --> unzip_dump["unzip_dump.py"]
+    raw_gz["raw-wiktextract-data.jsonl.gz"] --> unzip_dump["unzip_dump.sh"]
     unzip_dump --> data_jsonl["data.jsonl"]
     data_jsonl --> make_pruned["make_pruned.py"]
     make_pruned --> data_pruned["data.pruned.jsonl"]
@@ -201,7 +201,7 @@ web app falls back to browser-based rendering via Viz.js.
 etylearn/
 ├── etylearn.py              # Core engine: build, ancestry, info
 ├── webapp.py                # Web UI + JSON API + PDF export
-├── unzip_dump.py            # Step 1: decompress the raw dump
+├── unzip_dump.sh            # Step 1: decompress the raw dump
 ├── make_pruned.py           # Step 2: trim dump fields
 ├── build_db.py              # Step 3: build SQLite graph index
 ├── make_lite.py             # Step 4: generate lite dataset + examples

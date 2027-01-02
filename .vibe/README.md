@@ -12,7 +12,7 @@ lite artifacts, plus the webapp that queries the index:
 
 ```mermaid
 flowchart TB
-    raw_gz["raw-wiktextract-data.jsonl.gz"] --> unzip_dump["unzip_dump.py"]
+    raw_gz["raw-wiktextract-data.jsonl.gz"] --> unzip_dump["unzip_dump.sh"]
     unzip_dump --> data_jsonl["data.jsonl"]
     data_jsonl --> make_pruned["make_pruned.py"]
     make_pruned --> data_pruned["data.pruned.jsonl"]
@@ -33,15 +33,14 @@ flowchart TB
 - **Dashed border** (in the original Graphviz) = gitignored (too big to
   commit). Only `data.lite.jsonl` and `etym.lite.db` are committed.
 - **Cylinders** are SQLite databases; **`examples/`** is a folder.
-- Scripts: `unzip_dump.py`, `make_pruned.py`, `build_db.py`, `make_lite.py`,
+- Scripts: `unzip_dump.sh`, `make_pruned.py`, `build_db.py`, `make_lite.py`,
   `etylearn.py` (build_lite), `webapp.py`, `build_lang_ancestors.py`.
 
 ### Steps
 
-1. **unzip** — `unzip_dump.py` streams `raw-wiktextract-data.jsonl.gz`
+1. **unzip** — `unzip_dump.sh` decompresses `raw-wiktextract-data.jsonl.gz`
    (downloaded manually from <https://kaikki.org>) to `input/data.jsonl`
-   (~26.6 GB, gitignored), refusing to overwrite an existing output unless
-   `--force`.
+   (~26.6 GB, gitignored) via `gunzip -c`. Always overwrites; no guards.
 2. **prune** — `make_pruned.py` streams `data.jsonl` and writes
    `input/data.pruned.jsonl` (~4.15 GiB, gitignored): every line is kept,
    but each object is trimmed (recursively) to the fields shown in
