@@ -116,6 +116,27 @@ flowchart TB
   non-empty `id` wins; all of a line's edges get that child_id.
 - **Bare arg-2 ety/etymon** (no `:rel` marker) → parsed as first component
   with default relation `derived`. Bracket-artifact serializations skipped.
+- **Inline `<ety:...>` etymologies (Module:etymon tree notation, user spec
+  2027-01-02 hendō → ine-pro:gʰed-).** ety/etymon term args may carry nested
+  `<...>` mods — `<alt:>`/`<id:>`/`<t:>` and inline etymologies
+  `<ety:kw<term>...>` (a term whose page has no etymon of its own gets its
+  etymology inlined on the linking page, written in the wikitext).
+  `split_term_mods` parses term args nested-aware (flat ANNOT_RE left orphan
+  brackets and broke the whole component loop). When the direct term does
+  NOT resolve to an entry, `_inline_fallback_edges` walks the inline tree
+  (stop-at-resolvable per branch, depth-capped at 12) emitting edges with
+  the INLINE keyword's rel via ETY_REL_MAP + component_relations (affix/base
+  roles across sibling cells); resolvable direct terms keep star-style (no
+  flattening — chains continue via the parent's own templates). Build pass 2
+  passes a resolver into `extract_entry_tagged(obj, resolve)` bound to
+  `_resolve_parent_at_build`; `resolve=None` is pure direct-only extraction.
+  Fallback edges are tagged `(tidx, False)` (the etymon template is not
+  affix-family, so secondary-affix suppression neither skips nor triggers).
+  Known limits: first keyword group only (bare `:kw` runs stop the walk);
+  `<<...>>` unknown-term cells skipped; unmapped inline keywords yield no
+  edges; non-ety templates (inh/af/com…) with `<` in word args still use
+  flat clean_term; `<id:...>` on a cell strictly filters etym_id (no match →
+  dead end).
 - **Affix/base roles.** `af`/`suffix`/`prefix`/`confix` etc. distinguish
   `affix` from `affix-base` via inline/`typeN` overrides and hyphenation.
 - **Secondary-affix suppression (unconditional).** Every build skips an
@@ -167,7 +188,9 @@ flowchart TB
   render/reason.
 
 ## Current state
-- **Tests**: 246 pass, 0 failures.
+- **Tests**: 260 pass; 2 pre-existing failures (ReconstructionEntryScriptTests
+  spawn the uncommitted `scratchpad/list_reconstruction_entries.py`, missing
+  since before this session — fails at HEAD too).
 - **Full DB** (`input/etym.db`): 5,162 langs, 11,071,367 entries,
   9,093,444 edges (5,666,588 form_of). Pass 2: 9,409,783 resolved,
   1,112,918 dangling skipped, 1,636,260 disambiguated, 1,120,576
@@ -192,6 +215,22 @@ flowchart TB
   `wiktionary_special_languages.csv`, and `.gitkeep`
 
 ## Local session tasks
+
+### Pending: full DB rebuild for inline-etymology edges (user runs it)
+Code + tests landed 2027-01-02 (inline `<ety:...>` parsing, see Key
+technical decisions). The ~2.1 GB `input/etym.db` must be rebuilt from
+`data.pruned.jsonl` for the new edges to exist (build-time extraction),
+then `python make_lite.py` to refresh `data.lite.jsonl` / `etym.lite.db` /
+`examples/`. Expected full-dump impact (scratchpad scan): ~16k recovered
+direct edges + ~47k fallback edges; ~8k currently-isolated entries gain
+their first connection. Verification after rebuild:
+`/ancestry?word=hendō&lang=itc-pro` must show parents ine-pro:gʰed-
+(etym_id find), ine-pro:-né- (nasal infix) and ine-pro:-ti (etym_id verb,
+picked by `<id:verb>`); source_ids renumber on rebuild. Caution: the
+committed `etym.lite.db` had already drifted 8 edges from a HEAD-code
+rebuild before this change (pre-existing, incl. 3 self-loops via the
+itc-ola→la lang fallback; the full DB has 88 self-loops — separate
+pre-existing issue, not fixed here).
 
 ### Parked: inh+ primary / subsequent inh secondary suppression
 User asked what would be lost if subsequent `inh` edges are made secondary

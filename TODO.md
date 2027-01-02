@@ -1,5 +1,32 @@
 # TODO
 
+## Done (2027-01-02)
+
+- **Inline `<ety:...>` etymologies on ety/etymon term args (hendō → gʰed-).**
+  Module:etymon tree notation written right in the wikitext (e.g.
+  itc-pro:hendō's `ine-pro:<alt:*gʰnédti><ety:af<*gʰed-><*-né-><*-ti<id:verb>>>`,
+  user report: /ancestry?word=hendō&lang=itc-pro should point to
+  ine-pro:gʰed-) is now parsed nested-aware (`split_term_mods`) instead of
+  breaking the component loop on bracket artifacts: direct terms are
+  recovered, and when the direct term does not resolve to an entry the
+  inline tree is walked (stop-at-resolvable per branch, depth-capped)
+  emitting fallback edges with the INLINE keyword's rel (user spec
+  2027-01-02: scope = direct recovery + fallback only; rel = inline
+  keyword). Build pass 2 hands extraction a resolver bound to the lookup
+  (`extract_entry_tagged(obj, resolve)`); `resolve=None` keeps pure
+  direct-only extraction. Full-dump scan: 29,495 lines / 78,659 arg
+  occurrences (15,967 direct-resolvable, 39,845 inline-only ~ the hendō
+  pattern, 22,847 neither). Lite-closure impact measured by rebuild diff:
+  +16 edges, 0 removed. FULL DB REBUILD STILL PENDING (user runs it); the
+  committed etym.lite.db/examples are stale until then — note the committed
+  lite DB had already drifted 8 edges from a HEAD-code rebuild before this
+  change (pre-existing, incl. 3 self-loops via the itc-ola→la lang
+  fallback; the full DB has 88 self-loops — separate pre-existing issue,
+  not fixed here). Scan scripts/reports: scratchpad/scan_inline_ety*.py
+  (gitignored). 260 tests pass; 2 pre-existing failures
+  (ReconstructionEntryScriptTests need the uncommitted
+  scratchpad/list_reconstruction_entries.py).
+
 ## Done (Graphviz migration)
 
 - Replaced Mermaid generation and browser rendering with Graphviz DOT and
