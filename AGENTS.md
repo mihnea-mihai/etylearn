@@ -1,7 +1,6 @@
 # Git
 
-For each new session, start a new branch.
-Commit and push your changes immediately after altering files.
+For each new session, start a new branch. Commit and push your changes immediately after altering files.
 Whenever I ask to conclude a sesssion, merge the branch into main and archive the session.
 
 For local sessions remember you can use the gitignored db file.
@@ -27,3 +26,7 @@ perform the changes blindly to the best of your ability, without testing on the 
 
 A cloud session must add any tasks for a local session to `.vibe/README.md`.
 A local session handling the tasks should delete them afterwards.
+
+# Misc
+
+Never issue sleep commands longer than 60 seconds. Start background processes.

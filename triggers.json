@@ -604,5 +604,65 @@
     "lang": "ro",
     "render": true,
     "reason": "webapp-queried"
+  },
+  {
+    "word": "noise",
+    "lang": "en",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "curiosity",
+    "lang": "en",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "astonish",
+    "lang": "en",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "stoneyen",
+    "lang": "enm",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "stun",
+    "lang": "en",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "stunōną",
+    "lang": "gem-pro",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "prinde",
+    "lang": "ro",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "hendō",
+    "lang": "itc-pro",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "prehendo",
+    "lang": "la",
+    "render": true,
+    "reason": "webapp-queried"
+  },
+  {
+    "word": "gʰed-",
+    "lang": "ine-pro",
+    "render": true,
+    "reason": "webapp-queried"
   }
 ]
