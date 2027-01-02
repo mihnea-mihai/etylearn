@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>grand_fr_adj</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/grand" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;French · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;grand&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. big; 2. tall; 3. grown&lt;BR/&gt;up, big; 4. great (i.e.…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M179.5,-50C179.5,-50 107.25,-50 107.25,-50 101.25,-50 95.25,-44 95.25,-38 95.25,-38 95.25,-12 95.25,-12 95.25,-6 101.25,0 107.25,0 107.25,0 179.5,0 179.5,0 185.5,0 191.5,-6 191.5,-12 191.5,-12 191.5,-38 191.5,-38 191.5,-44 185.5,-50 179.5,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M179.5,-50C179.5,-50 107.25,-50 107.25,-50 101.25,-50 95.25,-44 95.25,-38 95.25,-38 95.25,-12 95.25,-12 95.25,-6 101.25,0 107.25,0 107.25,0 179.5,0 179.5,0 185.5,0 191.5,-6 191.5,-12 191.5,-12 191.5,-38 191.5,-38 191.5,-44 185.5,-50 179.5,-50"/>
 <text xml:space="preserve" text-anchor="start" x="117.5" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">French · adj</text>
 <text xml:space="preserve" text-anchor="start" x="121.25" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">grand</text>
 <text xml:space="preserve" text-anchor="start" x="104" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. big; 2. tall; 3. grown</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>grand_frm_adj</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/grand" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle French · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;grand&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;big; large&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M181,-140C181,-140 105.75,-140 105.75,-140 99.75,-140 93.75,-134 93.75,-128 93.75,-128 93.75,-110 93.75,-110 93.75,-104 99.75,-98 105.75,-98 105.75,-98 181,-98 181,-98 187,-98 193,-104 193,-110 193,-110 193,-128 193,-128 193,-134 187,-140 181,-140"/>
 <text xml:space="preserve" text-anchor="start" x="101.75" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle French · adj</text>
 <text xml:space="preserve" text-anchor="start" x="121.25" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">grand</text>
 <text xml:space="preserve" text-anchor="start" x="126.88" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">big; large</text>
@@ -34,15 +33,14 @@
 <!-- grand_frm_adj&#45;&gt;grand_fr_adj -->
 <g id="edge1" class="edge">
 <title>grand_frm_adj&#45;&gt;grand_fr_adj</title>
-<path fill="none" stroke="#666666" d="M143.38,-97.58C143.38,-86.99 143.38,-73.75 143.38,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-61.79 143.38,-51.79 139.88,-61.79 146.88,-61.79"/>
+<path fill="none" stroke="#666666" d="M143.38,-98.04C143.38,-87.62 143.38,-74.56 143.38,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-62.7 143.38,-52.7 139.88,-62.7 146.88,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- grant_fro_big_adj -->
 <g id="node3" class="node">
 <title>grant_fro_big_adj</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/grant" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;grant&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;big, large&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M174.25,-230C174.25,-230 112.5,-230 112.5,-230 106.5,-230 100.5,-224 100.5,-218 100.5,-218 100.5,-200 100.5,-200 100.5,-194 106.5,-188 112.5,-188 112.5,-188 174.25,-188 174.25,-188 180.25,-188 186.25,-194 186.25,-200 186.25,-200 186.25,-218 186.25,-218 186.25,-224 180.25,-230 174.25,-230"/>
 <text xml:space="preserve" text-anchor="start" x="108.5" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old French · adj</text>
 <text xml:space="preserve" text-anchor="start" x="123.5" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">grant</text>
 <text xml:space="preserve" text-anchor="start" x="126.88" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">big, large</text>
@@ -52,15 +50,14 @@
 <!-- grant_fro_big_adj&#45;&gt;grand_frm_adj -->
 <g id="edge2" class="edge">
 <title>grant_fro_big_adj&#45;&gt;grand_frm_adj</title>
-<path fill="none" stroke="#666666" d="M143.38,-187.59C143.38,-176.93 143.38,-163.64 143.38,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-151.81 143.38,-141.81 139.88,-151.81 146.88,-151.81"/>
+<path fill="none" stroke="#666666" d="M143.38,-188.03C143.38,-177.12 143.38,-163.36 143.38,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-151.4 143.38,-141.4 139.88,-151.4 146.88,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- grandis_la_big_adj -->
 <g id="node4" class="node">
 <title>grandis_la_big_adj</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/grandis" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;grandis&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. full&#45;grown, grown up;&lt;BR/&gt;2. large, great, grand,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M182.5,-328C182.5,-328 104.25,-328 104.25,-328 98.25,-328 92.25,-322 92.25,-316 92.25,-316 92.25,-290 92.25,-290 92.25,-284 98.25,-278 104.25,-278 104.25,-278 182.5,-278 182.5,-278 188.5,-278 194.5,-284 194.5,-290 194.5,-290 194.5,-316 194.5,-316 194.5,-322 188.5,-328 182.5,-328"/>
 <text xml:space="preserve" text-anchor="start" x="122" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · adj</text>
 <text xml:space="preserve" text-anchor="start" x="114.5" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">grandis</text>
 <text xml:space="preserve" text-anchor="start" x="101" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. full&#45;grown, grown up;</text>
@@ -71,15 +68,14 @@
 <!-- grandis_la_big_adj&#45;&gt;grant_fro_big_adj -->
 <g id="edge3" class="edge">
 <title>grandis_la_big_adj&#45;&gt;grant_fro_big_adj</title>
-<path fill="none" stroke="#666666" d="M143.38,-277.83C143.38,-266.73 143.38,-253.42 143.38,-241.54"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-241.79 143.38,-231.79 139.88,-241.79 146.88,-241.79"/>
+<path fill="none" stroke="#666666" d="M143.38,-278.31C143.38,-267.05 143.38,-253.43 143.38,-241.33"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-241.39 143.38,-231.39 139.88,-241.39 146.88,-241.39"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_er_ine_pro_rub_root -->
 <g id="node5" class="node">
 <title>g_er_ine_pro_rub_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B0er-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʰer&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to rub; 2. to stroke;&lt;BR/&gt;3. to grind; 4. to remove&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-426C118.75,-426 12,-426 12,-426 6,-426 0,-420 0,-414 0,-414 0,-388 0,-388 0,-382 6,-376 12,-376 12,-376 118.75,-376 118.75,-376 124.75,-376 130.75,-382 130.75,-388 130.75,-388 130.75,-414 130.75,-414 130.75,-420 124.75,-426 118.75,-426"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="44.38" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʰer&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="27.12" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to rub; 2. to stroke;</text>
@@ -90,15 +86,14 @@
 <!-- g_er_ine_pro_rub_root&#45;&gt;grandis_la_big_adj -->
 <g id="edge4" class="edge">
 <title>g_er_ine_pro_rub_root&#45;&gt;grandis_la_big_adj</title>
-<path fill="none" stroke="#666666" d="M85.26,-375.53C94.7,-363.9 106.13,-349.84 116.35,-337.26"/>
-<polygon fill="#666666" stroke="#666666" points="118.98,-339.57 122.57,-329.6 113.55,-335.16 118.98,-339.57"/>
+<path fill="none" stroke="#666666" d="M84.66,-376.27C94.41,-364.27 106.39,-349.52 116.98,-336.49"/>
+<polygon fill="#666666" stroke="#666666" points="119.5,-338.93 123.09,-328.96 114.07,-334.52 119.5,-338.93"/>
 <text xml:space="preserve" text-anchor="middle" x="124.8" y="-348.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- g_rend_ine_pro_crush_root -->
 <g id="node6" class="node">
 <title>g_rend_ine_pro_crush_root</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B7%CA%B0rend%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʷʰrendʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to crush, gnash&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M274.75,-422C274.75,-422 168,-422 168,-422 162,-422 156,-416 156,-410 156,-410 156,-392 156,-392 156,-386 162,-380 168,-380 168,-380 274.75,-380 274.75,-380 280.75,-380 286.75,-386 286.75,-392 286.75,-392 286.75,-410 286.75,-410 286.75,-416 280.75,-422 274.75,-422"/>
 <text xml:space="preserve" text-anchor="start" x="164" y="-409.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="183.5" y="-393.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʷʰrendʰ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="194" y="-385.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to crush, gnash</text>
@@ -108,8 +103,8 @@
 <!-- g_rend_ine_pro_crush_root&#45;&gt;grandis_la_big_adj -->
 <g id="edge5" class="edge">
 <title>g_rend_ine_pro_crush_root&#45;&gt;grandis_la_big_adj</title>
-<path fill="none" stroke="#666666" d="M204.83,-379.64C194.86,-367.36 181.9,-351.42 170.46,-337.34"/>
-<polygon fill="#666666" stroke="#666666" points="173.19,-335.14 164.16,-329.59 167.75,-339.55 173.19,-335.14"/>
+<path fill="none" stroke="#666666" d="M205.21,-380.11C195.01,-367.56 181.6,-351.04 169.87,-336.61"/>
+<polygon fill="#666666" stroke="#666666" points="172.81,-334.67 163.78,-329.12 167.37,-339.09 172.81,-334.67"/>
 <text xml:space="preserve" text-anchor="middle" x="202.8" y="-348.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

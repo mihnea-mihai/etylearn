@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>foc_ro_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/foc" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;foc&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;fire, blaze&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M176.5,-42C176.5,-42 110.25,-42 110.25,-42 104.25,-42 98.25,-36 98.25,-30 98.25,-30 98.25,-12 98.25,-12 98.25,-6 104.25,0 110.25,0 110.25,0 176.5,0 176.5,0 182.5,0 188.5,-6 188.5,-12 188.5,-12 188.5,-30 188.5,-30 188.5,-36 182.5,-42 176.5,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M176.5,-42C176.5,-42 110.25,-42 110.25,-42 104.25,-42 98.25,-36 98.25,-30 98.25,-30 98.25,-12 98.25,-12 98.25,-6 104.25,0 110.25,0 110.25,0 176.5,0 176.5,0 182.5,0 188.5,-6 188.5,-12 188.5,-12 188.5,-30 188.5,-30 188.5,-36 182.5,-42 176.5,-42"/>
 <text xml:space="preserve" text-anchor="start" x="106.25" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="131.38" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">foc</text>
 <text xml:space="preserve" text-anchor="start" x="126.12" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">fire, blaze</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>focus_la_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/focus" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;focus&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. fireplace; hearth; 2.&lt;BR/&gt;firepan; coal pan;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M178.38,-140C178.38,-140 108.38,-140 108.38,-140 102.38,-140 96.38,-134 96.38,-128 96.38,-128 96.38,-102 96.38,-102 96.38,-96 102.38,-90 108.38,-90 108.38,-90 178.38,-90 178.38,-90 184.38,-90 190.38,-96 190.38,-102 190.38,-102 190.38,-128 190.38,-128 190.38,-134 184.38,-140 178.38,-140"/>
 <text xml:space="preserve" text-anchor="start" x="117.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="122" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">focus</text>
 <text xml:space="preserve" text-anchor="start" x="104.38" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. fireplace; hearth; 2.</text>
@@ -34,15 +33,14 @@
 <!-- focus_la_noun&#45;&gt;foc_ro_noun -->
 <g id="edge1" class="edge">
 <title>focus_la_noun&#45;&gt;foc_ro_noun</title>
-<path fill="none" stroke="#666666" d="M143.38,-89.83C143.38,-78.73 143.38,-65.42 143.38,-53.54"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-53.79 143.38,-43.79 139.88,-53.79 146.88,-53.79"/>
+<path fill="none" stroke="#666666" d="M143.38,-90.31C143.38,-79.45 143.38,-66.4 143.38,-54.63"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-54.92 143.38,-44.92 139.88,-54.92 146.88,-54.92"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- d_eg_ine_pro_burn_root -->
 <g id="node3" class="node">
 <title>d_eg_ine_pro_burn_root</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0eg%CA%B7%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dʰegʷʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to burn; 2. warm, hot&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-234C118.75,-234 12,-234 12,-234 6,-234 0,-228 0,-222 0,-222 0,-204 0,-204 0,-198 6,-192 12,-192 12,-192 118.75,-192 118.75,-192 124.75,-192 130.75,-198 130.75,-204 130.75,-204 130.75,-222 130.75,-222 130.75,-228 124.75,-234 118.75,-234"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-221.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="35.38" y="-205.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dʰegʷʰ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="23.38" y="-197.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to burn; 2. warm, hot</text>
@@ -52,15 +50,14 @@
 <!-- d_eg_ine_pro_burn_root&#45;&gt;focus_la_noun -->
 <g id="edge2" class="edge">
 <title>d_eg_ine_pro_burn_root&#45;&gt;focus_la_noun</title>
-<path fill="none" stroke="#666666" d="M81.92,-191.64C91.89,-179.36 104.85,-163.42 116.29,-149.34"/>
-<polygon fill="#666666" stroke="#666666" points="119,-151.55 122.59,-141.59 113.56,-147.14 119,-151.55"/>
+<path fill="none" stroke="#666666" d="M81.54,-192.11C91.74,-179.56 105.15,-163.04 116.88,-148.61"/>
+<polygon fill="#666666" stroke="#666666" points="119.38,-151.09 122.97,-141.12 113.94,-146.67 119.38,-151.09"/>
 <text xml:space="preserve" text-anchor="middle" x="124.8" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- b_eh_ine_pro_shine_root -->
 <g id="node4" class="node">
 <title>b_eh_ine_pro_shine_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0eh%E2%82%82-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bʰeh₂&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to shine, glow light;&lt;BR/&gt;2. to appear, be visible&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M274.75,-238C274.75,-238 168,-238 168,-238 162,-238 156,-232 156,-226 156,-226 156,-200 156,-200 156,-194 162,-188 168,-188 168,-188 274.75,-188 274.75,-188 280.75,-188 286.75,-194 286.75,-200 286.75,-200 286.75,-226 286.75,-226 286.75,-232 280.75,-238 274.75,-238"/>
 <text xml:space="preserve" text-anchor="start" x="164" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="189.88" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bʰeh₂&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="183.12" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to shine, glow light;</text>
@@ -71,8 +68,8 @@
 <!-- b_eh_ine_pro_shine_root&#45;&gt;focus_la_noun -->
 <g id="edge3" class="edge">
 <title>b_eh_ine_pro_shine_root&#45;&gt;focus_la_noun</title>
-<path fill="none" stroke="#666666" d="M201.49,-187.53C192.05,-175.9 180.62,-161.84 170.4,-149.26"/>
-<polygon fill="#666666" stroke="#666666" points="173.2,-147.16 164.18,-141.6 167.77,-151.57 173.2,-147.16"/>
+<path fill="none" stroke="#666666" d="M202.09,-188.27C192.34,-176.27 180.36,-161.52 169.77,-148.49"/>
+<polygon fill="#666666" stroke="#666666" points="172.68,-146.52 163.66,-140.96 167.25,-150.93 172.68,-146.52"/>
 <text xml:space="preserve" text-anchor="middle" x="202.8" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

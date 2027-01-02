@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>gro_de_adj</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/gro%C3%9F" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;groß&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. big, large,&lt;BR/&gt;large&#45;scale; 2. great,&lt;BR/&gt;grand; 3.…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M184.5,-58C184.5,-58 119,-58 119,-58 113,-58 107,-52 107,-46 107,-46 107,-12 107,-12 107,-6 113,0 119,0 119,0 184.5,0 184.5,0 190.5,0 196.5,-6 196.5,-12 196.5,-12 196.5,-46 196.5,-46 196.5,-52 190.5,-58 184.5,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M184.5,-58C184.5,-58 119,-58 119,-58 113,-58 107,-52 107,-46 107,-46 107,-12 107,-12 107,-6 113,0 119,0 119,0 184.5,0 184.5,0 190.5,0 196.5,-6 196.5,-12 196.5,-12 196.5,-46 196.5,-46 196.5,-52 190.5,-58 184.5,-58"/>
 <text xml:space="preserve" text-anchor="start" x="123.62" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · adj</text>
 <text xml:space="preserve" text-anchor="start" x="134.12" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">groß</text>
 <text xml:space="preserve" text-anchor="start" x="129.62" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. big, large,</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>groz_gmh_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/groz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;groz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;first/third&#45;person&lt;BR/&gt;singular preterite&lt;BR/&gt;indicative…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M133.25,-164C133.25,-164 24.25,-164 24.25,-164 18.25,-164 12.25,-158 12.25,-152 12.25,-152 12.25,-118 12.25,-118 12.25,-112 18.25,-106 24.25,-106 24.25,-106 133.25,-106 133.25,-106 139.25,-106 145.25,-112 145.25,-118 145.25,-118 145.25,-152 145.25,-152 145.25,-158 139.25,-164 133.25,-164"/>
 <text xml:space="preserve" text-anchor="start" x="20.25" y="-151.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="61.88" y="-135.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">groz</text>
 <text xml:space="preserve" text-anchor="start" x="49.5" y="-127.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">first/third&#45;person</text>
@@ -37,15 +36,14 @@
 <!-- groz_gmh_verb&#45;&gt;gro_de_adj -->
 <g id="edge1" class="edge">
 <title>groz_gmh_verb&#45;&gt;gro_de_adj</title>
-<path fill="none" stroke="#666666" d="M98.7,-105.58C106.91,-93.89 116.53,-80.18 125.31,-67.66"/>
-<polygon fill="#666666" stroke="#666666" points="128.08,-69.82 130.96,-59.62 122.35,-65.8 128.08,-69.82"/>
+<path fill="none" stroke="#666666" d="M98.31,-106.13C106.39,-94.62 115.89,-81.09 124.62,-68.65"/>
+<polygon fill="#666666" stroke="#666666" points="127.36,-70.84 130.24,-60.64 121.63,-66.82 127.36,-70.84"/>
 <text xml:space="preserve" text-anchor="middle" x="135.81" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- groz_goh_adj -->
 <g id="node3" class="node">
 <title>groz_goh_adj</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/groz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;groz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. rough, coarse, crude;&lt;BR/&gt;2. great, large, thick,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M271.5,-160C271.5,-160 182,-160 182,-160 176,-160 170,-154 170,-148 170,-148 170,-122 170,-122 170,-116 176,-110 182,-110 182,-110 271.5,-110 271.5,-110 277.5,-110 283.5,-116 283.5,-122 283.5,-122 283.5,-148 283.5,-148 283.5,-154 277.5,-160 271.5,-160"/>
 <text xml:space="preserve" text-anchor="start" x="178" y="-147.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · adj</text>
 <text xml:space="preserve" text-anchor="start" x="209.88" y="-131.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">groz</text>
 <text xml:space="preserve" text-anchor="start" x="184" y="-123.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. rough, coarse, crude;</text>
@@ -56,15 +54,14 @@
 <!-- groz_goh_adj&#45;&gt;gro_de_adj -->
 <g id="edge2" class="edge">
 <title>groz_goh_adj&#45;&gt;gro_de_adj</title>
-<path fill="none" stroke="#666666" d="M209.17,-109.62C200.07,-97.01 188.78,-81.35 178.62,-67.26"/>
-<polygon fill="#666666" stroke="#666666" points="181.72,-65.57 173.03,-59.51 176.04,-69.67 181.72,-65.57"/>
+<path fill="none" stroke="#666666" d="M209.54,-110.14C200.6,-97.74 189.46,-82.29 179.35,-68.28"/>
+<polygon fill="#666666" stroke="#666666" points="182.47,-66.61 173.78,-60.55 176.79,-70.7 182.47,-66.61"/>
 <text xml:space="preserve" text-anchor="middle" x="209.87" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- griezen_gmh_verb -->
 <g id="node4" class="node">
 <title>griezen_gmh_verb</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/griezen" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle High German · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;griezen&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;[with accusative] to&lt;BR/&gt;grind&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M127.25,-262C127.25,-262 18.25,-262 18.25,-262 12.25,-262 6.25,-256 6.25,-250 6.25,-250 6.25,-224 6.25,-224 6.25,-218 12.25,-212 18.25,-212 18.25,-212 127.25,-212 127.25,-212 133.25,-212 139.25,-218 139.25,-224 139.25,-224 139.25,-250 139.25,-250 139.25,-256 133.25,-262 127.25,-262"/>
 <text xml:space="preserve" text-anchor="start" x="14.25" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle High German · verb</text>
 <text xml:space="preserve" text-anchor="start" x="44.62" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">griezen</text>
 <text xml:space="preserve" text-anchor="start" x="39.38" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">[with accusative] to</text>
@@ -75,15 +72,14 @@
 <!-- griezen_gmh_verb&#45;&gt;groz_gmh_verb -->
 <g id="edge3" class="edge">
 <title>griezen_gmh_verb&#45;&gt;groz_gmh_verb</title>
-<path fill="none" stroke="#666666" d="M74.22,-211.54C74.86,-200.76 75.64,-187.81 76.37,-175.71"/>
-<polygon fill="#666666" stroke="#666666" points="79.85,-176.17 76.95,-165.97 72.86,-175.75 79.85,-176.17"/>
+<path fill="none" stroke="#666666" d="M74.19,-212.05C74.86,-200.9 75.67,-187.35 76.42,-174.8"/>
+<polygon fill="#666666" stroke="#666666" points="79.9,-175.35 77,-165.16 72.91,-174.93 79.9,-175.35"/>
 <text xml:space="preserve" text-anchor="middle" x="92.43" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- grautaz_gem_pro_adj -->
 <g id="node5" class="node">
 <title>grautaz_gem_pro_adj</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/grautaz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*grautaz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. coarse, crude; 2. big,&lt;BR/&gt;large&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M268.75,-262C268.75,-262 186.75,-262 186.75,-262 180.75,-262 174.75,-256 174.75,-250 174.75,-250 174.75,-224 174.75,-224 174.75,-218 180.75,-212 186.75,-212 186.75,-212 268.75,-212 268.75,-212 274.75,-212 280.75,-218 280.75,-224 280.75,-224 280.75,-250 280.75,-250 280.75,-256 274.75,-262 268.75,-262"/>
 <text xml:space="preserve" text-anchor="start" x="182.75" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="196.25" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*grautaz</text>
 <text xml:space="preserve" text-anchor="start" x="185.75" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. coarse, crude; 2. big,</text>
@@ -94,15 +90,14 @@
 <!-- grautaz_gem_pro_adj&#45;&gt;groz_goh_adj -->
 <g id="edge4" class="edge">
 <title>grautaz_gem_pro_adj&#45;&gt;groz_goh_adj</title>
-<path fill="none" stroke="#666666" d="M227.51,-211.54C227.38,-199.46 227.24,-184.67 227.1,-171.39"/>
-<polygon fill="#666666" stroke="#666666" points="230.61,-171.69 227.01,-161.72 223.61,-171.76 230.61,-171.69"/>
+<path fill="none" stroke="#666666" d="M227.51,-212.05C227.39,-199.8 227.24,-184.67 227.1,-171.13"/>
+<polygon fill="#666666" stroke="#666666" points="230.6,-171.23 227,-161.27 223.6,-171.31 230.6,-171.23"/>
 <text xml:space="preserve" text-anchor="middle" x="245.68" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- greutan_gem_pro_verb -->
 <g id="node6" class="node">
 <title>greutan_gem_pro_verb</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/greutan%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*greutaną&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to grind, crush&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M112.75,-450C112.75,-450 24.75,-450 24.75,-450 18.75,-450 12.75,-444 12.75,-438 12.75,-438 12.75,-420 12.75,-420 12.75,-414 18.75,-408 24.75,-408 24.75,-408 112.75,-408 112.75,-408 118.75,-408 124.75,-414 124.75,-420 124.75,-420 124.75,-438 124.75,-438 124.75,-444 118.75,-450 112.75,-450"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-437.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="32" y="-421.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*greutaną</text>
 <text xml:space="preserve" text-anchor="start" x="43.25" y="-413.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to grind, crush</text>
@@ -113,7 +108,6 @@
 <g id="node7" class="node">
 <title>greutan_gmw_pro_verb</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/greutan" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*greutan&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to grind, to crush&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.5,-356C125.5,-356 12,-356 12,-356 6,-356 0,-350 0,-344 0,-344 0,-326 0,-326 0,-320 6,-314 12,-314 12,-314 125.5,-314 125.5,-314 131.5,-314 137.5,-320 137.5,-326 137.5,-326 137.5,-344 137.5,-344 137.5,-350 131.5,-356 125.5,-356"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-343.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="36.5" y="-327.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*greutan</text>
 <text xml:space="preserve" text-anchor="start" x="38.75" y="-319.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to grind, to crush</text>
@@ -123,22 +117,21 @@
 <!-- greutan_gem_pro_verb&#45;&gt;greutan_gmw_pro_verb -->
 <g id="edge7" class="edge">
 <title>greutan_gem_pro_verb&#45;&gt;greutan_gmw_pro_verb</title>
-<path fill="none" stroke="#666666" d="M68.75,-407.58C68.75,-395.91 68.75,-381.01 68.75,-367.84"/>
-<polygon fill="#666666" stroke="#666666" points="72.25,-367.87 68.75,-357.87 65.25,-367.87 72.25,-367.87"/>
+<path fill="none" stroke="#666666" d="M68.75,-408.04C68.75,-396.1 68.75,-380.68 68.75,-367.17"/>
+<polygon fill="#666666" stroke="#666666" points="72.25,-367.44 68.75,-357.44 65.25,-367.44 72.25,-367.44"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-380.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- greutan_gmw_pro_verb&#45;&gt;griezen_gmh_verb -->
 <g id="edge5" class="edge">
 <title>greutan_gmw_pro_verb&#45;&gt;griezen_gmh_verb</title>
-<path fill="none" stroke="#666666" d="M69.6,-313.64C70.08,-302.06 70.7,-287.23 71.26,-273.77"/>
-<polygon fill="#666666" stroke="#666666" points="74.75,-274.06 71.67,-263.92 67.76,-273.77 74.75,-274.06"/>
+<path fill="none" stroke="#666666" d="M69.58,-314.11C70.07,-302.27 70.71,-286.9 71.29,-273.08"/>
+<polygon fill="#666666" stroke="#666666" points="74.77,-273.59 71.69,-263.45 67.78,-273.3 74.77,-273.59"/>
 <text xml:space="preserve" text-anchor="middle" x="89.36" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_er_ine_pro_rub_root -->
 <g id="node8" class="node">
 <title>g_er_ine_pro_rub_root</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B0er-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʰer&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to rub; 2. to stroke;&lt;BR/&gt;3. to grind; 4. to remove&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-360C281.12,-360 174.38,-360 174.38,-360 168.38,-360 162.38,-354 162.38,-348 162.38,-348 162.38,-322 162.38,-322 162.38,-316 168.38,-310 174.38,-310 174.38,-310 281.12,-310 281.12,-310 287.12,-310 293.12,-316 293.12,-322 293.12,-322 293.12,-348 293.12,-348 293.12,-354 287.12,-360 281.12,-360"/>
 <text xml:space="preserve" text-anchor="start" x="170.38" y="-347.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="206.75" y="-331.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʰer&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="189.5" y="-323.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to rub; 2. to stroke;</text>
@@ -149,8 +142,8 @@
 <!-- g_er_ine_pro_rub_root&#45;&gt;grautaz_gem_pro_adj -->
 <g id="edge6" class="edge">
 <title>g_er_ine_pro_rub_root&#45;&gt;grautaz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M227.75,-309.53C227.75,-298.69 227.75,-285.74 227.75,-273.85"/>
-<polygon fill="#666666" stroke="#666666" points="231.25,-273.94 227.75,-263.94 224.25,-273.94 231.25,-273.94"/>
+<path fill="none" stroke="#666666" d="M227.75,-310.27C227.75,-299.08 227.75,-285.5 227.75,-273.14"/>
+<polygon fill="#666666" stroke="#666666" points="231.25,-273.3 227.75,-263.3 224.25,-273.3 231.25,-273.3"/>
 <text xml:space="preserve" text-anchor="middle" x="243.5" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

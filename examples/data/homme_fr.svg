@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>homme_fr_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/homme" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;homme&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. man (adult male&lt;BR/&gt;human); 2. man, Man&lt;BR/&gt;(species);…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M169,-58C169,-58 99.75,-58 99.75,-58 93.75,-58 87.75,-52 87.75,-46 87.75,-46 87.75,-12 87.75,-12 87.75,-6 93.75,0 99.75,0 99.75,0 169,0 169,0 175,0 181,-6 181,-12 181,-12 181,-46 181,-46 181,-52 175,-58 169,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M169,-58C169,-58 99.75,-58 99.75,-58 93.75,-58 87.75,-52 87.75,-46 87.75,-46 87.75,-12 87.75,-12 87.75,-6 93.75,0 99.75,0 99.75,0 169,0 169,0 175,0 181,-6 181,-12 181,-12 181,-46 181,-46 181,-52 175,-58 169,-58"/>
 <text xml:space="preserve" text-anchor="start" x="104.38" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="105.88" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">homme</text>
 <text xml:space="preserve" text-anchor="start" x="101" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. man (adult male</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>home_fro_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/home" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;home&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. man (male adult human&lt;BR/&gt;being); 2. man (mankind;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M179.12,-254C179.12,-254 89.62,-254 89.62,-254 83.62,-254 77.62,-248 77.62,-242 77.62,-242 77.62,-216 77.62,-216 77.62,-210 83.62,-204 89.62,-204 89.62,-204 179.12,-204 179.12,-204 185.12,-204 191.12,-210 191.12,-216 191.12,-216 191.12,-242 191.12,-242 191.12,-248 185.12,-254 179.12,-254"/>
 <text xml:space="preserve" text-anchor="start" x="95.38" y="-241.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="113" y="-225.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">home</text>
 <text xml:space="preserve" text-anchor="start" x="87.5" y="-217.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. man (male adult human</text>
@@ -37,7 +36,6 @@
 <g id="node5" class="node">
 <title>homme_frm_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/homme" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Middle French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;homme&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;man (male adult human&lt;BR/&gt;being)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M176.12,-156C176.12,-156 92.62,-156 92.62,-156 86.62,-156 80.62,-150 80.62,-144 80.62,-144 80.62,-118 80.62,-118 80.62,-112 86.62,-106 92.62,-106 92.62,-106 176.12,-106 176.12,-106 182.12,-106 188.12,-112 188.12,-118 188.12,-118 188.12,-144 188.12,-144 188.12,-150 182.12,-156 176.12,-156"/>
 <text xml:space="preserve" text-anchor="start" x="88.62" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Middle French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="105.88" y="-127.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">homme</text>
 <text xml:space="preserve" text-anchor="start" x="92" y="-119.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">man (male adult human</text>
@@ -48,15 +46,14 @@
 <!-- home_fro_noun&#45;&gt;homme_frm_noun -->
 <g id="edge6" class="edge">
 <title>home_fro_noun&#45;&gt;homme_frm_noun</title>
-<path fill="none" stroke="#666666" d="M134.38,-203.53C134.38,-192.69 134.38,-179.74 134.38,-167.85"/>
-<polygon fill="#666666" stroke="#666666" points="137.88,-167.94 134.38,-157.94 130.88,-167.94 137.88,-167.94"/>
+<path fill="none" stroke="#666666" d="M134.38,-204.27C134.38,-193.08 134.38,-179.5 134.38,-167.14"/>
+<polygon fill="#666666" stroke="#666666" points="137.88,-167.3 134.38,-157.3 130.88,-167.3 137.88,-167.3"/>
 <text xml:space="preserve" text-anchor="middle" x="152.75" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- homo_la_human_noun -->
 <g id="node3" class="node">
 <title>homo_la_human_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/homo" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;homo&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. human, person, man; 2.&lt;BR/&gt;male human being, man;…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M245.75,-454C245.75,-454 157,-454 157,-454 151,-454 145,-448 145,-442 145,-442 145,-416 145,-416 145,-410 151,-404 157,-404 157,-404 245.75,-404 245.75,-404 251.75,-404 257.75,-410 257.75,-416 257.75,-416 257.75,-442 257.75,-442 257.75,-448 251.75,-454 245.75,-454"/>
 <text xml:space="preserve" text-anchor="start" x="175.88" y="-441.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="179.62" y="-425.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">homo</text>
 <text xml:space="preserve" text-anchor="start" x="154.12" y="-417.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. human, person, man; 2.</text>
@@ -68,7 +65,6 @@
 <g id="node9" class="node">
 <title>hominem_la_noun</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/hominem" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;hominem&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;accusative singular of&lt;BR/&gt;homō̆&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M235.25,-352C235.25,-352 167.5,-352 167.5,-352 161.5,-352 155.5,-346 155.5,-340 155.5,-340 155.5,-314 155.5,-314 155.5,-308 161.5,-302 167.5,-302 167.5,-302 235.25,-302 235.25,-302 241.25,-302 247.25,-308 247.25,-314 247.25,-314 247.25,-340 247.25,-340 247.25,-346 241.25,-352 235.25,-352"/>
 <text xml:space="preserve" text-anchor="start" x="175.88" y="-339.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="165.75" y="-323.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">hominem</text>
 <text xml:space="preserve" text-anchor="start" x="163.5" y="-315.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">accusative singular of</text>
@@ -79,15 +75,14 @@
 <!-- homo_la_human_noun&#45;&gt;hominem_la_noun -->
 <g id="edge11" class="edge">
 <title>homo_la_human_noun&#45;&gt;hominem_la_noun</title>
-<path fill="none" stroke="#666666" d="M201.38,-403.54C201.38,-391.46 201.38,-376.67 201.38,-363.39"/>
-<polygon fill="#666666" stroke="#666666" points="204.88,-363.72 201.38,-353.72 197.88,-363.72 204.88,-363.72"/>
+<path fill="none" stroke="#666666" d="M201.38,-404.05C201.38,-391.8 201.38,-376.67 201.38,-363.13"/>
+<polygon fill="#666666" stroke="#666666" points="204.88,-363.27 201.38,-353.27 197.88,-363.27 204.88,-363.27"/>
 <text xml:space="preserve" text-anchor="middle" x="217.88" y="-372.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- hemo_la_human_noun -->
 <g id="node4" class="node">
 <title>hemo_la_human_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/hemo" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;hemo&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alternative form of homō&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M240.88,-548C240.88,-548 161.88,-548 161.88,-548 155.88,-548 149.88,-542 149.88,-536 149.88,-536 149.88,-518 149.88,-518 149.88,-512 155.88,-506 161.88,-506 161.88,-506 240.88,-506 240.88,-506 246.88,-506 252.88,-512 252.88,-518 252.88,-518 252.88,-536 252.88,-536 252.88,-542 246.88,-548 240.88,-548"/>
 <text xml:space="preserve" text-anchor="start" x="175.88" y="-535.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="180" y="-519.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">hemo</text>
 <text xml:space="preserve" text-anchor="start" x="157.88" y="-511.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alternative form of homō</text>
@@ -97,22 +92,21 @@
 <!-- hemo_la_human_noun&#45;&gt;homo_la_human_noun -->
 <g id="edge4" class="edge">
 <title>hemo_la_human_noun&#45;&gt;homo_la_human_noun</title>
-<path fill="none" stroke="#666666" d="M201.38,-505.64C201.38,-494.06 201.38,-479.23 201.38,-465.77"/>
-<polygon fill="#666666" stroke="#666666" points="204.88,-465.92 201.38,-455.92 197.88,-465.92 204.88,-465.92"/>
+<path fill="none" stroke="#666666" d="M201.38,-506.11C201.38,-494.27 201.38,-478.9 201.38,-465.08"/>
+<polygon fill="#666666" stroke="#666666" points="204.88,-465.46 201.38,-455.46 197.88,-465.46 204.88,-465.46"/>
 <text xml:space="preserve" text-anchor="middle" x="217.12" y="-478.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- homme_frm_noun&#45;&gt;homme_fr_noun -->
 <g id="edge1" class="edge">
 <title>homme_frm_noun&#45;&gt;homme_fr_noun</title>
-<path fill="none" stroke="#666666" d="M134.38,-105.54C134.38,-94.76 134.38,-81.81 134.38,-69.71"/>
-<polygon fill="#666666" stroke="#666666" points="137.88,-69.98 134.38,-59.98 130.88,-69.98 137.88,-69.98"/>
+<path fill="none" stroke="#666666" d="M134.38,-106.05C134.38,-95.45 134.38,-82.69 134.38,-70.67"/>
+<polygon fill="#666666" stroke="#666666" points="137.88,-70.99 134.38,-60.99 130.88,-70.99 137.88,-70.99"/>
 <text xml:space="preserve" text-anchor="middle" x="152.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- m_ine_pro_human_noun -->
 <g id="node6" class="node">
 <title>m_ine_pro_human_noun</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%C7%B5%CA%B0m%E1%B9%93" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ǵʰmṓ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;human (cf. Earthling)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M258,-736C258,-736 146.75,-736 146.75,-736 140.75,-736 134.75,-730 134.75,-724 134.75,-724 134.75,-706 134.75,-706 134.75,-700 140.75,-694 146.75,-694 146.75,-694 258,-694 258,-694 264,-694 270,-700 270,-706 270,-706 270,-724 270,-724 270,-730 264,-736 258,-736"/>
 <text xml:space="preserve" text-anchor="start" x="142.75" y="-723.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="179.5" y="-707.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ǵʰmṓ</text>
 <text xml:space="preserve" text-anchor="start" x="164.88" y="-699.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">human (cf. Earthling)</text>
@@ -123,7 +117,6 @@
 <g id="node7" class="node">
 <title>hem_itc_pro_man_noun</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/hem%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*hemō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;man&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M237,-642C237,-642 167.75,-642 167.75,-642 161.75,-642 155.75,-636 155.75,-630 155.75,-630 155.75,-612 155.75,-612 155.75,-606 161.75,-600 167.75,-600 167.75,-600 237,-600 237,-600 243,-600 249,-606 249,-612 249,-612 249,-630 249,-630 249,-636 243,-642 237,-642"/>
 <text xml:space="preserve" text-anchor="start" x="163.75" y="-629.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="178" y="-613.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*hemō</text>
 <text xml:space="preserve" text-anchor="start" x="194.5" y="-605.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">man</text>
@@ -133,22 +126,21 @@
 <!-- m_ine_pro_human_noun&#45;&gt;hem_itc_pro_man_noun -->
 <g id="edge9" class="edge">
 <title>m_ine_pro_human_noun&#45;&gt;hem_itc_pro_man_noun</title>
-<path fill="none" stroke="#666666" d="M202.38,-693.58C202.38,-681.91 202.38,-667.01 202.38,-653.84"/>
-<polygon fill="#666666" stroke="#666666" points="205.88,-653.87 202.38,-643.87 198.88,-653.87 205.88,-653.87"/>
+<path fill="none" stroke="#666666" d="M202.38,-694.04C202.38,-682.1 202.38,-666.68 202.38,-653.17"/>
+<polygon fill="#666666" stroke="#666666" points="205.88,-653.44 202.38,-643.44 198.88,-653.44 205.88,-653.44"/>
 <text xml:space="preserve" text-anchor="middle" x="220.75" y="-666.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- hem_itc_pro_man_noun&#45;&gt;hemo_la_human_noun -->
 <g id="edge5" class="edge">
 <title>hem_itc_pro_man_noun&#45;&gt;hemo_la_human_noun</title>
-<path fill="none" stroke="#666666" d="M202.15,-599.58C202.03,-587.91 201.86,-573.01 201.72,-559.84"/>
-<polygon fill="#666666" stroke="#666666" points="205.22,-559.84 201.61,-549.87 198.22,-559.91 205.22,-559.84"/>
+<path fill="none" stroke="#666666" d="M202.16,-600.04C202.03,-588.1 201.86,-572.68 201.71,-559.17"/>
+<polygon fill="#666666" stroke="#666666" points="205.22,-559.4 201.61,-549.44 198.22,-559.47 205.22,-559.4"/>
 <text xml:space="preserve" text-anchor="middle" x="220.28" y="-568.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- omne_la_adj -->
 <g id="node8" class="node">
 <title>omne_la_adj</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/omne" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;omne&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;nominative/accusative/vocative&lt;BR/&gt;neuter singular of…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M118.38,-352C118.38,-352 18.38,-352 18.38,-352 12.38,-352 6.38,-346 6.38,-340 6.38,-340 6.38,-314 6.38,-314 6.38,-308 12.38,-302 18.38,-302 18.38,-302 118.38,-302 118.38,-302 124.38,-302 130.38,-308 130.38,-314 130.38,-314 130.38,-340 130.38,-340 130.38,-346 124.38,-352 118.38,-352"/>
 <text xml:space="preserve" text-anchor="start" x="47" y="-339.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · adj</text>
 <text xml:space="preserve" text-anchor="start" x="47" y="-323.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">omne</text>
 <text xml:space="preserve" text-anchor="start" x="14.38" y="-315.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">nominative/accusative/vocative</text>
@@ -159,22 +151,21 @@
 <!-- omne_la_adj&#45;&gt;home_fro_noun -->
 <g id="edge2" class="edge">
 <title>omne_la_adj&#45;&gt;home_fro_noun</title>
-<path fill="none" stroke="#666666" d="M85.2,-301.53C93.11,-290.02 102.67,-276.11 111.25,-263.63"/>
-<polygon fill="#666666" stroke="#666666" points="113.94,-265.9 116.72,-255.68 108.17,-261.93 113.94,-265.9"/>
+<path fill="none" stroke="#666666" d="M84.69,-302.27C92.78,-290.5 102.69,-276.09 111.52,-263.24"/>
+<polygon fill="#666666" stroke="#666666" points="114.38,-265.26 117.16,-255.04 108.61,-261.29 114.38,-265.26"/>
 <text xml:space="preserve" text-anchor="middle" x="123.7" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- hominem_la_noun&#45;&gt;home_fro_noun -->
 <g id="edge3" class="edge">
 <title>hominem_la_noun&#45;&gt;home_fro_noun</title>
-<path fill="none" stroke="#666666" d="M184.29,-301.53C176.26,-290.02 166.56,-276.11 157.85,-263.63"/>
-<polygon fill="#666666" stroke="#666666" points="160.88,-261.87 152.29,-255.67 155.14,-265.87 160.88,-261.87"/>
+<path fill="none" stroke="#666666" d="M184.81,-302.27C176.52,-290.38 166.34,-275.81 157.31,-262.86"/>
+<polygon fill="#666666" stroke="#666666" points="160.44,-261.23 151.84,-255.03 154.7,-265.23 160.44,-261.23"/>
 <text xml:space="preserve" text-anchor="middle" x="190.26" y="-274.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- d_m_ine_pro_earth_noun -->
 <g id="node10" class="node">
 <title>d_m_ine_pro_earth_noun</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0%C3%A9%C7%B5%CA%B0%C5%8Dm" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dʰéǵʰōm&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;earth&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M178,-830C178,-830 66.75,-830 66.75,-830 60.75,-830 54.75,-824 54.75,-818 54.75,-818 54.75,-800 54.75,-800 54.75,-794 60.75,-788 66.75,-788 66.75,-788 178,-788 178,-788 184,-788 190,-794 190,-800 190,-800 190,-818 190,-818 190,-824 184,-830 178,-830"/>
 <text xml:space="preserve" text-anchor="start" x="62.75" y="-817.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="87.12" y="-801.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dʰéǵʰōm</text>
 <text xml:space="preserve" text-anchor="start" x="113" y="-793.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">earth</text>
@@ -184,15 +175,14 @@
 <!-- d_m_ine_pro_earth_noun&#45;&gt;m_ine_pro_human_noun -->
 <g id="edge7" class="edge">
 <title>d_m_ine_pro_earth_noun&#45;&gt;m_ine_pro_human_noun</title>
-<path fill="none" stroke="#666666" d="M140.13,-787.58C151,-775.08 165.1,-758.87 177.12,-745.04"/>
-<polygon fill="#666666" stroke="#666666" points="179.76,-747.35 183.68,-737.5 174.47,-742.75 179.76,-747.35"/>
+<path fill="none" stroke="#666666" d="M139.73,-788.04C150.85,-775.26 165.43,-758.48 177.74,-744.33"/>
+<polygon fill="#666666" stroke="#666666" points="180.14,-746.91 184.06,-737.07 174.85,-742.32 180.14,-746.91"/>
 <text xml:space="preserve" text-anchor="middle" x="188.16" y="-756.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- node_ine_pro_individualizing_nouns_suffix -->
 <g id="node11" class="node">
 <title>node_ine_pro_individualizing_nouns_suffix</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;ō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Forms so&#45;called&lt;BR/&gt;&quot;individualizing&quot; or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M340.12,-834C340.12,-834 226.62,-834 226.62,-834 220.62,-834 214.62,-828 214.62,-822 214.62,-822 214.62,-796 214.62,-796 214.62,-790 220.62,-784 226.62,-784 226.62,-784 340.12,-784 340.12,-784 346.12,-784 352.12,-790 352.12,-796 352.12,-796 352.12,-822 352.12,-822 352.12,-828 346.12,-834 340.12,-834"/>
 <text xml:space="preserve" text-anchor="start" x="222.62" y="-821.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="272.88" y="-805.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;ō</text>
 <text xml:space="preserve" text-anchor="start" x="250.38" y="-797.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Forms so&#45;called</text>
@@ -203,15 +193,14 @@
 <!-- node_ine_pro_individualizing_nouns_suffix&#45;&gt;m_ine_pro_human_noun -->
 <g id="edge8" class="edge">
 <title>node_ine_pro_individualizing_nouns_suffix&#45;&gt;m_ine_pro_human_noun</title>
-<path fill="none" stroke="#666666" d="M262.09,-783.83C251.51,-771.8 238.64,-757.19 227.56,-744.61"/>
-<polygon fill="#666666" stroke="#666666" points="230.46,-742.61 221.23,-737.41 225.21,-747.23 230.46,-742.61"/>
+<path fill="none" stroke="#666666" d="M262.52,-784.31C251.78,-772.11 238.6,-757.15 227.33,-744.34"/>
+<polygon fill="#666666" stroke="#666666" points="230.11,-742.21 220.88,-737.02 224.86,-746.83 230.11,-742.21"/>
 <text xml:space="preserve" text-anchor="middle" x="254.3" y="-756.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- omnis_la_every_adj -->
 <g id="node12" class="node">
 <title>omnis_la_every_adj</title>
 <g id="a_node12"><a xlink:href="https://en.wiktionary.org/wiki/omnis" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;omnis&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. every; 2. whole, the&lt;BR/&gt;entirety, all; 3. all;&lt;BR/&gt;4.…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M100.75,-458C100.75,-458 30,-458 30,-458 24,-458 18,-452 18,-446 18,-446 18,-412 18,-412 18,-406 24,-400 30,-400 30,-400 100.75,-400 100.75,-400 106.75,-400 112.75,-406 112.75,-412 112.75,-412 112.75,-446 112.75,-446 112.75,-452 106.75,-458 100.75,-458"/>
 <text xml:space="preserve" text-anchor="start" x="44" y="-445.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · adj</text>
 <text xml:space="preserve" text-anchor="start" x="41.75" y="-429.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">omnis</text>
 <text xml:space="preserve" text-anchor="start" x="26" y="-421.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. every; 2. whole, the</text>
@@ -223,15 +212,14 @@
 <!-- omnis_la_every_adj&#45;&gt;omne_la_adj -->
 <g id="edge10" class="edge">
 <title>omnis_la_every_adj&#45;&gt;omne_la_adj</title>
-<path fill="none" stroke="#666666" d="M66.23,-399.61C66.56,-388.44 66.95,-375.48 67.3,-363.69"/>
-<polygon fill="#666666" stroke="#666666" points="70.8,-364 67.6,-353.9 63.8,-363.79 70.8,-364"/>
+<path fill="none" stroke="#666666" d="M66.21,-400.14C66.55,-388.67 66.96,-375.25 67.32,-363.11"/>
+<polygon fill="#666666" stroke="#666666" points="70.81,-363.59 67.61,-353.49 63.81,-363.38 70.81,-363.59"/>
 <text xml:space="preserve" text-anchor="middle" x="83.55" y="-372.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- opnis_itc_pro_every_adj -->
 <g id="node13" class="node">
 <title>opnis_itc_pro_every_adj</title>
 <g id="a_node13"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/opnis" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*opnis&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;every, all&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M95.88,-548C95.88,-548 34.88,-548 34.88,-548 28.88,-548 22.88,-542 22.88,-536 22.88,-536 22.88,-518 22.88,-518 22.88,-512 28.88,-506 34.88,-506 34.88,-506 95.88,-506 95.88,-506 101.88,-506 107.88,-512 107.88,-518 107.88,-518 107.88,-536 107.88,-536 107.88,-542 101.88,-548 95.88,-548"/>
 <text xml:space="preserve" text-anchor="start" x="30.88" y="-535.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="41" y="-519.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*opnis</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-511.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">every, all</text>
@@ -241,15 +229,14 @@
 <!-- opnis_itc_pro_every_adj&#45;&gt;omnis_la_every_adj -->
 <g id="edge12" class="edge">
 <title>opnis_itc_pro_every_adj&#45;&gt;omnis_la_every_adj</title>
-<path fill="none" stroke="#666666" d="M65.38,-505.64C65.38,-495.21 65.38,-482.15 65.38,-469.82"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-469.85 65.38,-459.85 61.88,-469.85 68.88,-469.85"/>
+<path fill="none" stroke="#666666" d="M65.38,-506.11C65.38,-495.43 65.38,-481.88 65.38,-469.19"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-469.39 65.38,-459.39 61.88,-469.39 68.88,-469.39"/>
 <text xml:space="preserve" text-anchor="middle" x="83.75" y="-478.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_ep_ine_pro_work_root -->
 <g id="node14" class="node">
 <title>h_ep_ine_pro_work_root</title>
 <g id="a_node14"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83ep-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₃ep&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to work, toil, make;&lt;BR/&gt;2. ability, force&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-646C118.75,-646 12,-646 12,-646 6,-646 0,-640 0,-634 0,-634 0,-608 0,-608 0,-602 6,-596 12,-596 12,-596 118.75,-596 118.75,-596 124.75,-596 130.75,-602 130.75,-608 130.75,-608 130.75,-634 130.75,-634 130.75,-640 124.75,-646 118.75,-646"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-633.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="36.88" y="-617.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₃ep&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="27.5" y="-609.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to work, toil, make;</text>
@@ -260,8 +247,8 @@
 <!-- h_ep_ine_pro_work_root&#45;&gt;opnis_itc_pro_every_adj -->
 <g id="edge13" class="edge">
 <title>h_ep_ine_pro_work_root&#45;&gt;opnis_itc_pro_every_adj</title>
-<path fill="none" stroke="#666666" d="M65.38,-595.83C65.38,-584.73 65.38,-571.42 65.38,-559.54"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-559.79 65.38,-549.79 61.88,-559.79 68.88,-559.79"/>
+<path fill="none" stroke="#666666" d="M65.38,-596.31C65.38,-585.05 65.38,-571.43 65.38,-559.33"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-559.39 65.38,-549.39 61.88,-559.39 68.88,-559.39"/>
 <text xml:space="preserve" text-anchor="middle" x="81.12" y="-568.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

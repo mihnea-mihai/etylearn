@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>via_ro_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/via%C8%9B%C4%83" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;viață&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;life&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M335.5,-42C335.5,-42 269.25,-42 269.25,-42 263.25,-42 257.25,-36 257.25,-30 257.25,-30 257.25,-12 257.25,-12 257.25,-6 263.25,0 269.25,0 269.25,0 335.5,0 335.5,0 341.5,0 347.5,-6 347.5,-12 347.5,-12 347.5,-30 347.5,-30 347.5,-36 341.5,-42 335.5,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M335.5,-42C335.5,-42 269.25,-42 269.25,-42 263.25,-42 257.25,-36 257.25,-30 257.25,-30 257.25,-12 257.25,-12 257.25,-6 263.25,0 269.25,0 269.25,0 335.5,0 335.5,0 341.5,0 347.5,-6 347.5,-12 347.5,-12 347.5,-30 347.5,-30 347.5,-36 341.5,-42 335.5,-42"/>
 <text xml:space="preserve" text-anchor="start" x="265.25" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="284" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">viață</text>
 <text xml:space="preserve" text-anchor="start" x="297.5" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">life</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>viu_ro_adj</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/viu" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;viu&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alive&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M273.38,-136C273.38,-136 215.38,-136 215.38,-136 209.38,-136 203.38,-130 203.38,-124 203.38,-124 203.38,-106 203.38,-106 203.38,-100 209.38,-94 215.38,-94 215.38,-94 273.38,-94 273.38,-94 279.38,-94 285.38,-100 285.38,-106 285.38,-106 285.38,-124 285.38,-124 285.38,-130 279.38,-136 273.38,-136"/>
 <text xml:space="preserve" text-anchor="start" x="211.38" y="-123.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · adj</text>
 <text xml:space="preserve" text-anchor="start" x="232.75" y="-107.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">viu</text>
 <text xml:space="preserve" text-anchor="start" x="236.5" y="-99.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alive</text>
@@ -33,15 +32,14 @@
 <!-- viu_ro_adj&#45;&gt;via_ro_noun -->
 <g id="edge1" class="edge">
 <title>viu_ro_adj&#45;&gt;via_ro_noun</title>
-<path fill="none" stroke="#666666" d="M256.6,-93.64C262.75,-83.49 270.37,-71.04 277.38,-60 279.02,-57.4 280.75,-54.71 282.49,-52.02"/>
-<polygon fill="#666666" stroke="#666666" points="285.39,-53.98 287.93,-43.7 279.53,-50.16 285.39,-53.98"/>
+<path fill="none" stroke="#666666" d="M256.29,-94.15C262.49,-83.9 270.25,-71.23 277.38,-60 278.89,-57.61 280.48,-55.14 282.08,-52.66"/>
+<polygon fill="#666666" stroke="#666666" points="284.88,-54.78 287.41,-44.49 279.01,-50.95 284.88,-54.78"/>
 <text xml:space="preserve" text-anchor="middle" x="298.38" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- ea_ro_suffix -->
 <g id="node3" class="node">
 <title>ea_ro_suffix</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/-ea%C8%9B%C4%83" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;eață&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;&#45;ness, &#45;ity; used to form&lt;BR/&gt;nouns from adjectives&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M400.38,-140C400.38,-140 324.38,-140 324.38,-140 318.38,-140 312.38,-134 312.38,-128 312.38,-128 312.38,-102 312.38,-102 312.38,-96 318.38,-90 324.38,-90 324.38,-90 400.38,-90 400.38,-90 406.38,-90 412.38,-96 412.38,-102 412.38,-102 412.38,-128 412.38,-128 412.38,-134 406.38,-140 400.38,-140"/>
 <text xml:space="preserve" text-anchor="start" x="324.12" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="343.62" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;eață</text>
 <text xml:space="preserve" text-anchor="start" x="320.38" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">&#45;ness, &#45;ity; used to form</text>
@@ -52,15 +50,14 @@
 <!-- ea_ro_suffix&#45;&gt;via_ro_noun -->
 <g id="edge2" class="edge">
 <title>ea_ro_suffix&#45;&gt;via_ro_noun</title>
-<path fill="none" stroke="#666666" d="M346.61,-89.83C338.99,-78.15 329.78,-64.03 321.74,-51.7"/>
-<polygon fill="#666666" stroke="#666666" points="324.82,-50.01 316.43,-43.55 318.96,-53.83 324.82,-50.01"/>
+<path fill="none" stroke="#666666" d="M346.92,-90.31C339.47,-78.88 330.44,-65.03 322.46,-52.8"/>
+<polygon fill="#666666" stroke="#666666" points="325.56,-51.14 317.17,-44.68 319.7,-54.97 325.56,-51.14"/>
 <text xml:space="preserve" text-anchor="middle" x="343.17" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- vivus_la_adj -->
 <g id="node4" class="node">
 <title>vivus_la_adj</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/vivus" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;vivus&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. alive, living; 2.&lt;BR/&gt;native, genuine, in the…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M275.5,-238C275.5,-238 197.25,-238 197.25,-238 191.25,-238 185.25,-232 185.25,-226 185.25,-226 185.25,-200 185.25,-200 185.25,-194 191.25,-188 197.25,-188 197.25,-188 275.5,-188 275.5,-188 281.5,-188 287.5,-194 287.5,-200 287.5,-200 287.5,-226 287.5,-226 287.5,-232 281.5,-238 275.5,-238"/>
 <text xml:space="preserve" text-anchor="start" x="215" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · adj</text>
 <text xml:space="preserve" text-anchor="start" x="215.75" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">vivus</text>
 <text xml:space="preserve" text-anchor="start" x="207.5" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. alive, living; 2.</text>
@@ -71,15 +68,14 @@
 <!-- vivus_la_adj&#45;&gt;viu_ro_adj -->
 <g id="edge3" class="edge">
 <title>vivus_la_adj&#45;&gt;viu_ro_adj</title>
-<path fill="none" stroke="#666666" d="M238.41,-187.53C239.43,-175.36 240.66,-160.52 241.75,-147.52"/>
-<polygon fill="#666666" stroke="#666666" points="245.22,-147.98 242.56,-137.73 238.25,-147.4 245.22,-147.98"/>
+<path fill="none" stroke="#666666" d="M238.35,-188.27C239.39,-175.82 240.67,-160.4 241.79,-147.02"/>
+<polygon fill="#666666" stroke="#666666" points="245.25,-147.66 242.59,-137.41 238.27,-147.08 245.25,-147.66"/>
 <text xml:space="preserve" text-anchor="middle" x="259.23" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_ih_w_s_ine_pro_alive_adj -->
 <g id="node5" class="node">
 <title>g_ih_w_s_ine_pro_alive_adj</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B7ih%E2%82%83w%C3%B3s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʷih₃wós&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alive, living&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M272.88,-442C272.88,-442 169.88,-442 169.88,-442 163.88,-442 157.88,-436 157.88,-430 157.88,-430 157.88,-412 157.88,-412 157.88,-406 163.88,-400 169.88,-400 169.88,-400 272.88,-400 272.88,-400 278.88,-400 284.88,-406 284.88,-412 284.88,-412 284.88,-430 284.88,-430 284.88,-436 278.88,-442 272.88,-442"/>
 <text xml:space="preserve" text-anchor="start" x="165.88" y="-429.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · adj</text>
 <text xml:space="preserve" text-anchor="start" x="177.88" y="-413.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʷih₃wós</text>
 <text xml:space="preserve" text-anchor="start" x="202.62" y="-405.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alive, living</text>
@@ -90,7 +86,6 @@
 <g id="node6" class="node">
 <title>g_wos_itc_pro_adj</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/g%CA%B7%C4%ABwos" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʷīwos&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;alive, living&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M254.88,-336C254.88,-336 193.88,-336 193.88,-336 187.88,-336 181.88,-330 181.88,-324 181.88,-324 181.88,-306 181.88,-306 181.88,-300 187.88,-294 193.88,-294 193.88,-294 254.88,-294 254.88,-294 260.88,-294 266.88,-300 266.88,-306 266.88,-306 266.88,-324 266.88,-324 266.88,-330 260.88,-336 254.88,-336"/>
 <text xml:space="preserve" text-anchor="start" x="189.88" y="-323.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="194.38" y="-307.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʷīwos</text>
 <text xml:space="preserve" text-anchor="start" x="205.62" y="-299.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">alive, living</text>
@@ -100,22 +95,21 @@
 <!-- g_ih_w_s_ine_pro_alive_adj&#45;&gt;g_wos_itc_pro_adj -->
 <g id="edge8" class="edge">
 <title>g_ih_w_s_ine_pro_alive_adj&#45;&gt;g_wos_itc_pro_adj</title>
-<path fill="none" stroke="#666666" d="M221.95,-399.95C222.38,-385.08 222.98,-364.53 223.47,-347.48"/>
-<polygon fill="#666666" stroke="#666666" points="226.95,-347.96 223.74,-337.86 219.96,-347.75 226.95,-347.96"/>
+<path fill="none" stroke="#666666" d="M221.94,-400.44C222.37,-385.43 222.98,-364.41 223.48,-347.1"/>
+<polygon fill="#666666" stroke="#666666" points="226.97,-347.44 223.76,-337.34 219.97,-347.24 226.97,-347.44"/>
 <text xml:space="preserve" text-anchor="middle" x="241.34" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_wos_itc_pro_adj&#45;&gt;vivus_la_adj -->
 <g id="edge5" class="edge">
 <title>g_wos_itc_pro_adj&#45;&gt;vivus_la_adj</title>
-<path fill="none" stroke="#666666" d="M226.8,-293.76C228.32,-281.15 230.31,-264.57 232.08,-249.8"/>
-<polygon fill="#666666" stroke="#666666" points="235.54,-250.3 233.26,-239.95 228.59,-249.46 235.54,-250.3"/>
+<path fill="none" stroke="#666666" d="M226.75,-294.24C228.29,-281.36 230.35,-264.19 232.17,-249.04"/>
+<polygon fill="#666666" stroke="#666666" points="235.6,-249.8 233.32,-239.45 228.65,-248.96 235.6,-249.8"/>
 <text xml:space="preserve" text-anchor="middle" x="249.47" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- itia_la_ness_suffix -->
 <g id="node7" class="node">
 <title>itia_la_ness_suffix</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/-itia" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;itia&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;&#45;ness, &#45;ity; Used to form&lt;BR/&gt;nouns describing the…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M403.12,-238C403.12,-238 325.62,-238 325.62,-238 319.62,-238 313.62,-232 313.62,-226 313.62,-226 313.62,-200 313.62,-200 313.62,-194 319.62,-188 325.62,-188 325.62,-188 403.12,-188 403.12,-188 409.12,-188 415.12,-194 415.12,-200 415.12,-200 415.12,-226 415.12,-226 415.12,-232 409.12,-238 403.12,-238"/>
 <text xml:space="preserve" text-anchor="start" x="337.75" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="350.12" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;itia</text>
 <text xml:space="preserve" text-anchor="start" x="321.62" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">&#45;ness, &#45;ity; Used to form</text>
@@ -126,15 +120,14 @@
 <!-- itia_la_ness_suffix&#45;&gt;ea_ro_suffix -->
 <g id="edge4" class="edge">
 <title>itia_la_ness_suffix&#45;&gt;ea_ro_suffix</title>
-<path fill="none" stroke="#666666" d="M363.87,-187.53C363.64,-176.69 363.37,-163.74 363.12,-151.85"/>
-<polygon fill="#666666" stroke="#666666" points="366.62,-151.87 362.92,-141.94 359.62,-152.01 366.62,-151.87"/>
+<path fill="none" stroke="#666666" d="M363.88,-188.27C363.65,-177.08 363.36,-163.5 363.11,-151.14"/>
+<polygon fill="#666666" stroke="#666666" points="366.61,-151.23 362.9,-141.3 359.61,-151.37 366.61,-151.23"/>
 <text xml:space="preserve" text-anchor="middle" x="381.87" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_eyh_ine_pro_live_root -->
 <g id="node8" class="node">
 <title>g_eyh_ine_pro_live_root</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B7eyh%E2%82%83-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʷeyh₃&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to live&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-544C118.75,-544 12,-544 12,-544 6,-544 0,-538 0,-532 0,-532 0,-514 0,-514 0,-508 6,-502 12,-502 12,-502 118.75,-502 118.75,-502 124.75,-502 130.75,-508 130.75,-514 130.75,-514 130.75,-532 130.75,-532 130.75,-538 124.75,-544 118.75,-544"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-531.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="28.25" y="-515.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʷeyh₃&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="55.25" y="-507.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to live</text>
@@ -144,15 +137,14 @@
 <!-- g_eyh_ine_pro_live_root&#45;&gt;g_ih_w_s_ine_pro_alive_adj -->
 <g id="edge6" class="edge">
 <title>g_eyh_ine_pro_live_root&#45;&gt;g_ih_w_s_ine_pro_alive_adj</title>
-<path fill="none" stroke="#666666" d="M97.32,-501.52C121.19,-486.22 154.03,-465.17 179.92,-448.57"/>
-<polygon fill="#666666" stroke="#666666" points="181.67,-451.61 188.2,-443.27 177.89,-445.72 181.67,-451.61"/>
+<path fill="none" stroke="#666666" d="M96.57,-502C120.69,-486.54 154.3,-465 180.56,-448.16"/>
+<polygon fill="#666666" stroke="#666666" points="182.43,-451.12 188.96,-442.78 178.65,-445.23 182.43,-451.12"/>
 <text xml:space="preserve" text-anchor="middle" x="169.05" y="-470.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- w_s_ine_pro_adjectival_suffix_suffix -->
 <g id="node9" class="node">
 <title>w_s_ine_pro_adjectival_suffix_suffix</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-w%C3%B3s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;wós&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates adjectives from&lt;BR/&gt;verb stems.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-548C281.12,-548 167.62,-548 167.62,-548 161.62,-548 155.62,-542 155.62,-536 155.62,-536 155.62,-510 155.62,-510 155.62,-504 161.62,-498 167.62,-498 167.62,-498 281.12,-498 281.12,-498 287.12,-498 293.12,-504 293.12,-510 293.12,-510 293.12,-536 293.12,-536 293.12,-542 287.12,-548 281.12,-548"/>
 <text xml:space="preserve" text-anchor="start" x="163.62" y="-535.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="203" y="-519.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;wós</text>
 <text xml:space="preserve" text-anchor="start" x="182.38" y="-511.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates adjectives from</text>
@@ -163,15 +155,14 @@
 <!-- w_s_ine_pro_adjectival_suffix_suffix&#45;&gt;g_ih_w_s_ine_pro_alive_adj -->
 <g id="edge7" class="edge">
 <title>w_s_ine_pro_adjectival_suffix_suffix&#45;&gt;g_ih_w_s_ine_pro_alive_adj</title>
-<path fill="none" stroke="#666666" d="M223.64,-497.54C223.24,-484.26 222.75,-467.69 222.32,-453.46"/>
-<polygon fill="#666666" stroke="#666666" points="225.82,-453.58 222.03,-443.69 218.83,-453.79 225.82,-453.58"/>
+<path fill="none" stroke="#666666" d="M223.66,-498.05C223.25,-484.6 222.74,-467.65 222.31,-453.18"/>
+<polygon fill="#666666" stroke="#666666" points="225.81,-453.13 222.01,-443.24 218.81,-453.34 225.81,-453.13"/>
 <text xml:space="preserve" text-anchor="middle" x="232.05" y="-470.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- ia_la_abstract_noun_suffix -->
 <g id="node10" class="node">
 <title>ia_la_abstract_noun_suffix</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/-ia" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;ia&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. Used to form an&lt;BR/&gt;abstract noun, usually&lt;BR/&gt;from an…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M400,-344C400,-344 330.75,-344 330.75,-344 324.75,-344 318.75,-338 318.75,-332 318.75,-332 318.75,-298 318.75,-298 318.75,-292 324.75,-286 330.75,-286 330.75,-286 400,-286 400,-286 406,-286 412,-292 412,-298 412,-298 412,-332 412,-332 412,-338 406,-344 400,-344"/>
 <text xml:space="preserve" text-anchor="start" x="338.75" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="356" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;ia</text>
 <text xml:space="preserve" text-anchor="start" x="332" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. Used to form an</text>
@@ -183,15 +174,14 @@
 <!-- ia_la_abstract_noun_suffix&#45;&gt;itia_la_ness_suffix -->
 <g id="edge9" class="edge">
 <title>ia_la_abstract_noun_suffix&#45;&gt;itia_la_ness_suffix</title>
-<path fill="none" stroke="#666666" d="M365.09,-285.61C364.98,-274.44 364.85,-261.48 364.73,-249.69"/>
-<polygon fill="#666666" stroke="#666666" points="368.23,-249.86 364.63,-239.9 361.23,-249.93 368.23,-249.86"/>
+<path fill="none" stroke="#666666" d="M365.1,-286.14C364.98,-274.79 364.85,-261.52 364.73,-249.49"/>
+<polygon fill="#666666" stroke="#666666" points="368.23,-249.45 364.63,-239.49 361.23,-249.52 368.23,-249.45"/>
 <text xml:space="preserve" text-anchor="middle" x="380.65" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- ius_la_suffix_forming_adjectives_suffix -->
 <g id="node11" class="node">
 <title>ius_la_suffix_forming_adjectives_suffix</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/-ius" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;ius&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. forming adjectives&lt;BR/&gt;from nouns; 2. ending of…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M409,-446C409,-446 321.75,-446 321.75,-446 315.75,-446 309.75,-440 309.75,-434 309.75,-434 309.75,-408 309.75,-408 309.75,-402 315.75,-396 321.75,-396 321.75,-396 409,-396 409,-396 415,-396 421,-402 421,-408 421,-408 421,-434 421,-434 421,-440 415,-446 409,-446"/>
 <text xml:space="preserve" text-anchor="start" x="338.75" y="-433.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="351.12" y="-417.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;ius</text>
 <text xml:space="preserve" text-anchor="start" x="329" y="-409.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. forming adjectives</text>
@@ -202,15 +192,14 @@
 <!-- ius_la_suffix_forming_adjectives_suffix&#45;&gt;ia_la_abstract_noun_suffix -->
 <g id="edge10" class="edge">
 <title>ius_la_suffix_forming_adjectives_suffix&#45;&gt;ia_la_abstract_noun_suffix</title>
-<path fill="none" stroke="#666666" d="M365.38,-395.62C365.38,-383.73 365.38,-369.13 365.38,-355.69"/>
-<polygon fill="#666666" stroke="#666666" points="368.88,-355.79 365.38,-345.79 361.88,-355.79 368.88,-355.79"/>
+<path fill="none" stroke="#666666" d="M365.38,-396.14C365.38,-383.96 365.38,-368.83 365.38,-355.01"/>
+<polygon fill="#666666" stroke="#666666" points="368.88,-355.31 365.38,-345.31 361.88,-355.31 368.88,-355.31"/>
 <text xml:space="preserve" text-anchor="middle" x="381.12" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- node_grc_abstract_noun_suffix -->
 <g id="node12" class="node">
 <title>node_grc_abstract_noun_suffix</title>
 <g id="a_node12"><a xlink:href="https://en.wiktionary.org/wiki/-%CE%AF%CE%B1" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Ancient Greek · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;ία&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Added to stems of&lt;BR/&gt;adjectives, rarely to the&lt;BR/&gt;stems…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M544.62,-450C544.62,-450 458.12,-450 458.12,-450 452.12,-450 446.12,-444 446.12,-438 446.12,-438 446.12,-404 446.12,-404 446.12,-398 452.12,-392 458.12,-392 458.12,-392 544.62,-392 544.62,-392 550.62,-392 556.62,-398 556.62,-404 556.62,-404 556.62,-438 556.62,-438 556.62,-444 550.62,-450 544.62,-450"/>
 <text xml:space="preserve" text-anchor="start" x="454.12" y="-437.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Ancient Greek · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="491.62" y="-421.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;ία</text>
 <text xml:space="preserve" text-anchor="start" x="469.12" y="-413.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Added to stems of</text>
@@ -222,15 +211,14 @@
 <!-- node_grc_abstract_noun_suffix&#45;&gt;ia_la_abstract_noun_suffix -->
 <g id="edge11" class="edge">
 <title>node_grc_abstract_noun_suffix&#45;&gt;ia_la_abstract_noun_suffix</title>
-<path fill="none" stroke="#666666" d="M464.21,-391.58C447.87,-379.09 428.52,-364.28 411.28,-351.11"/>
-<polygon fill="#666666" stroke="#666666" points="413.76,-348.6 403.69,-345.3 409.51,-354.16 413.76,-348.6"/>
+<path fill="none" stroke="#666666" d="M464.93,-392.13C448.31,-379.42 428.47,-364.25 410.88,-350.8"/>
+<polygon fill="#666666" stroke="#666666" points="413.19,-348.16 403.12,-344.87 408.94,-353.72 413.19,-348.16"/>
 <text xml:space="preserve" text-anchor="middle" x="453.2" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- y_s_ine_pro_suffix_suffix -->
 <g id="node13" class="node">
 <title>y_s_ine_pro_suffix_suffix</title>
 <g id="a_node13"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-y%C3%B3s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;yós&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates adjectives from&lt;BR/&gt;noun stems.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M344.12,-744C344.12,-744 230.62,-744 230.62,-744 224.62,-744 218.62,-738 218.62,-732 218.62,-732 218.62,-706 218.62,-706 218.62,-700 224.62,-694 230.62,-694 230.62,-694 344.12,-694 344.12,-694 350.12,-694 356.12,-700 356.12,-706 356.12,-706 356.12,-732 356.12,-732 356.12,-738 350.12,-744 344.12,-744"/>
 <text xml:space="preserve" text-anchor="start" x="226.62" y="-731.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="267.88" y="-715.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;yós</text>
 <text xml:space="preserve" text-anchor="start" x="245.38" y="-707.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates adjectives from</text>
@@ -242,7 +230,6 @@
 <g id="node15" class="node">
 <title>ios_itc_pro_adjective_suffix_suffix</title>
 <g id="a_node15"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/-ios" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;ios&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Creates adjectives.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M334.12,-642C334.12,-642 262.62,-642 262.62,-642 256.62,-642 250.62,-636 250.62,-630 250.62,-630 250.62,-612 250.62,-612 250.62,-606 256.62,-600 262.62,-600 262.62,-600 334.12,-600 334.12,-600 340.12,-600 346.12,-606 346.12,-612 346.12,-612 346.12,-630 346.12,-630 346.12,-636 340.12,-642 334.12,-642"/>
 <text xml:space="preserve" text-anchor="start" x="258.62" y="-629.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="281.12" y="-613.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;ios</text>
 <text xml:space="preserve" text-anchor="start" x="264.62" y="-605.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Creates adjectives.</text>
@@ -252,15 +239,14 @@
 <!-- y_s_ine_pro_suffix_suffix&#45;&gt;ios_itc_pro_adjective_suffix_suffix -->
 <g id="edge15" class="edge">
 <title>y_s_ine_pro_suffix_suffix&#45;&gt;ios_itc_pro_adjective_suffix_suffix</title>
-<path fill="none" stroke="#666666" d="M290.18,-693.53C291.57,-681.36 293.27,-666.52 294.76,-653.52"/>
-<polygon fill="#666666" stroke="#666666" points="298.22,-654.06 295.89,-643.72 291.27,-653.26 298.22,-654.06"/>
+<path fill="none" stroke="#666666" d="M290.09,-694.27C291.52,-681.82 293.29,-666.4 294.82,-653.02"/>
+<polygon fill="#666666" stroke="#666666" points="298.26,-653.73 295.92,-643.4 291.31,-652.94 298.26,-653.73"/>
 <text xml:space="preserve" text-anchor="middle" x="311.91" y="-666.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- ios_la_suffix_forming_adjectives_suffix -->
 <g id="node14" class="node">
 <title>ios_la_suffix_forming_adjectives_suffix</title>
 <g id="a_node14"><a xlink:href="https://en.wiktionary.org/wiki/-ios" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;ios&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Archaic Latin form of&lt;BR/&gt;&#45;ius&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M398.12,-548C398.12,-548 332.62,-548 332.62,-548 326.62,-548 320.62,-542 320.62,-536 320.62,-536 320.62,-510 320.62,-510 320.62,-504 326.62,-498 332.62,-498 332.62,-498 398.12,-498 398.12,-498 404.12,-498 410.12,-504 410.12,-510 410.12,-510 410.12,-536 410.12,-536 410.12,-542 404.12,-548 398.12,-548"/>
 <text xml:space="preserve" text-anchor="start" x="338.75" y="-535.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="351.12" y="-519.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;ios</text>
 <text xml:space="preserve" text-anchor="start" x="328.62" y="-511.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Archaic Latin form of</text>
@@ -271,22 +257,21 @@
 <!-- ios_la_suffix_forming_adjectives_suffix&#45;&gt;ius_la_suffix_forming_adjectives_suffix -->
 <g id="edge12" class="edge">
 <title>ios_la_suffix_forming_adjectives_suffix&#45;&gt;ius_la_suffix_forming_adjectives_suffix</title>
-<path fill="none" stroke="#666666" d="M365.38,-497.54C365.38,-485.46 365.38,-470.67 365.38,-457.39"/>
-<polygon fill="#666666" stroke="#666666" points="368.88,-457.72 365.38,-447.72 361.88,-457.72 368.88,-457.72"/>
+<path fill="none" stroke="#666666" d="M365.38,-498.05C365.38,-485.8 365.38,-470.67 365.38,-457.13"/>
+<polygon fill="#666666" stroke="#666666" points="368.88,-457.27 365.38,-447.27 361.88,-457.27 368.88,-457.27"/>
 <text xml:space="preserve" text-anchor="middle" x="381.12" y="-470.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- ios_itc_pro_adjective_suffix_suffix&#45;&gt;ios_la_suffix_forming_adjectives_suffix -->
 <g id="edge14" class="edge">
 <title>ios_itc_pro_adjective_suffix_suffix&#45;&gt;ios_la_suffix_forming_adjectives_suffix</title>
-<path fill="none" stroke="#666666" d="M312.58,-599.64C321.07,-587.48 332.07,-571.72 341.83,-557.74"/>
-<polygon fill="#666666" stroke="#666666" points="344.62,-559.86 347.47,-549.65 338.88,-555.85 344.62,-559.86"/>
+<path fill="none" stroke="#666666" d="M312.26,-600.11C320.94,-587.67 332.33,-571.35 342.33,-557.02"/>
+<polygon fill="#666666" stroke="#666666" points="344.95,-559.39 347.8,-549.18 339.21,-555.38 344.95,-559.39"/>
 <text xml:space="preserve" text-anchor="middle" x="354.26" y="-568.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- j_s_itc_pro_suffix_forming_comparative_adjectives_suffix -->
 <g id="node16" class="node">
 <title>j_s_itc_pro_suffix_forming_comparative_adjectives_suffix</title>
 <g id="a_node16"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/-j%C5%8Ds" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;jōs&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Forms comparative&lt;BR/&gt;adjectives.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M476.12,-646C476.12,-646 404.62,-646 404.62,-646 398.62,-646 392.62,-640 392.62,-634 392.62,-634 392.62,-608 392.62,-608 392.62,-602 398.62,-596 404.62,-596 404.62,-596 476.12,-596 476.12,-596 482.12,-596 488.12,-602 488.12,-608 488.12,-608 488.12,-634 488.12,-634 488.12,-640 482.12,-646 476.12,-646"/>
 <text xml:space="preserve" text-anchor="start" x="400.62" y="-633.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="423.12" y="-617.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;jōs</text>
 <text xml:space="preserve" text-anchor="start" x="405.88" y="-609.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Forms comparative</text>
@@ -297,15 +282,14 @@
 <!-- j_s_itc_pro_suffix_forming_comparative_adjectives_suffix&#45;&gt;ios_la_suffix_forming_adjectives_suffix -->
 <g id="edge13" class="edge">
 <title>j_s_itc_pro_suffix_forming_comparative_adjectives_suffix&#45;&gt;ios_la_suffix_forming_adjectives_suffix</title>
-<path fill="none" stroke="#666666" d="M421.26,-595.53C412.18,-583.9 401.19,-569.84 391.36,-557.26"/>
-<polygon fill="#666666" stroke="#666666" points="394.31,-555.35 385.39,-549.62 388.79,-559.66 394.31,-555.35"/>
+<path fill="none" stroke="#666666" d="M421.84,-596.27C412.46,-584.27 400.94,-569.52 390.76,-556.49"/>
+<polygon fill="#666666" stroke="#666666" points="393.81,-554.71 384.89,-548.98 388.29,-559.02 393.81,-554.71"/>
 <text xml:space="preserve" text-anchor="middle" x="425.74" y="-568.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- y_s_ine_pro_very_suffix -->
 <g id="node17" class="node">
 <title>y_s_ine_pro_very_suffix</title>
 <g id="a_node17"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-y%C5%8Ds" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;yōs&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Forms adjectives from&lt;BR/&gt;roots, meaning &quot;very&quot; or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M507.12,-744C507.12,-744 393.62,-744 393.62,-744 387.62,-744 381.62,-738 381.62,-732 381.62,-732 381.62,-706 381.62,-706 381.62,-700 387.62,-694 393.62,-694 393.62,-694 507.12,-694 507.12,-694 513.12,-694 519.12,-700 519.12,-706 519.12,-706 519.12,-732 519.12,-732 519.12,-738 513.12,-744 507.12,-744"/>
 <text xml:space="preserve" text-anchor="start" x="389.62" y="-731.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="430.88" y="-715.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;yōs</text>
 <text xml:space="preserve" text-anchor="start" x="411" y="-707.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Forms adjectives from</text>
@@ -316,8 +300,8 @@
 <!-- y_s_ine_pro_very_suffix&#45;&gt;j_s_itc_pro_suffix_forming_comparative_adjectives_suffix -->
 <g id="edge16" class="edge">
 <title>y_s_ine_pro_very_suffix&#45;&gt;j_s_itc_pro_suffix_forming_comparative_adjectives_suffix</title>
-<path fill="none" stroke="#666666" d="M447.83,-693.53C446.7,-682.69 445.35,-669.74 444.11,-657.85"/>
-<polygon fill="#666666" stroke="#666666" points="447.59,-657.52 443.08,-647.93 440.63,-658.24 447.59,-657.52"/>
+<path fill="none" stroke="#666666" d="M447.9,-694.27C446.74,-683.08 445.32,-669.5 444.04,-657.14"/>
+<polygon fill="#666666" stroke="#666666" points="447.53,-656.88 443.01,-647.3 440.56,-657.6 447.53,-656.88"/>
 <text xml:space="preserve" text-anchor="middle" x="464.35" y="-666.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

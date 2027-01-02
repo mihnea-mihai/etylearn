@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>temps_fr_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/temps" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;temps&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. time (in general); 2.&lt;BR/&gt;weather; 3. tense&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M178.75,-50C178.75,-50 108,-50 108,-50 102,-50 96,-44 96,-38 96,-38 96,-12 96,-12 96,-6 102,0 108,0 108,0 178.75,0 178.75,0 184.75,0 190.75,-6 190.75,-12 190.75,-12 190.75,-38 190.75,-38 190.75,-44 184.75,-50 178.75,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M178.75,-50C178.75,-50 108,-50 108,-50 102,-50 96,-44 96,-38 96,-38 96,-12 96,-12 96,-6 102,0 108,0 108,0 178.75,0 178.75,0 184.75,0 190.75,-6 190.75,-12 190.75,-12 190.75,-38 190.75,-38 190.75,-44 184.75,-50 178.75,-50"/>
 <text xml:space="preserve" text-anchor="start" x="113.38" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="119.75" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">temps</text>
 <text xml:space="preserve" text-anchor="start" x="104" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. time (in general); 2.</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>tempus_la_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/tempus" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;tempus&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. a time (a portion or&lt;BR/&gt;period of time); 2. a…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M178.38,-238C178.38,-238 108.38,-238 108.38,-238 102.38,-238 96.38,-232 96.38,-226 96.38,-226 96.38,-200 96.38,-200 96.38,-194 102.38,-188 108.38,-188 108.38,-188 178.38,-188 178.38,-188 184.38,-188 190.38,-194 190.38,-200 190.38,-200 190.38,-226 190.38,-226 190.38,-232 184.38,-238 178.38,-238"/>
 <text xml:space="preserve" text-anchor="start" x="117.88" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="114.88" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">tempus</text>
 <text xml:space="preserve" text-anchor="start" x="104.75" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. a time (a portion or</text>
@@ -36,7 +35,6 @@
 <g id="node3" class="node">
 <title>temps_fro_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/temps" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old French · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;temps&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;weather&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M178.38,-140C178.38,-140 108.38,-140 108.38,-140 102.38,-140 96.38,-134 96.38,-128 96.38,-128 96.38,-110 96.38,-110 96.38,-104 102.38,-98 108.38,-98 108.38,-98 178.38,-98 178.38,-98 184.38,-98 190.38,-104 190.38,-110 190.38,-110 190.38,-128 190.38,-128 190.38,-134 184.38,-140 178.38,-140"/>
 <text xml:space="preserve" text-anchor="start" x="104.38" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old French · noun</text>
 <text xml:space="preserve" text-anchor="start" x="119.75" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">temps</text>
 <text xml:space="preserve" text-anchor="start" x="128.75" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">weather</text>
@@ -46,22 +44,21 @@
 <!-- tempus_la_noun&#45;&gt;temps_fro_noun -->
 <g id="edge3" class="edge">
 <title>tempus_la_noun&#45;&gt;temps_fro_noun</title>
-<path fill="none" stroke="#666666" d="M143.38,-187.83C143.38,-176.73 143.38,-163.42 143.38,-151.54"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-151.79 143.38,-141.79 139.88,-151.79 146.88,-151.79"/>
+<path fill="none" stroke="#666666" d="M143.38,-188.31C143.38,-177.05 143.38,-163.43 143.38,-151.33"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-151.39 143.38,-141.39 139.88,-151.39 146.88,-151.39"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- temps_fro_noun&#45;&gt;temps_fr_noun -->
 <g id="edge1" class="edge">
 <title>temps_fro_noun&#45;&gt;temps_fr_noun</title>
-<path fill="none" stroke="#666666" d="M143.38,-97.58C143.38,-86.99 143.38,-73.75 143.38,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-61.79 143.38,-51.79 139.88,-61.79 146.88,-61.79"/>
+<path fill="none" stroke="#666666" d="M143.38,-98.04C143.38,-87.62 143.38,-74.56 143.38,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-62.7 143.38,-52.7 139.88,-62.7 146.88,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- temh_ine_pro_to_cut_root -->
 <g id="node4" class="node">
 <title>temh_ine_pro_to_cut_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/temh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*temh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to cut&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-426C118.75,-426 12,-426 12,-426 6,-426 0,-420 0,-414 0,-414 0,-396 0,-396 0,-390 6,-384 12,-384 12,-384 118.75,-384 118.75,-384 124.75,-384 130.75,-390 130.75,-396 130.75,-396 130.75,-414 130.75,-414 130.75,-420 124.75,-426 118.75,-426"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="32" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*temh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="55.62" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to cut</text>
@@ -72,7 +69,6 @@
 <g id="node5" class="node">
 <title>tempos_itc_pro_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/tempos" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*tempos&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. stretch; or section,&lt;BR/&gt;period (of time. See…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M178.75,-336C178.75,-336 108,-336 108,-336 102,-336 96,-330 96,-324 96,-324 96,-298 96,-298 96,-292 102,-286 108,-286 108,-286 178.75,-286 178.75,-286 184.75,-286 190.75,-292 190.75,-298 190.75,-298 190.75,-324 190.75,-324 190.75,-330 184.75,-336 178.75,-336"/>
 <text xml:space="preserve" text-anchor="start" x="104.75" y="-323.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="111.88" y="-307.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*tempos</text>
 <text xml:space="preserve" text-anchor="start" x="106.25" y="-299.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. stretch; or section,</text>
@@ -83,22 +79,21 @@
 <!-- temh_ine_pro_to_cut_root&#45;&gt;tempos_itc_pro_noun -->
 <g id="edge5" class="edge">
 <title>temh_ine_pro_to_cut_root&#45;&gt;tempos_itc_pro_noun</title>
-<path fill="none" stroke="#666666" d="M82.69,-383.58C92.31,-372.23 104.53,-357.82 115.47,-344.92"/>
-<polygon fill="#666666" stroke="#666666" points="118.02,-347.32 121.81,-337.43 112.68,-342.8 118.02,-347.32"/>
+<path fill="none" stroke="#666666" d="M82.3,-384.04C92.15,-372.42 104.8,-357.5 116.03,-344.25"/>
+<polygon fill="#666666" stroke="#666666" points="118.39,-346.88 122.19,-336.99 113.05,-342.36 118.39,-346.88"/>
 <text xml:space="preserve" text-anchor="middle" x="122.46" y="-356.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- tempos_itc_pro_noun&#45;&gt;tempus_la_noun -->
 <g id="edge2" class="edge">
 <title>tempos_itc_pro_noun&#45;&gt;tempus_la_noun</title>
-<path fill="none" stroke="#666666" d="M143.38,-285.53C143.38,-274.69 143.38,-261.74 143.38,-249.85"/>
-<polygon fill="#666666" stroke="#666666" points="146.88,-249.94 143.38,-239.94 139.88,-249.94 146.88,-249.94"/>
+<path fill="none" stroke="#666666" d="M143.38,-286.27C143.38,-275.08 143.38,-261.5 143.38,-249.14"/>
+<polygon fill="#666666" stroke="#666666" points="146.88,-249.3 143.38,-239.3 139.88,-249.3 146.88,-249.3"/>
 <text xml:space="preserve" text-anchor="middle" x="161.75" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- ten_ine_pro_stretch_root -->
 <g id="node6" class="node">
 <title>ten_ine_pro_stretch_root</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/ten-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*ten&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to stretch, extend&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M274.75,-426C274.75,-426 168,-426 168,-426 162,-426 156,-420 156,-414 156,-414 156,-396 156,-396 156,-390 162,-384 168,-384 168,-384 274.75,-384 274.75,-384 280.75,-384 286.75,-390 286.75,-396 286.75,-396 286.75,-414 286.75,-414 286.75,-420 280.75,-426 274.75,-426"/>
 <text xml:space="preserve" text-anchor="start" x="164" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="203.75" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*ten&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="190.62" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to stretch, extend</text>
@@ -108,8 +103,8 @@
 <!-- ten_ine_pro_stretch_root&#45;&gt;tempos_itc_pro_noun -->
 <g id="edge4" class="edge">
 <title>ten_ine_pro_stretch_root&#45;&gt;tempos_itc_pro_noun</title>
-<path fill="none" stroke="#666666" d="M204.06,-383.58C194.44,-372.23 182.22,-357.82 171.28,-344.92"/>
-<polygon fill="#666666" stroke="#666666" points="174.07,-342.8 164.94,-337.43 168.73,-347.32 174.07,-342.8"/>
+<path fill="none" stroke="#666666" d="M204.45,-384.04C194.6,-372.42 181.95,-357.5 170.72,-344.25"/>
+<polygon fill="#666666" stroke="#666666" points="173.7,-342.36 164.56,-336.99 168.36,-346.88 173.7,-342.36"/>
 <text xml:space="preserve" text-anchor="middle" x="202.8" y="-356.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

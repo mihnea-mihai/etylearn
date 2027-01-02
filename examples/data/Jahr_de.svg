@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>Jahr_de_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/Jahr" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;Jahr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. year (solar year, the&lt;BR/&gt;time it takes the Earth…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M108.62,-50C108.62,-50 31.12,-50 31.12,-50 25.12,-50 19.12,-44 19.12,-38 19.12,-38 19.12,-12 19.12,-12 19.12,-6 25.12,0 31.12,0 31.12,0 108.62,0 108.62,0 114.62,0 120.62,-6 120.62,-12 120.62,-12 120.62,-38 120.62,-38 120.62,-44 114.62,-50 108.62,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M108.62,-50C108.62,-50 31.12,-50 31.12,-50 25.12,-50 19.12,-44 19.12,-38 19.12,-38 19.12,-12 19.12,-12 19.12,-6 25.12,0 31.12,0 31.12,0 108.62,0 108.62,0 114.62,0 120.62,-6 120.62,-12 120.62,-12 120.62,-38 120.62,-38 120.62,-44 114.62,-50 108.62,-50"/>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="53" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">Jahr</text>
 <text xml:space="preserve" text-anchor="start" x="29.75" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. year (solar year, the</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>jar_goh_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/jar" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;jar&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;year&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M118.75,-140C118.75,-140 21,-140 21,-140 15,-140 9,-134 9,-128 9,-128 9,-110 9,-110 9,-104 15,-98 21,-98 21,-98 118.75,-98 118.75,-98 124.75,-98 130.75,-104 130.75,-110 130.75,-110 130.75,-128 130.75,-128 130.75,-134 124.75,-140 118.75,-140"/>
 <text xml:space="preserve" text-anchor="start" x="17" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="60.12" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">jar</text>
 <text xml:space="preserve" text-anchor="start" x="62" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">year</text>
@@ -34,15 +33,14 @@
 <!-- jar_goh_noun&#45;&gt;Jahr_de_noun -->
 <g id="edge1" class="edge">
 <title>jar_goh_noun&#45;&gt;Jahr_de_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-97.58C69.88,-86.99 69.88,-73.75 69.88,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-61.79 69.88,-51.79 66.38,-61.79 73.38,-61.79"/>
+<path fill="none" stroke="#666666" d="M69.88,-98.04C69.88,-87.62 69.88,-74.56 69.88,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-62.7 69.88,-52.7 66.38,-62.7 73.38,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- j_r_gmw_pro_noun -->
 <g id="node3" class="node">
 <title>j_r_gmw_pro_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/j%C4%81r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*jār&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. year; 2. harvest&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M127.75,-230C127.75,-230 12,-230 12,-230 6,-230 0,-224 0,-218 0,-218 0,-200 0,-200 0,-194 6,-188 12,-188 12,-188 127.75,-188 127.75,-188 133.75,-188 139.75,-194 139.75,-200 139.75,-200 139.75,-218 139.75,-218 139.75,-224 133.75,-230 127.75,-230"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="57.12" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*jār</text>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. year; 2. harvest</text>
@@ -52,15 +50,14 @@
 <!-- j_r_gmw_pro_noun&#45;&gt;jar_goh_noun -->
 <g id="edge2" class="edge">
 <title>j_r_gmw_pro_noun&#45;&gt;jar_goh_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-187.59C69.88,-176.93 69.88,-163.64 69.88,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-151.81 69.88,-141.81 66.38,-151.81 73.38,-151.81"/>
+<path fill="none" stroke="#666666" d="M69.88,-188.03C69.88,-177.12 69.88,-163.36 69.88,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-151.4 69.88,-141.4 66.38,-151.4 73.38,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- j_r_gem_pro_noun -->
 <g id="node4" class="node">
 <title>j_r_gem_pro_noun</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/j%C4%93r%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*jērą&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. year; 2. harvest; 3.&lt;BR/&gt;name of the rune ᛃ (j)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M115,-328C115,-328 24.75,-328 24.75,-328 18.75,-328 12.75,-322 12.75,-316 12.75,-316 12.75,-290 12.75,-290 12.75,-284 18.75,-278 24.75,-278 24.75,-278 115,-278 115,-278 121,-278 127,-284 127,-290 127,-290 127,-316 127,-316 127,-322 121,-328 115,-328"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="52.62" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*jērą</text>
 <text xml:space="preserve" text-anchor="start" x="32" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. year; 2. harvest; 3.</text>
@@ -71,15 +68,14 @@
 <!-- j_r_gem_pro_noun&#45;&gt;j_r_gmw_pro_noun -->
 <g id="edge3" class="edge">
 <title>j_r_gem_pro_noun&#45;&gt;j_r_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-277.83C69.88,-266.73 69.88,-253.42 69.88,-241.54"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-241.79 69.88,-231.79 66.38,-241.79 73.38,-241.79"/>
+<path fill="none" stroke="#666666" d="M69.88,-278.31C69.88,-267.05 69.88,-253.43 69.88,-241.33"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-241.39 69.88,-231.39 66.38,-241.39 73.38,-241.39"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- y_h_r_ine_pro_year_noun -->
 <g id="node5" class="node">
 <title>y_h_r_ine_pro_year_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/y%C3%B3h%E2%82%81r%CC%A5" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*yóh₁r̥&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. year; 2. growing&lt;BR/&gt;season or harvest season&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M125.5,-426C125.5,-426 14.25,-426 14.25,-426 8.25,-426 2.25,-420 2.25,-414 2.25,-414 2.25,-388 2.25,-388 2.25,-382 8.25,-376 14.25,-376 14.25,-376 125.5,-376 125.5,-376 131.5,-376 137.5,-382 137.5,-388 137.5,-388 137.5,-414 137.5,-414 137.5,-420 131.5,-426 125.5,-426"/>
 <text xml:space="preserve" text-anchor="start" x="10.25" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="41" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*yóh₁r̥</text>
 <text xml:space="preserve" text-anchor="start" x="36.5" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. year; 2. growing</text>
@@ -90,15 +86,14 @@
 <!-- y_h_r_ine_pro_year_noun&#45;&gt;j_r_gem_pro_noun -->
 <g id="edge4" class="edge">
 <title>y_h_r_ine_pro_year_noun&#45;&gt;j_r_gem_pro_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-375.53C69.88,-364.69 69.88,-351.74 69.88,-339.85"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-339.94 69.88,-329.94 66.38,-339.94 73.38,-339.94"/>
+<path fill="none" stroke="#666666" d="M69.88,-376.27C69.88,-365.08 69.88,-351.5 69.88,-339.14"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-339.3 69.88,-329.3 66.38,-339.3 73.38,-339.3"/>
 <text xml:space="preserve" text-anchor="middle" x="85.62" y="-348.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- H_yeh_ine_pro_throw_root -->
 <g id="node6" class="node">
 <title>H_yeh_ine_pro_throw_root</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/%28H%29yeh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*(H)yeh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to throw&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-516C123.25,-516 16.5,-516 16.5,-516 10.5,-516 4.5,-510 4.5,-504 4.5,-504 4.5,-486 4.5,-486 4.5,-480 10.5,-474 16.5,-474 16.5,-474 123.25,-474 123.25,-474 129.25,-474 135.25,-480 135.25,-486 135.25,-486 135.25,-504 135.25,-504 135.25,-510 129.25,-516 123.25,-516"/>
 <text xml:space="preserve" text-anchor="start" x="12.5" y="-503.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="30.88" y="-487.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*(H)yeh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="55.25" y="-479.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to throw</text>
@@ -108,8 +103,8 @@
 <!-- H_yeh_ine_pro_throw_root&#45;&gt;y_h_r_ine_pro_year_noun -->
 <g id="edge5" class="edge">
 <title>H_yeh_ine_pro_throw_root&#45;&gt;y_h_r_ine_pro_year_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-473.58C69.88,-462.99 69.88,-449.75 69.88,-437.54"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-437.79 69.88,-427.79 66.38,-437.79 73.38,-437.79"/>
+<path fill="none" stroke="#666666" d="M69.88,-474.04C69.88,-463.3 69.88,-449.75 69.88,-437.3"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-437.35 69.88,-427.35 66.38,-437.35 73.38,-437.35"/>
 <text xml:space="preserve" text-anchor="middle" x="85.62" y="-446.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

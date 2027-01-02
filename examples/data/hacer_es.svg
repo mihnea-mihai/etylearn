@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>hacer_es_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/hacer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Spanish · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;hacer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do, perform,&lt;BR/&gt;execute, carry out; 2. to&lt;BR/&gt;do,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M171.38,-58C171.38,-58 95.38,-58 95.38,-58 89.38,-58 83.38,-52 83.38,-46 83.38,-46 83.38,-12 83.38,-12 83.38,-6 89.38,0 95.38,0 95.38,0 171.38,0 171.38,0 177.38,0 183.38,-6 183.38,-12 183.38,-12 183.38,-46 183.38,-46 183.38,-52 177.38,-58 171.38,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M171.38,-58C171.38,-58 95.38,-58 95.38,-58 89.38,-58 83.38,-52 83.38,-46 83.38,-46 83.38,-12 83.38,-12 83.38,-6 89.38,0 95.38,0 95.38,0 171.38,0 171.38,0 177.38,0 183.38,-6 183.38,-12 183.38,-12 183.38,-46 183.38,-46 183.38,-52 177.38,-58 171.38,-58"/>
 <text xml:space="preserve" text-anchor="start" x="101.88" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Spanish · verb</text>
 <text xml:space="preserve" text-anchor="start" x="112" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">hacer</text>
 <text xml:space="preserve" text-anchor="start" x="102.25" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do, perform,</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>fazer_osp_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/fazer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Spanish · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;fazer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do; 2. to make&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M169.88,-148C169.88,-148 96.88,-148 96.88,-148 90.88,-148 84.88,-142 84.88,-136 84.88,-136 84.88,-118 84.88,-118 84.88,-112 90.88,-106 96.88,-106 96.88,-106 169.88,-106 169.88,-106 175.88,-106 181.88,-112 181.88,-118 181.88,-118 181.88,-136 181.88,-136 181.88,-142 175.88,-148 169.88,-148"/>
 <text xml:space="preserve" text-anchor="start" x="92.88" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Spanish · verb</text>
 <text xml:space="preserve" text-anchor="start" x="114.62" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">fazer</text>
 <text xml:space="preserve" text-anchor="start" x="98.88" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do; 2. to make</text>
@@ -35,15 +34,14 @@
 <!-- fazer_osp_verb&#45;&gt;hacer_es_verb -->
 <g id="edge1" class="edge">
 <title>fazer_osp_verb&#45;&gt;hacer_es_verb</title>
-<path fill="none" stroke="#666666" d="M133.38,-105.64C133.38,-95.21 133.38,-82.15 133.38,-69.82"/>
-<polygon fill="#666666" stroke="#666666" points="136.88,-69.85 133.38,-59.85 129.88,-69.85 136.88,-69.85"/>
+<path fill="none" stroke="#666666" d="M133.38,-106.11C133.38,-95.87 133.38,-83 133.38,-70.77"/>
+<polygon fill="#666666" stroke="#666666" points="136.88,-70.86 133.38,-60.86 129.88,-70.86 136.88,-70.86"/>
 <text xml:space="preserve" text-anchor="middle" x="151.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- facio_la_to_do_verb -->
 <g id="node3" class="node">
 <title>facio_la_to_do_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/facio" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;facio&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do (particularly as&lt;BR/&gt;a specific instance or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M170.25,-246C170.25,-246 96.5,-246 96.5,-246 90.5,-246 84.5,-240 84.5,-234 84.5,-234 84.5,-208 84.5,-208 84.5,-202 90.5,-196 96.5,-196 96.5,-196 170.25,-196 170.25,-196 176.25,-196 182.25,-202 182.25,-208 182.25,-208 182.25,-234 182.25,-234 182.25,-240 176.25,-246 170.25,-246"/>
 <text xml:space="preserve" text-anchor="start" x="109" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="114.62" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">facio</text>
 <text xml:space="preserve" text-anchor="start" x="92.88" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do (particularly as</text>
@@ -54,15 +52,14 @@
 <!-- facio_la_to_do_verb&#45;&gt;fazer_osp_verb -->
 <g id="edge2" class="edge">
 <title>facio_la_to_do_verb&#45;&gt;fazer_osp_verb</title>
-<path fill="none" stroke="#666666" d="M133.38,-195.83C133.38,-184.73 133.38,-171.42 133.38,-159.54"/>
-<polygon fill="#666666" stroke="#666666" points="136.88,-159.79 133.38,-149.79 129.88,-159.79 136.88,-159.79"/>
+<path fill="none" stroke="#666666" d="M133.38,-196.31C133.38,-185.05 133.38,-171.43 133.38,-159.33"/>
+<polygon fill="#666666" stroke="#666666" points="136.88,-159.39 133.38,-149.39 129.88,-159.39 136.88,-159.39"/>
 <text xml:space="preserve" text-anchor="middle" x="151.75" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- d_eh_ine_pro_do_root -->
 <g id="node4" class="node">
 <title>d_eh_ine_pro_do_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/d%CA%B0eh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dʰeh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to do; 2. to put,&lt;BR/&gt;place&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-344C118.75,-344 12,-344 12,-344 6,-344 0,-338 0,-332 0,-332 0,-306 0,-306 0,-300 6,-294 12,-294 12,-294 118.75,-294 118.75,-294 124.75,-294 130.75,-300 130.75,-306 130.75,-306 130.75,-332 130.75,-332 130.75,-338 124.75,-344 118.75,-344"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-331.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-315.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dʰeh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-307.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to do; 2. to put,</text>
@@ -73,15 +70,14 @@
 <!-- d_eh_ine_pro_do_root&#45;&gt;facio_la_to_do_verb -->
 <g id="edge3" class="edge">
 <title>d_eh_ine_pro_do_root&#45;&gt;facio_la_to_do_verb</title>
-<path fill="none" stroke="#666666" d="M82.71,-293.53C90.86,-282.02 100.71,-268.11 109.55,-255.63"/>
-<polygon fill="#666666" stroke="#666666" points="112.27,-257.85 115.2,-247.66 106.56,-253.8 112.27,-257.85"/>
+<path fill="none" stroke="#666666" d="M82.18,-294.27C90.6,-282.38 100.93,-267.81 110.1,-254.86"/>
+<polygon fill="#666666" stroke="#666666" points="112.72,-257.21 115.65,-247.03 107.01,-253.16 112.72,-257.21"/>
 <text xml:space="preserve" text-anchor="middle" x="121.82" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- fakj_itc_pro_to_make_verb -->
 <g id="node5" class="node">
 <title>fakj_itc_pro_to_make_verb</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/fakj%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*fakjō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to make&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M234.88,-340C234.88,-340 167.88,-340 167.88,-340 161.88,-340 155.88,-334 155.88,-328 155.88,-328 155.88,-310 155.88,-310 155.88,-304 161.88,-298 167.88,-298 167.88,-298 234.88,-298 234.88,-298 240.88,-298 246.88,-304 246.88,-310 246.88,-310 246.88,-328 246.88,-328 246.88,-334 240.88,-340 234.88,-340"/>
 <text xml:space="preserve" text-anchor="start" x="163.88" y="-327.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="179.62" y="-311.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*fakjō</text>
 <text xml:space="preserve" text-anchor="start" x="187.12" y="-303.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to make</text>
@@ -91,8 +87,8 @@
 <!-- fakj_itc_pro_to_make_verb&#45;&gt;facio_la_to_do_verb -->
 <g id="edge4" class="edge">
 <title>fakj_itc_pro_to_make_verb&#45;&gt;facio_la_to_do_verb</title>
-<path fill="none" stroke="#666666" d="M186.95,-297.64C178.34,-285.48 167.18,-269.72 157.27,-255.74"/>
-<polygon fill="#666666" stroke="#666666" points="160.18,-253.78 151.54,-247.65 154.47,-257.83 160.18,-253.78"/>
+<path fill="none" stroke="#666666" d="M187.29,-298.11C178.48,-285.67 166.92,-269.35 156.76,-255.02"/>
+<polygon fill="#666666" stroke="#666666" points="159.85,-253.31 151.21,-247.18 154.13,-257.36 159.85,-253.31"/>
 <text xml:space="preserve" text-anchor="middle" x="189.82" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

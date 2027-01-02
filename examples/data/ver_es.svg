@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>ver_es_verb</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/ver" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Spanish · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;ver&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to see, to spot; 2. to&lt;BR/&gt;see, to look at, to…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M169.12,-50C169.12,-50 97.62,-50 97.62,-50 91.62,-50 85.62,-44 85.62,-38 85.62,-38 85.62,-12 85.62,-12 85.62,-6 91.62,0 97.62,0 97.62,0 169.12,0 169.12,0 175.12,0 181.12,-6 181.12,-12 181.12,-12 181.12,-38 181.12,-38 181.12,-44 175.12,-50 169.12,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M169.12,-50C169.12,-50 97.62,-50 97.62,-50 91.62,-50 85.62,-44 85.62,-38 85.62,-38 85.62,-12 85.62,-12 85.62,-6 91.62,0 97.62,0 97.62,0 169.12,0 169.12,0 175.12,0 181.12,-6 181.12,-12 181.12,-12 181.12,-38 181.12,-38 181.12,-44 175.12,-50 169.12,-50"/>
 <text xml:space="preserve" text-anchor="start" x="101.88" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Spanish · verb</text>
 <text xml:space="preserve" text-anchor="start" x="121.38" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">ver</text>
 <text xml:space="preserve" text-anchor="start" x="93.62" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to see, to spot; 2. to</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>video_la_see_verb</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/video" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;video&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to see, perceive; look&lt;BR/&gt;(at); 2. to observe,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M171.38,-238C171.38,-238 95.38,-238 95.38,-238 89.38,-238 83.38,-232 83.38,-226 83.38,-226 83.38,-200 83.38,-200 83.38,-194 89.38,-188 95.38,-188 95.38,-188 171.38,-188 171.38,-188 177.38,-188 183.38,-194 183.38,-200 183.38,-200 183.38,-226 183.38,-226 183.38,-232 177.38,-238 171.38,-238"/>
 <text xml:space="preserve" text-anchor="start" x="109" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="112.38" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">video</text>
 <text xml:space="preserve" text-anchor="start" x="91.38" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to see, perceive; look</text>
@@ -36,7 +35,6 @@
 <g id="node3" class="node">
 <title>veer_osp_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/veer" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Spanish · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;veer&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M169.88,-140C169.88,-140 96.88,-140 96.88,-140 90.88,-140 84.88,-134 84.88,-128 84.88,-128 84.88,-110 84.88,-110 84.88,-104 90.88,-98 96.88,-98 96.88,-98 169.88,-98 169.88,-98 175.88,-98 181.88,-104 181.88,-110 181.88,-110 181.88,-128 181.88,-128 181.88,-134 175.88,-140 169.88,-140"/>
 <text xml:space="preserve" text-anchor="start" x="92.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Spanish · verb</text>
 <text xml:space="preserve" text-anchor="start" x="116.88" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">veer</text>
 <text xml:space="preserve" text-anchor="start" x="122.5" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see</text>
@@ -46,22 +44,21 @@
 <!-- video_la_see_verb&#45;&gt;veer_osp_verb -->
 <g id="edge4" class="edge">
 <title>video_la_see_verb&#45;&gt;veer_osp_verb</title>
-<path fill="none" stroke="#666666" d="M133.38,-187.83C133.38,-176.73 133.38,-163.42 133.38,-151.54"/>
-<polygon fill="#666666" stroke="#666666" points="136.88,-151.79 133.38,-141.79 129.88,-151.79 136.88,-151.79"/>
+<path fill="none" stroke="#666666" d="M133.38,-188.31C133.38,-177.05 133.38,-163.43 133.38,-151.33"/>
+<polygon fill="#666666" stroke="#666666" points="136.88,-151.39 133.38,-141.39 129.88,-151.39 136.88,-151.39"/>
 <text xml:space="preserve" text-anchor="middle" x="151.75" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- veer_osp_verb&#45;&gt;ver_es_verb -->
 <g id="edge1" class="edge">
 <title>veer_osp_verb&#45;&gt;ver_es_verb</title>
-<path fill="none" stroke="#666666" d="M133.38,-97.58C133.38,-86.99 133.38,-73.75 133.38,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="136.88,-61.79 133.38,-51.79 129.88,-61.79 136.88,-61.79"/>
+<path fill="none" stroke="#666666" d="M133.38,-98.04C133.38,-87.62 133.38,-74.56 133.38,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="136.88,-62.7 133.38,-52.7 129.88,-62.7 136.88,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="151.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- weyd_ine_pro_see_root -->
 <g id="node4" class="node">
 <title>weyd_ine_pro_see_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/weyd-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*weyd&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-328C118.75,-328 12,-328 12,-328 6,-328 0,-322 0,-316 0,-316 0,-298 0,-298 0,-292 6,-286 12,-286 12,-286 118.75,-286 118.75,-286 124.75,-286 130.75,-292 130.75,-298 130.75,-298 130.75,-316 130.75,-316 130.75,-322 124.75,-328 118.75,-328"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="39.5" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*weyd&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="54.5" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see</text>
@@ -71,15 +68,14 @@
 <!-- weyd_ine_pro_see_root&#45;&gt;video_la_see_verb -->
 <g id="edge2" class="edge">
 <title>weyd_ine_pro_see_root&#45;&gt;video_la_see_verb</title>
-<path fill="none" stroke="#666666" d="M80.47,-285.58C88.78,-274.34 99.3,-260.1 108.77,-247.29"/>
-<polygon fill="#666666" stroke="#666666" points="111.4,-249.62 114.53,-239.49 105.77,-245.46 111.4,-249.62"/>
+<path fill="none" stroke="#666666" d="M80.13,-286.04C88.55,-274.64 99.33,-260.06 108.98,-247.01"/>
+<polygon fill="#666666" stroke="#666666" points="111.73,-249.18 114.86,-239.06 106.1,-245.02 111.73,-249.18"/>
 <text xml:space="preserve" text-anchor="middle" x="109.66" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">root</text>
 </g>
 <!-- wid_itc_pro_see_verb -->
 <g id="node5" class="node">
 <title>wid_itc_pro_see_verb</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/wid%C4%93%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*widēō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to see&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M234.88,-328C234.88,-328 167.88,-328 167.88,-328 161.88,-328 155.88,-322 155.88,-316 155.88,-316 155.88,-298 155.88,-298 155.88,-292 161.88,-286 167.88,-286 167.88,-286 234.88,-286 234.88,-286 240.88,-286 246.88,-292 246.88,-298 246.88,-298 246.88,-316 246.88,-316 246.88,-322 240.88,-328 234.88,-328"/>
 <text xml:space="preserve" text-anchor="start" x="163.88" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · verb</text>
 <text xml:space="preserve" text-anchor="start" x="175.5" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*widēō</text>
 <text xml:space="preserve" text-anchor="start" x="190.5" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to see</text>
@@ -89,8 +85,8 @@
 <!-- wid_itc_pro_see_verb&#45;&gt;video_la_see_verb -->
 <g id="edge3" class="edge">
 <title>wid_itc_pro_see_verb&#45;&gt;video_la_see_verb</title>
-<path fill="none" stroke="#666666" d="M186.28,-285.58C177.97,-274.34 167.45,-260.1 157.98,-247.29"/>
-<polygon fill="#666666" stroke="#666666" points="160.98,-245.46 152.22,-239.49 155.35,-249.62 160.98,-245.46"/>
+<path fill="none" stroke="#666666" d="M186.62,-286.04C178.2,-274.64 167.42,-260.06 157.77,-247.01"/>
+<polygon fill="#666666" stroke="#666666" points="160.65,-245.02 151.89,-239.06 155.02,-249.18 160.65,-245.02"/>
 <text xml:space="preserve" text-anchor="middle" x="189.82" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>

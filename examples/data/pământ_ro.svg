@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>p_m_nt_ro_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/p%C4%83m%C3%A2nt" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Romanian · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;pământ&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. earth, ground; 2. land&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M165.5,-42C165.5,-42 87.25,-42 87.25,-42 81.25,-42 75.25,-36 75.25,-30 75.25,-30 75.25,-12 75.25,-12 75.25,-6 81.25,0 87.25,0 87.25,0 165.5,0 165.5,0 171.5,0 177.5,-6 177.5,-12 177.5,-12 177.5,-30 177.5,-30 177.5,-36 171.5,-42 165.5,-42"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M165.5,-42C165.5,-42 87.25,-42 87.25,-42 81.25,-42 75.25,-36 75.25,-30 75.25,-30 75.25,-12 75.25,-12 75.25,-6 81.25,0 87.25,0 87.25,0 165.5,0 165.5,0 171.5,0 177.5,-6 177.5,-12 177.5,-12 177.5,-30 177.5,-30 177.5,-36 171.5,-42 165.5,-42"/>
 <text xml:space="preserve" text-anchor="start" x="89.25" y="-29.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Romanian · noun</text>
 <text xml:space="preserve" text-anchor="start" x="97.88" y="-13.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">pământ</text>
 <text xml:space="preserve" text-anchor="start" x="83.25" y="-5.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. earth, ground; 2. land</text>
@@ -23,7 +23,6 @@
 <g id="node2" class="node">
 <title>pavimentum_la_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/pavimentum" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;pavimentum&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;a floor composed of small&lt;BR/&gt;stones beaten down&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M169.62,-140C169.62,-140 83.12,-140 83.12,-140 77.12,-140 71.12,-134 71.12,-128 71.12,-128 71.12,-102 71.12,-102 71.12,-96 77.12,-90 83.12,-90 83.12,-90 169.62,-90 169.62,-90 175.62,-90 181.62,-96 181.62,-102 181.62,-102 181.62,-128 181.62,-128 181.62,-134 175.62,-140 169.62,-140"/>
 <text xml:space="preserve" text-anchor="start" x="100.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="79.12" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">pavimentum</text>
 <text xml:space="preserve" text-anchor="start" x="81" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">a floor composed of small</text>
@@ -34,15 +33,14 @@
 <!-- pavimentum_la_noun&#45;&gt;p_m_nt_ro_noun -->
 <g id="edge1" class="edge">
 <title>pavimentum_la_noun&#45;&gt;p_m_nt_ro_noun</title>
-<path fill="none" stroke="#666666" d="M126.38,-89.83C126.38,-78.73 126.38,-65.42 126.38,-53.54"/>
-<polygon fill="#666666" stroke="#666666" points="129.88,-53.79 126.38,-43.79 122.88,-53.79 129.88,-53.79"/>
+<path fill="none" stroke="#666666" d="M126.38,-90.31C126.38,-79.45 126.38,-66.4 126.38,-54.63"/>
+<polygon fill="#666666" stroke="#666666" points="129.88,-54.92 126.38,-44.92 122.88,-54.92 129.88,-54.92"/>
 <text xml:space="preserve" text-anchor="middle" x="144.75" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- pavio_la_verb -->
 <g id="node3" class="node">
 <title>pavio_la_verb</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/pavio" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · verb&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;pavio&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to beat, strike; 2. to&lt;BR/&gt;ram; 3. to tread down&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M100,-238C100,-238 30.75,-238 30.75,-238 24.75,-238 18.75,-232 18.75,-226 18.75,-226 18.75,-200 18.75,-200 18.75,-194 24.75,-188 30.75,-188 30.75,-188 100,-188 100,-188 106,-188 112,-194 112,-200 112,-200 112,-226 112,-226 112,-232 106,-238 100,-238"/>
 <text xml:space="preserve" text-anchor="start" x="41" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · verb</text>
 <text xml:space="preserve" text-anchor="start" x="44.38" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">pavio</text>
 <text xml:space="preserve" text-anchor="start" x="26.75" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to beat, strike; 2. to</text>
@@ -53,15 +51,14 @@
 <!-- pavio_la_verb&#45;&gt;pavimentum_la_noun -->
 <g id="edge2" class="edge">
 <title>pavio_la_verb&#45;&gt;pavimentum_la_noun</title>
-<path fill="none" stroke="#666666" d="M80.93,-187.53C88.17,-176.13 96.9,-162.38 104.77,-150"/>
-<polygon fill="#666666" stroke="#666666" points="107.63,-152.02 110.04,-141.71 101.72,-148.27 107.63,-152.02"/>
+<path fill="none" stroke="#666666" d="M80.45,-188.27C87.93,-176.5 97.09,-162.09 105.25,-149.24"/>
+<polygon fill="#666666" stroke="#666666" points="108.04,-151.38 110.45,-141.07 102.13,-147.63 108.04,-151.38"/>
 <text xml:space="preserve" text-anchor="middle" x="120.53" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- mentum_la_instrumental_suffix_suffix -->
 <g id="node4" class="node">
 <title>mentum_la_instrumental_suffix_suffix</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/-mentum" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;&#45;mentum&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;instrument, medium, or&lt;BR/&gt;result of&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M223.62,-238C223.62,-238 149.12,-238 149.12,-238 143.12,-238 137.12,-232 137.12,-226 137.12,-226 137.12,-200 137.12,-200 137.12,-194 143.12,-188 149.12,-188 149.12,-188 223.62,-188 223.62,-188 229.62,-188 235.62,-194 235.62,-200 235.62,-200 235.62,-226 235.62,-226 235.62,-232 229.62,-238 223.62,-238"/>
 <text xml:space="preserve" text-anchor="start" x="159.75" y="-225.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="152.62" y="-209.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">&#45;mentum</text>
 <text xml:space="preserve" text-anchor="start" x="145.12" y="-201.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">instrument, medium, or</text>
@@ -72,15 +69,14 @@
 <!-- mentum_la_instrumental_suffix_suffix&#45;&gt;pavimentum_la_noun -->
 <g id="edge3" class="edge">
 <title>mentum_la_instrumental_suffix_suffix&#45;&gt;pavimentum_la_noun</title>
-<path fill="none" stroke="#666666" d="M171.08,-187.53C163.96,-176.13 155.36,-162.38 147.62,-150"/>
-<polygon fill="#666666" stroke="#666666" points="150.71,-148.34 142.45,-141.71 144.78,-152.05 150.71,-148.34"/>
+<path fill="none" stroke="#666666" d="M171.54,-188.27C164.19,-176.5 155.18,-162.09 147.15,-149.24"/>
+<polygon fill="#666666" stroke="#666666" points="150.31,-147.7 142.05,-141.07 144.38,-151.41 150.31,-147.7"/>
 <text xml:space="preserve" text-anchor="middle" x="168.97" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- peh_w_ine_pro_few_root -->
 <g id="node5" class="node">
 <title>peh_w_ine_pro_few_root</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/peh%E2%82%82w-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*peh₂w&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. few, little; 2.&lt;BR/&gt;smallness&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-336C118.75,-336 12,-336 12,-336 6,-336 0,-330 0,-324 0,-324 0,-298 0,-298 0,-292 6,-286 12,-286 12,-286 118.75,-286 118.75,-286 124.75,-286 130.75,-292 130.75,-298 130.75,-298 130.75,-324 130.75,-324 130.75,-330 124.75,-336 118.75,-336"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-323.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="30.5" y="-307.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*peh₂w&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="40.25" y="-299.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. few, little; 2.</text>
@@ -91,8 +87,8 @@
 <!-- peh_w_ine_pro_few_root&#45;&gt;pavio_la_verb -->
 <g id="edge4" class="edge">
 <title>peh_w_ine_pro_few_root&#45;&gt;pavio_la_verb</title>
-<path fill="none" stroke="#666666" d="M65.38,-285.53C65.38,-274.69 65.38,-261.74 65.38,-249.85"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-249.94 65.38,-239.94 61.88,-249.94 68.88,-249.94"/>
+<path fill="none" stroke="#666666" d="M65.38,-286.27C65.38,-275.08 65.38,-261.5 65.38,-249.14"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-249.3 65.38,-239.3 61.88,-249.3 68.88,-249.3"/>
 <text xml:space="preserve" text-anchor="middle" x="81.12" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

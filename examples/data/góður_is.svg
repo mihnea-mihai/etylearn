@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>g_ur_is_adj</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/g%C3%B3%C3%B0ur" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Icelandic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;góður&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. good; 2. to taste&lt;BR/&gt;good; 3. proficient, good&lt;BR/&gt;at…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M329.5,-58C329.5,-58 251.25,-58 251.25,-58 245.25,-58 239.25,-52 239.25,-46 239.25,-46 239.25,-12 239.25,-12 239.25,-6 245.25,0 251.25,0 251.25,0 329.5,0 329.5,0 335.5,0 341.5,-6 341.5,-12 341.5,-12 341.5,-46 341.5,-46 341.5,-52 335.5,-58 329.5,-58"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M329.5,-58C329.5,-58 251.25,-58 251.25,-58 245.25,-58 239.25,-52 239.25,-46 239.25,-46 239.25,-12 239.25,-12 239.25,-6 245.25,0 251.25,0 251.25,0 329.5,0 329.5,0 335.5,0 341.5,-6 341.5,-12 341.5,-12 341.5,-46 341.5,-46 341.5,-52 335.5,-58 329.5,-58"/>
 <text xml:space="preserve" text-anchor="start" x="260" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Icelandic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="267.88" y="-29.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">góður</text>
 <text xml:space="preserve" text-anchor="start" x="257" y="-21.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. good; 2. to taste</text>
@@ -25,7 +25,6 @@
 <g id="node2" class="node">
 <title>g_r_non_adj</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/g%C3%B3%C3%B0r" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;góðr&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. good, righteous,&lt;BR/&gt;morally commendable; 2.&lt;BR/&gt;good,…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M331,-164C331,-164 249.75,-164 249.75,-164 243.75,-164 237.75,-158 237.75,-152 237.75,-152 237.75,-118 237.75,-118 237.75,-112 243.75,-106 249.75,-106 249.75,-106 331,-106 331,-106 337,-106 343,-112 343,-118 343,-118 343,-152 343,-152 343,-158 337,-164 331,-164"/>
 <text xml:space="preserve" text-anchor="start" x="257.38" y="-151.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · adj</text>
 <text xml:space="preserve" text-anchor="start" x="272.75" y="-135.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">góðr</text>
 <text xml:space="preserve" text-anchor="start" x="257" y="-127.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. good, righteous,</text>
@@ -37,15 +36,14 @@
 <!-- g_r_non_adj&#45;&gt;g_ur_is_adj -->
 <g id="edge1" class="edge">
 <title>g_r_non_adj&#45;&gt;g_ur_is_adj</title>
-<path fill="none" stroke="#666666" d="M290.38,-105.58C290.38,-94.58 290.38,-81.78 290.38,-69.88"/>
-<polygon fill="#666666" stroke="#666666" points="293.88,-69.9 290.38,-59.9 286.88,-69.9 293.88,-69.9"/>
+<path fill="none" stroke="#666666" d="M290.38,-106.13C290.38,-95.3 290.38,-82.68 290.38,-70.86"/>
+<polygon fill="#666666" stroke="#666666" points="293.88,-70.92 290.38,-60.92 286.88,-70.92 293.88,-70.92"/>
 <text xml:space="preserve" text-anchor="middle" x="308.75" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- g_daz_gem_pro_adj -->
 <g id="node3" class="node">
 <title>g_daz_gem_pro_adj</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/g%C5%8Ddaz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gōdaz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;good&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.38,-360C118.38,-360 36.38,-360 36.38,-360 30.38,-360 24.38,-354 24.38,-348 24.38,-348 24.38,-330 24.38,-330 24.38,-324 30.38,-318 36.38,-318 36.38,-318 118.38,-318 118.38,-318 124.38,-318 130.38,-324 130.38,-330 130.38,-330 130.38,-348 130.38,-348 130.38,-354 124.38,-360 118.38,-360"/>
 <text xml:space="preserve" text-anchor="start" x="32.38" y="-347.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="51.12" y="-331.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gōdaz</text>
 <text xml:space="preserve" text-anchor="start" x="68.38" y="-323.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">good</text>
@@ -56,7 +54,6 @@
 <g id="node5" class="node">
 <title>batiz_gem_pro_adj</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/batiz%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*batizô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. comparative degree of&lt;BR/&gt;*gōdaz; 2. comparative…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M331.38,-262C331.38,-262 249.38,-262 249.38,-262 243.38,-262 237.38,-256 237.38,-250 237.38,-250 237.38,-224 237.38,-224 237.38,-218 243.38,-212 249.38,-212 249.38,-212 331.38,-212 331.38,-212 337.38,-212 343.38,-218 343.38,-224 343.38,-224 343.38,-250 343.38,-250 343.38,-256 337.38,-262 331.38,-262"/>
 <text xml:space="preserve" text-anchor="start" x="245.38" y="-249.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="264.12" y="-233.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*batizô</text>
 <text xml:space="preserve" text-anchor="start" x="245.75" y="-225.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. comparative degree of</text>
@@ -67,15 +64,14 @@
 <!-- g_daz_gem_pro_adj&#45;&gt;batiz_gem_pro_adj -->
 <g id="edge4" class="edge">
 <title>g_daz_gem_pro_adj&#45;&gt;batiz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M120.99,-317.52C151.88,-303.02 193.75,-283.36 228.14,-267.22"/>
-<polygon fill="#666666" stroke="#666666" points="229.62,-270.39 237.18,-262.97 226.64,-264.06 229.62,-270.39"/>
+<path fill="none" stroke="#666666" d="M119.97,-318C151.35,-303.27 194.48,-283.02 229.49,-266.58"/>
+<polygon fill="#666666" stroke="#666666" points="230.67,-269.9 238.24,-262.48 227.7,-263.56 230.67,-269.9"/>
 <text xml:space="preserve" text-anchor="middle" x="213.13" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- g_ed_ine_pro_join_root -->
 <g id="node4" class="node">
 <title>g_ed_ine_pro_join_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/g%CA%B0ed%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*gʰedʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to join; 2. to unite;&lt;BR/&gt;3. to suit&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-466C118.75,-466 12,-466 12,-466 6,-466 0,-460 0,-454 0,-454 0,-428 0,-428 0,-422 6,-416 12,-416 12,-416 118.75,-416 118.75,-416 124.75,-416 130.75,-422 130.75,-428 130.75,-428 130.75,-454 130.75,-454 130.75,-460 124.75,-466 118.75,-466"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-453.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="39.5" y="-437.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*gʰedʰ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="29.38" y="-429.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to join; 2. to unite;</text>
@@ -86,22 +82,21 @@
 <!-- g_ed_ine_pro_join_root&#45;&gt;g_daz_gem_pro_adj -->
 <g id="edge3" class="edge">
 <title>g_ed_ine_pro_join_root&#45;&gt;g_daz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M68.31,-415.54C69.9,-402.26 71.89,-385.69 73.6,-371.46"/>
-<polygon fill="#666666" stroke="#666666" points="77.06,-372.02 74.77,-361.68 70.11,-371.19 77.06,-372.02"/>
+<path fill="none" stroke="#666666" d="M68.25,-416.05C69.88,-402.46 71.94,-385.31 73.69,-370.74"/>
+<polygon fill="#666666" stroke="#666666" points="77.11,-371.57 74.83,-361.23 70.16,-370.74 77.11,-371.57"/>
 <text xml:space="preserve" text-anchor="middle" x="97.23" y="-388.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 <!-- batiz_gem_pro_adj&#45;&gt;g_r_non_adj -->
 <g id="edge2" class="edge">
 <title>batiz_gem_pro_adj&#45;&gt;g_r_non_adj</title>
-<path fill="none" stroke="#666666" d="M290.38,-211.54C290.38,-200.76 290.38,-187.81 290.38,-175.71"/>
-<polygon fill="#666666" stroke="#666666" points="293.88,-175.98 290.38,-165.98 286.88,-175.98 293.88,-175.98"/>
+<path fill="none" stroke="#666666" d="M290.38,-212.05C290.38,-200.9 290.38,-187.35 290.38,-174.8"/>
+<polygon fill="#666666" stroke="#666666" points="293.88,-175.16 290.38,-165.16 286.88,-175.16 293.88,-175.16"/>
 <text xml:space="preserve" text-anchor="middle" x="308.75" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- bataz_gem_pro_adj -->
 <g id="node6" class="node">
 <title>bataz_gem_pro_adj</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/bataz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adj&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bataz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;good&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M264.38,-360C264.38,-360 182.38,-360 182.38,-360 176.38,-360 170.38,-354 170.38,-348 170.38,-348 170.38,-330 170.38,-330 170.38,-324 176.38,-318 182.38,-318 182.38,-318 264.38,-318 264.38,-318 270.38,-318 276.38,-324 276.38,-330 276.38,-330 276.38,-348 276.38,-348 276.38,-354 270.38,-360 264.38,-360"/>
 <text xml:space="preserve" text-anchor="start" x="178.38" y="-347.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adj</text>
 <text xml:space="preserve" text-anchor="start" x="199.75" y="-331.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bataz</text>
 <text xml:space="preserve" text-anchor="start" x="214.38" y="-323.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">good</text>
@@ -111,15 +106,14 @@
 <!-- bataz_gem_pro_adj&#45;&gt;batiz_gem_pro_adj -->
 <g id="edge7" class="edge">
 <title>bataz_gem_pro_adj&#45;&gt;batiz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M236.93,-317.76C245.8,-304.53 257.6,-286.92 267.85,-271.62"/>
-<polygon fill="#666666" stroke="#666666" points="270.49,-273.96 273.15,-263.7 264.68,-270.06 270.49,-273.96"/>
+<path fill="none" stroke="#666666" d="M236.61,-318.24C245.58,-304.86 257.65,-286.84 268.09,-271.26"/>
+<polygon fill="#666666" stroke="#666666" points="270.83,-273.46 273.49,-263.21 265.01,-269.57 270.83,-273.46"/>
 <text xml:space="preserve" text-anchor="middle" x="277.39" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- b_ed_ine_pro_root -->
 <g id="node7" class="node">
 <title>b_ed_ine_pro_root</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0ed-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*bʰed&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;to improve, make better&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M274.75,-462C274.75,-462 168,-462 168,-462 162,-462 156,-456 156,-450 156,-450 156,-432 156,-432 156,-426 162,-420 168,-420 168,-420 274.75,-420 274.75,-420 280.75,-420 286.75,-426 286.75,-432 286.75,-432 286.75,-450 286.75,-450 286.75,-456 280.75,-462 274.75,-462"/>
 <text xml:space="preserve" text-anchor="start" x="164" y="-449.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="198.5" y="-433.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*bʰed&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="179" y="-425.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">to improve, make better</text>
@@ -129,15 +123,14 @@
 <!-- b_ed_ine_pro_root&#45;&gt;bataz_gem_pro_adj -->
 <g id="edge8" class="edge">
 <title>b_ed_ine_pro_root&#45;&gt;bataz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M221.78,-419.76C222.06,-405.94 222.43,-387.34 222.74,-371.58"/>
-<polygon fill="#666666" stroke="#666666" points="226.24,-371.79 222.94,-361.72 219.24,-371.65 226.24,-371.79"/>
+<path fill="none" stroke="#666666" d="M221.77,-420.24C222.05,-406.14 222.44,-386.88 222.76,-370.77"/>
+<polygon fill="#666666" stroke="#666666" points="226.25,-371.3 222.95,-361.23 219.25,-371.16 226.25,-371.3"/>
 <text xml:space="preserve" text-anchor="middle" x="247.93" y="-388.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/root</text>
 </g>
 <!-- batiz_gem_pro_adv -->
 <g id="node8" class="node">
 <title>batiz_gem_pro_adv</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/batiz" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adv&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*batiz&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;comparative degree of&lt;BR/&gt;*wela&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M401.88,-364C401.88,-364 316.88,-364 316.88,-364 310.88,-364 304.88,-358 304.88,-352 304.88,-352 304.88,-326 304.88,-326 304.88,-320 310.88,-314 316.88,-314 316.88,-314 401.88,-314 401.88,-314 407.88,-314 413.88,-320 413.88,-326 413.88,-326 413.88,-352 413.88,-352 413.88,-358 407.88,-364 401.88,-364"/>
 <text xml:space="preserve" text-anchor="start" x="312.88" y="-351.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adv</text>
 <text xml:space="preserve" text-anchor="start" x="338" y="-335.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*batiz</text>
 <text xml:space="preserve" text-anchor="start" x="319.25" y="-327.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">comparative degree of</text>
@@ -148,15 +141,14 @@
 <!-- batiz_gem_pro_adv&#45;&gt;batiz_gem_pro_adj -->
 <g id="edge5" class="edge">
 <title>batiz_gem_pro_adv&#45;&gt;batiz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M342.5,-313.54C333.74,-300.85 322.92,-285.17 313.41,-271.39"/>
-<polygon fill="#666666" stroke="#666666" points="316.5,-269.7 307.94,-263.46 310.74,-273.67 316.5,-269.7"/>
+<path fill="none" stroke="#666666" d="M342.85,-314.05C333.97,-301.18 322.89,-285.13 313.21,-271.09"/>
+<polygon fill="#666666" stroke="#666666" points="316.19,-269.25 307.63,-263 310.43,-273.22 316.19,-269.25"/>
 <text xml:space="preserve" text-anchor="middle" x="347.94" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- iz_gem_pro_comparative_suffix -->
 <g id="node9" class="node">
 <title>iz_gem_pro_comparative_suffix</title>
 <g id="a_node9"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/-iz%C3%B4" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;izô&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;&#45;er. Forms the&lt;BR/&gt;comparative of certain&lt;BR/&gt;adjectives.&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M552.62,-368C552.62,-368 460.12,-368 460.12,-368 454.12,-368 448.12,-362 448.12,-356 448.12,-356 448.12,-322 448.12,-322 448.12,-316 454.12,-310 460.12,-310 460.12,-310 552.62,-310 552.62,-310 558.62,-310 564.62,-316 564.62,-322 564.62,-322 564.62,-356 564.62,-356 564.62,-362 558.62,-368 552.62,-368"/>
 <text xml:space="preserve" text-anchor="start" x="456.12" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="489.5" y="-339.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;izô</text>
 <text xml:space="preserve" text-anchor="start" x="480.88" y="-331.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">&#45;er. Forms the</text>
@@ -168,15 +160,14 @@
 <!-- iz_gem_pro_comparative_suffix&#45;&gt;batiz_gem_pro_adj -->
 <g id="edge6" class="edge">
 <title>iz_gem_pro_comparative_suffix&#45;&gt;batiz_gem_pro_adj</title>
-<path fill="none" stroke="#666666" d="M447.64,-310.81C418.47,-297.3 383.2,-280.98 353.46,-267.21"/>
-<polygon fill="#666666" stroke="#666666" points="355.11,-264.11 344.57,-263.09 352.17,-270.47 355.11,-264.11"/>
+<path fill="none" stroke="#666666" d="M448.21,-311.07C418.59,-297.36 382.56,-280.68 352.41,-266.72"/>
+<polygon fill="#666666" stroke="#666666" points="353.93,-263.57 343.39,-262.54 350.99,-269.92 353.93,-263.57"/>
 <text xml:space="preserve" text-anchor="middle" x="413.85" y="-282.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 <!-- wela_gem_pro_adv -->
 <g id="node10" class="node">
 <title>wela_gem_pro_adv</title>
 <g id="a_node10"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/wela" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · adv&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*wela&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;well (in a good manner)&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M408.88,-462C408.88,-462 323.88,-462 323.88,-462 317.88,-462 311.88,-456 311.88,-450 311.88,-450 311.88,-432 311.88,-432 311.88,-426 317.88,-420 323.88,-420 323.88,-420 408.88,-420 408.88,-420 414.88,-420 420.88,-426 420.88,-432 420.88,-432 420.88,-450 420.88,-450 420.88,-456 414.88,-462 408.88,-462"/>
 <text xml:space="preserve" text-anchor="start" x="319.88" y="-449.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · adv</text>
 <text xml:space="preserve" text-anchor="start" x="345.75" y="-433.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*wela</text>
 <text xml:space="preserve" text-anchor="start" x="324" y="-425.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">well (in a good manner)</text>
@@ -186,15 +177,14 @@
 <!-- wela_gem_pro_adv&#45;&gt;batiz_gem_pro_adv -->
 <g id="edge9" class="edge">
 <title>wela_gem_pro_adv&#45;&gt;batiz_gem_pro_adv</title>
-<path fill="none" stroke="#666666" d="M364.96,-419.76C364.08,-407.15 362.92,-390.57 361.88,-375.8"/>
-<polygon fill="#666666" stroke="#666666" points="365.38,-375.69 361.19,-365.96 358.4,-376.18 365.38,-375.69"/>
+<path fill="none" stroke="#666666" d="M364.99,-420.24C364.09,-407.36 362.89,-390.19 361.83,-375.04"/>
+<polygon fill="#666666" stroke="#666666" points="365.35,-375.19 361.16,-365.46 358.36,-375.68 365.35,-375.19"/>
 <text xml:space="preserve" text-anchor="middle" x="379.79" y="-388.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">form_of</text>
 </g>
 <!-- y_s_ine_pro_very_suffix -->
 <g id="node11" class="node">
 <title>y_s_ine_pro_very_suffix</title>
 <g id="a_node11"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-y%C5%8Ds" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;yōs&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Forms adjectives from&lt;BR/&gt;roots, meaning &quot;very&quot; or…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M571.12,-466C571.12,-466 457.62,-466 457.62,-466 451.62,-466 445.62,-460 445.62,-454 445.62,-454 445.62,-428 445.62,-428 445.62,-422 451.62,-416 457.62,-416 457.62,-416 571.12,-416 571.12,-416 577.12,-416 583.12,-422 583.12,-428 583.12,-428 583.12,-454 583.12,-454 583.12,-460 577.12,-466 571.12,-466"/>
 <text xml:space="preserve" text-anchor="start" x="453.62" y="-453.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="494.88" y="-437.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;yōs</text>
 <text xml:space="preserve" text-anchor="start" x="475" y="-429.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Forms adjectives from</text>
@@ -205,15 +195,14 @@
 <!-- y_s_ine_pro_very_suffix&#45;&gt;iz_gem_pro_comparative_suffix -->
 <g id="edge10" class="edge">
 <title>y_s_ine_pro_very_suffix&#45;&gt;iz_gem_pro_comparative_suffix</title>
-<path fill="none" stroke="#666666" d="M512.42,-415.54C511.56,-404.76 510.52,-391.81 509.55,-379.71"/>
-<polygon fill="#666666" stroke="#666666" points="513.06,-379.66 508.77,-369.97 506.08,-380.22 513.06,-379.66"/>
+<path fill="none" stroke="#666666" d="M512.46,-416.05C511.57,-404.9 510.48,-391.35 509.48,-378.8"/>
+<polygon fill="#666666" stroke="#666666" points="512.99,-378.85 508.71,-369.16 506.02,-379.41 512.99,-378.85"/>
 <text xml:space="preserve" text-anchor="middle" x="546.48" y="-388.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived/inherited</text>
 </g>
 <!-- welh_ine_pro_choose_root -->
 <g id="node12" class="node">
 <title>welh_ine_pro_choose_root</title>
 <g id="a_node12"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/welh%E2%82%81-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*welh₁&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to choose; 2. to want&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M419.75,-556C419.75,-556 313,-556 313,-556 307,-556 301,-550 301,-544 301,-544 301,-526 301,-526 301,-520 307,-514 313,-514 313,-514 419.75,-514 419.75,-514 425.75,-514 431.75,-520 431.75,-526 431.75,-526 431.75,-544 431.75,-544 431.75,-550 425.75,-556 419.75,-556"/>
 <text xml:space="preserve" text-anchor="start" x="309" y="-543.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="334.12" y="-527.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*welh₁&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="324.75" y="-519.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to choose; 2. to want</text>
@@ -223,8 +212,8 @@
 <!-- welh_ine_pro_choose_root&#45;&gt;wela_gem_pro_adv -->
 <g id="edge11" class="edge">
 <title>welh_ine_pro_choose_root&#45;&gt;wela_gem_pro_adv</title>
-<path fill="none" stroke="#666666" d="M366.38,-513.58C366.38,-501.91 366.38,-487.01 366.38,-473.84"/>
-<polygon fill="#666666" stroke="#666666" points="369.88,-473.87 366.38,-463.87 362.88,-473.87 369.88,-473.87"/>
+<path fill="none" stroke="#666666" d="M366.38,-514.04C366.38,-502.1 366.38,-486.68 366.38,-473.17"/>
+<polygon fill="#666666" stroke="#666666" points="369.88,-473.44 366.38,-463.44 362.88,-473.44 369.88,-473.44"/>
 <text xml:space="preserve" text-anchor="middle" x="382.12" y="-486.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 </g>

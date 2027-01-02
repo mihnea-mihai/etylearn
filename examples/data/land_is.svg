@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>land_is_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/land" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Icelandic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;land&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. land, earth, ground&lt;BR/&gt;(part of the Earth not…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M103,-50C103,-50 27.75,-50 27.75,-50 21.75,-50 15.75,-44 15.75,-38 15.75,-38 15.75,-12 15.75,-12 15.75,-6 21.75,0 27.75,0 27.75,0 103,0 103,0 109,0 115,-6 115,-12 115,-12 115,-38 115,-38 115,-44 109,-50 103,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M103,-50C103,-50 27.75,-50 27.75,-50 21.75,-50 15.75,-44 15.75,-38 15.75,-38 15.75,-12 15.75,-12 15.75,-6 21.75,0 27.75,0 27.75,0 103,0 103,0 109,0 115,-6 115,-12 115,-12 115,-38 115,-38 115,-44 109,-50 103,-50"/>
 <text xml:space="preserve" text-anchor="start" x="30.88" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Icelandic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="48.88" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">land</text>
 <text xml:space="preserve" text-anchor="start" x="26.75" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. land, earth, ground</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>land_non_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/land" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Norse · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;land&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;land&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M98.5,-140C98.5,-140 32.25,-140 32.25,-140 26.25,-140 20.25,-134 20.25,-128 20.25,-128 20.25,-110 20.25,-110 20.25,-104 26.25,-98 32.25,-98 32.25,-98 98.5,-98 98.5,-98 104.5,-98 110.5,-104 110.5,-110 110.5,-110 110.5,-128 110.5,-128 110.5,-134 104.5,-140 98.5,-140"/>
 <text xml:space="preserve" text-anchor="start" x="28.25" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Norse · noun</text>
 <text xml:space="preserve" text-anchor="start" x="48.88" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">land</text>
 <text xml:space="preserve" text-anchor="start" x="57.88" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">land</text>
@@ -34,15 +33,14 @@
 <!-- land_non_noun&#45;&gt;land_is_noun -->
 <g id="edge1" class="edge">
 <title>land_non_noun&#45;&gt;land_is_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-97.58C65.38,-86.99 65.38,-73.75 65.38,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-61.79 65.38,-51.79 61.88,-61.79 68.88,-61.79"/>
+<path fill="none" stroke="#666666" d="M65.38,-98.04C65.38,-87.62 65.38,-74.56 65.38,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-62.7 65.38,-52.7 61.88,-62.7 68.88,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="83.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- land_gem_pro_land_noun -->
 <g id="node3" class="node">
 <title>land_gem_pro_land_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/land%C4%85" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*landą&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;land, area of ground&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M110.5,-230C110.5,-230 20.25,-230 20.25,-230 14.25,-230 8.25,-224 8.25,-218 8.25,-218 8.25,-200 8.25,-200 8.25,-194 14.25,-188 20.25,-188 20.25,-188 110.5,-188 110.5,-188 116.5,-188 122.5,-194 122.5,-200 122.5,-200 122.5,-218 122.5,-218 122.5,-224 116.5,-230 110.5,-230"/>
 <text xml:space="preserve" text-anchor="start" x="16.25" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="41.38" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*landą</text>
 <text xml:space="preserve" text-anchor="start" x="29" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">land, area of ground</text>
@@ -52,15 +50,14 @@
 <!-- land_gem_pro_land_noun&#45;&gt;land_non_noun -->
 <g id="edge2" class="edge">
 <title>land_gem_pro_land_noun&#45;&gt;land_non_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-187.59C65.38,-176.93 65.38,-163.64 65.38,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-151.81 65.38,-141.81 61.88,-151.81 68.88,-151.81"/>
+<path fill="none" stroke="#666666" d="M65.38,-188.03C65.38,-177.12 65.38,-163.36 65.38,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-151.4 65.38,-141.4 61.88,-151.4 68.88,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="83.75" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- lend_ine_pro_land_root -->
 <g id="node4" class="node">
 <title>lend_ine_pro_land_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/lend%CA%B0-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*lendʰ&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;land, heath&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-320C118.75,-320 12,-320 12,-320 6,-320 0,-314 0,-308 0,-308 0,-290 0,-290 0,-284 6,-278 12,-278 12,-278 118.75,-278 118.75,-278 124.75,-278 130.75,-284 130.75,-290 130.75,-290 130.75,-308 130.75,-308 130.75,-314 124.75,-320 118.75,-320"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="40.25" y="-291.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*lendʰ&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="45.5" y="-283.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">land, heath</text>
@@ -70,8 +67,8 @@
 <!-- lend_ine_pro_land_root&#45;&gt;land_gem_pro_land_noun -->
 <g id="edge3" class="edge">
 <title>lend_ine_pro_land_root&#45;&gt;land_gem_pro_land_noun</title>
-<path fill="none" stroke="#666666" d="M65.38,-277.59C65.38,-266.93 65.38,-253.64 65.38,-241.68"/>
-<polygon fill="#666666" stroke="#666666" points="68.88,-241.81 65.38,-231.81 61.88,-241.81 68.88,-241.81"/>
+<path fill="none" stroke="#666666" d="M65.38,-278.03C65.38,-267.12 65.38,-253.36 65.38,-241.07"/>
+<polygon fill="#666666" stroke="#666666" points="68.88,-241.4 65.38,-231.4 61.88,-241.4 68.88,-241.4"/>
 <text xml:space="preserve" text-anchor="middle" x="103.62" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base/derived</text>
 </g>
 </g>

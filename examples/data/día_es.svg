@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>d_a_es_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/d%C3%ADa" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Spanish · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;día&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. day (any period of 24&lt;BR/&gt;hours); 2. day (a period…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M186.5,-50C186.5,-50 102.25,-50 102.25,-50 96.25,-50 90.25,-44 90.25,-38 90.25,-38 90.25,-12 90.25,-12 90.25,-6 96.25,0 102.25,0 102.25,0 186.5,0 186.5,0 192.5,0 198.5,-6 198.5,-12 198.5,-12 198.5,-38 198.5,-38 198.5,-44 192.5,-50 186.5,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M186.5,-50C186.5,-50 102.25,-50 102.25,-50 96.25,-50 90.25,-44 90.25,-38 90.25,-38 90.25,-12 90.25,-12 90.25,-6 96.25,0 102.25,0 102.25,0 186.5,0 186.5,0 192.5,0 198.5,-6 198.5,-12 198.5,-12 198.5,-38 198.5,-38 198.5,-44 192.5,-50 186.5,-50"/>
 <text xml:space="preserve" text-anchor="start" x="111.75" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Spanish · noun</text>
 <text xml:space="preserve" text-anchor="start" x="132.75" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">día</text>
 <text xml:space="preserve" text-anchor="start" x="102" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. day (any period of 24</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>dies_la_day_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/dies" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;dies&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. A day; 2. A solar or&lt;BR/&gt;sidereal day of about 24…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M187.25,-328C187.25,-328 101.5,-328 101.5,-328 95.5,-328 89.5,-322 89.5,-316 89.5,-316 89.5,-290 89.5,-290 89.5,-284 95.5,-278 101.5,-278 101.5,-278 187.25,-278 187.25,-278 193.25,-278 199.25,-284 199.25,-290 199.25,-290 199.25,-316 199.25,-316 199.25,-322 193.25,-328 187.25,-328"/>
 <text xml:space="preserve" text-anchor="start" x="118.88" y="-315.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="128.25" y="-299.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">dies</text>
 <text xml:space="preserve" text-anchor="start" x="105.75" y="-291.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. A day; 2. A solar or</text>
@@ -36,7 +35,6 @@
 <g id="node7" class="node">
 <title>dia_la_day_noun</title>
 <g id="a_node7"><a xlink:href="https://en.wiktionary.org/wiki/dia" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Latin · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;dia&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;day&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M165.88,-230C165.88,-230 122.88,-230 122.88,-230 116.88,-230 110.88,-224 110.88,-218 110.88,-218 110.88,-200 110.88,-200 110.88,-194 116.88,-188 122.88,-188 122.88,-188 165.88,-188 165.88,-188 171.88,-188 177.88,-194 177.88,-200 177.88,-200 177.88,-218 177.88,-218 177.88,-224 171.88,-230 165.88,-230"/>
 <text xml:space="preserve" text-anchor="start" x="118.88" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Latin · noun</text>
 <text xml:space="preserve" text-anchor="start" x="132.75" y="-201.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">dia</text>
 <text xml:space="preserve" text-anchor="start" x="138" y="-193.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">day</text>
@@ -46,15 +44,14 @@
 <!-- dies_la_day_noun&#45;&gt;dia_la_day_noun -->
 <g id="edge7" class="edge">
 <title>dies_la_day_noun&#45;&gt;dia_la_day_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-277.83C144.38,-266.73 144.38,-253.42 144.38,-241.54"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-241.79 144.38,-231.79 140.88,-241.79 147.88,-241.79"/>
+<path fill="none" stroke="#666666" d="M144.38,-278.31C144.38,-267.05 144.38,-253.43 144.38,-241.33"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-241.39 144.38,-231.39 140.88,-241.39 147.88,-241.39"/>
 <text xml:space="preserve" text-anchor="middle" x="165.38" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- dia_osp_noun -->
 <g id="node3" class="node">
 <title>dia_osp_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/dia" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old Spanish · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;dia&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;day&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M182,-140C182,-140 106.75,-140 106.75,-140 100.75,-140 94.75,-134 94.75,-128 94.75,-128 94.75,-110 94.75,-110 94.75,-104 100.75,-98 106.75,-98 106.75,-98 182,-98 182,-98 188,-98 194,-104 194,-110 194,-110 194,-128 194,-128 194,-134 188,-140 182,-140"/>
 <text xml:space="preserve" text-anchor="start" x="102.75" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old Spanish · noun</text>
 <text xml:space="preserve" text-anchor="start" x="132.75" y="-111.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">dia</text>
 <text xml:space="preserve" text-anchor="start" x="138" y="-103.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">day</text>
@@ -64,15 +61,14 @@
 <!-- dia_osp_noun&#45;&gt;d_a_es_noun -->
 <g id="edge1" class="edge">
 <title>dia_osp_noun&#45;&gt;d_a_es_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-97.58C144.38,-86.99 144.38,-73.75 144.38,-61.54"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-61.79 144.38,-51.79 140.88,-61.79 147.88,-61.79"/>
+<path fill="none" stroke="#666666" d="M144.38,-98.04C144.38,-87.62 144.38,-74.56 144.38,-62.42"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-62.7 144.38,-52.7 140.88,-62.7 147.88,-62.7"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- dyew_ine_pro_be_bright_root -->
 <g id="node4" class="node">
 <title>dyew_ine_pro_be_bright_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/dyew-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dyew&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. to be bright, to&lt;BR/&gt;shine; 2. sky, heaven&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M118.75,-618C118.75,-618 12,-618 12,-618 6,-618 0,-612 0,-606 0,-606 0,-580 0,-580 0,-574 6,-568 12,-568 12,-568 118.75,-568 118.75,-568 124.75,-568 130.75,-574 130.75,-580 130.75,-580 130.75,-606 130.75,-606 130.75,-612 124.75,-618 118.75,-618"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-605.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="39.5" y="-589.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dyew&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="35" y="-581.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. to be bright, to</text>
@@ -84,7 +80,6 @@
 <g id="node6" class="node">
 <title>dy_ws_ine_pro_sky_noun</title>
 <g id="a_node6"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/dy%E1%B8%97ws" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*dyḗws&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. sky, heaven; 2. sky&lt;BR/&gt;god, Dyeus&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M200,-516C200,-516 88.75,-516 88.75,-516 82.75,-516 76.75,-510 76.75,-504 76.75,-504 76.75,-478 76.75,-478 76.75,-472 82.75,-466 88.75,-466 88.75,-466 200,-466 200,-466 206,-466 212,-472 212,-478 212,-478 212,-504 212,-504 212,-510 206,-516 200,-516"/>
 <text xml:space="preserve" text-anchor="start" x="84.75" y="-503.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · noun</text>
 <text xml:space="preserve" text-anchor="start" x="116.62" y="-487.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*dyḗws</text>
 <text xml:space="preserve" text-anchor="start" x="106.5" y="-479.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. sky, heaven; 2. sky</text>
@@ -95,15 +90,14 @@
 <!-- dyew_ine_pro_be_bright_root&#45;&gt;dy_ws_ine_pro_sky_noun -->
 <g id="edge5" class="edge">
 <title>dyew_ine_pro_be_bright_root&#45;&gt;dy_ws_ine_pro_sky_noun</title>
-<path fill="none" stroke="#666666" d="M84.7,-567.54C94.82,-554.73 107.35,-538.87 118.31,-524.99"/>
-<polygon fill="#666666" stroke="#666666" points="120.86,-527.41 124.31,-517.4 115.37,-523.08 120.86,-527.41"/>
+<path fill="none" stroke="#666666" d="M84.3,-568.05C94.56,-555.06 107.39,-538.82 118.55,-524.69"/>
+<polygon fill="#666666" stroke="#666666" points="121.22,-526.96 124.67,-516.94 115.72,-522.62 121.22,-526.96"/>
 <text xml:space="preserve" text-anchor="middle" x="130.6" y="-536.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix&#45;base</text>
 </g>
 <!-- djous_itc_pro_day_noun -->
 <g id="node5" class="node">
 <title>djous_itc_pro_day_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/djous" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Italic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*djous&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. sky; 2. Jupiter&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M179,-418C179,-418 109.75,-418 109.75,-418 103.75,-418 97.75,-412 97.75,-406 97.75,-406 97.75,-388 97.75,-388 97.75,-382 103.75,-376 109.75,-376 109.75,-376 179,-376 179,-376 185,-376 191,-382 191,-388 191,-388 191,-406 191,-406 191,-412 185,-418 179,-418"/>
 <text xml:space="preserve" text-anchor="start" x="105.75" y="-405.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Italic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="120" y="-389.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*djous</text>
 <text xml:space="preserve" text-anchor="start" x="115.5" y="-381.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. sky; 2. Jupiter</text>
@@ -113,29 +107,28 @@
 <!-- djous_itc_pro_day_noun&#45;&gt;dies_la_day_noun -->
 <g id="edge2" class="edge">
 <title>djous_itc_pro_day_noun&#45;&gt;dies_la_day_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-375.58C144.38,-364.99 144.38,-351.75 144.38,-339.54"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-339.79 144.38,-329.79 140.88,-339.79 147.88,-339.79"/>
+<path fill="none" stroke="#666666" d="M144.38,-376.04C144.38,-365.3 144.38,-351.75 144.38,-339.3"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-339.35 144.38,-329.35 140.88,-339.35 147.88,-339.35"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-348.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- dy_ws_ine_pro_sky_noun&#45;&gt;djous_itc_pro_day_noun -->
 <g id="edge4" class="edge">
 <title>dy_ws_ine_pro_sky_noun&#45;&gt;djous_itc_pro_day_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-465.83C144.38,-454.73 144.38,-441.42 144.38,-429.54"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-429.79 144.38,-419.79 140.88,-429.79 147.88,-429.79"/>
+<path fill="none" stroke="#666666" d="M144.38,-466.31C144.38,-455.05 144.38,-441.43 144.38,-429.33"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-429.39 144.38,-419.39 140.88,-429.39 147.88,-429.39"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-438.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- dia_la_day_noun&#45;&gt;dia_osp_noun -->
 <g id="edge3" class="edge">
 <title>dia_la_day_noun&#45;&gt;dia_osp_noun</title>
-<path fill="none" stroke="#666666" d="M144.38,-187.59C144.38,-176.93 144.38,-163.64 144.38,-151.68"/>
-<polygon fill="#666666" stroke="#666666" points="147.88,-151.81 144.38,-141.81 140.88,-151.81 147.88,-151.81"/>
+<path fill="none" stroke="#666666" d="M144.38,-188.03C144.38,-177.12 144.38,-163.36 144.38,-151.07"/>
+<polygon fill="#666666" stroke="#666666" points="147.88,-151.4 144.38,-141.4 140.88,-151.4 147.88,-151.4"/>
 <text xml:space="preserve" text-anchor="middle" x="162.75" y="-160.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- s_ine_pro_amphikinetic_suffix -->
 <g id="node8" class="node">
 <title>s_ine_pro_amphikinetic_suffix</title>
 <g id="a_node8"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/-s" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · suffix&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*&#45;s&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;Derives masculine&lt;BR/&gt;acrostatic root nouns&lt;BR/&gt;with…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M281.12,-622C281.12,-622 167.62,-622 167.62,-622 161.62,-622 155.62,-616 155.62,-610 155.62,-610 155.62,-576 155.62,-576 155.62,-570 161.62,-564 167.62,-564 167.62,-564 281.12,-564 281.12,-564 287.12,-564 293.12,-570 293.12,-576 293.12,-576 293.12,-610 293.12,-610 293.12,-616 287.12,-622 281.12,-622"/>
 <text xml:space="preserve" text-anchor="start" x="163.62" y="-609.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · suffix</text>
 <text xml:space="preserve" text-anchor="start" x="214.25" y="-593.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*&#45;s</text>
 <text xml:space="preserve" text-anchor="start" x="192.12" y="-585.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">Derives masculine</text>
@@ -147,8 +140,8 @@
 <!-- s_ine_pro_amphikinetic_suffix&#45;&gt;dy_ws_ine_pro_sky_noun -->
 <g id="edge6" class="edge">
 <title>s_ine_pro_amphikinetic_suffix&#45;&gt;dy_ws_ine_pro_sky_noun</title>
-<path fill="none" stroke="#666666" d="M201.66,-563.61C192.07,-551.62 180.84,-537.58 170.88,-525.13"/>
-<polygon fill="#666666" stroke="#666666" points="173.81,-523.19 164.83,-517.57 168.34,-527.56 173.81,-523.19"/>
+<path fill="none" stroke="#666666" d="M202.09,-564.14C192.34,-551.96 180.84,-537.58 170.67,-524.87"/>
+<polygon fill="#666666" stroke="#666666" points="173.48,-522.78 164.5,-517.16 168.01,-527.15 173.48,-522.78"/>
 <text xml:space="preserve" text-anchor="middle" x="195.77" y="-536.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">affix</text>
 </g>
 </g>

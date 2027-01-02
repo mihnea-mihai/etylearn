@@ -12,7 +12,7 @@
 <g id="node1" class="node">
 <title>Erde_de_noun</title>
 <g id="a_node1"><a xlink:href="https://en.wiktionary.org/wiki/Erde" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;Erde&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. earth; 2. soil; 3. the&lt;BR/&gt;ground; 4. a world; a…&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M107.12,-50C107.12,-50 32.62,-50 32.62,-50 26.62,-50 20.62,-44 20.62,-38 20.62,-38 20.62,-12 20.62,-12 20.62,-6 26.62,0 32.62,0 32.62,0 107.12,0 107.12,0 113.12,0 119.12,-6 119.12,-12 119.12,-12 119.12,-38 119.12,-38 119.12,-44 113.12,-50 107.12,-50"/>
+<path fill="#fff3cd" stroke="#333333" stroke-width="3" d="M107.12,-50C107.12,-50 32.62,-50 32.62,-50 26.62,-50 20.62,-44 20.62,-38 20.62,-38 20.62,-12 20.62,-12 20.62,-6 26.62,0 32.62,0 32.62,0 107.12,0 107.12,0 113.12,0 119.12,-6 119.12,-12 119.12,-12 119.12,-38 119.12,-38 119.12,-44 113.12,-50 107.12,-50"/>
 <text xml:space="preserve" text-anchor="start" x="37.62" y="-37.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="52.25" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">Erde</text>
 <text xml:space="preserve" text-anchor="start" x="31.25" y="-13.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. earth; 2. soil; 3. the</text>
@@ -24,7 +24,6 @@
 <g id="node2" class="node">
 <title>erda_goh_noun</title>
 <g id="a_node2"><a xlink:href="https://en.wiktionary.org/wiki/erda" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Old High German · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;erda&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. The Earth; 2. earth,&lt;BR/&gt;ground, soil&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" d="M118.75,-148C118.75,-148 21,-148 21,-148 15,-148 9,-142 9,-136 9,-136 9,-110 9,-110 9,-104 15,-98 21,-98 21,-98 118.75,-98 118.75,-98 124.75,-98 130.75,-104 130.75,-110 130.75,-110 130.75,-136 130.75,-136 130.75,-142 124.75,-148 118.75,-148"/>
 <text xml:space="preserve" text-anchor="start" x="17" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Old High German · noun</text>
 <text xml:space="preserve" text-anchor="start" x="53" y="-119.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">erda</text>
 <text xml:space="preserve" text-anchor="start" x="30.12" y="-111.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. The Earth; 2. earth,</text>
@@ -35,15 +34,14 @@
 <!-- erda_goh_noun&#45;&gt;Erde_de_noun -->
 <g id="edge1" class="edge">
 <title>erda_goh_noun&#45;&gt;Erde_de_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-97.53C69.88,-86.69 69.88,-73.74 69.88,-61.85"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-61.94 69.88,-51.94 66.38,-61.94 73.38,-61.94"/>
+<path fill="none" stroke="#666666" d="M69.88,-98.27C69.88,-87.61 69.88,-74.78 69.88,-62.91"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-62.99 69.88,-52.99 66.38,-62.99 73.38,-62.99"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-70.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- er_gem_pro_earth_noun -->
 <g id="node3" class="node">
 <title>er_gem_pro_earth_noun</title>
 <g id="a_node3"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/er%C3%BE%C5%8D" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*erþō&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;earth&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M115,-336C115,-336 24.75,-336 24.75,-336 18.75,-336 12.75,-330 12.75,-324 12.75,-324 12.75,-306 12.75,-306 12.75,-300 18.75,-294 24.75,-294 24.75,-294 115,-294 115,-294 121,-294 127,-300 127,-306 127,-306 127,-324 127,-324 127,-330 121,-336 115,-336"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-323.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-307.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*erþō</text>
 <text xml:space="preserve" text-anchor="start" x="60.5" y="-299.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">earth</text>
@@ -54,7 +52,6 @@
 <g id="node5" class="node">
 <title>er_u_gmw_pro_noun</title>
 <g id="a_node5"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-West_Germanic/er%C3%BEu" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;West Germanic · noun&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*erþu&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;1. earth, world; 2.&lt;BR/&gt;earth, soil&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M127.75,-246C127.75,-246 12,-246 12,-246 6,-246 0,-240 0,-234 0,-234 0,-208 0,-208 0,-202 6,-196 12,-196 12,-196 127.75,-196 127.75,-196 133.75,-196 139.75,-202 139.75,-208 139.75,-208 139.75,-234 139.75,-234 139.75,-240 133.75,-246 127.75,-246"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;West Germanic · noun</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-217.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*erþu</text>
 <text xml:space="preserve" text-anchor="start" x="38.38" y="-209.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">1. earth, world; 2.</text>
@@ -65,15 +62,14 @@
 <!-- er_gem_pro_earth_noun&#45;&gt;er_u_gmw_pro_noun -->
 <g id="edge4" class="edge">
 <title>er_gem_pro_earth_noun&#45;&gt;er_u_gmw_pro_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-293.58C69.88,-282.99 69.88,-269.75 69.88,-257.54"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-257.79 69.88,-247.79 66.38,-257.79 73.38,-257.79"/>
+<path fill="none" stroke="#666666" d="M69.88,-294.04C69.88,-283.3 69.88,-269.75 69.88,-257.3"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-257.35 69.88,-247.35 66.38,-257.35 73.38,-257.35"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-266.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 <!-- h_er_ine_pro_earth_root -->
 <g id="node4" class="node">
 <title>h_er_ine_pro_earth_root</title>
 <g id="a_node4"><a xlink:href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81er-" xlink:title="&lt;FONT POINT&#45;SIZE=&quot;10&quot;&gt;Proto&#45;Indo&#45;European · root&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;16&quot;&gt;&lt;B&gt;*h₁er&#45;&lt;/B&gt;&lt;/FONT&gt;&lt;BR/&gt;&lt;FONT POINT&#45;SIZE=&quot;8&quot;&gt;&lt;I&gt;earth&lt;/I&gt;&lt;/FONT&gt;">
-<path fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="5,2" d="M123.25,-426C123.25,-426 16.5,-426 16.5,-426 10.5,-426 4.5,-420 4.5,-414 4.5,-414 4.5,-396 4.5,-396 4.5,-390 10.5,-384 16.5,-384 16.5,-384 123.25,-384 123.25,-384 129.25,-384 135.25,-390 135.25,-396 135.25,-396 135.25,-414 135.25,-414 135.25,-420 129.25,-426 123.25,-426"/>
 <text xml:space="preserve" text-anchor="start" x="12.5" y="-413.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Proto&#45;Indo&#45;European · root</text>
 <text xml:space="preserve" text-anchor="start" x="43.25" y="-397.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#000000">*h₁er&#45;</text>
 <text xml:space="preserve" text-anchor="start" x="60.5" y="-389.4" font-family="Helvetica,sans-Serif" font-style="italic" font-size="8.00" fill="#000000">earth</text>
@@ -83,15 +79,15 @@
 <!-- h_er_ine_pro_earth_root&#45;&gt;er_gem_pro_earth_noun -->
 <g id="edge3" class="edge">
 <title>h_er_ine_pro_earth_root&#45;&gt;er_gem_pro_earth_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-383.59C69.88,-372.93 69.88,-359.64 69.88,-347.68"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-347.81 69.88,-337.81 66.38,-347.81 73.38,-347.81"/>
+<path fill="none" stroke="#666666" d="M69.88,-384.03C69.88,-373.12 69.88,-359.36 69.88,-347.07"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-347.4 69.88,-337.4 66.38,-347.4 73.38,-347.4"/>
 <text xml:space="preserve" text-anchor="middle" x="85.62" y="-356.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">derived</text>
 </g>
 <!-- er_u_gmw_pro_noun&#45;&gt;erda_goh_noun -->
 <g id="edge2" class="edge">
 <title>er_u_gmw_pro_noun&#45;&gt;erda_goh_noun</title>
-<path fill="none" stroke="#666666" d="M69.88,-195.53C69.88,-184.69 69.88,-171.74 69.88,-159.85"/>
-<polygon fill="#666666" stroke="#666666" points="73.38,-159.94 69.88,-149.94 66.38,-159.94 73.38,-159.94"/>
+<path fill="none" stroke="#666666" d="M69.88,-196.27C69.88,-185.08 69.88,-171.5 69.88,-159.14"/>
+<polygon fill="#666666" stroke="#666666" points="73.38,-159.3 69.88,-149.3 66.38,-159.3 73.38,-159.3"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#333333">inherited</text>
 </g>
 </g>
