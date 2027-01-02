@@ -1887,17 +1887,9 @@ class WebAppRebuildWarningTests(unittest.TestCase):
         self.old_db_path = webapp.DB_PATH
         webapp.DB_PATH = self.db
         self.sentinel = etylearn.rebuild_sentinel_path(self.db)
-        # Handler-level HTTP tests trigger record_queried_trigger; point
-        # TRIGGERS_PATH at a temp copy so tests never mutate the real
-        # triggers.json.
-        self.old_triggers_path = webapp.TRIGGERS_PATH
-        self.fake_triggers = os.path.join(self.tempdir.name, 'triggers.json')
-        shutil.copyfile(webapp.TRIGGERS_PATH, self.fake_triggers)
-        webapp.TRIGGERS_PATH = self.fake_triggers
 
     def tearDown(self):
         webapp.DB_PATH = self.old_db_path
-        webapp.TRIGGERS_PATH = self.old_triggers_path
         self.tempdir.cleanup()
 
     def test_no_sentinel_means_no_rebuild(self):
@@ -2097,13 +2089,6 @@ class WebAppAncestryPageTests(unittest.TestCase):
         etylearn.cmd_build(SimpleNamespace(dump=self.dump, db=self.db, limit=0))
         self.old_db_path = webapp.DB_PATH
         webapp.DB_PATH = self.db
-        # Handler-level HTTP tests trigger record_queried_trigger; point
-        # TRIGGERS_PATH at a temp copy so tests never mutate the real
-        # triggers.json.
-        self.old_triggers_path = webapp.TRIGGERS_PATH
-        self.fake_triggers = os.path.join(self.tempdir.name, 'triggers.json')
-        shutil.copyfile(webapp.TRIGGERS_PATH, self.fake_triggers)
-        webapp.TRIGGERS_PATH = self.fake_triggers
         self.server = webapp.ThreadingHTTPServer(('127.0.0.1', 0), webapp.Handler)
         self.port = self.server.server_address[1]
         self.thread = threading.Thread(target=self.server.serve_forever,
@@ -2115,7 +2100,6 @@ class WebAppAncestryPageTests(unittest.TestCase):
         self.server.server_close()
         self.thread.join(timeout=10)
         webapp.DB_PATH = self.old_db_path
-        webapp.TRIGGERS_PATH = self.old_triggers_path
         self.tempdir.cleanup()
 
     def get(self, path):
@@ -3016,88 +3000,6 @@ class TriggerFileTests(unittest.TestCase):
             self.assertEqual(set(entry), {'word', 'lang', 'render', 'reason'})
 
 
-class WebAppRecordTriggerTests(unittest.TestCase):
-    """record_queried_trigger appends word/lang/render/reason to triggers.json."""
-
-    def setUp(self):
-        self.tempdir = tempfile.TemporaryDirectory()
-        self.fake_triggers = os.path.join(self.tempdir.name, 'triggers.json')
-        self.old_path = webapp.TRIGGERS_PATH
-        webapp.TRIGGERS_PATH = self.fake_triggers
-        self._write([{'word': 'mother', 'lang': 'en', 'render': True},
-                     {'word': 'Zeit', 'lang': 'de', 'render': True}])
-
-    def tearDown(self):
-        webapp.TRIGGERS_PATH = self.old_path
-        self.tempdir.cleanup()
-
-    def _write(self, entries):
-        with open(self.fake_triggers, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(entries, f, ensure_ascii=False)
-
-    def _read(self):
-        with open(self.fake_triggers, 'r', encoding='utf-8') as f:
-            return json.load(f)
-
-    def test_appends_new_pair_with_defaults(self):
-        webapp.record_queried_trigger('hello', 'en')
-        entries = self._read()
-        self.assertEqual(len(entries), 3)
-        self.assertIn({'word': 'hello', 'lang': 'en', 'render': True,
-                       'reason': 'webapp-queried'}, entries)
-
-    def test_existing_pair_not_duplicated(self):
-        webapp.record_queried_trigger('mother', 'en')
-        self.assertEqual(len(self._read()), 2)
-
-    def test_existing_pair_keeps_render_and_reason_untouched(self):
-        self._write([{'word': 'mother', 'lang': 'en', 'render': False,
-                      'reason': 'curated'}])
-        webapp.record_queried_trigger('mother', 'en')
-        entries = self._read()
-        self.assertEqual(len(entries), 1)
-        self.assertFalse(entries[0]['render'])
-        self.assertEqual(entries[0]['reason'], 'curated')
-
-    def test_already_appended_pair_not_duplicated(self):
-        webapp.record_queried_trigger('hello', 'en')
-        webapp.record_queried_trigger('hello', 'en')
-        entries = self._read()
-        self.assertEqual(
-            sum(1 for e in entries if e['word'] == 'hello'), 1)
-
-    def test_empty_word_or_lang_skipped(self):
-        webapp.record_queried_trigger('', 'en')
-        webapp.record_queried_trigger('word', '')
-        webapp.record_queried_trigger('', '')
-        self.assertEqual(len(self._read()), 2)
-
-    def test_special_characters_roundtrip(self):
-        webapp.record_queried_trigger("l'amour", 'fr')
-        self.assertIn({'word': "l'amour", 'lang': 'fr', 'render': True,
-                       'reason': 'webapp-queried'}, self._read())
-
-    def test_non_ascii_written_unescaped(self):
-        webapp.record_queried_trigger('mamă', 'ro')
-        with open(self.fake_triggers, 'r', encoding='utf-8') as f:
-            raw = f.read()
-        self.assertIn('mamă', raw)
-        self.assertNotIn('\\u', raw)
-
-    def test_missing_file_no_crash(self):
-        webapp.TRIGGERS_PATH = os.path.join(self.tempdir.name, 'nonexistent.json')
-        # should not raise
-        webapp.record_queried_trigger('hello', 'en')
-
-    def test_invalid_json_no_crash(self):
-        with open(self.fake_triggers, 'w', encoding='utf-8') as f:
-            f.write('not json\n')
-        # should not raise and leave the file untouched
-        webapp.record_queried_trigger('hello', 'en')
-        with open(self.fake_triggers, 'r', encoding='utf-8') as f:
-            self.assertEqual(f.read(), 'not json\n')
-
-
 class FormOfEdgeTests(unittest.TestCase):
     """form_of linkage (sense-level + word-level) captured as rel 'form_of'.
 
@@ -3493,8 +3395,8 @@ class DownwardAllowlistWebappTests(unittest.TestCase):
 
 class UnknownLangTriggerTests(unittest.TestCase):
     """Sync skips triggers whose lang is absent from the DB (warns, no
-    crash) — user spec 2026-12-30: adding a webapp-queried trigger must
-    never break the sync or the tests."""
+    crash) — a trigger with an unknown lang must never break the sync or
+    the tests."""
 
     def _write_dump(self, path, entries):
         import json

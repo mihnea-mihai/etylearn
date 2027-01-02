@@ -162,18 +162,19 @@ flowchart TB
 - **Triggers in `triggers.json`.** List of `{"word", "lang", "render",
   "reason"}` objects. `render=false` skips example .md/SVG generation only —
   the trigger still contributes its full ascendant closure to the lite dump.
-  Webapp auto-appends every queried (word, lang) pair with render=true,
-  reason="webapp-queried". Dedup on word+lang never overwrites existing
-  render/reason.
+  (The webapp no longer auto-appends queried words — removed 2027-01-02
+  because it mutated the committed triggers.json on every query.)
 
 ## Current state
-- **Tests**: 246 pass, 0 failures.
+- **Tests**: 242 tests. All pass except 2 `ReconstructionEntryScriptTests`
+  that need the gitignored `scratchpad/list_reconstruction_entries.py`
+  (absent in fresh worktrees).
 - **Full DB** (`input/etym.db`): 5,162 langs, 11,071,367 entries,
   9,093,444 edges (5,666,588 form_of). Pass 2: 9,409,783 resolved,
   1,112,918 dangling skipped, 1,636,260 disambiguated, 1,120,576
   secondary-affix suppressed.
 - **Lite** (`input/data.lite.jsonl`): 793 lines, 548 closure nodes,
-  1,206 lite edges. 100 triggers (74 render=true, 26 render=false).
+  1,206 lite edges. 101 triggers (75 render=true, 26 render=false).
   74 Markdown + 74 SVG examples.
 - **Verification**: `logs/verify_lite.py` 100/100 PASS; `check_dot.py`
   74/74 OK (74 examples).
@@ -192,6 +193,16 @@ flowchart TB
   `wiktionary_special_languages.csv`, and `.gitkeep`
 
 ## Local session tasks
+
+### Open (local session, needs full input/etym.db): purge webapp-queried triggers
+The webapp auto-append feature (removed 2027-01-02) left two triggers.json
+entries with reason="webapp-queried": seară/ro and ploaie/ro (both
+render=true). User decision 2027-01-02: keep them for now. Optional
+follow-up in a local session with the full input/etym.db: delete both
+entries, re-run make_lite.py (regenerates data.lite.jsonl, etym.lite.db,
+examples/ — drops seară_ro.md + data/seară_ro.svg), then re-run the test
+suite and check_dot.py. Note examples/ is already stale: 75 render=true
+triggers vs 74 example pages (ploaie has none).
 
 ### Parked: inh+ primary / subsequent inh secondary suppression
 User asked what would be lost if subsequent `inh` edges are made secondary

@@ -76,9 +76,8 @@ import logsetup
 # render (default true) controls whether an example Markdown/SVG is generated
 # for the trigger; every trigger still contributes its ascendant closure to
 # the lite dump.  reason is free-form documentation (default ""), e.g. why
-# the trigger was added; webapp auto-appends use "webapp-queried".  Add more
-# entries in triggers.json to widen the lite dump; it covers the union of
-# their ascendant closures.
+# the trigger was added.  Add more entries in triggers.json to widen the
+# lite dump; it covers the union of their ascendant closures.
 TRIGGERS_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), 'triggers.json')
 

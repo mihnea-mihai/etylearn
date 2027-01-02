@@ -42,7 +42,6 @@ import html
 import json
 import logging
 import os
-import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlencode, urlparse
 
@@ -51,14 +50,6 @@ import logsetup
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'input', 'etym.db')
-TRIGGERS_PATH = os.path.join(BASE_DIR, 'triggers.json')
-
-# reason recorded for auto-appended entries; preserves the curated vs.
-# webapp-queried distinction the old make_lite.py marker comment carried.
-TRIGGER_AUTO_REASON = 'webapp-queried'
-
-# Serializes writes to triggers.json (ThreadingHTTPServer).
-_triggers_lock = threading.Lock()
 
 # Pretty-printed dump JSON is shown in full on the /ancestry page (the
 # pruned dump lines are already trimmed, so no display cap is applied).
@@ -89,44 +80,6 @@ def rebuild_status():
     except OSError:
         since = ''
     return {'since': since}
-
-
-def record_queried_trigger(word, lang):
-    """Append a trigger entry to triggers.json if not already present.
-
-    Called for every /ancestry query attempt (successful or not) so that
-    words the user actually looks up become example roots on the next
-    make_lite.py run.  Entries whose (word, lang) pair is already present
-    are skipped (their existing render/reason values are left untouched).
-    New entries get render=true and reason=TRIGGER_AUTO_REASON.  Uses a
-    process-local lock since ThreadingHTTPServer handles requests in
-    parallel threads.  Failures are logged but never raised -- recording
-    must not break the request path.
-    """
-    word = (word or '').strip()
-    lang = (lang or '').strip()
-    if not word or not lang:
-        return
-    log = logging.getLogger('webapp')
-    with _triggers_lock:
-        try:
-            with open(TRIGGERS_PATH, 'r', encoding='utf-8') as f:
-                triggers = json.load(f)
-        except (OSError, ValueError) as e:
-            log.warning('cannot read triggers.json to record trigger: %s', e)
-            return
-        if any(isinstance(t, dict) and t.get('word') == word
-               and t.get('lang') == lang for t in triggers):
-            return
-        triggers.append({'word': word, 'lang': lang, 'render': True,
-                         'reason': TRIGGER_AUTO_REASON})
-        try:
-            with open(TRIGGERS_PATH, 'w', encoding='utf-8', newline='\n') as f:
-                json.dump(triggers, f, ensure_ascii=False, indent=2)
-                f.write('\n')
-            log.info('appended trigger %r (%s) to triggers.json', word, lang)
-        except OSError as e:
-            log.warning('cannot write triggers.json to record trigger: %s', e)
 
 
 STYLE = """
@@ -575,7 +528,6 @@ class Handler(BaseHTTPRequestHandler):
             exclude_rels = frozenset(
                 r.strip() for r in qs.get('exclude', [''])[0].split(',')
                 if r.strip())
-            record_queried_trigger(word, lang)
             rebuild = rebuild_status()
             try:
                 data = ancestry_data(word, lang, source_id, etym_id,
@@ -606,7 +558,6 @@ class Handler(BaseHTTPRequestHandler):
             exclude_rels = frozenset(
                 r.strip() for r in qs.get('exclude', [''])[0].split(',')
                 if r.strip())
-            record_queried_trigger(word, lang)
             try:
                 dot_source, warning = ancestry_dot(
                     word, lang, source_id, etym_id, exclude_rels)
