@@ -570,7 +570,203 @@ def iter_form_of_targets(obj):
                 yield word, gloss
 
 
-def _extract_entry_impl(obj):
+# Inline etymologies (Module:etymon `<ety:kw<term>...>` modifiers on
+# ety/etymon term args): a term whose page carries no etymon template of its
+# own gets its etymology inlined on the linking page, written right in the
+# wikitext, e.g. itc-pro:hendō's
+# `ine-pro:<alt:*gʰnédti><ety:af<*gʰed-><*-né-><*-ti<id:verb>>>`.
+# split_term_mods parses such term args nested-aware instead of breaking on
+# the bracket artifacts flat ANNOT_RE stripping leaves behind, and when the
+# direct term does not resolve to an entry, _inline_fallback_edges walks the
+# inline tree, emitting an edge to the first resolvable term of each branch
+# (stop-at-resolvable) with the INLINE keyword's relation. User spec
+# 2027-01-02 (hendō -> ine-pro:gʰed-): scope is direct-edge recovery plus
+# fallback ONLY when the direct term is unresolvable; chains through
+# resolvable terms stay with that entry's own templates (star-style).
+# Fallback edges are tagged (tidx, False): the etymon template is not an
+# affix-family template, so secondary-affix suppression neither skips these
+# edges nor triggers on them.
+INLINE_ETY_MAX_DEPTH = 12
+
+
+def split_term_mods(text):
+    """Split a term ref into (term_text, mods).
+
+    mods is a list of (name, value) from the top-level <...> groups, parsed
+    nested-aware: a mod value may itself contain balanced <...> groups
+    (inline etymologies, HTML inside <pos:...>). An unbalanced group leaves
+    the rest of the string in term_text, where the caller's artifact check
+    catches the residual brackets.
+    """
+    mods = []
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text[i] == '<':
+            depth = 1
+            j = i + 1
+            while j < n and depth:
+                if text[j] == '<':
+                    depth += 1
+                elif text[j] == '>':
+                    depth -= 1
+                j += 1
+            if depth:
+                out.append(text[i:])
+                break
+            inner = text[i + 1:j - 1]
+            name, sep, value = inner.partition(':')
+            mods.append((name.strip(), value.strip() if sep else ''))
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return ''.join(out), mods
+
+
+def parse_inline_ety_group(ety_value):
+    """Parse the value of an inline `<ety:...>` modifier.
+
+    Returns (keyword, raw_cells) for the FIRST keyword group: the keyword is
+    the text before the first '<' (colon-separated runs take the first
+    name), and raw_cells are the insides of the following balanced <...>
+    term cells. A bare ':kw' run starts a further keyword group — parsing
+    stops there (same policy as the call-level component loop: deeper groups
+    are not followed). '<<...>>' double-bracket groups (keyword modifiers,
+    unknown terms) are skipped. Returns (None, []) when no keyword is present.
+    """
+    lt = ety_value.find('<')
+    if lt == -1:
+        kw_run, rest = ety_value, ''
+    else:
+        kw_run, rest = ety_value[:lt], ety_value[lt:]
+    names = [p.strip() for p in kw_run.split(':') if p.strip()]
+    if not names:
+        return None, []
+    cells = []
+    i = 0
+    n = len(rest)
+    while i < n:
+        if rest.startswith('<<', i):
+            j = rest.find('>>', i + 2)
+            if j == -1:
+                break
+            i = j + 2
+            continue
+        if rest[i] == '<':
+            depth = 1
+            j = i + 1
+            while j < n and depth:
+                if rest[j] == '<':
+                    depth += 1
+                elif rest[j] == '>':
+                    depth -= 1
+                j += 1
+            if depth:
+                break
+            inner = rest[i + 1:j - 1]
+            if inner.strip():
+                cells.append(inner)
+            i = j
+            continue
+        j = rest.find('<', i)
+        if j == -1:
+            j = n
+        if rest[i:j].strip():
+            # bare text: a further keyword group (or malformed text) — stop
+            break
+        i = j
+    return names[0], cells
+
+
+def _parse_inline_cell(raw_cell, context_lang, entry_lang, entry_word):
+    """Parse one inline-etymology term cell into a dict, or None when the
+    cell is not a usable term (keyword marker, bracket artifact, empty,
+    self-reference). The dict carries lang, word ('' when the cell has no
+    written form of its own), id, ety (nested inline etymology value) and
+    the raw cell for affix/base role assignment."""
+    if raw_cell.startswith(':') or raw_cell.startswith('+'):
+        return None
+    text, mods = split_term_mods(raw_cell)
+    ref = clean_term(text)
+    if not ref or ETY_COMPONENT_ARTIFACT_RE.search(ref):
+        return None
+    alt = id_ = ety = ''
+    for name, value in mods:
+        if name == 'alt':
+            alt = value
+        elif name == 'id':
+            id_ = value
+        elif name == 'ety':
+            ety = value
+    if ':' in ref:
+        plang, _, word = ref.partition(':')
+    else:
+        plang, word = context_lang, ref
+    plang = clean_term(plang)
+    if not plang:
+        return None
+    cw = clean_term(word)
+    if not cw and not word.strip():
+        # empty term text: the alt form is the only written form
+        cw = clean_term(alt)
+    if not cw:
+        return {'lang': plang, 'word': '', 'id': clean_id(id_), 'ety': ety,
+                'raw': raw_cell}
+    pw, _star = norm_node_word(cw)
+    if not pw or (plang == entry_lang and pw == entry_word):
+        return None
+    return {'lang': plang, 'word': pw, 'id': clean_id(id_), 'ety': ety,
+            'raw': raw_cell}
+
+
+def _inline_fallback_edges(entry_lang, entry_word, child_id, gloss, ety_value,
+                           context_lang, args, resolve, tidx, edges, tags,
+                           depth=0):
+    """Walk one inline etymology tree, emitting fallback edges.
+
+    Emits an edge from the entry to the first resolvable term of each branch
+    (stop-at-resolvable) and recurses through unresolvable terms that carry
+    their own nested inline etymology. Edge rels come from the inline keyword
+    via ETY_REL_MAP, with affix/base roles assigned across sibling cells via
+    component_relations. Unmapped keywords yield no edges (same policy as
+    unknown relation tokens at call level).
+    """
+    if depth > INLINE_ETY_MAX_DEPTH:
+        return
+    keyword, raw_cells = parse_inline_ety_group(ety_value)
+    if not keyword:
+        return
+    rel = ETY_REL_MAP.get(keyword.strip().lower())
+    if rel is None:
+        return
+    cells = []
+    for position, raw_cell in enumerate(raw_cells):
+        cell = _parse_inline_cell(raw_cell, context_lang, entry_lang,
+                                  entry_word)
+        if cell is None:
+            continue
+        cell['position'] = position
+        cells.append(cell)
+    if not cells:
+        return
+    relation_words = [(c['raw'], c['id'], c['position']) for c in cells]
+    rels = component_relations(rel, relation_words, args)
+    for cell, word_rel in zip(cells, rels):
+        pw = cell['word']
+        if pw and resolve(cell['lang'], pw, cell['id']):
+            edges.append((entry_lang, entry_word, child_id, cell['lang'], pw,
+                          cell['id'], word_rel, gloss))
+            tags.append((tidx, False))
+            continue
+        if cell['ety']:
+            _inline_fallback_edges(entry_lang, entry_word, child_id, gloss,
+                                   cell['ety'], cell['lang'], args, resolve,
+                                   tidx, edges, tags, depth + 1)
+
+
+def _extract_entry_impl(obj, resolve=None):
     """Return (entry IDs, ID-aware edges, edge tags) for one dump entry.
 
     entry IDs is [main_id] ([] when the entry declares no etymology ID) and
@@ -583,6 +779,11 @@ def _extract_entry_impl(obj):
     all edges of the primary template itself and all non-affix templates
     are kept. form_of edges carry no template: they get the sentinel tag
     (-1, False) and are never suppressed.
+
+    resolve (optional) is a callable (parent_lang, parent_word, parent_id)
+    -> candidates used ONLY for inline-etymology fallback decisions (build
+    pass 2 passes _resolve_parent_at_build bound to the lookup). When None,
+    extraction is pure: direct edges only, no fallback edges.
     """
     entry_lang = (obj.get('lang_code') or '').strip()
     entry_word = clean_term(obj.get('word') or '')
@@ -626,7 +827,9 @@ def _extract_entry_impl(obj):
                      for key, value in numeric_arg_items(args, 2)]
             rel = SHAPE_B[name]
         elif name in ETY_TEMPLATES:
-            rel_arg = clean_term(args.get('2'))
+            # Nested-aware mod stripping for the relation marker too
+            # (':af<surf>', ':bor<<unc>>'); flat ANNOT_RE mangles nested mods.
+            rel_arg = clean_term(split_term_mods(str(args.get('2') or ''))[0])
             if not rel_arg:
                 # Header-only markers have no parent information. Kaikki
                 # numbers positional args contiguously, so args 3+ cannot
@@ -651,17 +854,31 @@ def _extract_entry_impl(obj):
             # component-position tracking for affix/base role assignment.
             components = []
             for key, raw_ref in numeric_arg_items(args, component_start):
-                ref = clean_term(raw_ref)
+                # Nested-aware modifier stripping: term args may carry
+                # <alt:...>/<id:...>/<t:...> mods and inline etymologies
+                # <ety:kw<term>...> (Module:etymon tree notation). Flat
+                # ANNOT_RE stripping left orphan brackets on nested mods and
+                # broke the whole component loop on such refs.
+                text, mods = split_term_mods(raw_ref)
+                ref = clean_term(text)
                 if not ref:
                     continue
                 if ref.startswith(':'):
                     break
                 if ETY_COMPONENT_ARTIFACT_RE.search(ref):
-                    # Nested <ety:...> trees and Python-like list/template
-                    # serializations are not reliable word references. Do not
-                    # turn their leftover brackets into graph nodes.
+                    # Python-like list/template serializations and unbalanced
+                    # bracket artifacts are not reliable word references. Do
+                    # not turn their leftover brackets into graph nodes.
                     break
-                parent_id = referenced_id(raw_ref, args)
+                alt = ety_value = ''
+                parent_id = ''
+                for name, value in mods:
+                    if name == 'id':
+                        parent_id = clean_id(value)
+                    elif name == 'alt':
+                        alt = value
+                    elif name == 'ety':
+                        ety_value = value
                 if ':' in ref:
                     plang, _, word = ref.partition(':')
                 else:
@@ -671,15 +888,29 @@ def _extract_entry_impl(obj):
                 if not plang:
                     continue
                 cw = clean_term(word)
-                if not cw:
+                if not cw and ety_value and not word.strip():
+                    # Empty term text on a term carrying an inline etymology
+                    # (e.g. `ine-pro:<alt:*gʰnédti><ety:...>`): the alt form
+                    # is the only written form of the term.
+                    cw = clean_term(alt)
+                pw = ''
+                if cw:
+                    pw, _star = norm_node_word(cw)
+                if pw and plang == entry_lang and pw == entry_word:
                     continue
-                pw, _star = norm_node_word(cw)
-                if not pw:
-                    continue
-                if plang == entry_lang and pw == entry_word:
-                    continue
-                components.append((plang, pw, parent_id, raw_ref,
-                                   int(key) - component_start))
+                if pw:
+                    components.append((plang, pw, parent_id, raw_ref,
+                                       int(key) - component_start))
+                if ety_value and resolve is not None:
+                    # Inline etymology fallback (user spec 2027-01-02): only
+                    # when the direct term does not resolve to an entry.
+                    direct_resolves = bool(pw) and bool(
+                        resolve(plang, pw, parent_id))
+                    if not direct_resolves:
+                        _inline_fallback_edges(
+                            entry_lang, entry_word, child_id, gloss,
+                            ety_value, plang, args, resolve, tidx, edges,
+                            tags)
             relation_words = [(raw_ref, parent_id, position)
                               for _plang, _pw, parent_id, raw_ref, position
                               in components]
@@ -732,29 +963,30 @@ def _extract_entry_impl(obj):
     return entry_ids, edges, tags
 
 
-def extract_entry(obj):
+def extract_entry(obj, resolve=None):
     """Return (entry IDs, ID-aware edges) for one dump entry.
 
     entry IDs is [main_id] ([] when the entry declares no etymology ID) and
     every edge carries child_id = main_id, so all of a line's edges are found
-    through its single entries row.
+    through its single entries row. resolve (optional) enables
+    inline-etymology fallback edges; see _extract_entry_impl.
     """
-    entry_ids, edges, _tags = _extract_entry_impl(obj)
+    entry_ids, edges, _tags = _extract_entry_impl(obj, resolve)
     return entry_ids, edges
 
 
-def extract_entry_tagged(obj):
+def extract_entry_tagged(obj, resolve=None):
     """Return (entry IDs, edges, tags); tags[i] = (template_index, is_affix).
 
     Same edges as extract_entry, plus the per-edge template metadata the
     build needs for secondary affix-family suppression.
     """
-    return _extract_entry_impl(obj)
+    return _extract_entry_impl(obj, resolve)
 
 
-def extract_edges(obj):
+def extract_edges(obj, resolve=None):
     """Extract parent edges as (child lang, word, parent lang, word, rel, gloss)."""
-    _entry_ids, edges = extract_entry(obj)
+    _entry_ids, edges = extract_entry(obj, resolve)
     return [(child_lang, child_word, parent_lang, parent_word, rel, gloss)
             for child_lang, child_word, _child_id, parent_lang, parent_word,
             _parent_id, rel, gloss in edges]
@@ -943,6 +1175,13 @@ def _build_database(args):
     n_affix_suppressed = 0
     t1 = time.time()
 
+    def resolve_parent(parent_lang, parent_word, parent_id):
+        """Resolver handed to extraction for inline-etymology fallback
+        decisions (stop-at-resolvable walk); storage resolution below uses
+        the same function, so the decisions agree."""
+        return _resolve_parent_at_build(lookup, parent_lang, parent_word,
+                                        parent_id)
+
     def flush_edges():
         if edges_batch:
             cur.executemany(
@@ -976,7 +1215,8 @@ def _build_database(args):
             source_id += 1
             if not obj.get('etymology_templates') and not has_form_of(obj):
                 continue
-            _entry_ids, extracted, tags = extract_entry_tagged(obj)
+            _entry_ids, extracted, tags = extract_entry_tagged(
+                obj, resolve_parent)
             if not extracted:
                 continue
             child_pos = obj.get('pos') or ''

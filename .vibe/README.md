@@ -121,6 +121,27 @@ flowchart TB
   non-empty `id` wins; all of a line's edges get that child_id.
 - **Bare arg-2 ety/etymon** (no `:rel` marker) → parsed as first component
   with default relation `derived`. Bracket-artifact serializations skipped.
+- **Inline `<ety:...>` etymologies (Module:etymon tree notation, user spec
+  2027-01-02 hendō → ine-pro:gʰed-).** ety/etymon term args may carry nested
+  `<...>` mods — `<alt:>`/`<id:>`/`<t:>` and inline etymologies
+  `<ety:kw<term>...>` (a term whose page has no etymon of its own gets its
+  etymology inlined on the linking page, written in the wikitext).
+  `split_term_mods` parses term args nested-aware (flat ANNOT_RE left orphan
+  brackets and broke the whole component loop). When the direct term does
+  NOT resolve to an entry, `_inline_fallback_edges` walks the inline tree
+  (stop-at-resolvable per branch, depth-capped at 12) emitting edges with
+  the INLINE keyword's rel via ETY_REL_MAP + component_relations (affix/base
+  roles across sibling cells); resolvable direct terms keep star-style (no
+  flattening — chains continue via the parent's own templates). Build pass 2
+  passes a resolver into `extract_entry_tagged(obj, resolve)` bound to
+  `_resolve_parent_at_build`; `resolve=None` is pure direct-only extraction.
+  Fallback edges are tagged `(tidx, False)` (the etymon template is not
+  affix-family, so secondary-affix suppression neither skips nor triggers).
+  Known limits: first keyword group only (bare `:kw` runs stop the walk);
+  `<<...>>` unknown-term cells skipped; unmapped inline keywords yield no
+  edges; non-ety templates (inh/af/com…) with `<` in word args still use
+  flat clean_term; `<id:...>` on a cell strictly filters etym_id (no match →
+  dead end).
 - **Affix/base roles.** `af`/`suffix`/`prefix`/`confix` etc. distinguish
   `affix` from `affix-base` via inline/`typeN` overrides and hyphenation.
 - **Secondary-affix suppression (unconditional).** Every build skips an
@@ -191,7 +212,8 @@ flowchart TB
   because it mutated the committed triggers.json on every query.)
 
 ## Current state
-- **Tests**: 261 pass, 0 failures (verified 2027-01-02 post-merge).
+- **Tests**: 272 pass, 0 failures (verified 2027-01-02 post-merge, incl. the
+  paren-strip and inline-`<ety:...>` suites).
 - **Full DB** (`input/etym.db`): 5,162 langs, 11,071,367 entries,
   9,093,444 edges (5,666,588 form_of). Pass 2: 9,409,783 resolved,
   1,112,918 dangling skipped, 1,636,260 disambiguated, 1,120,576
@@ -397,14 +419,30 @@ entry). Tiny langs (n_inh_entries=1) can still get spurious ancestors
 (explore_inh_*.py, margin_sweep.py, proto_exclusion.py, scan_exclusion.py,
 scan_onepass.py).
 
-## Pending (noted 2027-01-02, stuno-na-proto-germanic-source-id session)
+## Pending (noted 2027-01-02; stuno-na-proto-germanic-source-id +
+ancestry-word-hendo-lang-itc-pro sessions)
 
 - **Rebuild main's `input/etym.db`.** The D:/etylearn DB is a 2027-01-01
-  19:48 build: it predates the lang-code aliases (e0f052b) and the
-  paren-strip tiers (eff759a). After merging, run `python build_db.py`
+  19:48 build: it predates the lang-code aliases (e0f052b), the
+  paren-strip tiers (eff759a) and the inline-`<ety:...>` parsing (see
+  Key technical decisions). After merging, run `python build_db.py`
   (auto-syncs lite) and re-run `python build_lang_ancestors.py` per the
   section above. Build-verified effect of the paren tiers alone vs base
   046977d: +7,151 edges, -1 (es:estoconazo secondary-affix suppression).
+- **Inline-`<ety:...>` edges ride on the same rebuild** (merged from
+  vibe/ancestry-word-hendo-lang-itc-pro): they are extracted at build
+  time, so the `build_db.py` rebuild above also produces them — expected
+  ~16k recovered direct edges + ~47k fallback edges, ~8k currently-isolated
+  entries gaining their first connection (full-dump scan,
+  scratchpad/scan_inline_ety*.py; lite-closure rebuild diff measured
+  +16 edges, 0 removed). Verification after rebuild:
+  `/ancestry?word=hendō&lang=itc-pro` must show parents ine-pro:gʰed-
+  (etym_id find), ine-pro:-né- (nasal infix) and ine-pro:-ti (etym_id
+  verb, picked by `<id:verb>`); source_ids renumber on rebuild. Caution:
+  the pre-merge committed `etym.lite.db` had already drifted 8 edges from
+  a HEAD-code rebuild (incl. 3 self-loops via the itc-ola→la lang
+  fallback; the full DB has 88 self-loops — separate pre-existing issue,
+  not fixed here).
 - **Webapp servers need a restart** to pick up the persistent user PATH
   that now includes `C:\Program Files\Graphviz\bin` (added 2027-01-02) so
   `/api/ancestry/pdf` stops 500ing; `etylearn.find_dot()` also covers

@@ -891,20 +891,38 @@ class EtyExtractionTests(unittest.TestCase):
         self.assertEqual(edges, [
             ('en', 'iceberg', 'en', 'ice', 'derived', None)])
 
-    def test_bare_arg2_tree_artifact_skipped(self):
-        # Nested tree serialization must not become a word containing '>'.
+    def test_bare_arg2_inline_ety_direct_term_recovered(self):
+        # Nested inline etymology (Module:etymon tree notation) must not
+        # break the component loop: the direct term is recovered (user spec
+        # 2027-01-02). Without a resolver no fallback edges are emitted.
         edges = self.extract([{'name': 'etymon', 'args': {
             '1': 'la', '2': '*anterus<ety:inh<ine-pro:*h₂énteros>>'}}],
             word='anterior', lang='la')
-        self.assertEqual(edges, [])
+        self.assertEqual(edges, [
+            ('la', 'anterior', 'la', 'anterus', 'derived', None)])
 
-    def test_colon_rel_tree_artifact_skipped(self):
+    def test_colon_rel_inline_ety_direct_term_recovered(self):
         # Same nested serialization but with colon-prefixed :rel in arg 2.
-        # The artifact guard must apply here too, not just for bare arg 2.
         edges = self.extract([{'name': 'etymon', 'args': {
             '1': 'la', '2': ':inh',
             '3': 'itc-pro:*akʷā<ety:inh<ine-pro:*h₂ékʷeh₂<id:water>>>'}}],
             word='aqua', lang='la')
+        self.assertEqual(edges, [
+            ('la', 'aqua', 'itc-pro', 'akʷā', 'inherited', None)])
+
+    def test_list_serialization_artifact_still_skipped(self):
+        # Python-like list serializations remain unreliable word references.
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'la', '2': ':inh', '3': "['anterus', 'anterus']"}}],
+            word='anterior', lang='la')
+        self.assertEqual(edges, [])
+
+    def test_unbalanced_bracket_artifact_still_skipped(self):
+        # Unbalanced brackets leave residual artifacts; the component loop
+        # still stops there instead of turning them into graph nodes.
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'la', '2': ':inh', '3': 'la:foo<ety:inh<ine-pro:x'}}],
+            word='anterior', lang='la')
         self.assertEqual(edges, [])
 
     def test_colon_rel_clean_component_still_extracted(self):
@@ -1023,6 +1041,198 @@ class EtyExtractionTests(unittest.TestCase):
             word='father', lang='en')
         self.assertEqual(edges, [
             ('en', 'father', 'enm', 'fader', 'inherited', None)])
+
+
+class InlineEtymologyFallbackTests(unittest.TestCase):
+    """Inline <ety:...> etymologies on ety/etymon term args (Module:etymon
+    tree notation, written in the wikitext): direct-term recovery plus a
+    fallback walk when the direct term does not resolve to an entry (user
+    spec 2027-01-02, itc-pro:hendō -> ine-pro:gʰed-). Fallback edges carry
+    the INLINE keyword's rel; chains through resolvable terms stay with
+    that entry's own templates (star-style)."""
+
+    def extract(self, templates, word='hendō', lang='itc-pro', resolve=None):
+        obj = {'word': word, 'lang_code': lang,
+               'etymology_templates': templates}
+        return etylearn.extract_entry(obj, resolve)[1]
+
+    @staticmethod
+    def resolver(entries):
+        """entries: {(lang, word): [etym_id, ...]} -> resolve callable."""
+        lookup = {}
+        for (lang, word), ids in entries.items():
+            lookup[(lang, word)] = [
+                (i + 1, 'noun', '', etym_id, False)
+                for i, etym_id in enumerate(ids)]
+
+        def resolve(plang, pword, pid):
+            return etylearn._resolve_parent_at_build(lookup, plang, pword, pid)
+        return resolve
+
+    HENDO_TEMPLATE = {'name': 'etymon', 'args': {
+        '1': 'itc-pro', '2': ':inh',
+        '3': 'ine-pro:<alt:*gʰnédti><ety:af<*gʰed-><*-né-><*-ti<id:verb>>>'}}
+
+    def test_hendo_shape_fallback_edges(self):
+        # The user-reported case: empty direct term (alt form only), inline
+        # af-tree whose cells resolve; <id:verb> disambiguates -ti.
+        resolve = self.resolver({
+            ('ine-pro', 'gʰed-'): ['find'],
+            ('ine-pro', '-né-'): ['nasal infix'],
+            ('ine-pro', '-ti'): ['adverb', 'verb'],
+        })
+        edges = self.extract([self.HENDO_TEMPLATE], resolve=resolve)
+        self.assertEqual(edges, [
+            ('itc-pro', 'hendō', '', 'ine-pro', 'gʰed-', '', 'affix-base', None),
+            ('itc-pro', 'hendō', '', 'ine-pro', '-né-', '', 'affix', None),
+            ('itc-pro', 'hendō', '', 'ine-pro', '-ti', 'verb', 'affix', None),
+            # direct edge via the alt form (dangles at build: no entry)
+            ('itc-pro', 'hendō', '', 'ine-pro', 'gʰnédti', '', 'inherited', None),
+        ])
+
+    def test_no_resolver_no_fallback_edges(self):
+        # Pure extraction (resolve=None) keeps direct edges only.
+        edges = self.extract([self.HENDO_TEMPLATE])
+        self.assertEqual(edges, [
+            ('itc-pro', 'hendō', '', 'ine-pro', 'gʰnédti', '', 'inherited', None),
+        ])
+
+    def test_direct_term_resolves_no_fallback(self):
+        # fr:minute shape: direct term resolves -> inline etymology NOT
+        # flattened (star-style: the parent's own templates continue).
+        resolve = self.resolver({
+            ('fro', 'minute'): [''],
+            ('la', 'minūtus'): [''],
+        })
+        edges = self.extract([{'name': 'ety', 'args': {
+            '1': 'fr', '2': ':inh',
+            '3': 'fro:minute<ety:lbor<la:minūtus<alt:minūta>>>'}}],
+            word='minute', lang='fr', resolve=resolve)
+        self.assertEqual(edges, [
+            ('fr', 'minute', '', 'fro', 'minute', '', 'inherited', None),
+        ])
+
+    def test_direct_term_unresolvable_word_present_fallback(self):
+        # en:December shape: direct term has a word but no entry -> fallback
+        # edge with the inline keyword rel (bor -> borrowed).
+        resolve = self.resolver({('fro', 'decembre'): ['']})
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': ':inh',
+            '3': 'enm:December<ety:bor<fro:decembre>>'}}],
+            word='December', lang='en', resolve=resolve)
+        self.assertEqual(edges, [
+            ('en', 'December', '', 'fro', 'decembre', '', 'borrowed', None),
+            ('en', 'December', '', 'enm', 'December', '', 'inherited', None),
+        ])
+
+    def test_nested_chain_stops_at_first_resolvable(self):
+        # en:January shape: 3-level nested chain; only the deepest term has
+        # an entry -> one edge to it, with the innermost keyword's rel.
+        resolve = self.resolver({('la', 'Iānuārius'): ['']})
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': ':inh',
+            '3': 'enm:Januarie<ety:from<Janevere<ety:bor<xno:genever'
+                 '<ety:der<la:Iānuārius>>>>>>'}}],
+            word='January', lang='en', resolve=resolve)
+        self.assertEqual(edges, [
+            ('en', 'January', '', 'la', 'Iānuārius', '', 'derived', None),
+            ('en', 'January', '', 'enm', 'Januarie', '', 'inherited', None),
+        ])
+
+    def test_unmapped_inline_keyword_yields_no_fallback(self):
+        resolve = self.resolver({('la', 'bar'): ['']})
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': ':inh', '3': 'enm:foo<ety:redup<la:bar>>'}}],
+            word='foo', lang='en', resolve=resolve)
+        self.assertEqual(edges, [
+            ('en', 'foo', '', 'enm', 'foo', '', 'inherited', None),
+        ])
+
+    def test_self_reference_cell_skipped(self):
+        resolve = self.resolver({('ine-pro', 'x'): ['']})
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'itc-pro', '2': ':inh',
+            '3': 'ine-pro:x<ety:inh<itc-pro:hendō>>'}}], resolve=resolve)
+        self.assertEqual(edges, [
+            ('itc-pro', 'hendō', '', 'ine-pro', 'x', '', 'inherited', None),
+        ])
+
+    def test_unresolvable_leaf_without_nested_ety_is_dead_end(self):
+        resolve = self.resolver({})
+        edges = self.extract([{'name': 'etymon', 'args': {
+            '1': 'en', '2': ':inh', '3': 'enm:foo<ety:inh<ang:bar>>'}}],
+            word='foo', lang='en', resolve=resolve)
+        self.assertEqual(edges, [
+            ('en', 'foo', '', 'enm', 'foo', '', 'inherited', None),
+        ])
+
+
+class InlineEtymologyBuildTests(unittest.TestCase):
+    """End-to-end: cmd_build wires the pass-2 resolver so inline-etymology
+    fallback edges are resolved and stored (user spec 2027-01-02)."""
+
+    def test_hendo_fallback_edges_stored(self):
+        lines = [
+            {'word': 'gʰed-', 'lang': 'Proto-Indo-European',
+             'lang_code': 'ine-pro', 'pos': 'root',
+             'senses': [{'glosses': ['to find; to hold']}],
+             'etymology_templates': [
+                 {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'find'}}]},
+            {'word': '-né-', 'lang': 'Proto-Indo-European',
+             'lang_code': 'ine-pro', 'pos': 'infix',
+             'senses': [{'glosses': ['nasal infix']}],
+             'etymology_templates': [
+                 {'name': 'etymon', 'args': {'1': 'ine-pro',
+                                             'id': 'nasal infix'}}]},
+            {'word': '-ti', 'lang': 'Proto-Indo-European',
+             'lang_code': 'ine-pro', 'pos': 'suffix',
+             'senses': [{'glosses': ['adverbial suffix']}],
+             'etymology_templates': [
+                 {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'adverb'}}]},
+            {'word': '-ti', 'lang': 'Proto-Indo-European',
+             'lang_code': 'ine-pro', 'pos': 'suffix',
+             'senses': [{'glosses': ['verb former']}],
+             'etymology_templates': [
+                 {'name': 'etymon', 'args': {'1': 'ine-pro', 'id': 'verb'}}]},
+            {'word': 'hendō', 'lang': 'Proto-Italic', 'lang_code': 'itc-pro',
+             'pos': 'verb', 'senses': [{'glosses': ['to hold']}],
+             'etymology_templates': [
+                 {'name': 'etymon', 'args': {
+                     '1': 'itc-pro', '2': ':inh',
+                     '3': 'ine-pro:<alt:*gʰnédti><ety:af<*gʰed-><*-né->'
+                          '<*-ti<id:verb>>>'}},
+                 {'name': 'inh', 'args': {
+                     '1': 'itc-pro', '2': 'ine-pro', '3': '',
+                     '4': '*gʰ-né-d-ti'}}]},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            dump = os.path.join(directory, 'dump.jsonl')
+            db = os.path.join(directory, 'etym.db')
+            with open(dump, 'w', encoding='utf-8') as f:
+                for obj in lines:
+                    f.write(json.dumps(obj, ensure_ascii=False) + '\n')
+            etylearn.cmd_build(SimpleNamespace(dump=dump, db=db, limit=0))
+            conn = etylearn.open_db(db)
+            try:
+                hid = conn.execute(
+                    "SELECT source_id FROM entries WHERE lang='itc-pro' "
+                    "AND word='hendō'").fetchone()[0]
+                rows = list(conn.execute(
+                    'SELECT parent_source_id, rel FROM edges '
+                    'WHERE child_source_id=?', (hid,)))
+                display = etylearn.get_entry_display(
+                    conn, [r[0] for r in rows])
+                got = sorted((display[r[0]][1], display[r[0]][3], r[1])
+                             for r in rows)
+            finally:
+                conn.close()
+        # (word, etym_id, rel) of each stored parent; the dangling direct
+        # refs (gʰnédti alt form, gʰ-né-d-ti inh arg 4) are NOT stored.
+        self.assertEqual(got, [
+            ('-né-', 'nasal infix', 'affix'),
+            ('-ti', 'verb', 'affix'),
+            ('gʰed-', 'find', 'affix-base'),
+        ])
 
 
 class ShapeBAffixTests(unittest.TestCase):
